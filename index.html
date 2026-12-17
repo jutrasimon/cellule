@@ -88,6 +88,21 @@ p { margin: 0; }
 .hudscore b { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); }
 .hudtl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tl { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+/* Sur téléphone, l'en-tête tient en deux lignes : la ronde, la version et le menu en haut ; la ligne du temps dessous, sur une seule rangée.
+   L'acte en cours garde ses cases pleines ; les autres actes se réduisent à de petits traits, qui gardent leur état (passé, jour J). */
+@media (max-width: 560px) {
+  .hud .hudrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 8px; }
+  .hud .hudtl { display: contents; }
+  .hud .hudk { grid-column: 1; grid-row: 1; }
+  .hud .netchip { grid-column: 2; grid-row: 1; }
+  .hud .menu { grid-column: 3; grid-row: 1; }
+  .hud .tl { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+  .tlact:not(.cur) { align-self: flex-start; gap: 2px; }
+  .tlact:not(.cur) .tlr { min-width: 7px; }
+  .tlact:not(.cur) .tlr b { width: 7px; height: 22px; font-size: 0; border-radius: 2px; }
+  .tlact:not(.cur) .tlr i { display: none; }
+  .tlact.cur .tlr { min-width: 34px; }
+}
 .tlact { display: inline-flex; gap: 3px; }
 .tlr { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 26px; }
 .tlr b { width: 100%; height: 22px; display: grid; place-items: center; border-radius: 4px; border: 1px solid var(--line); font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -246,6 +261,13 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .alert { font-size: var(--fs-3); line-height: 1.35; font-weight: 600; color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); border-left: 3px solid var(--bad); border-radius: 3px; padding: 6px 8px; }
 .alert.info { color: var(--muted); font-weight: 400; background: none; border-left-color: var(--line); }
 .mnote { min-height: 18px; font-size: var(--fs-3); line-height: 18px; font-weight: 600; color: var(--bad); }
+#toasts { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.toast { pointer-events: auto; touch-action: none; display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; padding: 12px 8px 12px 16px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--bad) 60%, var(--line)); border-left: 4px solid var(--bad); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: var(--ink); font-size: var(--fs-2); font-weight: 600; line-height: 1.3; animation: toastin .2s ease-out; transition: transform .2s, opacity .2s; }
+.toast span { flex: 1 1 auto; }
+.toastx { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.toast.out { opacity: 0; transform: translate(var(--dx, 0), 20px); }
+@keyframes toastin { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; transition: none; } }
 .mission .head .state { align-self: center; }
 .fact.bad .k, .fact.bad .v { color: var(--bad); }
 .state.bad { color: var(--bad); font-weight: 600; }
@@ -301,6 +323,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .fl-r:not(.none)::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 2px dashed var(--line); }
 .fl-r .cpreps { width: 100%; max-width: 400px; margin: 0; grid-template-columns: 1fr; }
 .fl-r .slot { flex: 0 0 auto; }
+.fl-r .slot:not(.filled):not(.sel) { background: var(--card); } /* le fil passe derrière la case vide, pas à travers */
 @media (max-width: 760px) {
   .cstep { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; padding: 14px 0 30px; }
   .fl-l { justify-content: center; text-align: center; background: var(--card); padding: 2px 10px; }
@@ -1972,6 +1995,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.12', date: '17 décembre 2026', items: [
+    'Les alertes (agent refusé sur une case, par exemple) apparaissent toujours au même endroit, en bas de l\'écran, par-dessus le contenu. Elles partent seules après 4 secondes, ou d\'un glissement du doigt.',
+    'Sur téléphone, l\'en-tête de la partie tient en deux lignes : l\'acte en cours en entier, les autres actes en petit.' ] },
   { v: '0.3.11', date: '17 décembre 2026', items: [
     '« Ton équipe » et « Trier et filtrer » sont deux blocs séparés, chacun repliable.',
     'Ton équipe montre, aussi sur téléphone, le plus haut, le total et la moyenne de chaque stat, et combien d\'agents couvrent chaque savoir-faire. Rien ne s\'y touche.',
@@ -2072,7 +2098,7 @@ function timelineHtml() {
         tip(tipLines('Ronde ' + r, day ? 'Jour J : la grande mission part' : 'Préparatifs', rec ? 'Une recrue arrive après cette ronde' : '')) + '><b>' + r + '</b>' +
         '<i>' + (day ? STAR : '') + (rec ? RECRUIT_ICON : '') + '</i></span>';
     }
-    out += '<span class="tlact">' + cells + '</span>';
+    out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : '') + '">' + cells + '</span>';
   }
   return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + ' sur ' + acts + ' · ' : '') + 'Ronde ' + now + ' sur ' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
 }
@@ -2286,11 +2312,11 @@ function missionHtml(m, opts) {
   }).join('');
   // L'état de la mission est à côté de son titre, comme sur sa tuile. Un refus s'écrit sur une ligne qui a toujours sa place :
   // placer un agent ne déplace rien à l'écran.
-  var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo, refused = G.notice && G.notice.mid === m.id;
+  var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo;
   var state = locked ? '' : (isReady(G, m) ? '<span class="state ok">Prête</span>' : (short ? '<span class="state bad">Trop peu d\'agents</span>' : (st ? '<span class="state">' + st + ' sur ' + n + '</span>' : '')));
-  var msgs = locked ? '' : '<div class="mnote">' + (refused ? esc(G.notice.text) : '') + '</div>';
+  var msgs = '';
   return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
-    state + '</div>' + missionFacts(m, short || refused) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
+    state + '</div>' + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
 }
 
 /* Le tableau des agents : une ligne par agent, une colonne par case de la mission, la chance dans chaque cellule.
@@ -2915,6 +2941,37 @@ function syncView() {
   if (G.phase === 'resolve' && !G.reveal) startReveal(); else if (G.phase !== 'resolve') stopReveal();
   toTop();
 }
+/* Les alertes : toujours au même endroit, en bas de l'écran, par-dessus le contenu. Une seule à la fois, la nouvelle remplace l'ancienne.
+   Elle part seule après quelques secondes, ou d'un glissement du doigt. Elle vit hors de l'écran du jeu : un nouveau rendu ne l'efface pas. */
+var toastTimer = null, TOAST_MS = 4000;
+function notify(text) {
+  if (typeof document === 'undefined' || !text) return;
+  var host = document.getElementById('toasts');
+  if (!host) { host = document.createElement('div'); host.id = 'toasts'; host.setAttribute('role', 'status'); host.setAttribute('aria-live', 'polite'); document.body.appendChild(host); bindToast(host); }
+  host.innerHTML = '<div class="toast"><span>' + esc(text) + '</span><button class="toastx" data-toast="close" aria-label="Fermer">×</button></div>';
+  clearTimeout(toastTimer); toastTimer = setTimeout(dropToast, TOAST_MS);
+}
+function dropToast(dir) {
+  var host = document.getElementById('toasts'), t = host && host.firstChild;
+  clearTimeout(toastTimer);
+  if (!t) return;
+  t.classList.add('out'); if (dir) t.style.setProperty('--dx', dir + 'px');
+  setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 200);
+}
+function bindToast(host) {
+  var x0 = null, y0 = 0, el = null;
+  host.addEventListener('pointerdown', function (e) { el = e.target.closest('.toast'); if (!el) return; x0 = e.clientX; y0 = e.clientY; clearTimeout(toastTimer); el.style.transition = 'none'; });
+  host.addEventListener('pointermove', function (e) { if (x0 === null || !el) return; var dx = e.clientX - x0, dy = Math.max(0, e.clientY - y0); el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; el.style.opacity = String(Math.max(.2, 1 - Math.max(Math.abs(dx) / 160, dy / 80))); });
+  var end = function (e) {
+    if (x0 === null || !el) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0, t = el; x0 = null; el = null; t.style.transition = '';
+    if (Math.abs(dx) > 60 || dy > 30) { dropToast(dx > 0 ? 400 : (dx < 0 ? -400 : 0)); return; }
+    t.style.transform = ''; t.style.opacity = '';
+    toastTimer = setTimeout(dropToast, TOAST_MS);
+  };
+  host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+  host.addEventListener('click', function (e) { if (e.target.closest('[data-toast=close]')) dropToast(); });
+}
 function render() {
   if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
@@ -3199,7 +3256,7 @@ function dropAgent(aid, mid, ni) {
   var from = missionOfAgent(G, aid);
   if (from && from !== mid && !whyNotAssign(G, m, ni, aid)) { G.confirm = moveKey(aid); return; }
   var why = op('assign', { mid: mid, ni: ni, aid: aid });
-  if (why) { G.notice = { mid: mid, text: why }; return; }
+  if (why) { notify(why); return; }
   var nx = nextEmpty(G, m, ni);
   G.sel = nx >= 0 ? { type: 'slot', mid: mid, ni: nx } : null;
 }
@@ -3336,7 +3393,7 @@ function onClick(e) {
       if (must) { G.confirm = moveKey(id); render(); return; } // première touche : on demande de confirmer le déplacement
       G.confirm = null;
       var w1 = op('assign', { mid: G.sel.mid, ni: G.sel.ni, aid: id });
-      if (w1) G.notice = { mid: G.sel.mid, text: w1 };
+      if (w1) notify(w1);
       else { var nx = sm ? nextEmpty(G, sm, G.sel.ni) : -1; G.sel = nx >= 0 ? { type: 'slot', mid: sm.id, ni: nx } : null; }
     }
     else if (G.phase === 'reward' && G.rewardPick) {
@@ -3383,7 +3440,7 @@ function onClick(e) {
     G.confirm = null;
     if (act === 'moveYes' && mp[0] === 'move') {
       var mw = op('assign', { mid: mp[2], ni: parseInt(mp[3], 10), aid: mp[1] }), mm = missionById(G, mp[2]);
-      if (mw) G.notice = { mid: mp[2], text: mw };
+      if (mw) notify(mw);
       else { var mnx = mm ? nextEmpty(G, mm, parseInt(mp[3], 10)) : -1; G.sel = mnx >= 0 ? { type: 'slot', mid: mp[2], ni: mnx } : null; }
     }
   }
