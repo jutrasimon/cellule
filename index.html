@@ -67,7 +67,10 @@ p { margin: 0; }
 .note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-3); line-height: 1.35; color: var(--muted); }
 .players { display: flex; flex-wrap: wrap; gap: 6px; }
 .pchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-3); color: var(--muted); }
-.pchip .pip { width: 9px; height: 9px; }
+.pchip b { font-weight: 600; font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; }
+.pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); flex: none; }
+.pdot.on { background: var(--good); }
+.pchip.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
 .pchip.done { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
 .pchip.me { font-weight: 600; }
 .wait { display: flex; flex-direction: column; gap: 10px; }
@@ -1897,6 +1900,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.3', date: '16 décembre 2026', items: [
+    'À plusieurs : la pastille de chaque joueur dit sa connexion (point vert ou rouge) et son état en toutes lettres : En cours, Prêt, Hors ligne.' ] },
   { v: '0.3.2', date: '16 décembre 2026', items: [
     'À plusieurs : à côté de chaque nom, un rond vide tant que le joueur n\'a pas fini, plein quand il est prêt. Les trois points d\'avant ressemblaient à un nom coupé.' ] },
   { v: '0.3.1', date: '16 décembre 2026', items: [
@@ -2058,13 +2063,15 @@ function viewDraft() {
 }
 
 /* ---- À plusieurs : ce qu'on en voit ----
-   Qui est là, et qui a fini ce que la phase attend : un rond vide tant qu'il n'a pas fini, plein quand c'est fait (le même rond que la difficulté).
-   Les trois points d'avant se lisaient comme un nom coupé. Une seule fonction, pour le draft, les missions, la résolution, la récompense et la recrue. */
+   Qui est là, et où chacun en est. Une pastille par joueur : un point pour sa connexion (vert en ligne, rouge hors ligne), son nom,
+   puis son état en toutes lettres (En cours, Prêt, Hors ligne). Deux essais de symbole seul n'ont pas été compris. Une seule fonction, pour le draft, les missions, la résolution, la récompense et la recrue. */
 function playersHtml() {
   if (!multi(G)) return '';
   return '<div class="players">' + playersOf(G).map(function (p) {
-    var d = doneOf(G, p.id);
-    return '<span class="pchip' + (d ? ' done' : '') + (p.id === ME ? ' me' : '') + '">' + esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<i class="pip' + (d ? ' on' : '') + '" role="img" aria-label="' + (d ? 'Prêt' : 'Pas encore prêt') + '"></i></span>';
+    var d = doneOf(G, p.id), on = netOnline(p.id);
+    return '<span class="pchip' + (d ? ' done' : '') + (p.id === ME ? ' me' : '') + (on ? '' : ' off') + '">' +
+      '<i class="pdot' + (on ? ' on' : '') + '" role="img" aria-label="' + (on ? 'En ligne' : 'Hors ligne') + '"></i>' +
+      esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<b>' + (on ? (d ? 'Prêt' : 'En cours') : 'Hors ligne') + '</b></span>';
   }).join('') + '</div>';
 }
 function waitHtml() { return '<div class="card wait"><h3>En attente des autres</h3>' + playersHtml() + '</div>'; }
@@ -2907,12 +2914,14 @@ function netConnect() {
     return;
   }
   var urls = netBrokers(), at = NET.bi || 0, c;
-  try { c = window.mqtt.connect(urls[at % urls.length], { clientId: 'cel-' + ME + '-' + rid(4), clean: true, reconnectPeriod: 3000, connectTimeout: 8000, keepalive: 30 }); }
+  try { c = window.mqtt.connect(urls[at % urls.length], { clientId: 'cel-' + ME + '-' + rid(4), clean: true, reconnectPeriod: 3000, connectTimeout: 8000, keepalive: 20,
+      will: { topic: netTopic('here/' + ME), payload: JSON.stringify({ pid: ME, off: 1 }), qos: 0, retain: false } }); }
   catch (e) { NET.err = 'Hors ligne'; render(); return; }
   NET.client = c; NET.ever = false;
   c.on('connect', function () {
     if (NET.client !== c) return;
     NET.on = true; NET.ever = true; NET.err = '';
+    c.subscribe(netTopic('here/+'), { qos: 0 }, function () { netHere(); }); netPulse();
     c.subscribe(netTopic(NET.role === 'host' ? 'op' : 'state'), { qos: 1 }, function () {
       if (NET.role === 'host') netPublish(); else netSend({ op: 'join', a: { name: NET.name }, pid: ME });
     });
@@ -2921,7 +2930,8 @@ function netConnect() {
   c.on('message', function (topic, payload) {
     if (NET.client !== c) return;
     var m; try { m = JSON.parse(payload.toString()); } catch (e) { return; }
-    if (NET.role === 'host' && topic === netTopic('op')) netOp(m);
+    if (topic.indexOf(netTopic('here/')) === 0) netSeen(m);
+    else if (NET.role === 'host' && topic === netTopic('op')) netOp(m);
     else if (NET.role === 'guest' && topic === netTopic('state')) netState(m);
   });
   c.on('close', function () {
@@ -2932,6 +2942,33 @@ function netConnect() {
     render();
   });
   c.on('error', function () { /* la fermeture qui suit s'en occupe */ });
+}
+/* Qui est en ligne. Chaque joueur dit « je suis là » toutes les 8 secondes ; le relais annonce lui-même celui dont la connexion tombe.
+   Sans nouvelle depuis 25 secondes, un joueur est compté hors ligne. */
+var HERE_EVERY = 8000, HERE_LOST = 25000;
+function netHere() { if (NET.client && NET.on) NET.client.publish(netTopic('here/' + ME), JSON.stringify({ pid: ME, t: Date.now() }), { qos: 0 }); }
+function netOnline(pid) {
+  if (pid === ME) return !!NET.on;
+  var seen = NET.seen && NET.seen[pid];
+  return !!seen && Date.now() - seen < HERE_LOST;
+}
+function netSeen(m) {
+  if (!m || !m.pid || m.pid === ME) return;
+  NET.seen = NET.seen || {};
+  var was = netOnline(m.pid);
+  NET.seen[m.pid] = m.off ? 0 : Date.now();
+  if (was !== netOnline(m.pid) && G && !celebrating) render();
+}
+var hereTimer = null, hereShown = '';
+function netPulse() {
+  if (hereTimer) return;
+  hereTimer = setInterval(function () {
+    if (NET.role === 'solo') return;
+    netHere();
+    // Quelqu'un vient de passer hors ligne sans prévenir : l'écran le dit.
+    var now = G ? playersOf(G).map(function (p) { return netOnline(p.id) ? '1' : '0'; }).join('') : '';
+    if (now !== hereShown) { hereShown = now; if (G && !celebrating) render(); }
+  }, HERE_EVERY);
 }
 function netSend(m) { if (NET.client && NET.on) NET.client.publish(netTopic('op'), JSON.stringify(m), { qos: 1 }); }
 /* L'hôte publie la partie, sans ce qui ne regarde que son écran. Le journal des tests ne part qu'à la fin : il est gros et ne sert qu'au bilan. */
