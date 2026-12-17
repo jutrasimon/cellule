@@ -1930,6 +1930,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.5', date: '16 décembre 2026', items: [
+    'Dans une mission ouverte, les agents déjà placés sur cette mission sont toujours en haut de la liste, dans l\'ordre de leurs cases.' ] },
   { v: '0.3.4', date: '16 décembre 2026', items: [
     'Le plan d\'une mission est un fil : les étapes s\'enchaînent au centre, reliées par un trait et une flèche. Le nom de l\'étape est à gauche, ce qui s\'y rattache à droite.',
     'Une étape à deux voies est un seul nœud qui entoure ses deux choix. L\'objectif est cerclé.' ] },
@@ -2243,13 +2245,17 @@ function matrixHtml(m) {
   });
   // Un agent déjà parti sur une autre mission est toujours en bas de la liste, quelle que soit la case choisie. Les blessés viennent après lui.
   // Au-dessus, les agents libres se classent du meilleur au moins bon pour la case choisie, si elle est connue.
-  var rank = selNi >= 0, order = {};
+  var rank = selNi >= 0, order = {}, firstHeld = function (r) { for (var i = 0; i < r.cells.length; i++) if (r.cells[i].on) return i; return -1; };
   rows.forEach(function (r, i) { order[r.a.id] = i; });
   rows.sort(function (x, y) {
     // En bas, dans l'ordre : les fatigués, ceux partis ailleurs, les blessés. On ne touche pas par réflexe un agent qui ne devrait pas partir.
     var rk = function (r) { return r.a.injured ? 3 : (r.at && r.at !== m.id ? 2 : (r.a.fatigue && r.at !== m.id ? 1 : 0)); }, ax = rk(x), ay = rk(y);
     if (ax !== ay) return ax - ay;
-    if (rank) {
+    // Tout en haut : les agents déjà placés sur cette mission, dans l'ordre de leurs cases. On voit d'un coup qui est là.
+    var hx = x.at === m.id ? firstHeld(x) : -1, hy = y.at === m.id ? firstHeld(y) : -1;
+    if ((hx >= 0) !== (hy >= 0)) return hx >= 0 ? -1 : 1;
+    if (hx >= 0 && hx !== hy) return hx - hy;
+    if (hx < 0 && rank) {
       var cx = x.cells[selNi], cy = y.cells[selNi];
       // case connue : la meilleure cible d'abord ; case cachée : le meilleur pari, en moyenne sur toutes les actions
       var d = (cx.why && !cx.on ? 1 : 0) - (cy.why && !cy.on ? 1 : 0) || (cx.unk ? cy.blind.avg - cx.blind.avg : cy.bd.raw - cx.bd.raw) || x.a.name.localeCompare(y.a.name);
