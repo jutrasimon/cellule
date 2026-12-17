@@ -407,7 +407,11 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 @media (max-width: 560px) {
   .mx.many .mxrow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); row-gap: 3px; }
   .mx.many .mxlead, .mx.many .mxlabel { grid-column: 1 / -1; }
-  .mx.many .mxrow:not(.mxhead) { padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .mx.many .mxrow:not(.mxhead) { padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .mx.many .mxwho, .mx.many .mxwho.can { border-color: transparent; background: none; padding: 0; }
+  .mx.many .mxc { height: 34px; }
+  .mx.many .mxrow.here { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+  .mx.many { gap: 6px; }
   .mx.many .mxid .mxname { flex: 0 0 auto; }
   .mxid .pill .ai + .pl { display: none; } .mxid .pill .ai { margin-right: 0; }
 }
@@ -2022,6 +2026,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.16', date: '17 décembre 2026', items: [
+    'Les préparatifs n\'expirent plus : ils restent jusqu\'au jour J de leur grande mission. Un préparatif raté reste sur la table et se retente ; l\'agent qui s\'y blesse reste blessé jusqu\'à la fin de l\'acte.',
+    'Sur téléphone, quand une mission a beaucoup de cases, chaque agent est une carte qui tient son nom et ses chances ensemble.' ] },
   { v: '0.3.15', date: '17 décembre 2026', items: [
     'Le bouton retour du navigateur ou du téléphone revient à l\'écran précédent (mission ouverte, onglet, fiche d\'agent, notes).',
     'Un chiffre ou une action de stat porte toujours la couleur de sa stat : dans Ton équipe, et dans l\'effet d\'une mission réussie (l\'action y était grise).',
@@ -2289,7 +2296,8 @@ function missionFacts(m, agentsWrong) {
     : (m.expires === 1 ? '<span class="urgent">cette ronde</span>' : m.expires + ' rondes');
   // La fourchette d'agents s'écrit toujours pareil. Elle n'est plus encadrée quand elle est serrée : même fait, même dessin.
   var lo = minOf(m), hi = maxOf(m), range = lo === hi ? String(lo) : lo + ' à ' + hi;
-  return factsHtml([fact('Difficulté', '<span class="pips">' + pips(m.diff) + '</span>', '', TIP.difficulte()), fact(m.big ? 'Jour J' : 'Expire', exp, '', m.big ? TIP.jourJ() : TIP.expire()), fact('Agents', range, agentsWrong ? 'bad' : '', TIP.agents())]);
+  // Un préparatif n'expire plus : il reste sur la table jusqu'au jour J de sa grande mission. Seule la grande mission a une date.
+  return factsHtml([fact('Difficulté', '<span class="pips">' + pips(m.diff) + '</span>', '', TIP.difficulte())].concat(m.big ? [fact('Jour J', exp, '', TIP.jourJ())] : []).concat([fact('Agents', range, agentsWrong ? 'bad' : '', TIP.agents())]));
 }
 /* Les points ne sont pas montrés pendant la partie. Le but est de réussir le coup final ; le score est un bilan, sur l'écran de fin. */
 function ptsHtml(m) { return ''; }
@@ -2551,12 +2559,12 @@ function crewHtml() {
   }).join('') + '</div>';
 }
 /* Le résumé de l'acte à date : trois comptes toujours visibles, et la liste des missions terminées quand on l'ouvre. */
-var OUT_LABEL = { ok: 'Réussie', ko: 'Échouée', exp: 'Expirée' };
+var OUT_LABEL = { ok: 'Réussie', ko: 'Échouée', exp: 'Non tentée' };
 function actSummaryHtml(act) {
   var list = (G.history || []).filter(function (h) { return h.act === act && !h.big; }), n = { ok: 0, ko: 0, exp: 0 };
   list.forEach(function (h) { n[h.out]++; });
   if (!list.length) return '';
-  var counts = ['ok', 'ko', 'exp'].map(function (k) {
+  var counts = ['ok', 'ko'].map(function (k) {
     return '<span class="hcount h-' + k + (n[k] ? '' : ' zero') + '"><b>' + n[k] + '</b>' + (k === 'ok' ? plural2(n[k], 'réussie', 'réussies') : (k === 'ko' ? plural2(n[k], 'échouée', 'échouées') : plural2(n[k], 'expirée', 'expirées'))) + '</span>';
   }).join('');
   var rows = list.map(function (h) {
@@ -2921,7 +2929,7 @@ function viewEnd() {
   if (rs.length > 1) afterRender = function () { drawEndCharts(rs); };
   return '<div class="wrap">' + topHtml('Fin de la run') + '<div class="dhead"><h2>Fin de la run</h2></div>' + end +
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div></div><div class="facts">' +
-      fact('Réussies', G.counts.success) + fact('Échouées', G.counts.fail) + fact('Expirées', G.counts.expired) + fact('Tests', s.tests) + fact('Secours', s.fallbacks) +
+      fact('Réussies', G.counts.success) + fact('Échouées', G.counts.fail) + fact('Non tentées', G.counts.expired) + fact('Tests', s.tests) + fact('Secours', s.fallbacks) +
       fact('Blessures', hurt) + fact('Planification', s.avgPlan + ' s par ronde') + '</div></div>' +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
