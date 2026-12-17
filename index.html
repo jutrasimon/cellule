@@ -164,6 +164,7 @@ button.tbar { width: 100%; background: none; border: 0; border-radius: 6px; padd
 .tbar { --c: currentColor; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 4px 10px; }
 .tbnums { grid-column: 2; display: flex; gap: 16px; font-size: var(--fs-4); color: var(--fine); white-space: nowrap; }
 .tbnums b { font-family: var(--mono); font-size: 14px; color: var(--ink); margin-left: 4px; }
+.tbar.s-corps .tbnums b { color: var(--corps); } .tbar.s-esprit .tbnums b { color: var(--esprit); } .tbar.s-ame .tbnums b { color: var(--ame); } /* un chiffre de stat porte toujours la couleur de sa stat */
 .tgc.none b { color: var(--fine); }
 .seg .btn.sortbtn.s-corps { color: var(--corps); } .seg .btn.sortbtn.s-esprit { color: var(--esprit); } .seg .btn.sortbtn.s-ame { color: var(--ame); }
 .seg .btn.sortbtn { font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .03em; }
@@ -281,7 +282,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .pts, .verdict { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; line-height: 1; }
 .pts b, .verdict b { font-family: var(--display); font-weight: 800; font-size: var(--fs-1); text-transform: uppercase; letter-spacing: .02em; }
 .pts b { color: var(--accent); font-family: var(--mono); font-weight: 700; letter-spacing: 0; }
-.pts span, .verdict span { font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 3px; }
+.pts > span, .verdict > span { font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 3px; }
 .verdict.ok b { color: var(--good); } .verdict.ko b { color: var(--bad); }
 .verdict .vfx { display: block; margin-top: 3px; font-size: var(--fs-3); line-height: 1.3; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--good); text-align: right; }
 /* Une case : niveau 2 l'action, niveau 3 le contexte, niveau 4 le calcul */
@@ -572,7 +573,7 @@ html.dlgopen { overflow: hidden; }
 /* Test en cours : portrait, qui et quoi, puis le duel à droite */
 .step.live { grid-template-columns: auto minmax(0, 1fr) 92px; align-items: start; padding: 12px 0; }
 .lname { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.05; text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere; }
-.lpills { grid-column: 2 / -1; }
+.lpills { margin-top: 8px; }
 .lact { font-size: var(--fs-2); font-weight: 600; line-height: 1.25; margin-top: 4px; }
 .ltext { font-size: var(--fs-3); line-height: 1.3; color: var(--muted); margin-top: 3px; }
 .ltext .case { font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .08em; color: var(--fine); margin-right: 5px; }
@@ -1963,8 +1964,8 @@ function median(list) {
    « Ton équipe » informe seulement : stats de l'équipe (plus haut, total, moyenne) et ce qu'elle couvre. Rien ne s'y touche.
    « Trier et filtrer » agit sur la liste dessous : il compte dans toute la liste, pas dans l'équipe, et aucun filtre n'est jamais éteint. */
 var STAT_LETTER = { corps: 'C', esprit: 'E', ame: 'Â' };
-function foldHead(act, open, title, hint) {
-  return '<button class="teamhead" data-act="' + act + '" aria-expanded="' + open + '"><h3>' + esc(title) + '</h3><span class="teamhint">' + esc(hint) + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
+function foldHead(act, open, title, hint) { // hint : du HTML déjà échappé (il peut porter les couleurs des stats)
+  return '<button class="teamhead" data-act="' + act + '" aria-expanded="' + open + '"><h3>' + esc(title) + '</h3><span class="teamhint">' + hint + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
 }
 function teamHtml(agents, title) {
   var open = !!G.teamOpen, stats = ['corps', 'esprit', 'ame'];
@@ -1972,7 +1973,7 @@ function teamHtml(agents, title) {
     var v = agents.map(function (a) { return effStat(a, k); }), hi = v.length ? Math.max.apply(null, v) : 0, sum = v.reduce(function (n, x) { return n + x; }, 0), avg = v.length ? sum / v.length : 0;
     return { k: k, n: v.length, hi: hi, sum: sum, avg: avg };
   });
-  var head = foldHead('teamToggle', open, title, agents.length ? nums.map(function (x) { return STAT_LETTER[x.k] + ' moy. ' + x.avg.toFixed(1).replace('.', ','); }).join(' · ') : 'Personne encore');
+  var head = foldHead('teamToggle', open, title, agents.length ? nums.map(function (x) { return sWrap(x.k, STAT_LETTER[x.k] + ' ' + x.avg.toFixed(1).replace('.', ',')); }).join(' · ') + ' en moyenne' : 'Personne encore');
   if (!open) return '<div class="card team shut">' + head + '</div>';
   var bars = nums.map(function (x) {
     return '<div class="tbar s-' + x.k + '"><span class="tbl">' + STAT_LABEL[x.k] + '</span>' +
@@ -1989,7 +1990,7 @@ function teamHtml(agents, title) {
 }
 function sortFilterHtml(pool) {
   var open = !!G.sortOpen, sort = G.draftSort || '', fl = G.draftFilter || [], shown = draftList(G, pool).length;
-  var hint = [sort ? 'Trié par ' + STAT_LABEL[sort] : '', fl.length ? plural(fl.length, 'filtre', 'filtres') : '', shown + ' sur ' + pool.length].filter(Boolean).join(' · ');
+  var hint = [sort ? 'Trié par ' + sWrap(sort, STAT_LABEL[sort]) : '', fl.length ? plural(fl.length, 'filtre', 'filtres') : '', shown + ' sur ' + pool.length].filter(Boolean).join(' · ');
   var head = foldHead('sortToggle', open, 'Trier et filtrer', hint);
   if (!open) return '<div class="card team shut">' + head + '</div>';
   var n = {};
@@ -2021,6 +2022,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.15', date: '17 décembre 2026', items: [
+    'Le bouton retour du navigateur ou du téléphone revient à l\'écran précédent (mission ouverte, onglet, fiche d\'agent, notes).',
+    'Un chiffre ou une action de stat porte toujours la couleur de sa stat : dans Ton équipe, et dans l\'effet d\'une mission réussie (l\'action y était grise).',
+    'En haut : « Acte 1/3 · Ronde 3/12 ».',
+    'À la résolution, la fatigue et les marques gagnées s\'affichent sous le nom et l\'action de l\'agent, plus en bas de la carte.' ] },
   { v: '0.3.14', date: '17 décembre 2026', items: [
     'Résolution : toutes les missions de la ronde sont là dès le début, avec leurs étapes à venir en aperçu (qui part, sur quelle action).',
     'Sur téléphone, une mission ouverte montre seulement son en-tête et le tableau des chances. Une étape à deux voies se choisit sous l\'en-tête de sa colonne.',
@@ -2133,7 +2139,7 @@ function timelineHtml() {
     }
     out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : '') + '">' + cells + '</span>';
   }
-  return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + ' sur ' + acts + ' · ' : '') + 'Ronde ' + now + ' sur ' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
+  return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + '/' + acts + ' · ' : '') + 'Ronde ' + now + '/' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
 }
 // L'en-tête est le même sur tous les écrans hors partie : le logo à gauche, la version et le menu à droite.
 var LOGO = '<svg class="logomark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>';
@@ -2669,11 +2675,13 @@ function stepHtml(st, phase, fresh, past) {
   return '<div id="livestep" class="' + cls + '">' + portrait(who, 'md') +
     '<div class="lwho"><div class="lname">' + esc(r.agent) + '</div>' +
     '<div class="lact">' + tag + aName(a.id) + '</div>' +
+    // ce que le test a fait à l'agent : sous son nom et son action, comme sur une ligne terminée
+    (landed && (tired || marksHtml(r)) ? '<div class="pills lpills">' + tired + marksHtml(r) + '</div>' : '') +
     '</div>' +
     '<div class="duel"><div class="dgoal"><span class="dk">Il faut</span>' + need + '<span class="dodds">' + pct(r.target) + '</span></div>' +
     '<b class="ddie">' + die + '</b>' +
     (landed ? '<div class="dword">' + OUT_WORD[r.outcome] + '</div>' + (note ? '<div class="dnote">' + note + '</div>' : '') : '') + '</div>' +
-    (landed && (tired || marksHtml(r)) ? '<div class="pills lpills">' + tired + marksHtml(r) + '</div>' : '') + '</div>';
+    '</div>';
 }
 
 /* L'éclat : il se passe quelque chose de légendaire. Ce que c'est se révèle à la fin de la ronde. */
@@ -3016,6 +3024,28 @@ function bindToast(host) {
   host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
   host.addEventListener('click', function (e) { if (e.target.closest('[data-toast=close]')) dropToast(); });
 }
+/* Le bouton retour du navigateur (ou du téléphone) défait le dernier déplacement dans l'écran : mission ouverte, onglet, fiche, notes.
+   Chaque déplacement ajoute une entrée à l'historique ; un changement de phase repart d'une entrée neuve, on ne revient pas dans une ronde finie. */
+var navLast = null, navFromPop = false;
+function navSnap() { return { k: phaseKey(G), open: G.open || null, sheet: G.sheet || false, peek: !!G.peek, big: G.bigView || null, notes: !!notesOpen }; }
+function navSync() {
+  if (typeof history === 'undefined' || !history.pushState || !G) return;
+  var s = navSnap(), j = JSON.stringify(s);
+  try {
+    if (navFromPop || navLast === null) history.replaceState({ cel: s }, '');
+    else if (j !== navLast) { if (JSON.parse(navLast).k !== s.k) history.replaceState({ cel: s }, ''); else history.pushState({ cel: s }, ''); }
+  } catch (e) { /* sans effet */ }
+  navLast = j; navFromPop = false;
+}
+function onPopState(e) {
+  if (!G) return;
+  var s = e.state && e.state.cel, same = s && s.k === phaseKey(G);
+  G.open = same ? s.open : null; G.sheet = same ? s.sheet : false; G.peek = same ? s.peek : false; G.bigView = same ? s.big : null; notesOpen = same ? s.notes : false;
+  if (G.open && !missionById(G, G.open)) G.open = null;
+  G.sel = null; G.confirm = null; menuOpen = false; navFromPop = true;
+  if (G.open) openMission(G.open);
+  render(); toTop();
+}
 function render() {
   if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
@@ -3040,6 +3070,7 @@ function render() {
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek) keepLiveInView();
   if (NET.role !== 'guest') saveGame();
+  navSync();
   if (afterRender) { var fn = afterRender; afterRender = null; try { fn(); } catch (e) { /* sans effet */ } }
 }
 
@@ -3530,6 +3561,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('scroll', hideTip, true);
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
+  window.addEventListener('popstate', onPopState);
   document.addEventListener('input', onNameInput);
   document.addEventListener('keydown', function (e) {
     if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
