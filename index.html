@@ -67,7 +67,7 @@ p { margin: 0; }
 .note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-3); line-height: 1.35; color: var(--muted); }
 .players { display: flex; flex-wrap: wrap; gap: 6px; }
 .pchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-3); color: var(--muted); }
-.pchip i { font-style: normal; font-weight: 700; }
+.pchip .pip { width: 9px; height: 9px; }
 .pchip.done { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
 .pchip.me { font-weight: 600; }
 .wait { display: flex; flex-direction: column; gap: 10px; }
@@ -1897,6 +1897,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.2', date: '16 décembre 2026', items: [
+    'À plusieurs : à côté de chaque nom, un rond vide tant que le joueur n\'a pas fini, plein quand il est prêt. Les trois points d\'avant ressemblaient à un nom coupé.' ] },
   { v: '0.3.1', date: '16 décembre 2026', items: [
     'Le numéro de version est affiché en haut à droite, et ces notes sont dans le menu.',
     'La page signale quand une version plus récente est en ligne.',
@@ -2056,12 +2058,13 @@ function viewDraft() {
 }
 
 /* ---- À plusieurs : ce qu'on en voit ----
-   Qui est là, et qui a fini ce que la phase attend. Une seule fonction, pour le draft, les missions, la résolution, la récompense et la recrue. */
+   Qui est là, et qui a fini ce que la phase attend : un rond vide tant qu'il n'a pas fini, plein quand c'est fait (le même rond que la difficulté).
+   Les trois points d'avant se lisaient comme un nom coupé. Une seule fonction, pour le draft, les missions, la résolution, la récompense et la recrue. */
 function playersHtml() {
   if (!multi(G)) return '';
   return '<div class="players">' + playersOf(G).map(function (p) {
     var d = doneOf(G, p.id);
-    return '<span class="pchip' + (d ? ' done' : '') + (p.id === ME ? ' me' : '') + '">' + esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<i>' + (d ? '✓' : '…') + '</i></span>';
+    return '<span class="pchip' + (d ? ' done' : '') + (p.id === ME ? ' me' : '') + '">' + esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<i class="pip' + (d ? ' on' : '') + '" role="img" aria-label="' + (d ? 'Prêt' : 'Pas encore prêt') + '"></i></span>';
   }).join('') + '</div>';
 }
 function waitHtml() { return '<div class="card wait"><h3>En attente des autres</h3>' + playersHtml() + '</div>'; }
