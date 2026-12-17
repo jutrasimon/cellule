@@ -644,6 +644,20 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .gain.same { opacity: .55; } .gain.same b { color: var(--muted); font-weight: 400; }
 
 .team { gap: 12px; }
+.team.shut { padding-top: 4px; padding-bottom: 4px; }
+.teamhead { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.teamhead h3 { flex: none; margin: 0; }
+.teamhint { flex: 1 1 auto; min-width: 0; font-size: var(--fs-3); color: var(--fine); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.teamhead .chev { flex: none; font-size: 18px; line-height: 1; color: var(--muted); }
+.dhead { display: flex; flex-direction: column; gap: 4px; }
+.dhead h2 { font-size: 28px; }
+.dset { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.dfield { display: flex; flex-direction: column; gap: 5px; flex: 1 1 220px; min-width: 0; }
+.dfield .netname { flex: none; width: 100%; }
+.seg { display: flex; gap: 6px; }
+.seg .btn { flex: 1 1 0; min-width: 0; height: 40px; padding: 2px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.1; }
+.seg .btn small { font-size: var(--fs-4); font-weight: 400; color: var(--fine); }
+.netsolo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
 @media (prefers-reduced-motion: no-preference) {
   .ask { animation: ask 1.5s ease-out infinite; }
   @keyframes ask { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
@@ -1044,7 +1058,7 @@ function newGame(seed, cfg) {
     seed: seed, rngState: seed, rng: null, cfg: cfg, phase: 'draft', round: 0, score: 0,
     roster: [], candidates: [], picked: {}, missions: [], assign: {}, sel: null,
     results: [], reveal: 0, rewards: {}, rewardPick: null, recruits: null, sheet: false, confirm: null, notice: null, open: null,
-    players: [{ id: ME, name: '' }], ready: {}, tries: 0,
+    players: [{ id: ME, name: NET.role === 'guest' ? '' : (NET.name || '') }], ready: {}, tries: 0,
     log: [], counts: { success: 0, fail: 0, expired: 0 }, roundTimes: [], roundStart: 0,
     won: null, retry: false, deck: [], nextId: 0, pool: null, usedPlaces: {}, marksClosed: {}, newMarks: []
   };
@@ -1912,7 +1926,10 @@ function teamHtml(agents, title, pool) {
     }).join('') + '</div>';
   }).join('');
   var others = ['stat:corps', 'stat:esprit', 'stat:ame'].concat(Object.keys(FLAGS).map(function (f) { return 'flag:' + f; })).concat(['state:fatigue', 'state:injured']).map(function (key) { return tagCount(key, have[key] || 0, inList); }).join('');
-  return '<div class="card team"><h3>' + esc(title) + '</h3><div class="tsec first">Trier par stat</div><div class="tbars">' + bars + '</div>' +
+  var open = !!G.teamOpen, nf = (G.draftFilter || []).length, hint = (sort ? 'Trié par ' + STAT_LABEL[sort] : '') + (sort && nf ? ' · ' : '') + (nf ? plural(nf, 'filtre', 'filtres') : '');
+  var headBtn = '<button class="teamhead" data-act="teamToggle" aria-expanded="' + open + '"><h3>' + esc(title) + '</h3><span class="teamhint">' + (hint || 'Stats, tri et filtres') + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
+  if (!open) return '<div class="card team shut">' + headBtn + '</div>';
+  return '<div class="card team">' + headBtn + '<div class="tsec first">Trier par stat</div><div class="tbars">' + bars + '</div>' +
     '<div class="tsec">Filtrer par savoir-faire</div><div class="tgrid">' + cover + '</div><div class="tsec">Filtrer par stat, trait ou état</div><div class="tgrow">' + others + '</div></div>';
 }
 
@@ -1932,6 +1949,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.7', date: '17 décembre 2026', items: [
+    'Recrutement : un vrai titre, puis les agents tout de suite. Ton nom est demandé en haut, en solo comme à plusieurs.',
+    'Les stats d\'équipe, le tri et les filtres sont repliés : on touche « Ton équipe » pour les ouvrir. Pareil dans l\'Effectif, la recrue et la récompense.',
+    'En solo, « Jouer à plusieurs » est sous la liste des agents.' ] },
   { v: '0.3.6', date: '16 décembre 2026', items: [
     'Une étape à deux voies montre ses deux choix l\'un au-dessus de l\'autre, dans le sens du fil.' ] },
   { v: '0.3.5', date: '16 décembre 2026', items: [
@@ -2088,16 +2109,22 @@ function pickerHtml(pool, opts) {
 function viewDraft() {
   var cands = mine(G.candidates), n = myPicks(G).length, need = G.cfg.rosterSize, host = G.players[0].id === ME, iAmReady = !!G.ready[ME];
   var rounds = ROUND_CHOICES.map(function (r) {
-    return '<button class="btn ghost small' + (G.cfg.rounds === r ? ' on' : '') + '" data-act="rounds" data-id="' + r + '"' + (host ? '' : ' disabled') + '>' + plural(r / G.cfg.actLen, 'acte', 'actes') + ' · ' + r + ' rondes</button>';
+    return '<button class="btn ghost small' + (G.cfg.rounds === r ? ' on' : '') + '" data-act="rounds" data-id="' + r + '"' + (host ? '' : ' disabled') + '><b>' + plural(r / G.cfg.actLen, 'acte', 'actes') + '</b><small>' + r + ' rondes</small></button>';
   }).join('');
   var go = multi(G)
     ? (iAmReady ? '<button class="btn ghost" data-act="unready">Prêt. Changer mes choix</button>' : '<button class="btn" data-act="start"' + (n === need ? '' : ' disabled') + '>Prêt (' + n + '/' + need + ')</button>')
     : '<button class="btn" data-act="start"' + (n === need ? '' : ' disabled') + '>Commencer la run (' + n + '/' + need + ')</button>';
-  return '<div class="wrap">' + topHtml('Prototype Cellule') + netHtml() +
-    '<p class="lead">Recrute ta cellule : choisis ' + need + ' agents parmi ' + cands.length + '. La plupart sont des spécialistes. ' + sWrap('corps', 'C pour Corps') + ', ' + sWrap('esprit', 'E pour Esprit') + ', ' + sWrap('ame', 'Â pour Âme') + '.</p>' +
-    '<div class="row"><span class="small">Longueur de la run</span>' + rounds + '</div>' +
+  // L'écran sert à recruter : le titre, puis les agents le plus vite possible. Le nom et la longueur sont deux réglages courts au-dessus.
+  // En solo, jouer à plusieurs est une option, sous la liste. Une fois dans une partie à plusieurs, sa carte dit qui est là : elle reste en haut.
+  var solo = NET.role === 'solo';
+  return '<div class="wrap">' + topHtml('Prototype Cellule') +
+    '<div class="dhead"><h2>Recrute ta cellule</h2><p class="small">Choisis ' + need + ' agents parmi ' + cands.length + '. ' + sWrap('corps', 'C') + ' Corps, ' + sWrap('esprit', 'E') + ' Esprit, ' + sWrap('ame', 'Â') + ' Âme.</p></div>' +
+    (solo ? '' : netHtml()) +
+    '<div class="dset">' + (solo ? '<label class="dfield"><span class="tsec first">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
+    '<div class="dfield"><span class="tsec first">Longueur de la run</span><div class="seg">' + rounds + '</div></div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
-    '<div class="row">' + go + (NET.role === 'solo' ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
+    '<div class="row">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
+    (solo ? netHtml() : '') +
     rulesHtml() + settingsHtml() + '<p class="small">Graine ' + G.seed + '</p></div>';
 }
 
@@ -2124,8 +2151,7 @@ function netStatus() { return NET.role === 'solo' ? '' : '<span class="netdot' +
 function netHtml() {
   if (typeof document === 'undefined') return '';
   if (NET.role === 'solo') {
-    return '<div class="card net"><h3>Jouer à plusieurs</h3><div class="row"><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '">' +
-      '<button class="btn ghost" data-act="netHost">Créer une partie</button></div></div>';
+    return '<div class="card net netsolo"><div><h3>Jouer à plusieurs</h3><p class="small">Crée une partie, puis envoie le lien.</p></div><button class="btn ghost" data-act="netHost">Créer une partie</button></div>';
   }
   return '<div class="card net"><h3>Partie ' + esc(NET.room) + '</h3>' + netStatus() +
     (NET.role === 'host' ? '<div class="row"><input class="netlink" readonly value="' + esc(netLink()) + '"><button class="btn ghost small" data-act="netCopy">' + (NET.copied ? 'Copié' : 'Copier le lien') + '</button></div>' : '') +
@@ -2941,7 +2967,7 @@ function newParty() {
 var MQTT_SRC = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js';
 var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 var NET_KEY = 'cellule-net', PID_KEY = 'cellule-pid';
-var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView'];
+var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView'];
 function rid(n) { var s = '', a = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < n; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
 function netTopic(leaf) { return 'cellule-proto/v1/' + NET.room + '/' + leaf; }
 function netSave() { try { if (NET.role === 'solo') localStorage.removeItem(NET_KEY); else localStorage.setItem(NET_KEY, JSON.stringify({ role: NET.role, room: NET.room, name: NET.name })); } catch (e) { /* sans stockage */ } }
@@ -3104,6 +3130,15 @@ function netBoot() {
   if (room && saved && saved.room === room) NET = { role: saved.role, room: room, name: saved.name };
   else if (room) NET = { role: 'guest', room: room, name: saved ? saved.name : '', pending: true };
   else NET = { role: 'solo', name: saved ? saved.name : '' };
+  if (!NET.name) { try { NET.name = localStorage.getItem(NAME_KEY) || ''; } catch (e) { /* sans effet */ } }
+}
+var NAME_KEY = 'cellule-name';
+// Le nom se retient à mesure qu'on l'écrit : un nouveau rendu de l'écran ne l'efface pas, et il suit le joueur en solo comme à plusieurs.
+function onNameInput(e) {
+  if (!e.target || e.target.id !== 'netname') return;
+  NET.name = String(e.target.value || '').trim().slice(0, 16);
+  try { localStorage.setItem(NAME_KEY, NET.name); } catch (err) { /* sans effet */ }
+  if (NET.role === 'solo' && G && G.players && G.players[0]) { G.players[0].name = NET.name; saveGame(); }
 }
 
 function copyOut(text) {
@@ -3226,6 +3261,7 @@ function onClick(e) {
   else if (act === 'bigsBack') { G.bigView = null; G.open = null; G.sel = null; toTop(); }
   else if (act === 'bigPrev' || act === 'bigNext') { var bl = bigsOf(G), bi = bl.indexOf(bigOf(G)); if (bl.length) { G.bigView = bl[(bi + (act === 'bigNext' ? 1 : bl.length - 1)) % bl.length].id; G.open = null; G.sel = null; } }
   else if (act === 'dsort') { G.draftSort = G.draftSort === id ? '' : id; }
+  else if (act === 'teamToggle') { G.teamOpen = !G.teamOpen; }
   else if (act === 'dfilter') {
     var fl = G.draftFilter || [], at = fl.indexOf(id);
     if (at >= 0) fl.splice(at, 1); else fl.push(id);
@@ -3353,6 +3389,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('scroll', hideTip, true);
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
+  document.addEventListener('input', onNameInput);
   document.addEventListener('keydown', function (e) {
     if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
     if (!G || (NET.role === 'guest' && (NET.pending || NET.late)) || !dlgAgent() || celebrating) return;
