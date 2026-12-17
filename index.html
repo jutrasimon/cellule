@@ -260,6 +260,8 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 /* Message d'erreur : rouge, encadré, collé aux faits qu'il concerne */
 .alert { font-size: var(--fs-3); line-height: 1.35; font-weight: 600; color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); border-left: 3px solid var(--bad); border-radius: 3px; padding: 6px 8px; }
 .alert.info { color: var(--muted); font-weight: 400; background: none; border-left-color: var(--line); }
+.step.pend { opacity: .45; }
+.mission.soon .mhead { opacity: .7; }
 .mnote { min-height: 18px; font-size: var(--fs-3); line-height: 18px; font-weight: 600; color: var(--bad); }
 #toasts { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .toast { pointer-events: auto; touch-action: none; display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; padding: 12px 8px 12px 16px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--bad) 60%, var(--line)); border-left: 4px solid var(--bad); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: var(--ink); font-size: var(--fs-2); font-weight: 600; line-height: 1.3; animation: toastin .2s ease-out; transition: transform .2s, opacity .2s; }
@@ -379,6 +381,14 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mxh i { font-style: normal; font-family: var(--mono); font-size: 10px; line-height: 1; color: var(--fine); }
 .mxh .ai { margin: 0; width: 15px; height: 15px; }
 .mxh.unk { --c: var(--fine); border-bottom-style: dashed; } .mxh b { font-family: var(--mono); font-size: 13px; line-height: 15px; }
+.mxhc { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-self: end; }
+.mxalt.none { visibility: hidden; }
+.mxalt { --c: var(--fine); height: 24px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0; border: 1px dashed var(--line); border-radius: 4px; background: none; color: var(--c); font: inherit; font-size: 10px; cursor: pointer; }
+.mxalt span { color: var(--fine); text-transform: uppercase; letter-spacing: .06em; }
+.mxalt .ai { width: 13px; height: 13px; margin: 0; } .mxalt b { font-family: var(--mono); font-size: 12px; }
+.mxalt.q-corps { --c: var(--corps); } .mxalt.q-esprit { --c: var(--esprit); } .mxalt.q-ame { --c: var(--ame); }
+/* Sur téléphone, dans une mission ouverte, le tableau des chances suffit : il a une colonne par étape. Le fil n'est montré que sur le plan. */
+@media (max-width: 760px) { .mission.withmx .crows { display: none; } }
 .mxh.sel { background: color-mix(in srgb, var(--c) 18%, transparent); border-radius: 4px 4px 0 0; }
 .mxwho { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 4px 3px 2px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .mxwho:disabled { cursor: default; }
@@ -909,7 +919,7 @@ var POOL = [
   {"n": 69, "name": "Zoltan", "title": "L'illusionniste", "qui": "Regardez bien sa main gauche", "stats": {"ame": 7, "corps": 7, "esprit": 4}, "sf": "discretion", "trait": ""},
   {"n": 70, "name": "Nia Carter", "title": "L'agitatrice", "qui": "Organise un quartier en une nuit", "stats": {"corps": 8, "ame": 7, "esprit": 3}, "sf": "discours", "trait": ""},
   {"n": 71, "name": "Bonnet", "title": "Le doyen", "qui": "Râle tout le temps, et on le suit quand même", "stats": {"ame": 7, "corps": 6, "esprit": 4}, "sf": "discours", "trait": "veteran"},
-  {"n": 72, "name": "Joe Awashish", "title": "L'éclaireur", "qui": "Marche devant, ne se retourne pas", "stats": {"corps": 8, "esprit": 7, "ame": 3}, "sf": "discretion", "trait": ""},
+  {"n": 72, "name": "David Awashish", "title": "Le serrurier", "qui": "Ouvre ce qui est fermé, sans un bruit", "stats": {"corps": 8, "esprit": 7, "ame": 3}, "sf": "discretion", "trait": ""},
   {"n": 73, "name": "Givre", "title": "La dame de glace", "qui": "Obtient un oui sans hausser le ton", "stats": {"ame": 9, "esprit": 5, "corps": 4}, "sf": "negociation", "trait": ""},
   {"n": 74, "name": "Bà Huong", "title": "La doyenne du marché", "qui": "Soixante ans de marché, jamais roulée", "stats": {"ame": 6, "esprit": 6, "corps": 5}, "sf": "negociation", "trait": "veteran"},
   {"n": 75, "name": "Piston", "title": "Le forgeron", "qui": "Un bras de chair, un bras d'acier", "stats": {"corps": 9, "esprit": 5, "ame": 4}, "sf": "combat", "trait": ""},
@@ -2011,6 +2021,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.14', date: '17 décembre 2026', items: [
+    'Résolution : toutes les missions de la ronde sont là dès le début, avec leurs étapes à venir en aperçu (qui part, sur quelle action).',
+    'Sur téléphone, une mission ouverte montre seulement son en-tête et le tableau des chances. Une étape à deux voies se choisit sous l\'en-tête de sa colonne.',
+    'Joe Awashish devient David Awashish, le serrurier, avec un nouveau portrait.' ] },
   { v: '0.3.13', date: '17 décembre 2026', items: [
     'Sur téléphone, une mission redevient compacte : le fil passe à gauche derrière les numéros, chaque étape tient sur une ligne avec son agent à droite.',
     'Plus de cadre jaune autour de la dernière étape : le jaune reste réservé à ce qui est choisi.' ] },
@@ -2334,7 +2348,7 @@ function missionHtml(m, opts) {
   var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo;
   var state = locked ? '' : (isReady(G, m) ? '<span class="state ok">Prête</span>' : (short ? '<span class="state bad">Trop peu d\'agents</span>' : (st ? '<span class="state">' + st + ' sur ' + n + '</span>' : '')));
   var msgs = '';
-  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
+  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
     state + '</div>' + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
 }
 
@@ -2378,10 +2392,14 @@ function matrixHtml(m) {
     return order[x.a.id] - order[y.a.id];
   });
   var best = m.nodes.map(function (nd, i) { return nd.hidden ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
+  var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
   var head = '<div class="mxrow mxhead"><span class="mxlabel">' + 'Chance par case, en %' + '</span>' + m.nodes.map(function (nd, i) {
     var act = ACTION_BY_ID[nd.action];
-    if (nd.hidden) return '<button class="mxh unk' + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>';
-    return '<button class="mxh q-' + act.stat + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>';
+    // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
+    var alt = nd.alt ? '<button class="mxalt' + (nd.alt.hidden ? '' : ' q-' + ACTION_BY_ID[nd.alt.action].stat) + '" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie"' +
+      tip(nd.alt.hidden ? TIP.cachee() : TIP.action(nd.alt.action)) + '><span>ou</span>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
+    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
+    return '<div class="mxhc"><button class="mxh q-' + act.stat + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
   }).join('') + '</div>';
   var body = rows.map(function (r) {
     var a = r.a, held = r.at === m.id ? nodesHeld(G, m, a.id) : 0, status = '', ask = '';
@@ -2591,8 +2609,8 @@ function viewMission(m) {
     '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '';
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
   var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>Retour au plan</span></button>' + pager + '</div>';
-  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act) }) + '</div>' + matrixHtml(m) + launchHtml() + rulesHtml() + '</div>';
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="missions">' + missionHtml(m) + '</div>' + matrixHtml(m) + '</div>';
+  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
@@ -2623,6 +2641,12 @@ function outNote(r) {
   if (r.outcome === 'fail') return r.fallback ? '' : 'on tente le secours';
   if (r.outcome === 'cost' && !G.cfg.fatigueOn) return 'avec conséquence';
   return '';
+}
+// Une étape pas encore jouée : qui part, sur quelle action. Ni cible ni dé : la cible dépend de la fatigue prise avant, elle trahirait le résultat.
+function pendingHtml(st) {
+  var r = st.rec, who = agentById(G, r.agentId) || { name: r.agent };
+  return '<div class="step past pend">' + portrait(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + '</div></div>' +
+    '<div class="pres"><b class="ddie">·</b></div></div>';
 }
 function stepHtml(st, phase, fresh, past) {
   var r = st.rec, a = ACTION_BY_ID[r.action], landed = phase >= 2, who = agentById(G, r.agentId) || { name: r.agent };
@@ -2673,8 +2697,9 @@ function viewResolve() {
       var i = idx++;
       if (i < pos) { rows += stepHtml(st, 2, false, true); started = true; }
       else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false); started = true; }
+      else if (!st.rec.fallback) rows += pendingHtml(st); // les étapes à venir, en aperçu ; un secours n'apparaît que s'il arrive
     });
-    var vi = idx++, verdict = '<div class="verdict"><span>En cours</span></div>';
+    var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? 'En cours' : 'À venir') + '</span></div>';
     if (vi <= pos) {
       var fresh = vi === pos ? ' new' : '';
       verdict = r.success ? '<div class="verdict ok' + fresh + '"><b>Réussie</b>' + (r.effect ? '<span class="vfx">' + cap(fxWhat(r.effect, r.mission)) + '</span>' : '') + '</div>'
@@ -2684,8 +2709,8 @@ function viewResolve() {
     if (vi <= pos) {
       if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Acte réussi.') : (r.retry ? 'La grande mission a échoué. À retenter aujourd\'hui.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
     }
-    if (!started) return ''; // une mission apparaît quand son premier test commence
-    return '<div class="mission' + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
+    // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
+    return '<div class="mission' + (started ? '' : ' soon') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
       '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + '</div>';
   }).join('');
   var head = '';
