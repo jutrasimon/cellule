@@ -57,7 +57,14 @@ p { margin: 0; }
 .netdot { font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .08em; color: var(--bad); white-space: nowrap; }
 .netdot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; }
 .netdot.on { color: var(--good); }
-.netchip { margin-left: auto; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: var(--fs-3); color: var(--muted); }
+.netchip { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 10px; font-family: var(--mono); font-size: var(--fs-3); color: var(--muted); }
+.verchip { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); font-family: var(--mono); font-size: var(--fs-4); cursor: pointer; }
+.verchip:hover { color: var(--ink); border-color: var(--muted); }
+.verwarn { background: var(--accent); border: 0; border-radius: 999px; padding: 3px 10px; color: #1a1608; font: inherit; font-size: var(--fs-4); font-weight: 700; cursor: pointer; }
+.notes { display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 16px; overflow-y: auto; }
+.notehead { display: flex; align-items: baseline; gap: 10px; font-family: var(--mono); }
+.notehead b { font-size: 17px; }
+.note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-3); line-height: 1.35; color: var(--muted); }
 .players { display: flex; flex-wrap: wrap; gap: 6px; }
 .pchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-3); color: var(--muted); }
 .pchip i { font-style: normal; font-weight: 700; }
@@ -1886,9 +1893,66 @@ function factsHtml(list) { return '<div class="facts">' + list.join('') + '</div
 /* Le menu : ce qui sert rarement vit ici, pas à côté des actions de jeu. */
 var menuOpen = false;
 var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+/* ---- La version et ses notes ----
+   Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
+   Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
+var PATCH_NOTES = [
+  { v: '0.3.1', date: '16 décembre 2026', items: [
+    'Le numéro de version est affiché en haut à droite, et ces notes sont dans le menu.',
+    'La page signale quand une version plus récente est en ligne.',
+    'Vue d\'ensemble à plusieurs : sous chaque grande mission, ses préparatifs du moment et les agents déjà placés.' ] },
+  { v: '0.3.0', date: '16 décembre 2026', items: [
+    'Jouer à plusieurs : créer une partie, envoyer le lien, rejoindre.',
+    'Chacun son effectif. Une grande mission et son paquet de préparatifs par joueur.',
+    'Vue d\'ensemble des grandes missions, avec une barre pour passer de l\'une à l\'autre.',
+    'Une ronde part quand tous les joueurs sont prêts. Récompenses et recrues : chacun les siennes.' ] },
+  { v: '0.2.2', date: '16 décembre 2026', items: [
+    'Fatigue : elle se compte en points, tombe pendant la mission et s\'empile. Un repos retire tout.',
+    'Les étapes d\'une grande mission suivent un plan qui raconte le coup.',
+    'Fin de partie : courbes ronde par ronde et détail de chaque agent.',
+    'Raretés : Commun, Rare, Épique, Légendaire. 52 noms de lieux au lieu de 18.' ] },
+  { v: '0.2.1', date: '15 décembre 2026', items: [
+    'Les tags d\'état et les marques de légende sont des pastilles standard.',
+    'Plus rien ne bouge à l\'écran quand on place un agent.',
+    'La taille d\'un préparatif suit ce qu\'il rapporte. Un préparatif sans effet n\'existe plus.',
+    'Les missions de 4 cases et plus acceptent moins d\'agents que de cases.' ] },
+  { v: '0.2.0', date: '7 décembre 2026', items: [
+    'Blessure : test raté puis secours raté, l\'agent est hors jeu jusqu\'à la fin de l\'acte.',
+    'Une mission ratée se retente. La grande mission aussi, tant qu\'il reste assez d\'agents.',
+    'Chaque acte est plus dur : un cran de difficulté et une étape de plus.' ] }
+];
+var VERSION = PATCH_NOTES[0].v;
+var notesOpen = false, newer = '';
+/* Le numéro dans le coin : toujours là, seul ou à plusieurs. On le touche pour lire les notes.
+   S'il existe une version plus récente en ligne, ou si l'hôte n'a pas la même, il le dit et propose de recharger. */
+function verHtml() {
+  var warn = newer ? 'Version ' + newer + ' disponible' : (NET.hostVer && NET.hostVer !== VERSION ? 'L\'hôte joue en ' + NET.hostVer : '');
+  return (warn ? '<button class="verwarn" data-act="reload">' + esc(warn) + ' · Recharger</button>' : '') +
+    '<button class="verchip" data-act="notes" aria-label="Notes de version">v' + VERSION + '</button>';
+}
+function notesHtml() {
+  return '<div class="dlgwrap fresh"><div class="dlgback" data-act="notesClose"></div>' +
+    '<div class="dlg" role="dialog" aria-modal="true" aria-label="Notes de version" tabindex="-1">' +
+    '<div class="dlgbar"><div class="dlgnav"><h3>Notes de version</h3></div><button class="iconbtn" data-act="notesClose" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+    '<div class="dlgbody notes">' + PATCH_NOTES.map(function (n, i) {
+      return '<div class="note"><div class="notehead"><b>v' + n.v + '</b>' + (i === 0 ? '<span class="state ok">Actuelle</span>' : '') + '<span class="small">' + esc(n.date) + '</span></div><ul>' +
+        n.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div></div></div>';
+}
+/* Y a-t-il une version plus récente en ligne ? La page le demande au chargement, puis de temps en temps. Sans réponse, elle ne dit rien. */
+function cmpVer(a, b) { var x = String(a).split('.'), y = String(b).split('.'); for (var i = 0; i < 3; i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d; } return 0; }
+function checkVersion() {
+  if (typeof fetch === 'undefined') return;
+  try {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.v && cmpVer(j.v, VERSION) > 0 && newer !== j.v) { newer = j.v; if (!celebrating) render(); }
+    }).catch(function () { /* pas de réponse : on ne dit rien */ });
+  } catch (e) { /* sans effet */ }
+}
+
 function menuHtml() {
   var panel = menuOpen ? '<div class="menupanel" role="menu"><button class="menuitem' + (G.confirm === 'new' ? ' danger' : '') + '" role="menuitem" data-act="newGame">' +
-    (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button></div>' : '';
+    (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
   return '<div class="menu"><button class="menubtn' + (menuOpen ? ' on' : '') + '" data-act="menu" aria-label="Menu" aria-expanded="' + (menuOpen ? 'true' : 'false') + '">' + MENU_ICON + '</button>' + panel + '</div>';
 }
 /* ---- Le bandeau de partie ----
@@ -1912,14 +1976,14 @@ function timelineHtml() {
   return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + ' sur ' + acts + ' · ' : '') + 'Ronde ' + now + ' sur ' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
 }
 function topHtml(title, withSheet, tab) {
-  if (!G || G.phase === 'draft' || G.phase === 'end') return '<div class="top"><div class="titlebar"><h1>' + esc(title) + '</h1></div></div>';
+  if (!G || G.phase === 'draft' || G.phase === 'end') return '<div class="top"><div class="titlebar"><h1>' + esc(title) + '</h1><span class="netchip">' + verHtml() + '</span></div></div>';
   // Hors de la planification, la page des missions reste consultable dans son propre onglet, en lecture seule.
   var main = PHASE_TITLE[G.phase] || title, tabs = [{ id: 'main', label: main, act: 'tabMain' }];
   if (G.phase !== 'plan') tabs.push({ id: 'peek', label: 'Missions', act: 'tabPeek' });
   tabs.push({ id: 'sheet', label: 'Effectif', act: 'sheetAll' });
   var cur = tab || 'main';
   return '<div class="top hud"><h1 class="sr">' + esc(title) + '</h1>' +
-    '<div class="hudrow">' + timelineHtml() + (NET.role === 'solo' ? '' : '<span class="netchip">' + esc(NET.room) + ' ' + netStatus() + '</span>') + menuHtml() + '</div>' +
+    '<div class="hudrow">' + timelineHtml() + '<span class="netchip">' + (NET.role === 'solo' ? '' : esc(NET.room) + ' ' + netStatus()) + verHtml() + '</span>' + menuHtml() + '</div>' +
     '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<button class="tab' + (t.id === cur ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === cur) + '" data-act="' + t.act + '">' + esc(t.label) + '</button>';
     }).join('') + '</div></div>';
@@ -2024,7 +2088,7 @@ function joinHtml() {
   var body = NET.pending
     ? '<div class="row"><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"><button class="btn" data-act="netJoin">Rejoindre</button></div>'
     : '<p class="lead">' + (NET.late ? 'Cette partie est déjà commencée sans toi.' : 'En attente de l\'hôte.') + '</p>' + netStatus();
-  return '<div class="wrap"><div class="top"><div class="titlebar"><h1>Prototype Cellule</h1></div></div><div class="card net"><h3>Partie ' + esc(NET.room) + '</h3>' + body +
+  return '<div class="wrap"><div class="top"><div class="titlebar"><h1>Prototype Cellule</h1><span class="netchip">' + verHtml() + '</span></div></div><div class="card net"><h3>Partie ' + esc(NET.room) + '</h3>' + body +
     '<div class="row"><button class="btn ghost small quiet" data-act="netLeave">Jouer seul</button></div></div></div>';
 }
 
@@ -2730,7 +2794,7 @@ function syncView() {
   toTop();
 }
 function render() {
-  if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml(); return; }
+  if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
   var html = '';
   var dlg = !!dlgAgent();
@@ -2747,7 +2811,7 @@ function render() {
   var root = document.documentElement, was = root.classList.contains('dlgopen');
   if (dlg && !was) { root.style.paddingRight = Math.max(0, window.innerWidth - root.clientWidth) + 'px'; root.classList.add('dlgopen'); }
   if (!dlg && was) { root.classList.remove('dlgopen'); root.style.paddingRight = ''; }
-  document.getElementById('app').innerHTML = dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html;
+  document.getElementById('app').innerHTML = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek) keepLiveInView();
@@ -2877,7 +2941,7 @@ function netPublish() {
     if (!NET.client || !NET.on || !G) return;
     var copy = {};
     for (var k in G) if (k !== 'rng' && k !== 'pool' && VIEW_KEYS.indexOf(k) < 0 && (k !== 'log' || G.phase === 'end')) copy[k] = G[k];
-    NET.client.publish(netTopic('state'), JSON.stringify({ t: Date.now(), host: ME, G: copy }), { qos: 1, retain: true });
+    NET.client.publish(netTopic('state'), JSON.stringify({ t: Date.now(), host: ME, ver: VERSION, G: copy }), { qos: 1, retain: true });
   }, 40);
 }
 /* L'hôte applique l'opération d'un invité, en son nom. */
@@ -2892,7 +2956,7 @@ function netOp(m) {
 function netState(m) {
   if (!m || !m.G || (NET.t && m.t < NET.t)) return;
   if (celebrating) { setTimeout(function () { netState(m); }, 300); return; }
-  NET.t = m.t;
+  NET.t = m.t; NET.hostVer = m.ver || '';
   // Deux onglets du même navigateur partagent le même identifiant : l'invité s'en donne un autre.
   if (m.host === ME) { ME = 'p' + rid(6); try { sessionStorage.setItem(PID_KEY, ME); } catch (e) { /* sans effet */ } netSend({ op: 'join', a: { name: NET.name }, pid: ME }); }
   var keep = {}, prevKey = G ? phaseKey(G) : null, g = m.G;
@@ -2906,7 +2970,7 @@ function netState(m) {
   var inIt = G.players.some(function (p) { return p.id === ME; });
   NET.late = !inIt && G.phase !== 'draft';
   if (!inIt && !NET.late && (!NET.askedAt || Date.now() - NET.askedAt > 2500)) { NET.askedAt = Date.now(); netSend({ op: 'join', a: { name: NET.name }, pid: ME }); }
-  if (!inIt && !NET.late) { document.getElementById('app').innerHTML = joinHtml(); return; }
+  if (!inIt && !NET.late) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   render();
 }
 function netLeave() {
@@ -2922,6 +2986,9 @@ function netLeave() {
 }
 /* Les boutons du réseau. Ils marchent même sans partie à l'écran (un invité qui n'a encore rien reçu). */
 function netClick(act) {
+  if (act === 'notes') { notesOpen = true; menuOpen = false; render(); return true; }
+  if (act === 'notesClose') { notesOpen = false; render(); return true; }
+  if (act === 'reload') { try { location.reload(); } catch (e) { /* sans effet */ } return true; }
   var input = document.getElementById('netname'), name = input ? String(input.value || '').trim().slice(0, 16) : (NET.name || '');
   if (act === 'netHost') {
     NET = { role: 'host', room: rid(5), name: name || 'Joueur 1' };
@@ -3199,6 +3266,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
   document.addEventListener('keydown', function (e) {
+    if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
     if (!G || (NET.role === 'guest' && (NET.pending || NET.late)) || !dlgAgent() || celebrating) return;
     if (e.key === 'Escape') { G.sheet = false; G.confirm = null; render(); e.preventDefault(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { dlgStep(e.key === 'ArrowRight' ? 1 : -1); render(); e.preventDefault(); }
@@ -3211,6 +3279,7 @@ if (typeof document !== 'undefined') {
   }
   render();
   if (NET.role !== 'solo' && !NET.pending) netConnect();
+  if (typeof fetch !== 'undefined') { checkVersion(); setInterval(checkVersion, 5 * 60 * 1000); }
 } else {
   module.exports = { MARKS: MARKS, marksOf: marksOf, DEFAULTS: DEFAULTS, ACTIONS: ACTION_BY_ID, ELEMENTS: ELEMENT_BY_ID, newGame: newGame, startRun: startRun, launch: launch, afterResolve: afterResolve,
     giveReward: giveReward, nextReward: nextReward, recruitAgent: recruitAgent, removeElement: removeElement, canTake: canTake, slotsUsed: slotsUsed,
