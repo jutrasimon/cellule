@@ -1,4 +1,4 @@
-# Prototype Cellule
+# Cellule
 
 Prototype web d'un roguelite coop : une cellule d'agents, des préparatifs, une grande mission par acte.
 

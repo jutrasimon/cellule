@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype Cellule</title>
+<title>Cellule</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -99,6 +99,9 @@ p { margin: 0; }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--ink); border-bottom-color: var(--accent); }
 .titlebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 34px; letter-spacing: .08em; line-height: 1; }
+.logomark { width: 30px; height: 30px; flex: none; color: var(--ink); }
+.topright { display: flex; align-items: center; gap: 6px; }
 .actions, .top .meta { display: flex; align-items: center; gap: 4px 8px; }
 /* Les faits : étiquette au-dessus, valeur en dessous, sur trois colonnes fixes */
 .facts { display: flex; flex-wrap: wrap; gap: 6px 30px; }
@@ -1949,6 +1952,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.8', date: '17 décembre 2026', items: [
+    'Le jeu s\'appelle Cellule, avec son logo en haut.',
+    'Le menu est présent sur tous les écrans, aussi au recrutement et à la fin de la run.' ] },
   { v: '0.3.7', date: '17 décembre 2026', items: [
     'Recrutement : un vrai titre, puis les agents tout de suite. Ton nom est demandé en haut, en solo comme à plusieurs.',
     'Les stats d\'équipe, le tri et les filtres sont repliés : on touche « Ton équipe » pour les ouvrir. Pareil dans l\'Effectif, la recrue et la récompense.',
@@ -2042,8 +2048,13 @@ function timelineHtml() {
   }
   return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + ' sur ' + acts + ' · ' : '') + 'Ronde ' + now + ' sur ' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
 }
+// L'en-tête est le même sur tous les écrans hors partie : le logo à gauche, la version et le menu à droite.
+var LOGO = '<svg class="logomark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>';
+function brandHtml() {
+  return '<div class="top"><div class="titlebar"><h1 class="logo" aria-label="Cellule">' + LOGO + '<span>Cellule</span></h1><div class="topright"><span class="netchip">' + verHtml() + '</span>' + (G ? menuHtml() : '') + '</div></div></div>';
+}
 function topHtml(title, withSheet, tab) {
-  if (!G || G.phase === 'draft' || G.phase === 'end') return '<div class="top"><div class="titlebar"><h1>' + esc(title) + '</h1><span class="netchip">' + verHtml() + '</span></div></div>';
+  if (!G || G.phase === 'draft' || G.phase === 'end') return brandHtml();
   // Hors de la planification, la page des missions reste consultable dans son propre onglet, en lecture seule.
   var main = PHASE_TITLE[G.phase] || title, tabs = [{ id: 'main', label: main, act: 'tabMain' }];
   if (G.phase !== 'plan') tabs.push({ id: 'peek', label: 'Missions', act: 'tabPeek' });
@@ -2117,7 +2128,7 @@ function viewDraft() {
   // L'écran sert à recruter : le titre, puis les agents le plus vite possible. Le nom et la longueur sont deux réglages courts au-dessus.
   // En solo, jouer à plusieurs est une option, sous la liste. Une fois dans une partie à plusieurs, sa carte dit qui est là : elle reste en haut.
   var solo = NET.role === 'solo';
-  return '<div class="wrap">' + topHtml('Prototype Cellule') +
+  return '<div class="wrap">' + topHtml('Cellule') +
     '<div class="dhead"><h2>Recrute ta cellule</h2><p class="small">Choisis ' + need + ' agents parmi ' + cands.length + '. ' + sWrap('corps', 'C') + ' Corps, ' + sWrap('esprit', 'E') + ' Esprit, ' + sWrap('ame', 'Â') + ' Âme.</p></div>' +
     (solo ? '' : netHtml()) +
     '<div class="dset">' + (solo ? '<label class="dfield"><span class="tsec first">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
@@ -2163,7 +2174,7 @@ function joinHtml() {
   var body = NET.pending
     ? '<div class="row"><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"><button class="btn" data-act="netJoin">Rejoindre</button></div>'
     : '<p class="lead">' + (NET.late ? 'Cette partie est déjà commencée sans toi.' : 'En attente de l\'hôte.') + '</p>' + netStatus();
-  return '<div class="wrap"><div class="top"><div class="titlebar"><h1>Prototype Cellule</h1><span class="netchip">' + verHtml() + '</span></div></div><div class="card net"><h3>Partie ' + esc(NET.room) + '</h3>' + body +
+  return '<div class="wrap">' + brandHtml() + '<div class="card net"><h3>Partie ' + esc(NET.room) + '</h3>' + body +
     '<div class="row"><button class="btn ghost small quiet" data-act="netLeave">Jouer seul</button></div></div></div>';
 }
 
@@ -2802,7 +2813,7 @@ function viewEnd() {
   var end = G.won === true ? '<div class="endcall win"><b>Victoire</b><span>Le coup final a réussi.</span></div>'
     : '<div class="endcall lose"><b>Défaite</b><span>' + (G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div>';
   if (rs.length > 1) afterRender = function () { drawEndCharts(rs); };
-  return '<div class="wrap">' + topHtml('Fin de la run') + end +
+  return '<div class="wrap">' + topHtml('Fin de la run') + '<div class="dhead"><h2>Fin de la run</h2></div>' + end +
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div></div><div class="facts">' +
       fact('Réussies', G.counts.success) + fact('Échouées', G.counts.fail) + fact('Expirées', G.counts.expired) + fact('Tests', s.tests) + fact('Secours', s.fallbacks) +
       fact('Blessures', hurt) + fact('Planification', s.avgPlan + ' s par ronde') + '</div></div>' +
