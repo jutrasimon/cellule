@@ -647,7 +647,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .gain.same { opacity: .55; } .gain.same b { color: var(--muted); font-weight: 400; }
 
 .team { gap: 12px; }
-.team.shut { padding-top: 4px; padding-bottom: 4px; }
+/* Ouverte ou fermée, la carte garde le même rembourrage : son en-tête ne bouge pas d'un pixel quand on la touche. */
 .teamhead { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .teamhead h3 { flex: none; margin: 0; }
 .teamhint { flex: 1 1 auto; min-width: 0; font-size: var(--fs-3); color: var(--fine); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1952,6 +1952,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.9', date: '17 décembre 2026', items: [
+    'Ouvrir ou fermer « Ton équipe » ne fait plus bouger son titre.' ] },
   { v: '0.3.8', date: '17 décembre 2026', items: [
     'Le jeu s\'appelle Cellule, avec son logo en haut.',
     'Le menu est présent sur tous les écrans, aussi au recrutement et à la fin de la run.' ] },
