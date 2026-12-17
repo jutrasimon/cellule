@@ -146,7 +146,13 @@ p { margin: 0; }
 .tbars { display: flex; flex-direction: column; gap: 7px; }
 button.tbar { width: 100%; background: none; border: 0; border-radius: 6px; padding: 4px 6px; margin: 0 -6px; font: inherit; text-align: left; cursor: pointer; }
 .tbar.on { background: color-mix(in srgb, currentColor 14%, transparent); box-shadow: 0 0 0 1.5px currentColor inset; }
-.tbar { --c: currentColor; display: grid; grid-template-columns: 52px minmax(0, 1fr) 22px 122px; align-items: center; gap: 10px; }
+.tbar { --c: currentColor; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 4px 10px; }
+.tbnums { grid-column: 2; display: flex; gap: 16px; font-size: var(--fs-4); color: var(--fine); white-space: nowrap; }
+.tbnums b { font-family: var(--mono); font-size: 14px; color: var(--ink); margin-left: 4px; }
+.tgc.none b { color: var(--fine); }
+.seg .btn.sortbtn.s-corps { color: var(--corps); } .seg .btn.sortbtn.s-esprit { color: var(--esprit); } .seg .btn.sortbtn.s-ame { color: var(--ame); }
+.seg .btn.sortbtn { font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .03em; }
+.seg .btn.ghost.small.sortbtn.on { border-color: currentColor; background: color-mix(in srgb, currentColor 18%, transparent); box-shadow: 0 0 0 1px currentColor inset; }
 .tbl { font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .03em; }
 .tbtrack { position: relative; height: 12px; border-radius: 6px; background: var(--bg); overflow: hidden; box-shadow: 0 0 0 1px var(--line) inset; }
 .tbtrack i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: currentColor; transition: width .35s ease; }
@@ -165,7 +171,7 @@ button.tbar { width: 100%; background: none; border: 0; border-radius: 6px; padd
 .tgwho { font-size: var(--fs-4); line-height: 1.25; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tgc.none + .tgwho { color: var(--fine); }
 .tgrow { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-@media (max-width: 420px) { .tbar { grid-template-columns: 48px minmax(0, 1fr) 20px; } .tbsub { display: none; } }
+
 button.pill { font-family: var(--body); cursor: pointer; padding: 7px 9px; font-size: 12px; }
 button.pill:disabled { cursor: default; }
 button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais un candidat oui : pointillée, et bien lisible puisqu'on peut la toucher */
@@ -1904,39 +1910,50 @@ function median(list) {
   if (!n) return 0;
   return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
 }
-/* Un tag avec le nombre d'agents qui le portent. Le tag est la pastille habituelle, jamais un autre dessin : le compte vit à côté. */
-function tagCount(key, n, have) {
-  var t = tagInfo(key), on = (G.draftFilter || []).indexOf(key) >= 0;
-  // La pastille est le filtre : la toucher ne garde, dans la liste dessous, que ceux qui portent ce tag. Éteinte si personne dans la liste ne l'a.
-  return '<span class="tgc' + (n ? '' : ' none') + '">' + pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: on, off: !n && !on, disabled: !have[key] && !on, tip: TIP.key(key), icon: t.icon }) + '<b>' + (n ? '×' + n : '') + '</b></span>';
+/* Deux blocs séparés, chacun repliable, même en-tête :
+   « Ton équipe » informe seulement : stats de l'équipe (plus haut, total, moyenne) et ce qu'elle couvre. Rien ne s'y touche.
+   « Trier et filtrer » agit sur la liste dessous : il compte dans toute la liste, pas dans l'équipe, et aucun filtre n'est jamais éteint. */
+var STAT_LETTER = { corps: 'C', esprit: 'E', ame: 'Â' };
+function foldHead(act, open, title, hint) {
+  return '<button class="teamhead" data-act="' + act + '" aria-expanded="' + open + '"><h3>' + esc(title) + '</h3><span class="teamhint">' + esc(hint) + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
 }
-/* La vue d'équipe : trois barres de stats, puis la couverture des actions, puis les autres tags.
-   Une barre va de 0 à 10 : pleine jusqu'à la moyenne de l'équipe, claire jusqu'au meilleur agent. À droite : le plus haut, en gros, puis le total et la moyenne. */
-function teamHtml(agents, title, pool) {
-  var sort = G.draftSort || '', inList = {};
-  tagKeysIn(pool || agents).forEach(function (k) { inList[k] = true; });
-  // Une barre se touche pour trier la liste dessous par cette stat. La retoucher remet l'ordre de départ.
-  var bars = ['corps', 'esprit', 'ame'].map(function (k) {
+function teamHtml(agents, title) {
+  var open = !!G.teamOpen, stats = ['corps', 'esprit', 'ame'];
+  var nums = stats.map(function (k) {
     var v = agents.map(function (a) { return effStat(a, k); }), hi = v.length ? Math.max.apply(null, v) : 0, sum = v.reduce(function (n, x) { return n + x; }, 0), avg = v.length ? sum / v.length : 0;
-    return '<button class="tbar s-' + k + (sort === k ? ' on' : '') + '" data-act="dsort" data-id="' + k + '" aria-pressed="' + (sort === k) + '"' + tip(tipLines(STAT_LABEL[k], 'Toucher pour trier la liste par ' + STAT_LABEL[k])) + '><span class="tbl">' + STAT_LABEL[k] + '</span>' +
-      '<span class="tbtrack"><i class="tbmax" style="width:' + Math.min(100, hi * 10) + '%"></i><i class="tbfill" style="width:' + Math.min(100, avg * 10) + '%"></i></span>' +
-      '<b class="tbhi">' + (v.length ? hi : '–') + '</b><span class="tbsub">' + (v.length ? 'total <b>' + sum + '</b> · moy. ' + avg.toFixed(1).replace('.', ',') : '') + '</span></button>';
+    return { k: k, n: v.length, hi: hi, sum: sum, avg: avg };
+  });
+  var head = foldHead('teamToggle', open, title, agents.length ? nums.map(function (x) { return STAT_LETTER[x.k] + ' moy. ' + x.avg.toFixed(1).replace('.', ','); }).join(' · ') : 'Personne encore');
+  if (!open) return '<div class="card team shut">' + head + '</div>';
+  var bars = nums.map(function (x) {
+    return '<div class="tbar s-' + x.k + '"><span class="tbl">' + STAT_LABEL[x.k] + '</span>' +
+      '<span class="tbtrack"><i class="tbmax" style="width:' + Math.min(100, x.hi * 10) + '%"></i><i class="tbfill" style="width:' + Math.min(100, x.avg * 10) + '%"></i></span>' +
+      '<span class="tbnums">' + (x.n ? '<span>plus haut<b>' + x.hi + '</b></span><span>total<b>' + x.sum + '</b></span><span>moy.<b>' + x.avg.toFixed(1).replace('.', ',') + '</b></span>' : '<span>–</span>') + '</span></div>';
   }).join('');
   var have = {};
   agents.forEach(function (a) { var ks = tagKeysOf(a); for (var x in ks) have[x] = (have[x] || 0) + 1; });
-  // Couverture : pour chaque action, qui en a le savoir-faire. Un trou se voit tout de suite.
-  var cover = ['corps', 'esprit', 'ame'].map(function (k) {
-    return '<div class="tgcol">' + ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) {
-      var who = agents.filter(function (x) { return build(x).skills[a.id]; }).map(function (x) { return x.name; });
-      return '<div class="tgcell">' + tagCount('skill:' + a.id, who.length, inList) + '</div>';
-    }).join('') + '</div>';
+  var count = function (key) { var t = tagInfo(key), n = have[key] || 0; return '<span class="tgc' + (n ? '' : ' none') + '">' + pillHtml(t.k, t.label, { cls: t.cls, tip: TIP.key(key), icon: t.icon, off: !n }) + '<b>' + n + '</b></span>'; };
+  var cover = stats.map(function (k) { return '<div class="tgcol">' + ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) { return count('skill:' + a.id); }).join('') + '</div>'; }).join('');
+  var others = allTagKeys().filter(function (key) { return key.indexOf('skill:') !== 0 && have[key]; }).map(count).join('');
+  return '<div class="card team">' + head + '<div class="tsec first">Stats de l\'équipe</div><div class="tbars">' + bars + '</div>' +
+    '<div class="tsec">Savoir-faire couverts</div><div class="tgrid">' + cover + '</div>' + (others ? '<div class="tsec">Traits et états</div><div class="tgrow">' + others + '</div>' : '') + '</div>';
+}
+function sortFilterHtml(pool) {
+  var open = !!G.sortOpen, sort = G.draftSort || '', fl = G.draftFilter || [], shown = draftList(G, pool).length;
+  var hint = [sort ? 'Trié par ' + STAT_LABEL[sort] : '', fl.length ? plural(fl.length, 'filtre', 'filtres') : '', shown + ' sur ' + pool.length].filter(Boolean).join(' · ');
+  var head = foldHead('sortToggle', open, 'Trier et filtrer', hint);
+  if (!open) return '<div class="card team shut">' + head + '</div>';
+  var n = {};
+  pool.forEach(function (a) { var ks = tagKeysOf(a); for (var x in ks) n[x] = (n[x] || 0) + 1; });
+  var chip = function (key) { var t = tagInfo(key); return '<span class="tgc">' + pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: fl.indexOf(key) >= 0, tip: TIP.key(key), icon: t.icon }) + '<b>' + (n[key] || 0) + '</b></span>'; };
+  var sorts = ['corps', 'esprit', 'ame'].map(function (k) {
+    return '<button class="btn ghost small sortbtn s-' + k + (sort === k ? ' on' : '') + '" data-act="dsort" data-id="' + k + '" aria-pressed="' + (sort === k) + '">' + STAT_LABEL[k] + '</button>';
   }).join('');
-  var others = ['stat:corps', 'stat:esprit', 'stat:ame'].concat(Object.keys(FLAGS).map(function (f) { return 'flag:' + f; })).concat(['state:fatigue', 'state:injured']).map(function (key) { return tagCount(key, have[key] || 0, inList); }).join('');
-  var open = !!G.teamOpen, nf = (G.draftFilter || []).length, hint = (sort ? 'Trié par ' + STAT_LABEL[sort] : '') + (sort && nf ? ' · ' : '') + (nf ? plural(nf, 'filtre', 'filtres') : '');
-  var headBtn = '<button class="teamhead" data-act="teamToggle" aria-expanded="' + open + '"><h3>' + esc(title) + '</h3><span class="teamhint">' + (hint || 'Stats, tri et filtres') + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
-  if (!open) return '<div class="card team shut">' + headBtn + '</div>';
-  return '<div class="card team">' + headBtn + '<div class="tsec first">Trier par stat</div><div class="tbars">' + bars + '</div>' +
-    '<div class="tsec">Filtrer par savoir-faire</div><div class="tgrid">' + cover + '</div><div class="tsec">Filtrer par stat, trait ou état</div><div class="tgrow">' + others + '</div></div>';
+  var skills = ['corps', 'esprit', 'ame'].map(function (k) { return '<div class="tgcol">' + ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) { return chip('skill:' + a.id); }).join('') + '</div>'; }).join('');
+  var others = allTagKeys().filter(function (key) { return key.indexOf('skill:') !== 0 && (n[key] || fl.indexOf(key) >= 0); }).map(chip).join('');
+  return '<div class="card team">' + head + '<div class="tsec first">Trier, du plus haut au plus bas</div><div class="seg">' + sorts + '</div>' +
+    '<div class="tsec">Garder seulement ceux qui ont</div><div class="tgrid">' + skills + '</div>' + (others ? '<div class="tgrow">' + others + '</div>' : '') +
+    '</div>';
 }
 
 /* ---- Les faits : une seule forme pour toute information « étiquette + valeur » ----
@@ -1955,6 +1972,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.11', date: '17 décembre 2026', items: [
+    '« Ton équipe » et « Trier et filtrer » sont deux blocs séparés, chacun repliable.',
+    'Ton équipe montre, aussi sur téléphone, le plus haut, le total et la moyenne de chaque stat, et combien d\'agents couvrent chaque savoir-faire. Rien ne s\'y touche.',
+    'Trier et filtrer agit sur toute la liste : chaque filtre compte les agents de la liste, et aucun n\'est jamais éteint.' ] },
   { v: '0.3.10', date: '17 décembre 2026', items: [
     'Sur téléphone, un appui long ouvre l\'infobulle sans sélectionner le texte. Seuls les champs (ton nom, le lien de partie) se sélectionnent encore.' ] },
   { v: '0.3.9', date: '17 décembre 2026', items: [
@@ -2119,9 +2140,9 @@ function pickerHtml(pool, opts) {
   }).join('');
   if (!shown.length) cards = '<p class="lead">Personne ne porte ces tags.</p>';
   // Le tri et le filtre se font dans la vue d'équipe : ses barres trient, ses pastilles filtrent. Ici, seulement le rappel de ce qui est affiché.
-  var state = filter.length ? '<div class="row filterline"><span class="small">' + shown.length + ' sur ' + pool.length + ' affichés' + (filter.length > 1 ? ', avec au moins un des tags choisis' : '') + '</span>' +
+  var state = filter.length || G.draftSort ? '<div class="row filterline"><span class="small">' + shown.length + ' sur ' + pool.length + ' affichés' + (filter.length > 1 ? ', avec au moins un des tags choisis' : '') + '</span>' +
     '<button class="btn ghost small quiet" data-act="dclear">Tout afficher</button></div>' : '';
-  return teamHtml(opts.team, opts.teamTitle, pool) + state + (opts.gridTitle ? '<div class="gridtitle" id="pickgrid">' + opts.gridTitle + '</div>' : '') + '<div class="grid">' + cards + '</div>';
+  return teamHtml(opts.team, opts.teamTitle) + sortFilterHtml(pool) + state + (opts.gridTitle ? '<div class="gridtitle" id="pickgrid">' + opts.gridTitle + '</div>' : '') + '<div class="grid">' + cards + '</div>';
 }
 
 function viewDraft() {
@@ -2985,7 +3006,7 @@ function newParty() {
 var MQTT_SRC = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js';
 var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 var NET_KEY = 'cellule-net', PID_KEY = 'cellule-pid';
-var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView'];
+var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'sortOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView'];
 function rid(n) { var s = '', a = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < n; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
 function netTopic(leaf) { return 'cellule-proto/v1/' + NET.room + '/' + leaf; }
 function netSave() { try { if (NET.role === 'solo') localStorage.removeItem(NET_KEY); else localStorage.setItem(NET_KEY, JSON.stringify({ role: NET.role, room: NET.room, name: NET.name })); } catch (e) { /* sans stockage */ } }
@@ -3280,12 +3301,13 @@ function onClick(e) {
   else if (act === 'bigPrev' || act === 'bigNext') { var bl = bigsOf(G), bi = bl.indexOf(bigOf(G)); if (bl.length) { G.bigView = bl[(bi + (act === 'bigNext' ? 1 : bl.length - 1)) % bl.length].id; G.open = null; G.sel = null; } }
   else if (act === 'dsort') { G.draftSort = G.draftSort === id ? '' : id; }
   else if (act === 'teamToggle') { G.teamOpen = !G.teamOpen; }
+  else if (act === 'sortToggle') { G.sortOpen = !G.sortOpen; }
   else if (act === 'dfilter') {
     var fl = G.draftFilter || [], at = fl.indexOf(id);
     if (at >= 0) fl.splice(at, 1); else fl.push(id);
     G.draftFilter = fl;
   }
-  else if (act === 'dclear') { G.draftFilter = []; }
+  else if (act === 'dclear') { G.draftFilter = []; G.draftSort = ''; }
   else if (act === 'pick') {
     op('pick', { id: id });
   }
