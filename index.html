@@ -65,6 +65,8 @@ p { margin: 0; }
 .pchip.me { font-weight: 600; }
 .wait { display: flex; flex-direction: column; gap: 10px; }
 .missions.bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.bigcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bigcol > .cpreps { padding: 0; margin: 0; grid-template-columns: 1fr; }
 .mission.bigcard { text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: 10px; font: inherit; color: inherit; }
 .mission.bigcard .kicker { align-self: flex-start; }
 .slot.theirs { border-style: dotted; }
@@ -2219,7 +2221,12 @@ function bigCard(m, i) {
     (preps.length ? '<div class="fact"><span class="k">Préparatifs</span><span class="v">' + preps.length + (ready ? ', ' + plural(ready, 'prêt', 'prêts') : '') + '</span></div>' : '') + '</div></button>';
 }
 function viewBigs() {
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + bigsOf(G).map(bigCard).join('') + '</div>' + crewHtml() + launchHtml() + rulesHtml() + '</div>';
+  // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
+  var cols = bigsOf(G).map(function (m, i) {
+    prepFull = true; var preps = prepOrder(m).flat.map(prepCard).join(''); prepFull = false;
+    return '<div class="bigcol">' + bigCard(m, i) + (preps ? '<div class="cpreps">' + preps + '</div>' : '') + '</div>';
+  }).join('');
+  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + crewHtml() + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -2248,14 +2255,21 @@ function planFresh(m) {
   return G.planAnim && Date.now() - G.planAnim.t < 1400 ? G.planAnim.map : {};
 }
 /* Ce qu'un préparatif fait, dit court : sur le plan, sa place dit déjà quelle étape il vise. */
+/* Hors du plan, un préparatif n'est pas accroché à son étape : son effet la nomme, par son numéro et son nom dans le plan. */
+var prepFull = false;
+function stepRef(big, sid) {
+  var n = big ? stepNo(big, sid) : 0, nd = big && n ? big.nodes[n - 1] : null;
+  return 'étape ' + n + (nd && nd.label ? ' · ' + esc(nd.label) : '');
+}
 function fxShort(fx, big) {
   if (fx.type === 'bonus') {
     // Sur une étape à deux voies, on dit laquelle reçoit le bonus. Sinon, la place de la carte le dit déjà.
     var forked = false; if (big) big.nodes.forEach(function (nd) { if (nd.sid === fx.sid && nd.alt) forked = true; });
+    if (prepFull) return '<b>+' + fx.v + '</b> ' + (forked ? aName(fx.action) + ', ' : '') + stepRef(big, fx.sid);
     return '<b>+' + fx.v + '</b> ' + (forked ? 'sur la voie ' + aName(fx.action) : 'sur cette étape');
   }
-  if (fx.type === 'case') return '<b>✕</b> Retire cette étape';
-  if (fx.type === 'reveal') return '<b>?</b> Dévoile cette étape';
+  if (fx.type === 'case') return '<b>✕</b> Retire ' + (prepFull ? 'l\'' + stepRef(big, fx.sid) : 'cette étape');
+  if (fx.type === 'reveal') return '<b>?</b> Dévoile ' + (prepFull ? 'l\'' + stepRef(big, fx.sid) : 'cette étape');
   return '<b>−1</b> Difficulté';
 }
 /* Un préparatif sur le plan : la tuile de mission, avec les mêmes morceaux que la mission ouverte.
