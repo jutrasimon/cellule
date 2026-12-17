@@ -262,11 +262,41 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .slot { flex: 0 0 136px; width: 136px; min-height: 44px; border-radius: 6px; border: 1px dashed var(--line); background: transparent; padding: 4px 8px 4px 4px; display: flex; align-items: center; gap: 7px; color: var(--ink); font: inherit; }
 /* Mission ouverte : une ligne compacte par case */
 .crows { display: flex; flex-direction: column; }
+/* ---- Le fil d'une mission ----
+   Trois colonnes : le nom de l'étape, la case (au centre, sur un fil vertical qui relie les étapes, avec une flèche entre deux), ce qui s'y rattache.
+   Une étape à deux voies est un seul nœud qui entoure ses deux choix. Sur petit écran, tout s'empile au centre et le fil continue derrière. */
+.cstep { --card: var(--panel); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px 22px; padding: 16px 0 30px; }
+.cstep.last { padding-bottom: 14px; }
+.cstep::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+  /* Une lueur descend le long du fil : elle donne le sens de lecture. Sa phase suit l'horloge (--flow-t), pour ne pas repartir de zéro à chaque clic. */
+  background: linear-gradient(to bottom, var(--line) 0%, var(--line) 38%, color-mix(in srgb, var(--accent) 85%, var(--line)) 50%, var(--line) 62%, var(--line) 100%) 0 0 / 100% 300% repeat-y;
+  animation: flowdown 3.6s linear infinite; animation-delay: var(--flow-t, 0s); }
+@keyframes flowdown { from { background-position: 0 150%; } to { background-position: 0 -150%; } }
+@media (prefers-reduced-motion: reduce) { .cstep::before { animation: none; background: var(--line); } }
+.cstep.first::before { top: 50%; } .cstep.last::before { bottom: 50%; }
+.cstep.first.last::before, .cstep.general::before { display: none; }
+.cstep::after { content: ""; position: absolute; left: 50%; bottom: 9px; width: 9px; height: 9px; margin-left: -5.5px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+.cstep.last::after, .cstep.general::after { display: none; }
+.cstep.general { padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); margin-bottom: 4px; }
+.fl-l { position: relative; display: flex; justify-content: flex-end; align-items: baseline; gap: 9px; text-align: right; min-width: 0; }
+.fl-c { position: relative; display: flex; justify-content: center; }
+.fl-c .routes { background: var(--card); padding: 5px 0; flex-wrap: nowrap; justify-content: center; }
+.fl-c .routes.fork { padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 24px; }
+.cstep.last .fl-c .routes { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 24px; padding: 6px 10px; }
+.fl-r { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.fl-r:not(.none)::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 2px dashed var(--line); }
+.fl-r .cpreps { width: 100%; max-width: 400px; margin: 0; grid-template-columns: 1fr; }
+.fl-r .slot { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .cstep { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; padding: 14px 0 30px; }
+  .fl-l { justify-content: center; text-align: center; background: var(--card); padding: 2px 10px; }
+  .fl-r { align-items: center; width: 100%; }
+  .fl-r::before { display: none; }
+  .fl-c .routes { flex-wrap: wrap; }
+}
 /* Le nom de l'étape, tiré du plan de la grande mission : il dit où on en est dans le coup, l'action dessous dit comment. */
-.cname { display: block; margin-bottom: 5px; font-size: var(--fs-2); line-height: 1.15; font-weight: 600; color: var(--ink); }
+.cname { font-size: var(--fs-2); line-height: 1.2; font-weight: 600; color: var(--ink); }
 .crow { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
-.cstep { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
-.cstep .crow { border-top: 0; }
 .routes { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .ropt { display: inline-flex; flex-wrap: wrap; row-gap: 3px; max-width: 100%; text-align: left; align-items: center; min-height: 30px; padding: 3px 10px; border-radius: 15px; border: 1.5px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: var(--fs-2); font-weight: 600; line-height: 1.2; opacity: .7; }
 button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: var(--muted); }
@@ -279,7 +309,7 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .nw { white-space: nowrap; }
 .cwhat .act { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
 .nbonus { margin-left: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--good); color: var(--good); font-size: var(--fs-4); font-weight: 600; white-space: nowrap; }
-.cnum { flex: 0 0 18px; font-family: var(--mono); font-size: var(--fs-3); font-weight: 600; color: var(--fine); text-align: center; }
+.cnum { flex: none; font-family: var(--mono); font-size: var(--fs-3); font-weight: 600; color: var(--fine); }
 .cwhat { flex: 1 1 auto; min-width: 0; }
 .cwhat .ctx { margin-top: 1px; }
 .slot .portrait { width: 28px; height: 36px; }
@@ -391,7 +421,7 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .hout { color: var(--c); font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; }
 .hpts { font-family: var(--mono); font-weight: 700; color: var(--c); text-align: right; }
 .hfx { grid-column: 2 / -1; font-size: var(--fs-4); color: var(--fine); text-decoration: line-through; } .hfx.got { color: var(--good); text-decoration: none; }
-.cpreps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 380px)); gap: 6px; margin: 0 0 10px 27px; }
+.cpreps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 380px)); gap: 6px; }
 .plcard { background: var(--panel-2); transition: border-color .12s ease, transform .12s ease; }
 .plcard:hover { border-color: var(--muted); transform: translateX(2px); }
 .plcard.still { cursor: default; } .plcard.still:hover { border-color: var(--line); transform: none; }
@@ -1900,6 +1930,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.4', date: '16 décembre 2026', items: [
+    'Le plan d\'une mission est un fil : les étapes s\'enchaînent au centre, reliées par un trait et une flèche. Le nom de l\'étape est à gauche, ce qui s\'y rattache à droite.',
+    'Une étape à deux voies est un seul nœud qui entoure ses deux choix. L\'objectif est cerclé.' ] },
   { v: '0.3.3', date: '16 décembre 2026', items: [
     'À plusieurs : la pastille de chaque joueur dit sa connexion (point vert ou rouge) et son état en toutes lettres : En cours, Prêt, Hors ligne.' ] },
   { v: '0.3.2', date: '16 décembre 2026', items: [
@@ -2163,18 +2196,22 @@ function missionHtml(m, opts) {
     // Une étape à deux voies : deux choix de même taille, côte à côte. La voie prise est pleine, l'autre se touche pour la prendre.
     // Tant que la mission est verrouillée, on ne choisit pas encore : les deux voies sont montrées à égalité, sans coche.
     var what = nd.alt && locked
-      ? '<div class="routes"><span class="ropt idle">' + nodeName(nd) + '</span><span class="routek">ou</span><span class="ropt idle">' + nodeName(nd.alt) + '</span></div>'
+      ? '<div class="routes fork"><span class="ropt idle">' + nodeName(nd) + '</span><span class="routek">ou</span><span class="ropt idle">' + nodeName(nd.alt) + '</span></div>'
       : nd.alt && !routePicked(G, m, i)
-      ? '<div class="routes"><button class="ropt" data-act="route" data-keep="1" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre cette voie">' + nodeName(nd) + '</button><span class="routek">ou</span>' +
+      ? '<div class="routes fork"><button class="ropt" data-act="route" data-keep="1" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre cette voie">' + nodeName(nd) + '</button><span class="routek">ou</span>' +
         '<button class="ropt" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre cette voie">' + nodeName(nd.alt) + '</button></div>'
       : nd.alt
-      ? '<div class="routes"><span class="ropt on">' + nodeName(nd) + '</span><span class="routek">ou</span>' +
+      ? '<div class="routes fork"><span class="ropt on">' + nodeName(nd) + '</span><span class="routek">ou</span>' +
         '<button class="ropt" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie">' + nodeName(nd.alt) + '</button></div>'
       : '<div class="routes"><span class="ropt idle">' + nodeName(nd) + '</span></div>'; // une case se dessine toujours pareil, seule ou à deux
     var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-    return '<div class="cstep' + (anim ? ' ' + anim : '') + '"><div class="crow"><span class="cnum">' + (i + 1) + '</span><div class="cwhat">' + (m.plan ? '<span class="cname">' + esc(nd.label || '') + '</span>' : '') + what +
-      '</div>' + (locked ? '' : slotHtml(m, i)) + '</div>' +
-      (attach[nd.sid] ? '<div class="cpreps">' + attach[nd.sid] + '</div>' : '') + '</div>';
+    // Le fil du coup : une étape après l'autre, du haut vers le bas. À gauche son numéro et son nom, au centre sa case, posée sur le fil,
+    // à droite ce qui s'y rattache : l'agent qu'on y place, ou les préparatifs qui la visent.
+    var side = (locked ? '' : slotHtml(m, i)) + (attach[nd.sid] ? '<div class="cpreps">' + attach[nd.sid] + '</div>' : '');
+    return '<div class="cstep' + (i === 0 ? ' first' : '') + (i === m.nodes.length - 1 ? ' last' : '') + (anim ? ' ' + anim : '') + '">' +
+      '<div class="fl-l"><span class="cnum">' + (i + 1) + '</span>' + (m.plan ? '<span class="cname">' + esc(nd.label || '') + '</span>' : '') + '</div>' +
+      '<div class="fl-c">' + what + '</div>' +
+      '<div class="fl-r' + (side ? '' : ' none') + '">' + side + '</div></div>';
   }).join('');
   // L'état de la mission est à côté de son titre, comme sur sa tuile. Un refus s'écrit sur une ligne qui a toujours sa place :
   // placer un agent ne déplace rien à l'écran.
@@ -2410,7 +2447,7 @@ function planHtml(m) {
   return missionHtml(m, { plan: true, attach: at, fresh: planFresh(m), foot: crewHtml(),
     mid: actSummaryHtml(m.act),
     // Un préparatif qui vise toute la mission s'accroche comme les autres : une ligne en tête de liste, ses tuiles dessous. Pas de boîte dans la boîte.
-    lead: general ? '<div class="cstep"><div class="crow"><span class="cnum">★</span><div class="cwhat"><div class="routes"><span class="ropt idle">Toute la mission</span></div></div></div><div class="cpreps">' + general + '</div></div>' : '' });
+    lead: general ? '<div class="cstep general"><div class="fl-l"><span class="cnum">★</span></div><div class="fl-c"><div class="routes"><span class="ropt idle">Toute la mission</span></div></div><div class="fl-r"><div class="cpreps">' + general + '</div></div></div>' : '' });
 }
 /* L'onglet Missions pendant la résolution, la récompense ou la recrue : le plan, à consulter seulement. */
 var readOnly = false;
@@ -2806,6 +2843,7 @@ function syncView() {
 function render() {
   if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
+  try { document.documentElement.style.setProperty('--flow-t', '-' + (Date.now() % 3600) + 'ms'); } catch (e) { /* sans effet */ }
   var html = '';
   var dlg = !!dlgAgent();
   if (G.phase === 'plan' || G.phase === 'draft' || G.phase === 'end') G.peek = false;
