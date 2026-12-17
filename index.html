@@ -281,7 +281,9 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .fl-l { position: relative; display: flex; justify-content: flex-end; align-items: baseline; gap: 9px; text-align: right; min-width: 0; }
 .fl-c { position: relative; display: flex; justify-content: center; }
 .fl-c .routes { background: var(--card); padding: 5px 0; flex-wrap: nowrap; justify-content: center; }
-.fl-c .routes.fork { padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 24px; }
+.fl-c .routes.fork { flex-direction: column; align-items: stretch; gap: 3px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 22px; }
+.fl-c .routes.fork .ropt { justify-content: center; }
+.fl-c .routes.fork .routek { text-align: center; line-height: 1; }
 .cstep.last .fl-c .routes { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 24px; padding: 6px 10px; }
 .fl-r { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 .fl-r:not(.none)::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 2px dashed var(--line); }
@@ -1930,6 +1932,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.6', date: '16 décembre 2026', items: [
+    'Une étape à deux voies montre ses deux choix l\'un au-dessus de l\'autre, dans le sens du fil.' ] },
   { v: '0.3.5', date: '16 décembre 2026', items: [
     'Dans une mission ouverte, les agents déjà placés sur cette mission sont toujours en haut de la liste, dans l\'ordre de leurs cases.' ] },
   { v: '0.3.4', date: '16 décembre 2026', items: [
