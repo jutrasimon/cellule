@@ -318,18 +318,34 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .fl-c .routes.fork { flex-direction: column; align-items: stretch; gap: 3px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 22px; }
 .fl-c .routes.fork .ropt { justify-content: center; }
 .fl-c .routes.fork .routek { text-align: center; line-height: 1; }
-.cstep.last .fl-c .routes { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 24px; padding: 6px 10px; }
 .fl-r { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 .fl-r:not(.none)::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 2px dashed var(--line); }
 .fl-r .cpreps { width: 100%; max-width: 400px; margin: 0; grid-template-columns: 1fr; }
 .fl-r .slot { flex: 0 0 auto; }
 .fl-r .slot:not(.filled):not(.sel) { background: var(--card); } /* le fil passe derrière la case vide, pas à travers */
+/* Sur téléphone, le fil passe à gauche, derrière les numéros : une étape tient sur une ligne (sa case, puis l'agent à droite),
+   son nom au-dessus quand le plan en donne un, et les préparatifs qui la visent dessous, sur toute la largeur. */
 @media (max-width: 760px) {
-  .cstep { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; padding: 14px 0 30px; }
-  .fl-l { justify-content: center; text-align: center; background: var(--card); padding: 2px 10px; }
-  .fl-r { align-items: center; width: 100%; }
+  .cstep { grid-template-columns: 26px minmax(0, 1fr) 136px; grid-template-areas: "num name name" "num act side"; justify-items: start; align-items: center; gap: 6px 10px; padding: 8px 0 18px; }
+  .cstep.last { padding-bottom: 6px; }
+  .cstep::before { left: 13px; }
+  .cstep.first::before { top: 22px; } .cstep.last::before { bottom: auto; height: 22px; }
+  .cstep::after { left: 13px; bottom: 4px; width: 7px; height: 7px; margin-left: -4.5px; }
+  .fl-l { display: contents; }
+  .fl-l .cnum { grid-area: num; align-self: start; justify-self: center; position: relative; z-index: 1; margin-top: 4px; padding: 2px 0; background: var(--card); text-align: center; min-width: 18px; }
+  .fl-l .cname { grid-area: name; text-align: left; }
+  .fl-c { grid-area: act; justify-content: flex-start; min-width: 0; max-width: 100%; }
+  .fl-c .routes.fork { max-width: 100%; }
+  .fl-c .ropt { max-width: 100%; }
+  .fl-c .routes { padding: 0; }
+  .fl-r { grid-area: side; align-items: stretch; width: 100%; }
+  .fl-r.none { display: none; }
+  .fl-r.wide { grid-column: 2 / -1; grid-row: 3; }
   .fl-r::before { display: none; }
-  .fl-c .routes { flex-wrap: wrap; }
+  .fl-r:not(.wide) { align-items: flex-end; }
+  .fl-r .slot { width: 136px; } /* même largeur et même bord droit à chaque étape : les agents s'alignent en colonne */
+  .cstep.general { grid-template-areas: "num act act"; }
+  .cstep.general .fl-r.wide { grid-row: 2; }
 }
 /* Le nom de l'étape, tiré du plan de la grande mission : il dit où on en est dans le coup, l'action dessous dit comment. */
 .cname { font-size: var(--fs-2); line-height: 1.2; font-weight: 600; color: var(--ink); }
@@ -1995,6 +2011,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.13', date: '17 décembre 2026', items: [
+    'Sur téléphone, une mission redevient compacte : le fil passe à gauche derrière les numéros, chaque étape tient sur une ligne avec son agent à droite.',
+    'Plus de cadre jaune autour de la dernière étape : le jaune reste réservé à ce qui est choisi.' ] },
   { v: '0.3.12', date: '17 décembre 2026', items: [
     'Les alertes (agent refusé sur une case, par exemple) apparaissent toujours au même endroit, en bas de l\'écran, par-dessus le contenu. Elles partent seules après 4 secondes, ou d\'un glissement du doigt.',
     'Sur téléphone, l\'en-tête de la partie tient en deux lignes : l\'acte en cours en entier, les autres actes en petit.' ] },
@@ -2308,7 +2327,7 @@ function missionHtml(m, opts) {
     return '<div class="cstep' + (i === 0 ? ' first' : '') + (i === m.nodes.length - 1 ? ' last' : '') + (anim ? ' ' + anim : '') + '">' +
       '<div class="fl-l"><span class="cnum">' + (i + 1) + '</span>' + (m.plan ? '<span class="cname">' + esc(nd.label || '') + '</span>' : '') + '</div>' +
       '<div class="fl-c">' + what + '</div>' +
-      '<div class="fl-r' + (side ? '' : ' none') + '">' + side + '</div></div>';
+      '<div class="fl-r' + (side ? '' : ' none') + (attach[nd.sid] ? ' wide' : '') + '">' + side + '</div></div>';
   }).join('');
   // L'état de la mission est à côté de son titre, comme sur sa tuile. Un refus s'écrit sur une ligne qui a toujours sa place :
   // placer un agent ne déplace rien à l'écran.
@@ -2548,7 +2567,7 @@ function planHtml(m) {
   return missionHtml(m, { plan: true, attach: at, fresh: planFresh(m), foot: crewHtml(),
     mid: actSummaryHtml(m.act),
     // Un préparatif qui vise toute la mission s'accroche comme les autres : une ligne en tête de liste, ses tuiles dessous. Pas de boîte dans la boîte.
-    lead: general ? '<div class="cstep general"><div class="fl-l"><span class="cnum">★</span></div><div class="fl-c"><div class="routes"><span class="ropt idle">Toute la mission</span></div></div><div class="fl-r"><div class="cpreps">' + general + '</div></div></div>' : '' });
+    lead: general ? '<div class="cstep general"><div class="fl-l"><span class="cnum">★</span></div><div class="fl-c"><div class="routes"><span class="ropt idle">Toute la mission</span></div></div><div class="fl-r wide"><div class="cpreps">' + general + '</div></div></div>' : '' });
 }
 /* L'onglet Missions pendant la résolution, la récompense ou la recrue : le plan, à consulter seulement. */
 var readOnly = false;
