@@ -2094,6 +2094,7 @@ var PATCH_NOTES = [
   { v: '0.3.19', date: '20 décembre 2026', items: [
     'Dans la rangée de l\'effectif, un agent parti porte le numéro de sa mission (le même que « 2 sur 4 »), une étoile pour la grande mission. Ceux de la mission ouverte sont en jaune.',
     'Le bouton pour lancer la ronde est aussi sous le tableau d\'une mission ouverte.',
+    'Chaque ronde s\'ouvre directement sur la première mission ; Retour au plan mène à la vue d\'ensemble.',
     'La version et le menu sont centrés sur les cases de la ligne du temps. Sur téléphone, les portraits de l\'effectif prennent toute la largeur.',
     'Mission ouverte : l\'en-tête se fait petit (titre réduit, difficulté, agents et jour J sur une ligne, effet en une ligne). Le tableau des chances prend la place.',
     'En-tête de la partie : la ligne du temps est sur la même rangée que la version et le menu ; le libellé « Acte · Ronde » est enlevé.',
@@ -3092,6 +3093,10 @@ function syncView() {
   if (first) return;
   G.confirm = null; G.rewardPick = null; G.rewardSeen = false; G.bigView = null;
   if (G.phase !== 'plan') { G.open = null; G.sel = null; }
+  // Chaque ronde de planification s'ouvre sur la première mission, dans l'ordre du plan : c'est l'écran principal (« Retour au plan » pour la vue d'ensemble).
+  // Le jour J, quand il ne reste que la grande mission, son écran l'est déjà.
+  // À plusieurs, la vue d'ensemble des grandes missions reste la porte d'entrée : on y voit les missions de tout le monde.
+  else { var big = bigOf(G), first1 = big && bigsOf(G).length < 2 ? prepOrder(big).flat[0] : null; if (first1 && !soloBig()) openMission(first1.id); else { G.open = null; G.sel = null; } }
   if (G.phase === 'resolve' && !G.reveal) startReveal(); else if (G.phase !== 'resolve') stopReveal();
   toTop();
 }
