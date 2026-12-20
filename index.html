@@ -2015,8 +2015,8 @@ function sortFilterHtml(pool) {
   if (!open) return '<div class="card team shut">' + head + '</div>';
   var n = {};
   pool.forEach(function (a) { var ks = tagKeysOf(a); for (var x in ks) n[x] = (n[x] || 0) + 1; });
-  // Pas de compte sur un filtre : Ton équipe compte déjà les savoir-faire, et la liste se voit dessous.
-  var chip = function (key) { var t = tagInfo(key); return '<span class="tgc">' + pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: fl.indexOf(key) >= 0, tip: TIP.key(key), icon: t.icon }) + '</span>'; };
+  // Chaque filtre dit combien d'agents de la liste le portent, avec l'icône d'agent, comme les tags de Ton équipe.
+  var chip = function (key) { var t = tagInfo(key); return '<span class="tgc">' + pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: fl.indexOf(key) >= 0, tip: TIP.key(key), icon: t.icon }) + '<b>' + agentsN(n[key] || 0) + '</b></span>'; };
   var sorts = ['corps', 'esprit', 'ame'].map(function (k) {
     return '<button class="btn ghost small sortbtn s-' + k + (sort === k ? ' on' : '') + '" data-act="dsort" data-id="' + k + '" aria-pressed="' + (sort === k) + '">' + STAT_LABEL[k] + '</button>';
   }).join('');
@@ -2046,7 +2046,7 @@ var PATCH_NOTES = [
   { v: '0.3.17', date: '20 décembre 2026', items: [
     'Les tags (savoir-faire, traits, états) forment un seul flux continu, même espacement, dans Ton équipe comme dans Trier et filtrer.',
     'Nouvelle icône d\'agent (un bonhomme) devant tout nombre d\'agents : la fourchette d\'une mission et le compte de chaque tag de l\'équipe.',
-    'Trier et filtrer : le résumé ne dit que ce qui est actif (le tri, les filtres nommés), les filtres n\'ont plus de compte, et un bouton Tout effacer apparaît dès qu\'un tri ou un filtre est actif.',
+    'Trier et filtrer : le résumé ne dit que ce qui est actif (le tri, les filtres nommés), chaque filtre compte les agents de la liste avec l\'icône d\'agent, et un bouton Tout effacer apparaît dès qu\'un tri ou un filtre est actif.',
     'Ton équipe et Trier et filtrer ont chacun leur icône, et une grande flèche qui tourne à l\'ouverture. Même flèche dans les stats par agent de la fin.' ] },
   { v: '0.3.16', date: '17 décembre 2026', items: [
     'Les préparatifs n\'expirent plus : ils restent jusqu\'au jour J de leur grande mission. Un préparatif raté reste sur la table et se retente ; l\'agent qui s\'y blesse reste blessé jusqu\'à la fin de l\'acte.',
