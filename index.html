@@ -281,6 +281,11 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .step.pend { opacity: .45; }
 .mission.soon .mhead { opacity: .7; }
 .mplace { margin-top: -2px; font-size: var(--fs-3); font-style: italic; color: var(--fine); } /* le lieu : secondaire, sous le nom de ce qu'on va chercher */
+.hwhos { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--muted); }
+.hwho { display: inline-flex; align-items: center; gap: 3px; } .hwho i { font-style: normal; color: var(--fine); } .hwho b { font-weight: 600; }
+.hwho.o-success b { color: var(--good); } .hwho.o-cost b { color: var(--warn); } .hwho.o-fail b { color: var(--bad); }
+.journal { margin-top: 12px; } .jrates { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 0; font-size: 13px; } .jrate b { font-family: var(--mono); margin-left: 3px; } .jbad { color: var(--bad); }
+.playbtn { min-width: 40px; font-size: 13px; }
 .mnote { min-height: 18px; font-size: var(--fs-3); line-height: 18px; font-weight: 600; color: var(--bad); }
 #toasts { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .toast { pointer-events: auto; touch-action: none; display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; padding: 12px 8px 12px 16px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--bad) 60%, var(--line)); border-left: 4px solid var(--bad); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: var(--ink); font-size: var(--fs-2); font-weight: 600; line-height: 1.3; animation: toastin .2s ease-out; transition: transform .2s, opacity .2s; }
@@ -434,6 +439,7 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mxc.no { opacity: .3; }
 .mxc.ask { border-color: var(--accent); color: var(--accent); }
 /* La question « le déplacer ? » : pleine largeur, sous la ligne de l'agent, impossible à manquer */
+.mxask { position: fixed; z-index: 55; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(480px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0,0,0,.55); background: var(--panel-2) !important; animation: toastin .2s ease-out; } /* par-dessus l'écran, toujours visible, même si l'agent est en bas */
 .mxask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; margin: 2px 0 6px; border: 1.5px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); font-size: var(--fs-3); line-height: 1.35; }
 .mxaskbtns { display: flex; gap: 8px; }
 .mxrow.away .mxwho { opacity: .5; }
@@ -1456,6 +1462,7 @@ function startRun(G) {
   G.roster = G.candidates.filter(function (a) { return G.picked[a.id]; });
   G.candidates = [];
   G.round = 1; G.phase = 'plan';
+  G.roster.forEach(function (a) { jot(a, { t: 'join' }); });
   spawnMissions(G);
   G.roundStart = Date.now();
 }
@@ -1570,10 +1577,15 @@ function rollTest(G, m, ni, agent, action, isFallback) {
 
 /* Le journal de la partie : chaque mission qui se termine y laisse une ligne, pour le résumé de l'acte.
    out : 'ok' réussie, 'ko' échouée, 'exp' expirée. fx : ce qu'elle a fait, ou aurait fait, à la grande mission. */
-function logMission(G, m, out, effect) {
+/* Le journal d'un agent : tout ce qui lui arrive, daté par ronde. On logue large ; ce qu'on en montre se décidera plus tard.
+   Types : join (arrivée), test (un test : action, résultat, secours ou non, mission), mission (fin de mission : réussie ou non), hurt, mark. */
+function jot(a, e) { if (!a) return; e.r = G.round; a.log = a.log || []; a.log.push(e); }
+function logMission(G, m, out, effect, steps) {
   var big = bigFor(G, m), fx = effect || m.fx;
   G.history = G.history || [];
-  G.history.push({ act: actOf(G, G.round), round: G.round, title: m.title, out: out, pts: pointsOf(m), big: !!m.big, fx: fx ? fxText(fx, big) : '', got: !!effect });
+  // Qui a fait quoi : une ligne par case jouée (le secours compris), pour le détail du journal de l'acte.
+  var who = (steps || []).map(function (st) { return { a: st.rec.agent, act: st.rec.action, out: st.rec.outcome, fb: !!st.rec.fallback }; });
+  G.history.push({ act: actOf(G, G.round), round: G.round, title: m.title, out: out, pts: pointsOf(m), big: !!m.big, fx: fx ? fxText(fx, big) : '', got: !!effect, who: who });
 }
 function launch(G) {
   G.roundTimes.push({ round: G.round, planSeconds: Math.round((Date.now() - G.roundStart) / 1000) });
@@ -1639,10 +1651,12 @@ function launch(G) {
       }
     }
     G.results.push(res);
-    logMission(G, m, ok ? 'ok' : 'ko', res.effect);
+    logMission(G, m, ok ? 'ok' : 'ko', res.effect, steps);
+    steps.forEach(function (st) { jot(agentById(G, st.rec.agentId), { t: 'test', act: st.rec.action, out: st.rec.outcome, fb: !!st.rec.fallback, m: m.title, big: !!m.big }); });
+    crew.forEach(function (aid) { jot(agentById(G, aid), { t: 'mission', m: m.title, ok: ok, big: !!m.big }); });
   });
   G.roster.forEach(function (a) {
-    if (hurt[a.id]) { a.injured = true; a.fatigue = 0; return; } // un blessé ne part plus : sa fatigue n'a plus de sens
+    if (hurt[a.id]) { a.injured = true; a.fatigue = 0; jot(a, { t: 'hurt' }); return; } // un blessé ne part plus : sa fatigue n'a plus de sens
     if (!sent[a.id] && !G.retry) a.fatigue = 0; // une ronde à la base retire toute la fatigue ; une nouvelle tentative le même jour ne repose personne
   });
   // Les marques se donnent à la fin de la ronde : l'ordre des missions ne décide de rien.
@@ -1650,7 +1664,7 @@ function launch(G) {
   MARKS.forEach(function (k) {
     if (!earned[k.id]) return;
     Object.keys(earned[k.id]).forEach(function (aid) {
-      var a = agentById(G, aid); a.marks = marksOf(a).concat([k.id]);
+      var a = agentById(G, aid); a.marks = marksOf(a).concat([k.id]); jot(a, { t: 'mark', k: k.id });
       G.newMarks.push({ agentId: aid, agent: a.name, mark: k.id, round: G.round });
     });
     G.marksClosed[k.id] = G.round;
@@ -1747,7 +1761,7 @@ function endRound(G) {
 function recruitAgent(G, id) {
   var list = recruitsOf(G);
   if (!list) return;
-  if (id) { var a = list.filter(function (x) { return x.id === id; })[0]; if (a) G.roster.push(a); }
+  if (id) { var a = list.filter(function (x) { return x.id === id; })[0]; if (a) { G.roster.push(a); jot(a, { t: 'join' }); } }
   G.recruits[ME] = null;
   if (playersOf(G).every(function (p) { return !recruitsOf(G, p.id); })) { G.recruits = null; nextRound(G); }
 }
@@ -2136,6 +2150,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.21', date: '20 décembre 2026', items: [
+    'Résolution : faire défiler soi-même met en pause ; bouton pause/lecture à côté de la vitesse ; lecture ramène au test en cours.',
+    'La question « déplacer un agent déjà placé » apparaît en petit pop-up par-dessus l\'écran.',
+    'Sur la grande mission, « Acte à date » devient « Préparatifs » ; chaque préparatif montre qui a joué quelle case et comment.',
+    'Chaque agent tient un journal (arrivée, missions, blessures, marques, réussite par action), replié dans sa fiche.',
     'Les étapes d\'une grande mission demandent une action qui va avec leur nom (Couper les lignes : piratage ou discrétion). Une étape à deux voies propose ces deux actions.',
     'Les cases d\'un préparatif suivent ce qu\'il va chercher (Voler les codes : piratage, discrétion, analyse).' ] },
   { v: '0.3.20', date: '20 décembre 2026', items: [
@@ -2736,10 +2754,12 @@ function actSummaryHtml(act) {
     return '<span class="hcount h-' + k + (n[k] ? '' : ' zero') + '"><b>' + n[k] + '</b>' + (k === 'ok' ? plural2(n[k], 'réussie', 'réussies') : (k === 'ko' ? plural2(n[k], 'échouée', 'échouées') : plural2(n[k], 'expirée', 'expirées'))) + '</span>';
   }).join('');
   var rows = list.map(function (h) {
+    // Sous chaque préparatif : qui a joué quelle case, et comment ça a tourné.
+    var who = (h.who || []).map(function (w) { return '<span class="hwho o-' + w.out + '">' + esc(w.a) + ' ' + (w.fb ? '<i>secours</i> ' : '') + aIcon(w.act) + '<b>' + OUT_SHORT[w.out] + '</b></span>'; }).join('');
     return '<li class="h-' + h.out + '"><span class="hround">R' + h.round + '</span><span class="hname">' + esc(h.title) + '</span><span class="hout">' + OUT_LABEL[h.out] + '</span>' +
-      (h.fx ? '<span class="hfx' + (h.got ? ' got' : '') + '">' + esc(h.fx) + '</span>' : '') + '</li>';
+      (h.fx ? '<span class="hfx' + (h.got ? ' got' : '') + '">' + esc(h.fx) + '</span>' : '') + (who ? '<span class="hwhos">' + who + '</span>' : '') + '</li>';
   }).join('');
-  return '<details class="hist"><summary><span class="pllabel">Acte à date</span>' + counts + '</summary><ul>' + rows + '</ul></details>';
+  return '<details class="hist"><summary><span class="pllabel">Préparatifs</span>' + counts + '</summary><ul>' + rows + '</ul></details>';
 }
 function plural2(n, one, many) { return n > 1 ? many : one; }
 /* Le plan est la carte de mission habituelle, celle de l'écran d'attribution : mêmes lignes, mêmes cases.
@@ -2868,7 +2888,8 @@ function marksHtml(r) { return (r.marks || []).map(markPill).join(''); }
 /* La vitesse de la résolution : dix crans. On voit où on est sur la jauge, le chiffre est à côté. */
 function speedHtml() {
   var ticks = ''; for (var i = 1; i <= 10; i++) ticks += '<i' + (i <= cfg.speed ? ' class="on"' : '') + '></i>';
-  return '<div class="row speed"><span class="small">Vitesse</span>' +
+  var live = G.phase === 'resolve' && !!timeline()[G.reveal];
+  return '<div class="row speed">' + (live ? '<button class="btn ghost small playbtn" data-act="playPause" aria-label="' + (revealPaused ? 'Reprendre' : 'Pause') + '">' + (revealPaused ? '▶' : '❚❚') + '</button>' : '') + '<span class="small">Vitesse</span>' +
     '<button class="btn ghost small" data-act="slower" aria-label="Plus lent"' + (cfg.speed <= 1 ? ' disabled' : '') + '>−</button>' +
     '<span class="speedval" role="img" aria-label="Vitesse ' + cfg.speed + ' sur 10"><span class="speedticks">' + ticks + '</span><b>' + cfg.speed + '</b></span>' +
     '<button class="btn ghost small" data-act="faster" aria-label="Plus vite"' + (cfg.speed >= 10 ? ' disabled' : '') + '>+</button></div>';
@@ -3028,6 +3049,23 @@ function dlgList(a) {
   return [a];
 }
 function dlgStep(d) { var a = dlgAgent(); if (!a) return; var l = dlgList(a), n = l.length; G.confirm = null; G.sheet = l[(l.indexOf(a) + d + n) % n].id; }
+// Le journal dans la fiche : replié. En tête, la réussite par action (ce qu'il réussit, ce qui le fait flancher), puis les événements, du plus récent au plus ancien.
+function journalHtml(a) {
+  var log = a.log || [];
+  if (!log.length) return '';
+  var by = {};
+  log.forEach(function (e) { if (e.t !== 'test') return; var x = by[e.act] = by[e.act] || { n: 0, ok: 0 }; x.n++; if (e.out !== 'fail') x.ok++; });
+  var rates = ACTIONS.filter(function (ac) { return by[ac.id]; }).map(function (ac) { var x = by[ac.id]; return '<span class="jrate">' + aName(ac.id) + ' <b>' + x.ok + '/' + x.n + '</b></span>'; }).join('');
+  var line = function (e) {
+    if (e.t === 'join') return 'Arrive dans la cellule';
+    if (e.t === 'mission') return (e.ok ? 'Réussit ' : 'Rate ') + esc(e.m) + (e.big ? ' (grande mission)' : '');
+    if (e.t === 'hurt') return '<span class="jbad">Blessé</span>';
+    if (e.t === 'mark') return 'Gagne la marque ' + esc(MARK_BY_ID[e.k] ? MARK_BY_ID[e.k].nom : e.k);
+    return '';
+  };
+  var rows = log.slice().reverse().filter(function (e) { return e.t !== 'test'; }).map(function (e) { return '<li><span class="hround">R' + e.r + '</span><span>' + line(e) + '</span></li>'; }).join('');
+  return '<details class="hist journal"><summary><span class="pllabel">Journal</span></summary>' + (rates ? '<div class="jrates">' + rates + '</div>' : '') + '<ul>' + rows + '</ul></details>';
+}
 function dlgHtml() {
   var a = dlgAgent();
   if (!a) return '';
@@ -3042,7 +3080,7 @@ function dlgHtml() {
   return '<div class="dlgwrap' + (dlgFresh ? ' fresh' : '') + '"><div class="dlgback" data-act="dlgClose"></div>' +
     '<div class="dlg" role="dialog" aria-modal="true" aria-label="Fiche de ' + esc(a.name) + '" tabindex="-1">' +
     '<div class="dlgbar"><div class="dlgnav">' + nav + '</div><button class="iconbtn" data-act="dlgClose" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
-    '<div class="dlgbody">' + sheetCard(a, true, mine) + '</div>' + give + '</div></div>';
+    '<div class="dlgbody">' + sheetCard(a, true, mine) + journalHtml(a) + '</div>' + give + '</div></div>';
 }
 
 /* Ce qui s'est passé à chaque ronde : les missions, les blessés, et les tests (chance visée contre réussite réelle).
@@ -3249,7 +3287,7 @@ function render() {
   document.getElementById('app').innerHTML = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
-  if (G.phase === 'resolve' && !G.sheet && !G.peek) keepLiveInView();
+  if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   if (NET.role !== 'guest') saveGame();
   navSync();
   if (afterRender) { var fn = afterRender; afterRender = null; try { fn(); } catch (e) { /* sans effet */ } }
@@ -3264,14 +3302,16 @@ function stopReveal() {
 }
 function startReveal() {
   stopReveal();
-  G.reveal = 0; G.rphase = quick() ? 2 : 0;
+  G.reveal = 0; G.rphase = quick() ? 2 : 0; revealPaused = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { G.reveal = timeline().length; return; }
   scheduleReveal();
 }
 /* Attend la durée du moment en cours, puis passe au suivant. */
+var revealPaused = false; // la résolution se met en pause dès qu'on fait défiler soi-même ; lecture la reprend et ramène au test en cours
 function scheduleReveal() {
   stopReveal();
+  if (revealPaused) return;
   if (!G || G.phase !== 'resolve') return;
   var tl = timeline(), it = tl[G.reveal];
   if (!it) return;
@@ -3711,6 +3751,11 @@ function onClick(e) {
   }
   else if (act === 'pass') { if (G.confirm === 'pass') { G.confirm = null; op('ready'); } else G.confirm = 'pass'; }
   else if (act === 'revealAll') { stopReveal(); G.reveal = timeline().length; G.rphase = 0; }
+  else if (act === 'playPause') {
+    revealPaused = !revealPaused;
+    if (revealPaused) { stopReveal(); render(); } else { render(); scheduleReveal(); var lv = document.getElementById('livestep'); if (lv) try { lv.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* sans effet */ } }
+    return;
+  }
   else if (act === 'slower' || act === 'faster') {
     cfg.speed = Math.max(1, Math.min(10, cfg.speed + (act === 'faster' ? 1 : -1)));
     if (G.rphase < 2 && quick()) G.rphase = 2;
@@ -3747,6 +3792,10 @@ if (typeof document !== 'undefined') {
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
   window.addEventListener('popstate', onPopState);
+  // Faire défiler soi-même pendant la résolution la met en pause : on peut regarder ce qui s'est passé sans être ramené.
+  var userScroll = function () { if (G && G.phase === 'resolve' && !revealPaused && timeline()[G.reveal]) { revealPaused = true; stopReveal(); render(); } };
+  window.addEventListener('wheel', userScroll, { passive: true });
+  window.addEventListener('touchmove', userScroll, { passive: true });
   document.addEventListener('input', onNameInput);
   document.addEventListener('keydown', function (e) {
     if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
