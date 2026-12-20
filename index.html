@@ -546,14 +546,23 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .plall svg { width: 18px; height: 18px; }
 /* Tableau des chances : la carte d'agent (photo + nom) a toujours la même largeur. Les colonnes se partagent le reste : 5 tiennent à l'aise sur téléphone,
    au-delà elles se serrent, sans défilement. */
-.mx { --lw: 132px; }
-@media (min-width: 761px) { .mx { --lw: 220px; } }
-.mx .mxrow { grid-template-columns: var(--lw) repeat(var(--n), minmax(0, 52px)); gap: 4px; }
-.mx.wide .mxrow { gap: 3px; } .mx.wide .mxc { font-size: 12px; }
-.mx .mxwho { height: 48px; padding: 3px 6px 3px 3px; gap: 7px; }
-.mx .mxwho .portrait { width: 34px; height: 42px; }
-.mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 14px; text-align: left; }
-.mx .mxc { height: 48px; }
+.mx { display: flex; flex-direction: row; align-items: flex-start; gap: 6px; max-width: 640px; --cell: 44px; --rh: 46px; --hh: 30px; }
+.mx.forks { --hh: 55px; }
+/* À gauche, les cartes (photo + nom) ; à droite, les cases carrées. Les deux colonnes ont les mêmes hauteurs de rangée. */
+.mxleft { flex: 1 1 auto; min-width: 112px; display: flex; flex-direction: column; gap: 4px; }
+.mxlh { height: var(--hh); flex: none; }
+.mxright { flex: 0 1 auto; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
+.mxgrid { display: flex; flex-direction: column; gap: 4px; width: max-content; }
+.mxcells { display: grid; grid-template-columns: repeat(var(--n), var(--cell)); gap: 4px; height: var(--rh); }
+.mxcells.mxhead { height: var(--hh); align-items: end; }
+.mx .mxc { height: var(--cell); width: var(--cell); align-self: center; }
+.mxleft .mxlead { height: var(--rh); min-width: 0; display: flex; }
+.mx .mxwho { flex: 1 1 auto; height: 100%; min-height: 0; padding: 2px 6px 2px 2px; gap: 7px; }
+.mx .mxpic { height: 100%; }
+.mx .mxwho .portrait { height: 100%; width: auto; aspect-ratio: 34 / 42; }
+.mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 13px; text-align: left; }
+.mxlead.away .mxwho { opacity: .5; }
+.mxlead.here .mxpic .portrait { outline: 2px solid var(--accent); outline-offset: -1px; }
 .mxrow.here .mxpic .portrait, .plmate.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
 .mxrow.here .mxname { color: var(--ink); }
 .mxh { height: 30px; } .mxh i { position: absolute; top: 0; left: 2px; font-size: 9px; } .mxh { position: relative; }
@@ -663,6 +672,10 @@ html.dlgopen { overflow: hidden; }
 .step.rolling .roll b { color: var(--ink); }
 .rollnum { font-style: normal; }
 .speed { gap: 6px; }
+/* Les contrôles de la résolution flottent en bas à droite, toujours à portée du pouce ; la page garde assez d'espace en bas pour que rien d'important ne passe dessous. */
+.rvctl { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; margin: 0; padding: 6px 8px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.5); flex-wrap: nowrap; }
+.rvctl .playbtn { min-width: 44px; font-size: 15px; border-color: var(--accent); color: var(--accent); }
+.wrap.resolving { padding-bottom: 96px; }
 .speed .btn { min-width: 34px; padding: 5px 0; font-size: 16px; line-height: 1; }
 .speedval { display: inline-flex; align-items: center; gap: 8px; }
 .speedticks { display: inline-flex; gap: 3px; }
@@ -2159,6 +2172,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.22', date: '20 décembre 2026', items: [
+    'Les cases du tableau sont carrées. Les cartes d\'agents restent fixes à gauche ; seules les cases défilent de côté, et le défilement reste où il était quand on touche une case.',
+    'Résolution : pause, lecture et vitesse flottent en bas à droite, toujours à portée de main.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
     'Blessé : un × rouge. Un agent placé sur la mission ouverte a le même cadre jaune dans la rangée du haut et dans le tableau.' ] },
@@ -2578,15 +2593,16 @@ function matrixHtml(m) {
   });
   var best = m.nodes.map(function (nd, i) { return nd.hidden ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
   var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
-  var head = '<div class="mxrow mxhead"><span class="mxlabel"></span>' + m.nodes.map(function (nd, i) {
+  var headCells = m.nodes.map(function (nd, i) {
     var act = ACTION_BY_ID[nd.action];
     // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
     var alt = nd.alt ? '<button class="mxalt' + (nd.alt.hidden ? '' : ' q-' + ACTION_BY_ID[nd.alt.action].stat) + '" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie"' +
       tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
     if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
     return '<div class="mxhc"><button class="mxh q-' + act.stat + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
-  }).join('') + '</div>';
-  var body = rows.map(function (r) {
+  }).join('');
+  var left = [], right = [], asks = '';
+  rows.forEach(function (r) {
     var a = r.a, held = r.at === m.id ? nodesHeld(G, m, a.id) : 0, status = '', ask = '';
     if (r.at && r.at !== m.id) status = 'Ailleurs · ' + esc(missionById(G, r.at).title);
     else if (held > 1) status = held + ' cases';
@@ -2598,12 +2614,17 @@ function matrixHtml(m) {
       return '<button class="' + cls + '" data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
         tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[m.nodes[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + '</button>';
     }).join('');
-    var can = selNi >= 0 && (r.cells[selNi].on || !r.cells[selNi].why);
-    return '<div class="mxrow' + (held ? ' here' : (r.at || a.injured ? ' away' : '')) + '"><div class="mxlead"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + portrait(a) + badgesHtml(a) + '</span>' +
-      // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
-      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span></span></button></div>' + cells + '</div>' + ask;
-  }).join('');
- return '<div class="mx' + (n > 5 ? ' wide' : '') + '" style="--n:' + n + '">' + head + body + '</div>';
+    var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
+    // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
+    left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + portrait(a) + badgesHtml(a) + '</span>' +
+      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span></span></button></div>');
+    right.push('<div class="mxcells' + rc + '">' + cells + '</div>');
+    asks += ask;
+  });
+  // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
+  // La position du défilement est gardée d'un toucher à l'autre (voir render).
+  return '<div class="mx' + (forks ? ' forks' : '') + '" style="--n:' + n + '"><div class="mxleft"><div class="mxlh"></div>' + left.join('') + '</div>' +
+    '<div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div>' + asks;
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -2903,7 +2924,7 @@ function marksHtml(r) { return (r.marks || []).map(markPill).join(''); }
 function speedHtml() {
   var ticks = ''; for (var i = 1; i <= 10; i++) ticks += '<i' + (i <= cfg.speed ? ' class="on"' : '') + '></i>';
   var live = G.phase === 'resolve' && !!timeline()[G.reveal];
-  return '<div class="row speed">' + (live ? '<button class="btn ghost small playbtn" data-act="playPause" aria-label="' + (revealPaused ? 'Reprendre' : 'Pause') + '">' + (revealPaused ? '▶' : '❚❚') + '</button>' : '') + '<span class="small">Vitesse</span>' +
+  return '<div class="row speed rvctl">' + (live ? '<button class="btn ghost small playbtn" data-act="playPause" aria-label="' + (revealPaused ? 'Reprendre' : 'Pause') + '">' + (revealPaused ? '▶' : '❚❚') + '</button>' : '') + '<span class="small">Vitesse</span>' +
     '<button class="btn ghost small" data-act="slower" aria-label="Plus lent"' + (cfg.speed <= 1 ? ' disabled' : '') + '>−</button>' +
     '<span class="speedval" role="img" aria-label="Vitesse ' + cfg.speed + ' sur 10"><span class="speedticks">' + ticks + '</span><b>' + cfg.speed + '</b></span>' +
     '<button class="btn ghost small" data-act="faster" aria-label="Plus vite"' + (cfg.speed >= 10 ? ' disabled' : '') + '>+</button></div>';
@@ -2959,7 +2980,7 @@ function viewResolve() {
     ? '<button class="btn ghost" data-act="revealAll">Tout afficher</button>'
     : (multi(G) && G.ready[ME] ? playersHtml() : '<button class="btn" data-act="afterResolve">Continuer</button>');
   // La vitesse est en haut, à une place fixe : un réglage ne doit pas se sauver sous le doigt pendant que la page défile.
-  return '<div class="wrap">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + head + '<div class="missions">' + cards + '</div>' + legend + '<div class="row resfoot">' + btn + '</div></div>';
+  return '<div class="wrap resolving">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + head + '<div class="missions">' + cards + '</div>' + legend + '<div class="row resfoot">' + btn + '</div></div>';
 }
 
 /* ---- Récompense ----
@@ -3298,10 +3319,12 @@ function render() {
   var root = document.documentElement, was = root.classList.contains('dlgopen');
   if (dlg && !was) { root.style.paddingRight = Math.max(0, window.innerWidth - root.clientWidth) + 'px'; root.classList.add('dlgopen'); }
   if (!dlg && was) { root.classList.remove('dlgopen'); root.style.paddingRight = ''; }
+  var mxr = document.getElementById('mxright'), mxScroll = mxr ? mxr.scrollLeft : 0, mxOpen = G && G.open;
   document.getElementById('app').innerHTML = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
+  var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
   if (NET.role !== 'guest') saveGame();
   navSync();
   if (afterRender) { var fn = afterRender; afterRender = null; try { fn(); } catch (e) { /* sans effet */ } }
