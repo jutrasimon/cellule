@@ -544,11 +544,20 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mxpic .plno { bottom: -4px; min-width: 16px; height: 16px; line-height: 16px; font-size: 10px; }
 .plall { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 42px; height: 51px; border: 1.5px dashed var(--line); border-radius: 4px; background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; }
 .plall svg { width: 18px; height: 18px; }
-/* Tableau des chances : la carte d'agent a toujours la même largeur, celle qui laisse place à 4 cases. Plus de 4 cases : les colonnes défilent de côté, la carte reste collée à gauche. */
-.mxscroll { container-type: inline-size; overflow-x: auto; }
-.mx { --cw: 42px; --lw: calc(100cqw - 4 * (var(--cw) + 4px)); }
-.mx .mxrow { grid-template-columns: var(--lw) repeat(var(--n), var(--cw)); width: max-content; min-width: 100%; }
-.mx.wide .mxlead, .mx.wide .mxlabel { position: sticky; left: 0; z-index: 2; background: var(--bg); }
+/* Tableau des chances : la carte d'agent (photo + nom) a toujours la même largeur. Les colonnes se partagent le reste : 5 tiennent à l'aise sur téléphone,
+   au-delà elles se serrent, sans défilement. */
+.mx { --lw: 132px; }
+@media (min-width: 761px) { .mx { --lw: 220px; } }
+.mx .mxrow { grid-template-columns: var(--lw) repeat(var(--n), minmax(0, 52px)); gap: 4px; }
+.mx.wide .mxrow { gap: 3px; } .mx.wide .mxc { font-size: 12px; }
+.mx .mxwho { height: 48px; padding: 3px 6px 3px 3px; gap: 7px; }
+.mx .mxwho .portrait { width: 34px; height: 42px; }
+.mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 14px; text-align: left; }
+.mx .mxc { height: 48px; }
+.mxrow.here .mxpic .portrait, .plmate.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
+.mxrow.here .mxname { color: var(--ink); }
+.mxh { height: 30px; } .mxh i { position: absolute; top: 0; left: 2px; font-size: 9px; } .mxh { position: relative; }
+.mxalt { height: 22px; border-style: dashed; opacity: .55; } .mxalt:hover { opacity: 1; }
 .mxwho { border: 1px solid var(--line) !important; background: var(--panel) !important; cursor: pointer !important; } /* la carte d'un agent est toujours dessinée, et la toucher ouvre sa fiche */
 .plmate.away:not(.x)::after { display: none; content: ""; position: absolute; left: 4px; right: 4px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--accent); }
 .plmate.hurt .portrait { filter: grayscale(1); opacity: .4; }
@@ -2149,6 +2158,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.22', date: '20 décembre 2026', items: [
+    'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
+    'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
+    'Blessé : un × rouge. Un agent placé sur la mission ouverte a le même cadre jaune dans la rangée du haut et dans le tableau.' ] },
   { v: '0.3.21', date: '20 décembre 2026', items: [
     'Résolution : faire défiler soi-même met en pause ; bouton pause/lecture à côté de la vitesse ; lecture ramène au test en cours.',
     'La question « déplacer un agent déjà placé » apparaît en petit pop-up par-dessus l\'écran.',
@@ -2569,7 +2582,7 @@ function matrixHtml(m) {
     var act = ACTION_BY_ID[nd.action];
     // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
     var alt = nd.alt ? '<button class="mxalt' + (nd.alt.hidden ? '' : ' q-' + ACTION_BY_ID[nd.alt.action].stat) + '" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie"' +
-      tip(nd.alt.hidden ? TIP.cachee() : TIP.action(nd.alt.action)) + '><span>ou</span>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
+      tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
     if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
     return '<div class="mxhc"><button class="mxh q-' + act.stat + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
   }).join('') + '</div>';
@@ -2587,9 +2600,10 @@ function matrixHtml(m) {
     }).join('');
     var can = selNi >= 0 && (r.cells[selNi].on || !r.cells[selNi].why);
     return '<div class="mxrow' + (held ? ' here' : (r.at || a.injured ? ' away' : '')) + '"><div class="mxlead"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + portrait(a) + badgesHtml(a) + '</span>' +
-      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + statsHtml(a) + tagsHtml(a, true) + (status ? '<span class="mxstat">' + status + '</span>' : '') + '</span></button></div>' + cells + '</div>' + ask;
+      // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
+      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span></span></button></div>' + cells + '</div>' + ask;
   }).join('');
- return '<div class="mxscroll"><div class="mx' + (n > 4 ? ' wide' : '') + '" style="--n:' + n + '">' + head + body + '</div></div>';
+ return '<div class="mx' + (n > 5 ? ' wide' : '') + '" style="--n:' + n + '">' + head + body + '</div>';
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -2731,7 +2745,7 @@ function missionNo(m) {
 // Les signes posés sur un portrait, partout pareils : « + » blessé, « z » fatigué (en haut à droite), numéro de sa mission s'il est placé (en bas).
 function badgesHtml(a) {
   var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null;
-  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">+</span>' : (a.fatigue ? '<span class="bdg tired" aria-label="Fatigué">z</span>' : '')) +
+  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? '<span class="bdg tired" aria-label="Fatigué">z</span>' : '')) +
     (am ? '<span class="plno' + (G.open === at ? ' cur' : '') + '">' + missionNo(am) + '</span>' : '');
 }
 function crewHtml() {
