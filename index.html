@@ -54,6 +54,9 @@ p { margin: 0; }
 /* Le bandeau de partie : score, ligne des rondes, menu, puis les onglets */
 .top.hud { gap: 10px; padding-bottom: 0; border-bottom: 2px solid var(--line); }
 .hudrow { display: flex; align-items: center; gap: 18px; }
+/* La version et le menu se centrent sur les cases de la ligne du temps, pas sur les petits signes dessous : même hauteur que les cases. */
+.hud .hudrow { align-items: flex-start; }
+.hud .hudrow > .netchip, .hud .hudrow > .menu { height: 22px; display: flex; align-items: center; }
 /* À plusieurs */
 .net { display: flex; flex-direction: column; gap: 10px; }
 .netname, .netlink { flex: 1 1 160px; min-width: 0; height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; }
@@ -523,7 +526,12 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .plcrew::-webkit-scrollbar { display: none; }
 .plcrew .plmate { flex: none; }
 .plmate { position: relative; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }
-.plmate .portrait { display: block; width: 38px; height: 46px; border: 1.5px solid var(--line); }
+.plmate .portrait { display: block; width: 42px; height: 51px; border: 1.5px solid var(--line); }
+/* Sur téléphone, la rangée de l'effectif prend toute la largeur : les portraits se partagent l'espace, sans passer sous 40 px (au-delà, elle défile). */
+@media (max-width: 560px) {
+  .plcrew .plmate { flex: 1 1 0; min-width: 40px; max-width: 76px; }
+  .plcrew .plmate .portrait { width: 100%; height: auto; aspect-ratio: 42 / 51; }
+}
 .plmate.away .portrait { opacity: .38; }
 .plmate.here .portrait { opacity: 1; border-color: var(--accent); }
 .plno { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
@@ -2086,6 +2094,7 @@ var PATCH_NOTES = [
   { v: '0.3.19', date: '20 décembre 2026', items: [
     'Dans la rangée de l\'effectif, un agent parti porte le numéro de sa mission (le même que « 2 sur 4 »), une étoile pour la grande mission. Ceux de la mission ouverte sont en jaune.',
     'Le bouton pour lancer la ronde est aussi sous le tableau d\'une mission ouverte.',
+    'La version et le menu sont centrés sur les cases de la ligne du temps. Sur téléphone, les portraits de l\'effectif prennent toute la largeur.',
     'Mission ouverte : l\'en-tête se fait petit (titre réduit, difficulté, agents et jour J sur une ligne, effet en une ligne). Le tableau des chances prend la place.',
     'En-tête de la partie : la ligne du temps est sur la même rangée que la version et le menu ; le libellé « Acte · Ronde » est enlevé.',
     'Ton effectif est juste dessous, en une rangée de portraits, sur tous les écrans de la partie, plutôt qu\'en bas du plan.' ] },
