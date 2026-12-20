@@ -525,7 +525,10 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .plmate { position: relative; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }
 .plmate .portrait { display: block; width: 38px; height: 46px; border: 1.5px solid var(--line); }
 .plmate.away .portrait { opacity: .38; }
-.plmate.away::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--accent); }
+.plmate.here .portrait { opacity: 1; border-color: var(--accent); }
+.plno { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.plmate.here .plno { background: var(--accent); }
+.plmate.away:not(.x)::after { display: none; content: ""; position: absolute; left: 4px; right: 4px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--accent); }
 .plmate.tired .portrait { border-color: var(--warn); filter: saturate(.4); }
 .plmate.hurt .portrait { filter: grayscale(1); opacity: .4; }
 .plmate.hurt::before { content: "+"; position: absolute; z-index: 1; top: -5px; right: -4px; width: 15px; height: 15px; border-radius: 8px; background: var(--bad); color: #1a0808; font-family: var(--mono); font-size: 12px; font-weight: 700; line-height: 15px; text-align: center; }
@@ -2081,6 +2084,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.19', date: '20 décembre 2026', items: [
+    'Dans la rangée de l\'effectif, un agent parti porte le numéro de sa mission (le même que « 2 sur 4 »), une étoile pour la grande mission. Ceux de la mission ouverte sont en jaune.',
+    'Le bouton pour lancer la ronde est aussi sous le tableau d\'une mission ouverte.',
     'Mission ouverte : l\'en-tête se fait petit (titre réduit, difficulté, agents et jour J sur une ligne, effet en une ligne). Le tableau des chances prend la place.',
     'En-tête de la partie : la ligne du temps est sur la même rangée que la version et le menu ; le libellé « Acte · Ronde » est enlevé.',
     'Ton effectif est juste dessous, en une rangée de portraits, sur tous les écrans de la partie, plutôt qu\'en bas du plan.' ] },
@@ -2621,11 +2626,20 @@ function prepCard(p) {
     '<div class="sqrow"><div class="squares">' + squares + '</div>' + state + '</div>' + missionFacts(p, short) +
     (p.fx ? '<div class="fxline gainline k-' + p.fx.type + '"><span class="fxk">Si réussie</span><span>' + fxShort(p.fx, bigFor(G, p)) + '</span></div>' : '') + '</div></' + tag + '>';
 }
+// Le numéro d'une mission, le même que dans les flèches « 2 sur 4 » ; une étoile pour une grande mission.
+function missionNo(m) {
+  if (!m) return '';
+  if (m.big) return '★';
+  var big = bigFor(G, m), i = big ? prepOrder(big).flat.indexOf(m) : -1;
+  return i >= 0 ? String(i + 1) : '';
+}
 function crewHtml() {
   return '<div class="plcrew">' + mine(G.roster).map(function (a) {
-    var at = missionOfAgent(G, a.id);
-    return '<button class="plmate' + (at ? ' away' : '') + (a.injured ? ' hurt' : (a.fatigue ? ' tired' : '')) + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
-      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué' : 'Libre')))) + '>' + portrait(a) + '</button>';
+    var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
+    // Un agent parti porte le numéro de sa mission : on voit qui part avec qui. Ceux de la mission ouverte sont soulignés en jaune.
+    var no = am ? '<span class="plno">' + missionNo(am) + '</span>' : '';
+    return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : (a.fatigue ? ' tired' : '')) + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
+      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué' : 'Libre')))) + '>' + portrait(a) + no + '</button>';
   }).join('') + '</div>';
 }
 /* Le résumé de l'acte à date : trois comptes toujours visibles, et la liste des missions terminées quand on l'ouvre. */
@@ -2694,7 +2708,8 @@ function viewMission(m) {
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
   var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>Retour au plan</span></button>' + pager + '</div>';
   if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + launchHtml() + rulesHtml() + '</div>';
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>';
+  // On peut lancer la ronde d'ici : pas besoin de revenir au plan quand tout est prêt.
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + launchHtml() + '</div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
