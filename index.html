@@ -267,6 +267,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .alert.info { color: var(--muted); font-weight: 400; background: none; border-left-color: var(--line); }
 .step.pend { opacity: .45; }
 .mission.soon .mhead { opacity: .7; }
+.mplace { margin-top: -2px; font-size: var(--fs-3); font-style: italic; color: var(--fine); } /* le lieu : secondaire, sous le nom de ce qu'on va chercher */
 .mnote { min-height: 18px; font-size: var(--fs-3); line-height: 18px; font-weight: 600; color: var(--bad); }
 #toasts { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .toast { pointer-events: auto; touch-action: none; display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; padding: 12px 8px 12px 16px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--bad) 60%, var(--line)); border-left: 4px solid var(--bad); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: var(--ink); font-size: var(--fs-2); font-weight: 600; line-height: 1.3; animation: toastin .2s ease-out; transition: transform .2s, opacity .2s; }
@@ -1182,7 +1183,7 @@ function freePlace(G) {
   if (!free.length) {
     // Tous les lieux ont servi : on repart, sauf ceux encore à l'écran (missions sur la table, bonus posés sur la grande mission).
     var seen = {};
-    G.missions.forEach(function (m) { seen[m.title] = true; if (m.big) eachNode(m, function (nd) { if (nd.bonus) seen[nd.bonus.name] = true; }); });
+    G.missions.forEach(function (m) { seen[m.place || m.title] = true; });
     G.usedPlaces = seen; free = PLACES.filter(function (pl) { return !seen[pl]; });
     if (!free.length) free = PLACES;
   }
@@ -1234,6 +1235,26 @@ function makeBig(G, act) {
   return m;
 }
 /* Ce qu'un préparatif d'un type donné viserait dans la grande mission. Rien à viser : null. */
+/* Le nom d'un préparatif dit ce qu'on va chercher, pas où on va : on lit « Voler les codes », puis on pirate le portail plus facilement.
+   Le lieu reste, en petit sous le nom. Un bonus prend son nom dans l'action de l'étape qu'il aide ; les autres effets ont les leurs.
+   Trois noms par cas, pour qu'il y en ait rarement deux pareils sur la table. Première passe, à revoir avec Simon. */
+var PREP_GOALS = {
+  combat: ['Récupérer des armes', 'Recruter des gros bras', 'Saboter le poste de garde'],
+  discretion: ['Voler des uniformes', 'Repérer les rondes', 'Trouver un passage'],
+  piratage: ['Voler les codes', 'Poser un mouchard', 'Copier les badges'],
+  analyse: ['Obtenir les plans', 'Étudier les horaires', 'Écouter les fréquences'],
+  discours: ['Préparer une diversion', 'Rallier la foule', 'Répandre une rumeur'],
+  negociation: ['Acheter un garde', 'Soudoyer un fonctionnaire', 'Trouver un contact'],
+  reveal: ['Faire du repérage', 'Interroger un informateur', 'Surveiller les lieux'],
+  'case': ['Ouvrir un raccourci', 'Couper l\'alarme', 'Neutraliser un obstacle'],
+  diff: ['Affaiblir la sécurité', 'Infiltrer la garde', 'Couper le courant']
+};
+function prepGoal(G, fx) {
+  var list = PREP_GOALS[fx.type === 'bonus' ? fx.action : fx.type] || ['Préparer le coup'], used = {};
+  G.missions.forEach(function (m) { used[m.title] = true; });
+  var free = list.filter(function (g) { return !used[g]; });
+  return pick(G, free.length ? free : list);
+}
 function prepFx(G, big, type, title) {
   var c = G.cfg;
   if (type === 'bonus') {
@@ -1279,6 +1300,7 @@ function makeMission(G, big) {
   var title = freePlace(G), fx = null, order = [big.deck.pop(), 'reveal', 'bonus'];
   for (var t = 0; t < order.length && !fx; t++) fx = prepFx(G, big, order[t], title);
   if (!fx) { delete G.usedPlaces[title]; return null; }
+  var place = title; title = prepGoal(G, fx); if (fx.type === 'bonus') fx.name = title;
   var shape = prepShape(G, fx.type, act), n = shape.n;
   var diff = Math.min(3, act + (G.rng() < 0.25 ? 1 : 0));
   // Fourchette d'agents. À 4 cases et plus, il est rare de pouvoir envoyer un agent par case : il faut que quelqu'un en prenne deux.
@@ -1288,7 +1310,7 @@ function makeMission(G, big) {
   var minAgents = Math.max(shape.min, n >= 2 && G.rng() < c.pairChance ? 2 : 1);
   if (minAgents > maxAgents) minAgents = maxAgents;
   return { id: 'm' + (G.nextId++), title: title, diff: diff, nodes: makeNodes(G, n), minAgents: minAgents, maxAgents: maxAgents,
-    expires: Math.max(1, big.day - G.round), born: G.round, prep: true, fx: fx, forBig: big.id };
+    expires: Math.max(1, big.day - G.round), born: G.round, prep: true, fx: fx, forBig: big.id, place: place };
 }
 /* Ce qu'un préparatif change dans la grande mission s'il réussit. Une seule fonction pour le dire. */
 function fxText(fx, big) {
@@ -2046,6 +2068,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.18', date: '20 décembre 2026', items: [
+    'Un préparatif porte le nom de ce qu\'il rapporte (« Voler les codes », « Faire du repérage »), et son lieu en petit dessous. Le bonus qu\'il donne à la grande mission porte ce même nom. Première passe.',
+    'Le bandeau d\'une grande mission dit « Acte 1/3 », comme l\'en-tête.' ] },
   { v: '0.3.17', date: '20 décembre 2026', items: [
     'Les tags (savoir-faire, traits, états) forment un seul flux continu, même espacement, dans Ton équipe comme dans Trier et filtrer.',
     'Nouvelle icône d\'agent (un bonhomme) devant tout nombre d\'agents : la fourchette d\'une mission et le compte de chaque tag de l\'équipe.',
@@ -2338,7 +2363,7 @@ function sqHtml(nd, on) { return nd.alt ? '<span class="sqfork">' + sqOne(nd, on
 function kickerHtml(m) {
   if (!m.big) return '';
   var n = actCount(G);
-  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + ' sur ' + n : '') + '</div>';
+  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>';
 }
 /* L'effet d'un préparatif, écrit pour l'écran : le nom d'une action garde son icône et sa couleur. */
 function fxWhat(fx, m) {
@@ -2388,7 +2413,7 @@ function missionHtml(m, opts) {
   var state = locked ? '' : (isReady(G, m) ? '<span class="state ok">Prête</span>' : (short ? '<span class="state bad">Trop peu d\'agents</span>' : (st ? '<span class="state">' + st + ' sur ' + n + '</span>' : '')));
   var msgs = '';
   return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
-    state + '</div>' + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
+    state + '</div>' + (m.place ? '<div class="mplace">' + esc(m.place) + '</div>' : '') + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
 }
 
 /* Le tableau des agents : une ligne par agent, une colonne par case de la mission, la chance dans chaque cellule.
@@ -2572,7 +2597,7 @@ function prepCard(p) {
   }).join('');
   var tag = readOnly ? 'div' : 'button'; // en consultation, la tuile ne s'ouvre pas : rien à y placer
   return '<' + tag + ' class="mission tile plcard' + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '><div class="mhead">' +
-    '<div class="head"><h3>' + esc(p.title) + '</h3>' + ptsHtml(p) + '</div>' +
+    '<div class="head"><h3>' + esc(p.title) + '</h3>' + ptsHtml(p) + '</div>' + (p.place ? '<div class="mplace">' + esc(p.place) + '</div>' : '') +
     '<div class="sqrow"><div class="squares">' + squares + '</div>' + state + '</div>' + missionFacts(p, short) +
     (p.fx ? '<div class="fxline gainline k-' + p.fx.type + '"><span class="fxk">Si réussie</span><span>' + fxShort(p.fx, bigFor(G, p)) + '</span></div>' : '') + '</div></' + tag + '>';
 }
