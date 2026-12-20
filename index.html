@@ -91,17 +91,14 @@ p { margin: 0; }
 /* Sur téléphone, l'en-tête tient en deux lignes : la ronde, la version et le menu en haut ; la ligne du temps dessous, sur une seule rangée.
    L'acte en cours garde ses cases pleines ; les autres actes se réduisent à de petits traits, qui gardent leur état (passé, jour J). */
 @media (max-width: 560px) {
-  .hud .hudrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 8px; }
-  .hud .hudtl { display: contents; }
-  .hud .hudk { grid-column: 1; grid-row: 1; }
-  .hud .netchip { grid-column: 2; grid-row: 1; }
-  .hud .menu { grid-column: 3; grid-row: 1; }
-  .hud .tl { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+  .hud .hudrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+  .hud .hudtl { flex: 1 1 auto; min-width: 0; }
+  .hud .tl { flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
   .tlact:not(.cur) { align-self: flex-start; gap: 2px; }
   .tlact:not(.cur) .tlr { min-width: 7px; }
   .tlact:not(.cur) .tlr b { width: 7px; height: 22px; font-size: 0; border-radius: 2px; }
   .tlact:not(.cur) .tlr i { display: none; }
-  .tlact.cur .tlr { min-width: 34px; }
+  .tlact.cur .tlr { min-width: 28px; }
 }
 .tlact { display: inline-flex; gap: 3px; }
 .tlr { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 26px; }
@@ -509,7 +506,9 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .gainline b { font-family: var(--mono); font-weight: 700; margin-right: 4px; }
 .gainline i { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 8px; }
 .gainline.k-case { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--ink); } .gainline.k-case .fxk { color: var(--muted); }
-.plcrew { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.plcrew { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
+.plcrew::-webkit-scrollbar { display: none; }
+.plcrew .plmate { flex: none; }
 .plmate { position: relative; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }
 .plmate .portrait { display: block; width: 38px; height: 46px; border: 1.5px solid var(--line); }
 .plmate.away .portrait { opacity: .38; }
@@ -2068,6 +2067,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.19', date: '20 décembre 2026', items: [
+    'En-tête de la partie : la ligne du temps est sur la même rangée que la version et le menu ; le libellé « Acte · Ronde » est enlevé.',
+    'Ton effectif est juste dessous, en une rangée de portraits, sur tous les écrans de la partie, plutôt qu\'en bas du plan.' ] },
   { v: '0.3.18', date: '20 décembre 2026', items: [
     'Un préparatif porte le nom de ce qu\'il rapporte (« Voler les codes », « Faire du repérage »), et son lieu en petit dessous. Le bonus qu\'il donne à la grande mission porte ce même nom. Première passe.',
     'Le bandeau d\'une grande mission dit « Acte 1/3 », comme l\'en-tête.' ] },
@@ -2196,7 +2198,9 @@ function timelineHtml() {
     }
     out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : '') + '">' + cells + '</span>';
   }
-  return '<div class="hudtl"><span class="hudk">' + (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + '/' + acts + ' · ' : '') + 'Ronde ' + now + '/' + c.rounds + '</span><div class="tl">' + out + '</div></div>';
+  // Pas de libellé « Acte · Ronde » : la ligne du temps le montre. Il reste pour les lecteurs d'écran.
+  var where = (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + '/' + acts + ' · ' : '') + 'Ronde ' + now + '/' + c.rounds;
+  return '<div class="hudtl"><div class="tl" role="img" aria-label="' + esc(where) + '">' + out + '</div></div>';
 }
 // L'en-tête est le même sur tous les écrans hors partie : le logo à gauche, la version et le menu à droite.
 var LOGO = '<svg class="logomark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>';
@@ -2212,6 +2216,8 @@ function topHtml(title, withSheet, tab) {
   var cur = tab || 'main';
   return '<div class="top hud"><h1 class="sr">' + esc(title) + '</h1>' +
     '<div class="hudrow">' + timelineHtml() + '<span class="netchip">' + (NET.role === 'solo' ? '' : esc(NET.room) + ' ' + netStatus()) + verHtml() + '</span>' + menuHtml() + '</div>' +
+    // L'effectif d'un coup d'œil, sous la ligne du temps, sur tous les écrans de la partie : qui est libre, parti, fatigué, blessé.
+    (G.roster && G.roster.length ? crewHtml() : '') +
     '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<button class="tab' + (t.id === cur ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === cur) + '" data-act="' + t.act + '">' + esc(t.label) + '</button>';
     }).join('') + '</div></div>';
@@ -2539,7 +2545,7 @@ function viewBigs() {
     prepFull = true; var preps = prepOrder(m).flat.map(prepCard).join(''); prepFull = false;
     return '<div class="bigcol">' + bigCard(m, i) + (preps ? '<div class="cpreps">' + preps + '</div>' : '') + '</div>';
   }).join('');
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + crewHtml() + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -2646,7 +2652,7 @@ function prepOrder(m) {
 function planHtml(m) {
   var ord = prepOrder(m), at = {}, general = ord.general.map(prepCard).join('');
   for (var sid in ord.at) at[sid] = ord.at[sid].map(prepCard).join('');
-  return missionHtml(m, { plan: true, attach: at, fresh: planFresh(m), foot: crewHtml(),
+  return missionHtml(m, { plan: true, attach: at, fresh: planFresh(m),
     mid: actSummaryHtml(m.act),
     // Un préparatif qui vise toute la mission s'accroche comme les autres : une ligne en tête de liste, ses tuiles dessous. Pas de boîte dans la boîte.
     lead: general ? '<div class="cstep general"><div class="fl-l"><span class="cnum">★</span></div><div class="fl-c"><div class="routes"><span class="ropt idle">Toute la mission</span></div></div><div class="fl-r wide"><div class="cpreps">' + general + '</div></div></div>' : '' });
