@@ -671,6 +671,12 @@ html.dlgopen { overflow: hidden; }
 /* Les temps d'un test : annoncé, puis les dés roulent, puis le résultat */
 .step.rolling .roll b { color: var(--ink); }
 .rollnum { font-style: normal; }
+/* Le récit : du texte d'ambiance, donc secondaire. Italique, plus petit, retrait sous la ligne du test ; le nom de l'agent ressort. */
+.tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
+.tale b { font-style: normal; font-weight: 700; color: var(--ink); }
+.step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
+@keyframes talein { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .speed { gap: 6px; }
 /* Les contrôles de la résolution flottent en bas à droite, toujours à portée du pouce ; la page garde assez d'espace en bas pour que rien d'important ne passe dessous. */
 .rvctl { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; margin: 0; padding: 6px 8px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.5); flex-wrap: nowrap; }
@@ -2174,6 +2180,8 @@ var PATCH_NOTES = [
   { v: '0.3.22', date: '20 décembre 2026', items: [
     'Les cases du tableau sont carrées. Les cartes d\'agents restent fixes à gauche ; seules les cases défilent de côté, et le défilement reste où il était quand on touche une case.',
     'Résolution : pause, lecture et vitesse flottent en bas à droite, toujours à portée de main.',
+    'Résolution : le récit. Quand il se passe quelque chose (un secours de trop, un coup contre toute attente, un double six), une ligne le raconte, sur place.',
+    'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
     'Blessé : un × rouge. Un agent placé sur la mission ouverte a le même cadre jaune dans la rangée du haut et dans le tableau.' ] },
@@ -2886,7 +2894,86 @@ function pendingHtml(st) {
   return '<div class="step past pend">' + portrait(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + '</div></div>' +
     '<div class="pres"><b class="ddie">·</b></div></div>';
 }
-function stepHtml(st, phase, fresh, past) {
+/* Le récit : une ligne quand il se passe quelque chose qui mérite d'être raconté, et seulement là.
+   Tout vient des données du test (qui, combien de secours, la chance, le dé, l'étape) ; seule la façon de le dire est écrite.
+   Sans genre : on ne sait pas qui est « il » ou « elle », alors les phrases s'en passent. Le choix d'une tournure est fixé par le test lui-même : elle ne change pas d'un affichage à l'autre. */
+var NUM_WORD = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'];
+var ORD_WORD = ['', 'première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième'];
+var TALES = {
+  // secours raté après plusieurs secours réussis dans la même mission
+  fallAfter: [
+    '{N} fois, {A} rattrape le coup. La {O}, les jambes ne suivent plus.',
+    '{N} secours tenus à bout de bras. Le suivant, {A} ne le tient pas.',
+    '{A} a tout donné, {n} fois. Il ne restait rien pour la {O}.'
+  ],
+  // secours raté alors que l'agent vient de gagner une marque de légende dans cette même mission
+  fallLegend: [
+    '{A} entre dans la légende ({M}) et fait tomber la mission dans la foulée.',
+    '{M}, oui. Mais c\'est aussi {A} qui fait tomber la mission.',
+    'La légende de {A} n\'aura pas duré : {M} un instant plus tôt, à terre maintenant.'
+  ],
+  // secours raté à la dernière étape
+  fallLast: [
+    'À un pas de la sortie, {A} trébuche. Tout est à refaire.',
+    'La dernière porte, celle qui ne cède pas. {A} reste derrière.',
+    'Si près du but. {A} s\'effondre sur la ligne d\'arrivée.'
+  ],
+  fall: [
+    'Le plan B lâche aussi. {A} est hors jeu jusqu\'à la fin de l\'acte.',
+    'Plus de plan, plus d\'issue. {A} encaisse le coup.',
+    '{A} s\'effondre. La mission s\'arrête là.'
+  ],
+  // secours réussi, et ce n'est pas le premier de la mission
+  saveAgain: [
+    'Encore {A}. {N} secours, et toujours debout.',
+    '{A} ne lâche rien : {O} rattrapage dans la même mission.',
+    'Ça craque de partout, et {A} recolle les morceaux. Encore.'
+  ],
+  // secours réussi à faible chance
+  saveOdds: [
+    'À {P}, il fallait y croire. {A} y a cru.',
+    '{P} de chances, et {A} trouve la sortie quand même.',
+    'Personne n\'aurait misé là-dessus. {A}, si.'
+  ],
+  // réussite à faible chance
+  odds: [
+    '{P}. Personne n\'aurait parié. {A} passe quand même.',
+    'Les chiffres disaient non. {A} ne les a pas lus.',
+    'Contre toute attente, {A}.'
+  ],
+  // échec alors que c'était presque gagné d'avance
+  upset: [
+    '{P} de réussite, et pourtant.',
+    'Le genre de coup que {A} réussit les yeux fermés. Pas ce soir.',
+    'Une formalité, sur papier. Le papier avait tort.'
+  ],
+  snake: ['Double un. Les dés sont du côté de la cellule ce soir.', 'Double un : la chance a choisi son camp.'],
+  boxcars: ['Double six. Rien n\'aurait pu aller plus mal.', 'Double six. La nuit tourne au vinaigre.'],
+  edge: ['Au millimètre. Ça passe, mais ça laisse des traces.', 'Sur le fil du rasoir. {A} passe, de peu.', 'Pile la cible. Ça passe, en serrant les dents.']
+};
+function taleHash(rec) { var str = rec.agentId + ':' + rec.round + ':' + rec.mission + ':' + rec.node + (rec.fallback ? 'f' : ''), h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); }
+function taleOf(r, k) {
+  var rec = r.steps[k].rec, saves = 0, mark = '';
+  for (var i = 0; i < k; i++) { var p = r.steps[i].rec; if (p.agentId !== rec.agentId) continue; if (p.fallback && p.outcome !== 'fail') saves++; if (p.marks && p.marks.length) mark = p.marks[p.marks.length - 1]; }
+  if (rec.marks && rec.marks.length) mark = rec.marks[rec.marks.length - 1];
+  var odds = chance(rec.target), kind = '';
+  if (rec.hurts) kind = mark ? 'fallLegend' : saves >= 2 ? 'fallAfter' : (rec.node === rec.missionNodes ? 'fallLast' : 'fall');
+  else if (rec.roll === 2 && rec.outcome !== 'fail') kind = 'snake';
+  else if (rec.roll === 12 && rec.outcome === 'fail') kind = 'boxcars';
+  else if (rec.fallback && rec.outcome !== 'fail' && saves >= 1) { saves++; kind = 'saveAgain'; }
+  else if (rec.fallback && rec.outcome !== 'fail' && odds <= 0.42) kind = 'saveOdds';
+  else if (!rec.fallback && rec.outcome !== 'fail' && odds <= 0.42) kind = 'odds';
+  else if (rec.outcome === 'fail' && odds >= 0.83) kind = 'upset';
+  else if (rec.outcome === 'cost' && rec.roll === rec.target && rec.node === rec.missionNodes) kind = 'edge'; // pile la cible, à la toute dernière étape seulement
+  if (!kind) return '';
+  var list = TALES[kind], t = list[taleHash(rec) % list.length];
+  var n = kind === 'fallAfter' ? saves : saves; // secours réussis comptés
+  return t.replace(/\{M\}/g, mark ? esc(MARK_BY_ID[mark].nom) : '').replace(/\{A\}/g, '<b>' + esc(rec.agent) + '</b>').replace(/\{P\}/g, Math.round(odds * 100) + ' %')
+    .replace(/\{N\}/g, cap(NUM_WORD[n] || String(n))).replace(/\{n\}/g, NUM_WORD[n] || String(n))
+    .replace(/\{O\}/g, ORD_WORD[kind === 'fallAfter' ? n + 1 : n] || (n + 'e'));
+}
+function taleHtml(r, k) { var t = taleOf(r, k); return t ? '<p class="tale">' + t + '</p>' : ''; }
+function stepHtml(st, phase, fresh, past, tale) {
   var r = st.rec, a = ACTION_BY_ID[r.action], landed = phase >= 2, who = agentById(G, r.agentId) || { name: r.agent };
   var state = landed ? r.outcome : (phase === 1 ? 'rolling' : 'wait');
   var cls = 'step ' + state + (past ? ' past' : ' live') + (r.fallback ? ' fb' : '') + (fresh ? (landed ? ' land' : ' new') : '');
@@ -2901,7 +2988,7 @@ function stepHtml(st, phase, fresh, past) {
       // Ce que le test a fait à l'agent (fatigue, blessure, marque gagnée) : la rangée de pastilles habituelle, sous son nom. À droite, seulement la cible et le dé.
       '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + tag + aName(a.id) + '</div>' +
       (tired || marksHtml(r) ? '<div class="pills">' + tired + marksHtml(r) + '</div>' : '') + '</div>' +
-      '<div class="pres">' + need + '<b class="ddie">' + die + '</b></div></div>';
+      '<div class="pres">' + need + '<b class="ddie">' + die + '</b></div></div>' + (tale || '');
   }
   var note = landed ? outNote(r) : '';
   return '<div id="livestep" class="' + cls + '">' + portrait(who, 'md') +
@@ -2913,7 +3000,7 @@ function stepHtml(st, phase, fresh, past) {
     '<div class="duel"><div class="dgoal"><span class="dk">Il faut</span>' + need + '<span class="dodds">' + pct(r.target) + '</span></div>' +
     '<b class="ddie">' + die + '</b>' +
     (landed ? '<div class="dword">' + OUT_WORD[r.outcome] + '</div>' + (note ? '<div class="dnote">' + note + '</div>' : '') : '') + '</div>' +
-    '</div>';
+    '</div>' + (landed ? tale || '' : '');
 }
 
 /* L'éclat : il se passe quelque chose de légendaire. Ce que c'est se révèle à la fin de la ronde. */
@@ -2934,10 +3021,10 @@ function viewResolve() {
   var tl = timeline(), pos = G.reveal, done = pos >= tl.length, idx = 0;
   var cards = G.results.map(function (r) {
     var rows = '', started = false;
-    r.steps.forEach(function (st) {
+    r.steps.forEach(function (st, k) {
       var i = idx++;
-      if (i < pos) { rows += stepHtml(st, 2, false, true); started = true; }
-      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false); started = true; }
+      if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k)); started = true; }
+      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false, taleHtml(r, k)); started = true; }
       else if (!st.rec.fallback) rows += pendingHtml(st); // les étapes à venir, en aperçu ; un secours n'apparaît que s'il arrive
     });
     var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? 'En cours' : 'À venir') + '</span></div>';
@@ -2973,7 +3060,10 @@ function viewResolve() {
     legend = '<div' + (isNew ? ' id="livestep"' : '') + ' class="legend' + (isNew ? ' new' : '') + '"><div class="lgh">' + STAR + (G.newMarks.length > 1 ? 'Marques de légende' : 'Marque de légende') + '</div>' +
       G.newMarks.map(function (x) {
         var k = MARK_BY_ID[x.mark], who = agentById(G, x.agentId);
-        return '<div class="lg">' + (who ? portrait(who) : '') + '<span class="lgname">' + esc(x.agent) + '</span><span class="lgk">obtient</span>' + markPill(x.mark) + '<span class="lgfx">' + esc(k.effet(c)) + '</span></div>';
+        // Le jeu dit ce qui s'est passé : une légende gagnée dans une mission que ce même agent a fait tomber a un goût amer.
+        var fell = null; G.results.forEach(function (r) { r.steps.forEach(function (st) { if (st.rec.hurts && st.rec.agentId === x.agentId) fell = r.mission; }); });
+        return '<div class="lg">' + (who ? portrait(who) : '') + '<span class="lgname">' + esc(x.agent) + '</span><span class="lgk">obtient</span>' + markPill(x.mark) + '<span class="lgfx">' + esc(k.effet(c)) + '</span>' +
+          (fell ? '<p class="tale lgbit">Une légende au goût amer : c\'est sur ses épaules que la mission « ' + esc(fell.title) + ' » s\'est écroulée.</p>' : '') + '</div>';
       }).join('') + '</div>';
   }
   var btn = !done
