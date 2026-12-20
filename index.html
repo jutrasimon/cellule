@@ -997,12 +997,23 @@ var PLANS = [
   { id: 'soulevement', opt: [1, 6], steps: ['Lancer la diversion', 'Vider les rues', 'Bloquer le pont', 'Entrer par les caves', 'Faire sauter la grille', 'Libérer les nôtres', 'Armer les volontaires', 'Tenir la place', 'Lever le drapeau'] }
 ];
 /* Les noms des n étapes d'un plan : on retire d'abord le second temps facultatif, puis le premier. */
-function planSteps(plan, n) {
+/* Ce que chaque étape d'un plan demande : deux actions qui ont du sens pour elle, dans l'ordre des étapes.
+   Lettres : C combat, D discrétion, P piratage, A analyse, S discours, N négociation. Une étape à deux voies prend les deux. */
+var PLAN_ACTS = {
+  releve: ['DN', 'ND', 'PD', 'CS', 'SC', 'PA', 'CD', 'CP', 'DA'],
+  toits: ['DC', 'DA', 'DC', 'PC', 'DC', 'PC', 'AP', 'AD', 'DN'],
+  'faux-ordres': ['NA', 'DN', 'SN', 'SN', 'DP', 'NC', 'PA', 'SA', 'SD'],
+  soulevement: ['SC', 'SN', 'CP', 'DA', 'CP', 'CD', 'NS', 'CS', 'SD']
+};
+var ACT_LETTER = { C: 'combat', D: 'discretion', P: 'piratage', A: 'analyse', S: 'discours', N: 'negociation' };
+function planIdx(plan, n) {
   var skip = {}, drop = Math.max(0, plan.steps.length - n);
   if (drop >= 1) skip[plan.opt[1]] = true;
   if (drop >= 2) skip[plan.opt[0]] = true;
-  return plan.steps.filter(function (x, i) { return !skip[i]; }).slice(0, n);
+  return plan.steps.map(function (x, i) { return i; }).filter(function (i) { return !skip[i]; }).slice(0, n);
 }
+function planSteps(plan, n) { return planIdx(plan, n).map(function (i) { return plan.steps[i]; }); }
+function planActs(plan, n) { return planIdx(plan, n).map(function (i) { return PLAN_ACTS[plan.id][i].split('').map(function (l) { return ACT_LETTER[l]; }); }); }
 function freePlan(G) {
   G.usedPlans = G.usedPlans || {};
   var free = PLANS.filter(function (pl) { return !G.usedPlans[pl.id]; });
@@ -1228,10 +1239,10 @@ function caseLabels(n) {
   while (l.length < n) l.splice(3, 0, l[3]);
   return l;
 }
-function makeNodes(G, n) {
-  var nodes = [], prev = null;
+function makeNodes(G, n, pool) { // pool : les actions qui ont du sens pour cette mission (sinon toutes)
+  var nodes = [], prev = null, from = pool ? ACTIONS.filter(function (a) { return pool.indexOf(a.id) >= 0; }) : ACTIONS;
   for (var i = 0; i < n; i++) {
-    var act = pick(G, ACTIONS.filter(function (a) { return a.id !== prev; }));
+    var act = pick(G, from.filter(function (a) { return a.id !== prev; }).length ? from.filter(function (a) { return a.id !== prev; }) : from);
     var fb = pick(G, ACTIONS.filter(function (a) { return a.id !== act.id; }));
     nodes.push({ uid: 'n' + (G.nextId++), action: act.id, text: pick(G, act.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: caseLabels(n)[i] });
     prev = act.id;
@@ -1248,10 +1259,13 @@ function stepNo(big, sid) { var n = 0; if (big) big.nodes.forEach(function (nd, 
 function hiddenCount(m) { var h = 0; eachNode(m, function (nd) { if (nd.hidden) h++; }); return h; }
 function makeBig(G, act) {
   var c = G.cfg, n = Math.max(2, Math.min(9, c.bigSteps + act * c.bigGrow)), last = act === actCount(G) - 1, nodes = makeNodes(G, n), order = [];
-  var plan = freePlan(G), names = planSteps(plan, n);
-  nodes.forEach(function (nd, i) { nd.sid = nd.uid; nd.hidden = true; nd.label = names[i] || ''; order.push(i); });
+  var plan = freePlan(G), names = planSteps(plan, n), fits = planActs(plan, n);
+  // L'action d'une étape vient de ce que l'étape raconte : « Couper les lignes » se pirate ou se fait en douce, elle ne se négocie pas.
+  nodes.forEach(function (nd, i) { nd.sid = nd.uid; nd.hidden = true; nd.label = names[i] || ''; order.push(i);
+    if (fits[i]) { var a0 = pick(G, fits[i]), fb0 = pick(G, ACTIONS.filter(function (a) { return a.id !== a0; })); nd.action = a0; nd.text = pick(G, ACTION_BY_ID[a0].texts); nd.fallback = fb0.id; nd.fallbackText = pick(G, fb0.texts); } });
   shuffle(G, order.slice()).slice(0, Math.min(n, c.bigForks)).forEach(function (i) {
-    var nd = nodes[i], alt = pick(G, ACTIONS.filter(function (a) { return a.id !== nd.action; })), fb = pick(G, ACTIONS.filter(function (a) { return a.id !== alt.id; }));
+    var nd = nodes[i], other = fits[i] ? fits[i].filter(function (x) { return x !== nd.action; })[0] : null;
+    var alt = other ? ACTION_BY_ID[other] : pick(G, ACTIONS.filter(function (a) { return a.id !== nd.action; })), fb = pick(G, ACTIONS.filter(function (a) { return a.id !== alt.id; }));
     nd.alt = { uid: 'n' + (G.nextId++), sid: nd.sid, action: alt.id, text: pick(G, alt.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: nd.label, hidden: true };
   });
   // Ce qu'on sait à l'annonce : l'objectif d'abord, puis l'entrée, puis la suite dans l'ordre.
@@ -1269,6 +1283,19 @@ function makeBig(G, act) {
 /* Le nom d'un préparatif dit ce qu'on va chercher, pas où on va : on lit « Voler les codes », puis on pirate le portail plus facilement.
    Le lieu reste, en petit sous le nom. Un bonus prend son nom dans l'action de l'étape qu'il aide ; les autres effets ont les leurs.
    Trois noms par cas, pour qu'il y en ait rarement deux pareils sur la table. Première passe, à revoir avec Simon. */
+// Les actions qu'un préparatif demande, selon ce qu'il va chercher : voler des codes se pirate ou se fait en douce.
+var GOAL_ACTS = {
+  'Récupérer des armes': 'CDN', 'Recruter des gros bras': 'NSC', 'Saboter le poste de garde': 'CDP',
+  'Voler des uniformes': 'DCN', 'Repérer les rondes': 'AD', 'Trouver un passage': 'ADC',
+  'Voler les codes': 'PDA', 'Poser un mouchard': 'PDS', 'Copier les badges': 'PND',
+  'Obtenir les plans': 'AND', 'Étudier les horaires': 'AD', 'Écouter les fréquences': 'AP',
+  'Préparer une diversion': 'SCD', 'Rallier la foule': 'SN', 'Répandre une rumeur': 'SNA',
+  'Acheter un garde': 'NS', 'Soudoyer un fonctionnaire': 'NA', 'Trouver un contact': 'NSA',
+  'Faire du repérage': 'AD', 'Interroger un informateur': 'NSC', 'Surveiller les lieux': 'ADP',
+  'Ouvrir un raccourci': 'CDA', 'Couper l\'alarme': 'PD', 'Neutraliser un obstacle': 'CP',
+  'Affaiblir la sécurité': 'PSC', 'Infiltrer la garde': 'DNS', 'Couper le courant': 'PCD'
+};
+function goalActs(goal) { var g = GOAL_ACTS[goal]; return g ? g.split('').map(function (l) { return ACT_LETTER[l]; }) : null; }
 var PREP_GOALS = {
   combat: ['Récupérer des armes', 'Recruter des gros bras', 'Saboter le poste de garde'],
   discretion: ['Voler des uniformes', 'Repérer les rondes', 'Trouver un passage'],
@@ -1340,7 +1367,7 @@ function makeMission(G, big) {
   else if (n >= 2 && G.rng() < c.limitChance) maxAgents = rint(G, Math.ceil(n / 2), n - 1);
   var minAgents = Math.max(shape.min, n >= 2 && G.rng() < c.pairChance ? 2 : 1);
   if (minAgents > maxAgents) minAgents = maxAgents;
-  return { id: 'm' + (G.nextId++), title: title, diff: diff, nodes: makeNodes(G, n), minAgents: minAgents, maxAgents: maxAgents,
+  return { id: 'm' + (G.nextId++), title: title, diff: diff, nodes: makeNodes(G, n, goalActs(title)), minAgents: minAgents, maxAgents: maxAgents,
     expires: Math.max(1, big.day - G.round), born: G.round, prep: true, fx: fx, forBig: big.id, place: place };
 }
 /* Ce qu'un préparatif change dans la grande mission s'il réussit. Une seule fonction pour le dire. */
@@ -2108,6 +2135,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.21', date: '20 décembre 2026', items: [
+    'Les étapes d\'une grande mission demandent une action qui va avec leur nom (Couper les lignes : piratage ou discrétion). Une étape à deux voies propose ces deux actions.',
+    'Les cases d\'un préparatif suivent ce qu\'il va chercher (Voler les codes : piratage, discrétion, analyse).' ] },
   { v: '0.3.20', date: '20 décembre 2026', items: [
     'Plus d\'onglet Effectif : le bouton Tout, au bout de la rangée de portraits, l\'ouvre. La barre d\'onglets disparaît quand il n\'y en a qu\'un.',
     'Mêmes signes sur un portrait partout (rangée du haut et tableau des chances) : z fatigué, + blessé, numéro de sa mission s\'il est placé. Plus de contour coloré.',
