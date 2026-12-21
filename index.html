@@ -679,6 +679,9 @@ html.dlgopen { overflow: hidden; }
 .portrait.face { position: relative; }
 .pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
+/* Sur les petits portraits, l'initiale rapetisse ; sur les pastilles rondes du plan (24 px), elle cacherait le visage : on ne la met pas. */
+.slot .owntag, .lg .owntag, .agrow .owntag, .step.past .owntag, .mxwho .owntag { min-width: 11px; height: 11px; padding: 0 2px; border-radius: 3px; font-size: 8px; line-height: 11px; right: 0; bottom: 0; }
+.sqwho .owntag { display: none; }
 .owntag.inline { position: static; display: inline-block; margin-right: 5px; vertical-align: 1px; box-shadow: none; }
 .portrait.md + .owntag, .portrait.lg + .owntag { right: 4px; bottom: 4px; min-width: 20px; height: 20px; font-size: 12px; line-height: 20px; }
 /* Résolution : la mission qui se joue ressort (cadre et halo jaunes) ; quand elle commence, elle grossit un instant et s'allume. */
@@ -1649,7 +1652,8 @@ function autoAssign(G, mid) {
 function rollTest(G, m, ni, agent, action, isFallback) {
   var bd = breakdown(G, agent, action, m, isFallback, m.nodes[ni]), raw = bd.raw, target = bd.target;
   var d1 = rint(G, 1, 6), d2 = rint(G, 1, 6), roll = d1 + d2;
-  var outcome = roll <= target - 2 ? 'success' : (roll <= target ? 'cost' : 'fail');
+  // De justesse : le dé tombe pile sur la cible, pas un de moins (décision de Simon).
+  var outcome = roll < target ? 'success' : (roll === target ? 'cost' : 'fail');
   var b = build(agent);
   var rec = {
     round: G.round, mission: m.id, missionTitle: m.title, missionNodes: m.nodes.length, diff: m.diff,
@@ -2255,6 +2259,8 @@ var PATCH_NOTES = [
     'Résolution : faire défiler ne met plus en pause. La résolution continue ; l\'écran arrête seulement de suivre le test en cours pendant quelques secondes.',
     'Résolution : quand une mission commence, l\'écran l\'amène en haut, elle grossit un instant et s\'allume ; elle garde un cadre jaune tant qu\'elle se joue.',
     'Grand écran : le fil de la mission, à droite du tableau, prend sa forme compacte et ne déborde plus.',
+    'De justesse, c\'est seulement quand le dé tombe pile sur le chiffre demandé. Un de moins, c\'est une réussite franche.',
+    'Plan à plusieurs : pas d\'initiale sur les petites pastilles rondes, elle cachait le visage ; ailleurs, elle rapetisse sur les petits portraits.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2447,7 +2453,7 @@ function rulesHtml() {
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + pct(c.maxTarget) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même, tant qu\'il reste assez d\'agents valides pour la lancer.</p>' +
-    '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
+    '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe pile sur la cible) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
     '<p>Le but est de réussir le coup final. Une ronde avec au moins une mission réussie donne une récompense, à choisir parmi trois. Le score n\'est qu\'un bilan, montré à la fin.</p>' +
     '<p>Un agent a ' + c.slots + ' emplacements. Un élément en prend 1 ou 2. Toucher un agent ouvre sa fiche : ses éléments, leur effet, et le bouton pour en retirer un. Le bouton Effectif montre tout le monde.</p>' +
