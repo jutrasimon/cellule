@@ -690,6 +690,7 @@ html.dlgopen { overflow: hidden; }
 @keyframes missionin { 0% { transform: scale(.97); box-shadow: 0 0 0 1px var(--accent), 0 0 0 rgba(242, 201, 76, 0); } 45% { transform: scale(1.025); box-shadow: 0 0 0 2px var(--accent), 0 0 48px rgba(242, 201, 76, .45); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .missions .mission.live.entering { animation: none; } }
 .gmname { color: var(--accent); font-weight: 700; white-space: nowrap; } .gmname svg { margin-right: 3px; vertical-align: -1px; }
+.scorehow { margin: 6px 0 0; max-width: 220px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 .mxc { position: relative; }
 .mxrwrap { position: relative; flex: 0 1 auto; min-width: 0; display: flex; }
 .mxrwrap > .mxright { flex: 1 1 auto; }
@@ -854,6 +855,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .portrait.md { width: 120px; height: 160px; }
   .portrait.lg { width: 200px; height: 266px; }
   .slot .portrait, .agrow summary .portrait, .lg .portrait { width: 42px; height: 54px; }
+  .aghead, .agrow summary { grid-template-columns: 46px minmax(140px, 1fr) repeat(6, minmax(52px, 96px)); } /* la colonne de la photo suit sa taille */
   .step.past .portrait { width: 46px; height: 58px; }
   .plmate .portrait { width: 64px; height: 78px; }
   /* Mission ouverte : le tableau à gauche (c'est là qu'on joue), la mission et son fil à droite, toujours visibles à côté. */
@@ -2252,6 +2254,7 @@ function sortFilterHtml(pool) {
    Contraste : petite étiquette pâle, valeur nette. Répétition : la même forme sur une mission, dans la résolution
    et en haut d'écran. Alignement : trois colonnes fixes, étiquettes sur une ligne, valeurs sur l'autre.
    Proximité : les faits d'un même objet sont regroupés dans une seule bande. */
+function durText(sec) { sec = Math.round(sec || 0); var m = Math.floor(sec / 60), r = sec % 60; return m ? m + ' min' + (r ? ' ' + r + ' s' : '') : r + ' s'; }
 function fact(label, valueHtml, cls, tipText) {
   return '<div class="fact' + (cls ? ' ' + cls : '') + '"' + tip(tipText) + '><span class="k">' + esc(label) + '</span><span class="v">' + valueHtml + '</span></div>';
 }
@@ -2279,6 +2282,7 @@ var PATCH_NOTES = [
     'Grand écran : les tags et marques reviennent sur les cartes du tableau. Une case dont le chiffre compte une marque de légende (Baptême du feu, Loup solitaire) porte une petite étoile.',
     'Tableau : quand des cases dépassent, une ombre au bord indique qu\'il reste à voir de ce côté. Sur grand écran, les cartes laissent plus de place aux cases.',
     'Un préparatif nomme la grande mission qu\'il prépare (« Si réussie : Parc blindé : … ») : à plusieurs, on peut se dire laquelle.',
+    'Fin de partie : chaque chiffre dit de quoi il parle, le score s\'explique, et la photo ne chevauche plus le nom dans le tableau par agent.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -3364,9 +3368,10 @@ function viewEnd() {
     : '<div class="endcall lose"><b>Défaite</b><span>' + (G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div>';
   if (rs.length > 1) afterRender = function () { drawEndCharts(rs); };
   return '<div class="wrap">' + topHtml('Fin de la run') + '<div class="dhead"><h2>Fin de la run</h2></div>' + end +
-    '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div></div><div class="facts">' +
-      fact('Réussies', G.counts.success) + fact('Échouées', G.counts.fail) + fact('Non tentées', G.counts.expired) + fact('Tests', s.tests) + fact('Secours', s.fallbacks) +
-      fact('Blessures', hurt) + fact('Planification', s.avgPlan + ' s par ronde') + '</div></div>' +
+    // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
+    '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
+      fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
+      fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
