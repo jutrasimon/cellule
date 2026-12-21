@@ -690,6 +690,12 @@ html.dlgopen { overflow: hidden; }
 @keyframes missionin { 0% { transform: scale(.97); box-shadow: 0 0 0 1px var(--accent), 0 0 0 rgba(242, 201, 76, 0); } 45% { transform: scale(1.025); box-shadow: 0 0 0 2px var(--accent), 0 0 48px rgba(242, 201, 76, .45); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .missions .mission.live.entering { animation: none; } }
 .mxc { position: relative; }
+.mxrwrap { position: relative; flex: 0 1 auto; min-width: 0; display: flex; }
+.mxrwrap > .mxright { flex: 1 1 auto; }
+.mxrwrap::before, .mxrwrap::after { content: ""; position: absolute; top: 0; bottom: 6px; width: 28px; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.mxrwrap::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.mxrwrap::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.mxrwrap.canl::before, .mxrwrap.canr::after { opacity: 1; }
 .mxstar { position: absolute; top: 2px; right: 3px; line-height: 0; color: var(--accent); }
 .mxtags { display: none; }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
@@ -850,7 +856,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .step.past .portrait { width: 46px; height: 58px; }
   .plmate .portrait { width: 64px; height: 78px; }
   /* Mission ouverte : le tableau à gauche (c'est là qu'on joue), la mission et son fil à droite, toujours visibles à côté. */
-  .mxview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); gap: 20px; align-items: start; }
+  .mxview { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 460px); gap: 20px; align-items: start; }
   .mxview > .missions { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
   .mxview > .mx { grid-column: 1; grid-row: 1; }
   /* La colonne de droite est étroite : le fil y prend sa forme de téléphone (rail à gauche, agent à droite). Mêmes règles que plus haut, limitées à cette vue. */
@@ -877,13 +883,13 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .mxview .cstep.general .fl-r.wide { grid-row: 2; }
   .mx { max-width: 960px; --cell: 64px; --rh: 84px; --hh: 40px; gap: 10px; }
   .mx.forks { --hh: 66px; }
-  .mxcells, .mxgrid { gap: 6px; } .mxleft { gap: 6px; min-width: 220px; max-width: 360px; }
+  .mxcells, .mxgrid { gap: 6px; } .mxleft { gap: 6px; min-width: 220px; max-width: 330px; flex: 0 1 260px; }
   .mx .mxc { font-size: 17px; }
   .mx .mxname { font-size: 17px; }
   .mx .mxwho { padding: 3px 10px 3px 3px; gap: 12px; }
   /* Sur grand écran, les tags et marques reviennent sur la carte : on a la place, et ils changent les chiffres. */
   .mx .mxid { gap: 4px; min-width: 0; overflow: hidden; }
-  .mxtags { display: block; } .mxtags .pills { gap: 3px; flex-wrap: wrap; max-height: 44px; overflow: hidden; } .mxtags .pill { font-size: 11px; padding: 1px 6px; }
+  .mxtags { display: block; } .mxtags .pills { gap: 3px; flex-wrap: wrap; max-height: 39px; overflow: hidden; } .mxtags .pill { font-size: 11px; padding: 0 6px; height: 18px; line-height: 16px; } /* deux rangées entières au plus : jamais une pastille coupée à moitié */
 }
 </style>
 </head>
@@ -2270,6 +2276,7 @@ var PATCH_NOTES = [
     'De justesse, c\'est seulement quand le dé tombe pile sur le chiffre demandé. Un de moins, c\'est une réussite franche.',
     'Plan à plusieurs : pas d\'initiale sur les petites pastilles rondes, elle cachait le visage ; ailleurs, elle rapetisse sur les petits portraits.',
     'Grand écran : les tags et marques reviennent sur les cartes du tableau. Une case dont le chiffre compte une marque de légende (Baptême du feu, Loup solitaire) porte une petite étoile.',
+    'Tableau : quand des cases dépassent, une ombre au bord indique qu\'il reste à voir de ce côté. Sur grand écran, les cartes laissent plus de place aux cases.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2723,7 +2730,7 @@ function matrixHtml(m) {
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
   return '<div class="mx' + (forks ? ' forks' : '') + '" style="--n:' + n + '"><div class="mxleft"><div class="mxlh"></div>' + left.join('') + '</div>' +
-    '<div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div>' + asks;
+    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks;
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -3406,6 +3413,12 @@ function drawEndCharts(rs) {
 
 var afterRender = null; // une action peut demander un geste une fois l'écran redessiné (amener une zone à l'écran)
 /* Pendant la résolution, le test en cours reste à l'écran : sinon une mission plus bas se joue sans qu'on la voie. */
+/* Le tableau défile de côté quand ses cases ne tiennent pas : une ombre au bord dit qu'il en reste à voir, de ce côté-là. */
+function mxShade() {
+  var e = document.getElementById('mxright'); if (!e || !e.parentNode) return;
+  var w = e.parentNode, max = e.scrollWidth - e.clientWidth;
+  w.classList.toggle('canl', e.scrollLeft > 2); w.classList.toggle('canr', max - e.scrollLeft > 2);
+}
 var userScrolledAt = 0, liveMissionShown = null;
 function keepLiveInView() {
   if (Date.now() - userScrolledAt < 4000) return; // le joueur regarde ailleurs : on le laisse faire
@@ -3513,6 +3526,7 @@ function render() {
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
+  mxShade();
   if (NET.role !== 'guest') saveGame();
   navSync();
   if (afterRender) { var fn = afterRender; afterRender = null; try { fn(); } catch (e) { /* sans effet */ } }
@@ -4014,6 +4028,8 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointerup', onTipUp);
   document.addEventListener('pointercancel', onTipUp);
   document.addEventListener('scroll', hideTip, true);
+  document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
+  window.addEventListener('resize', mxShade);
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
   window.addEventListener('popstate', onPopState);
