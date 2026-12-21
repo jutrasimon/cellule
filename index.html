@@ -691,6 +691,14 @@ html.dlgopen { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .missions .mission.live.entering { animation: none; } }
 .gmname { color: var(--accent); font-weight: 700; white-space: nowrap; } .gmname svg { margin-right: 3px; vertical-align: -1px; }
 .scorehow { margin: 6px 0 0; max-width: 220px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+/* Le commentateur : une bulle en bas à gauche, par-dessus tout, qui s'efface d'elle-même. Un toucher la ferme. */
+#caster { position: fixed; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 55; max-width: min(420px, calc(100vw - 24px)); cursor: pointer; }
+.cast { display: flex; align-items: flex-start; gap: 8px; padding: 9px 13px 9px 10px; border-radius: 14px 14px 14px 4px; background: #f4d35e; color: #1a1405; font-weight: 700; font-size: 15px; line-height: 1.3; box-shadow: 0 10px 30px rgba(0,0,0,.55); animation: castin .22s cubic-bezier(.2,.8,.2,1); }
+.cast.out { opacity: 0; transform: translateY(6px); transition: opacity .22s, transform .22s; }
+.castmic { flex: none; width: 22px; height: 22px; border-radius: 11px; background: #1a1405; color: #f4d35e; display: inline-flex; align-items: center; justify-content: center; }
+@keyframes castin { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cast { animation: none; } }
+.otherteam { display: flex; align-items: center; margin-top: 18px; }
 .mxc { position: relative; }
 .mxrwrap { position: relative; flex: 0 1 auto; min-width: 0; display: flex; }
 .mxrwrap > .mxright { flex: 1 1 auto; }
@@ -1669,8 +1677,8 @@ function autoAssign(G, mid) {
 function rollTest(G, m, ni, agent, action, isFallback) {
   var bd = breakdown(G, agent, action, m, isFallback, m.nodes[ni]), raw = bd.raw, target = bd.target;
   var d1 = rint(G, 1, 6), d2 = rint(G, 1, 6), roll = d1 + d2;
-  // De justesse : le dé tombe pile sur la cible, pas un de moins (décision de Simon).
-  var outcome = roll < target ? 'success' : (roll === target ? 'cost' : 'fail');
+  // De justesse : le dé tombe sur la cible ou un de moins (Simon a essayé « pile seulement » : le jeu devenait trop facile).
+  var outcome = roll <= target - 2 ? 'success' : (roll <= target ? 'cost' : 'fail');
   var b = build(agent);
   var rec = {
     round: G.round, mission: m.id, missionTitle: m.title, missionNodes: m.nodes.length, diff: m.diff,
@@ -2176,7 +2184,7 @@ function agentCard(a, opts) {
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
   return '<div class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + portrait(a, opts.rich ? 'md' : '') +
-    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + '</div></button>' + infoBtn(a) + '</div>';
+    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
 var INFO_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -2277,12 +2285,15 @@ var PATCH_NOTES = [
     'Résolution : faire défiler ne met plus en pause. La résolution continue ; l\'écran arrête seulement de suivre le test en cours pendant quelques secondes.',
     'Résolution : quand une mission commence, l\'écran l\'amène en haut, elle grossit un instant et s\'allume ; elle garde un cadre jaune tant qu\'elle se joue.',
     'Grand écran : le fil de la mission, à droite du tableau, prend sa forme compacte et ne déborde plus.',
-    'De justesse, c\'est seulement quand le dé tombe pile sur le chiffre demandé. Un de moins, c\'est une réussite franche.',
     'Plan à plusieurs : pas d\'initiale sur les petites pastilles rondes, elle cachait le visage ; ailleurs, elle rapetisse sur les petits portraits.',
     'Grand écran : les tags et marques reviennent sur les cartes du tableau. Une case dont le chiffre compte une marque de légende (Baptême du feu, Loup solitaire) porte une petite étoile.',
     'Tableau : quand des cases dépassent, une ombre au bord indique qu\'il reste à voir de ce côté. Sur grand écran, les cartes laissent plus de place aux cases.',
     'Un préparatif nomme la grande mission qu\'il prépare (« Si réussie : Parc blindé : … ») : à plusieurs, on peut se dire laquelle.',
     'Fin de partie : chaque chiffre dit de quoi il parle, le score s\'explique, et la photo ne chevauche plus le nom dans le tableau par agent.',
+    'Le commentateur : une voix de match parle par-dessus le jeu (chaque test, chaque mission, les marques, les placements, la récompense, la recrue). Il se coupe dans le menu.',
+    'Menu : « Tous les agents du jeu », une galerie de tous les agents, même hors partie.',
+    'À plusieurs : l\'Effectif montre aussi l\'équipe de l\'autre joueur.',
+    'Retour à l\'ancienne règle : de justesse, c\'est la cible ou un de moins (la cible exacte seulement rendait le jeu trop facile).',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2387,7 +2398,7 @@ var PATCH_NOTES = [
     'Chaque acte est plus dur : un cran de difficulté et une étape de plus.' ] }
 ];
 var VERSION = PATCH_NOTES[0].v;
-var notesOpen = false, newer = '';
+var notesOpen = false, newer = '', galOpen = false;
 /* Le numéro dans le coin : toujours là, seul ou à plusieurs. On le touche pour lire les notes.
    S'il existe une version plus récente en ligne, ou si l'hôte n'a pas la même, il le dit et propose de recharger. */
 function verHtml() {
@@ -2417,7 +2428,9 @@ function checkVersion() {
 
 function menuHtml() {
   var panel = menuOpen ? '<div class="menupanel" role="menu"><button class="menuitem' + (G.confirm === 'new' ? ' danger' : '') + '" role="menuitem" data-act="newGame">' +
-    (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
+    (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="gallery">Tous les agents du jeu</button>' +
+    '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' +
+    '<button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
   return '<div class="menu"><button class="menubtn' + (menuOpen ? ' on' : '') + '" data-act="menu" aria-label="Menu" aria-expanded="' + (menuOpen ? 'true' : 'false') + '">' + MENU_ICON + '</button>' + panel + '</div>';
 }
 /* ---- Le bandeau de partie ----
@@ -2475,7 +2488,7 @@ function rulesHtml() {
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + pct(c.maxTarget) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même, tant qu\'il reste assez d\'agents valides pour la lancer.</p>' +
-    '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe pile sur la cible) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
+    '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe sur la cible ou un de moins) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
     '<p>Le but est de réussir le coup final. Une ronde avec au moins une mission réussie donne une récompense, à choisir parmi trois. Le score n\'est qu\'un bilan, montré à la fin.</p>' +
     '<p>Un agent a ' + c.slots + ' emplacements. Un élément en prend 1 ou 2. Toucher un agent ouvre sa fiche : ses éléments, leur effet, et le bouton pour en retirer un. Le bouton Effectif montre tout le monde.</p>' +
@@ -3070,7 +3083,7 @@ function taleOf(r, k) {
   else if (rec.fallback && rec.outcome !== 'fail' && odds <= 0.42) kind = 'saveOdds';
   else if (!rec.fallback && rec.outcome !== 'fail' && odds <= 0.42) kind = 'odds';
   else if (rec.outcome === 'fail' && odds >= 0.83) kind = 'upset';
-  else if (rec.outcome === 'cost' && rec.roll === rec.target && rec.node === rec.missionNodes) kind = 'edge'; // pile la cible, à la toute dernière étape seulement
+  else if (rec.outcome === 'cost' && rec.roll === rec.target && rec.node === rec.missionNodes) kind = 'edge'; // pile la cible, à la toute dernière étape seulement (de justesse va de la cible à un de moins)
   if (!kind) return '';
   var list = TALES[kind], t = list[taleHash(rec) % list.length];
   var n = kind === 'fallAfter' ? saves : saves; // secours réussis comptés
@@ -3264,8 +3277,27 @@ function sheetCard(a, big, mine) {
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
   // Le même écran que le draft, la recrue et la récompense : la vue d'équipe, puis les cartes. Toucher une carte ouvre la fiche.
+  // À plusieurs, les équipes des autres joueurs suivent, en lecture : leurs cartes ouvrent aussi la fiche.
+  var others = multi(G) ? playersOf(G).filter(function (p) { return p.id !== ME; }).map(function (p) {
+    var list = G.roster.filter(function (a) { return a.owner === p.id; });
+    return '<h2 class="otherteam"><i class="owntag inline" style="--pc:' + playerColor(G, p.id) + '">' + esc(playerInitial(G, p.id)) + '</i>Équipe de ' + esc(playerName(G, p.id)) + ' (' + list.length + ')</h2>' +
+      '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'info', rich: true, noteHtml: slotLine(a) }); }).join('') + '</div>';
+  }).join('') : '';
   return '<div class="wrap">' + topHtml('Effectif', true, 'sheet') +
-    pickerHtml(mine(G.roster), { act: 'info', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', card: function (a) { return { noteHtml: slotLine(a) }; } }) + '</div>';
+    pickerHtml(mine(G.roster), { act: 'info', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', card: function (a) { return { noteHtml: slotLine(a) }; } }) + others + '</div>';
+}
+/* Tous les agents du jeu, hors partie : portrait, rôle, stats et tags de départ. Ouvert du menu, même au recrutement. */
+function galAgents() {
+  return POOL.map(function (p) {
+    var el = [START_FORMATION[p.sf]]; if (p.trait) el.push(TRAIT_ELEMENT[p.trait]);
+    return { id: 'gal' + p.n, n: p.n, name: p.name, title: p.title, qui: p.qui, stats: { corps: p.stats.corps, esprit: p.stats.esprit, ame: p.stats.ame }, elements: el, fatigue: false, marks: [], tally: { fb: 0, act: {} } };
+  }).sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
+}
+function viewGallery() {
+  var list = galAgents();
+  return '<div class="wrap">' + brandHtml() + '<div class="row"><button class="btn ghost small" data-act="galClose">‹ Retour à la partie</button></div>' +
+    '<div class="dhead"><h2>Tous les agents du jeu</h2><p class="lead">' + list.length + ' agents. Leurs stats et leurs tags de départ, avant toute partie.</p></div>' +
+    '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'none', rich: true, noteHtml: '<i>' + esc(a.qui) + '</i>', noInfo: true }); }).join('') + '</div></div>';
 }
 /* ---- La fenêtre de détails ----
    La fiche d'un agent s'ouvre par-dessus l'écran en cours, sans le quitter : on garde sa place et son défilement.
@@ -3517,7 +3549,8 @@ function render() {
   var html = '';
   var dlg = !!dlgAgent();
   if (G.phase === 'plan' || G.phase === 'draft' || G.phase === 'end') G.peek = false;
-  if (G.sheet === true) html = viewSheet();
+  if (galOpen) html = viewGallery();
+  else if (G.sheet === true) html = viewSheet();
   else if (G.peek) html = viewPeek();
   else if (G.phase === 'draft') html = viewDraft();
   else if (G.phase === 'plan') html = viewPlan();
@@ -3538,7 +3571,139 @@ function render() {
   mxShade();
   if (NET.role !== 'guest') saveGame();
   navSync();
+  casterTick();
   if (afterRender) { var fn = afterRender; afterRender = null; try { fn(); } catch (e) { /* sans effet */ } }
+}
+
+/* ---- Le commentateur ----
+   Une voix de match qui parle par-dessus le jeu, dans le ton de Simon quand il joue : court, au présent, à l'oral, québécois.
+   Elle réagit à ce qui se passe (chaque test, chaque mission, les marques, les placements, la récompense, la recrue) et ne bloque rien :
+   une bulle en bas à gauche, qui s'efface toute seule et se ferme d'un toucher. Elle se coupe dans le menu.
+   Les phrases ne disent jamais « il » ou « elle » d'un agent : on ne connaît pas son genre. */
+var CASTER_KEY = 'cellule-commentateur';
+var casterOn = (function () { try { return localStorage.getItem(CASTER_KEY) !== '0'; } catch (e) { return true; } })();
+var casterSaid = {}, casterScope = '', casterAssign = null, casterAt = 0, casterPri = 0, casterTimer = null;
+var CAST = {
+  easy: ['Easy peasy.', '{A}, les mains dans les poches.', 'Flac. C\'est fait.', 'Aucun stress, {A}.', '{A} fait son travail.', 'Du travail de pro, {A}.', 'Tranquille.'],
+  good: ['Yes! {A} passe!', '{A} livre la marchandise.', 'Pas donné, mais {A} l\'a eu.', 'Bien joué, {A}!', 'Ça, c\'est du travail.'],
+  hero: ['Quoi?! {A} à {P}! Personne y croyait!', 'Oh là là, {A}! Ça, c\'est un héros!', '{P}, man. {A} s\'en fout des chiffres.', 'Prenons le gamble, qu\'y disaient. {A} l\'a pris!'],
+  snake: ['Double un! Les dés sont avec nous ce soir!', 'Oh, double un! Magnifique!', 'Double un! Flac flac flac!'],
+  edge: ['Oh, de justesse! De justesse!', 'Au millimètre, {A}. Ça passe, mais ça fatigue.', 'Ouf. Ça passe, mais ça laisse des traces.', 'De justesse, c\'est ce qu\'il fallait!'],
+  miss: ['Oh non, {A}! Faut un secours.', 'Raté. Allez, {A}, rattrape-toi!', 'Shit. Le {X} passe pas.', 'Ah non! On s\'en va au secours.'],
+  upset: ['Une formalité sur papier. Le papier avait tort.', 'Quoi? À {P}? Voyons donc, {A}!', 'Non, non, non! {A}, c\'était dans la poche!'],
+  boxcars: ['Double six. Rien n\'aurait pu aller plus mal.', 'Double six! Oh non, oh non!', 'Double six. La nuit tourne au vinaigre.'],
+  saved: ['{A} rattrape le coup!', 'Le secours passe! {A}, t\'es là pour ça!', 'Ouf! {A} sauve la mise.', 'Il restait du gaz dans le réservoir, {A}!'],
+  savedAgain: ['Encore {A}! Tout est sur {A}!', '{A} rattrape encore. Quelle machine!', 'Encore un secours, encore {A}. Ça tient!'],
+  fall: ['Oh non, {A}! À terre!', 'Ah non! {A} s\'effondre. Ça fait mal.', 'Ça fait mal, oh là là. {A} est hors jeu.', 'Oh non... {A} tombe. Personne s\'attendait à ça.'],
+  fallTwo: ['Deux blessés. C\'est grave, c\'est grave.', 'Oh non, encore un blessé! C\'est très grave.'],
+  fallLast: ['Si près du but! {A} s\'effondre sur la ligne d\'arrivée!', 'À la dernière étape! Oh non, {A}!'],
+  team: ['C\'est le gros team. Allez!', 'Gros team, gros travail. Go!', 'C\'est des spécialistes. Allez, allez!'],
+  duo: ['{A} et {B}. On connaît leur dynamique.', '{A} et {B}, quelle belle équipe!', '{A} avec {B}. Ça devrait rouler.'],
+  solo: ['{A} y va solo. Les mains dans les poches.', '{A}, en solo. Aucun stress.', 'Solo, {A}? C\'est risqué. J\'aime ça.'],
+  bigGo: ['C\'est le jour J. Tout le monde respire.', 'La grande mission. C\'est maintenant ou jamais.', 'C\'est sérieux, là. C\'est sérieux.'],
+  won: ['Mission réussie! Flac flac flac!', 'C\'est fait. Easy peasy.', 'Réussi comme des pros.', 'Yes! Une de plus.'],
+  lost: ['Mission ratée. Ça fait mal.', 'Ah non. On l\'a échappée.', 'Raté. On la retentera.'],
+  bigWon: ['ON LES DÉTRUIT! La grande mission est à nous!', 'Ils l\'ont fait! Ils l\'ont fait!', 'Wow. La grande mission tombe. Quelle équipe!'],
+  bigLost: ['Oh non... La grande mission tombe.', 'Ah non. Le jour J nous échappe.'],
+  mark: ['{A}, {M}! Une légende est née.', 'Oh! {A} entre dans la légende : {M}!', '{M}! C\'est {A}, ça!'],
+  placeHigh: ['{P}, c\'est easy.', 'Ça, c\'est solide.', '{A} à {P}. Bon choix.'],
+  placeMid: ['{A} à {P}. Ça se tente.', 'On prend. {P}.', '{P}. Correct, correct.'],
+  placeLow: ['{P}... ça vaut-tu la peine?', 'Prenons le gamble!', '{A} à {P}? C\'est des gros risques.'],
+  placeTired: ['Fatigue sur {A}. On croise les doigts.', 'Fatigue sur {A}. Risqué, risqué.'],
+  placeMany: ['Encore {A}? Tout est sur {A}!', '{A}, troisième case. La fatigue va frapper.'],
+  reward: ['Grosse update! Choisis bien.', 'Récompense! À qui on donne ça?', 'Des bonus! On buff qui?'],
+  recruit: ['Nouvelle recrue! Qui on va chercher?', 'Du sang neuf. Qu\'est-ce qu\'on a de besoin?'],
+  dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Le jour J. On place les 97, les 92.'],
+  win: ['Victoire! On les a éclatés!', 'C\'est fini! On les détruit!'],
+  lose: ['Défaite. Ça fait mal. On les aura la prochaine fois.', 'C\'est fini. La cellule est tombée.']
+};
+function castPick(kind) { var l = CAST[kind]; return l[Math.floor(Math.random() * l.length)]; }
+function castLine(kind, v) {
+  v = v || {};
+  return castPick(kind).replace(/\{A\}/g, v.a || '').replace(/\{B\}/g, v.b || '').replace(/\{P\}/g, v.p || '').replace(/\{M\}/g, v.m || '').replace(/\{X\}/g, v.x || '')
+    .replace(/\{N\}/g, v.n || '').replace(/\{O\}/g, v.o || '');
+}
+// pri : 2 ce qui compte (blessure, grande mission, marque), 1 un test, 0 un placement. Une ligne récente ne cède qu'à plus important qu'elle.
+function say(text, pri) {
+  if (!casterOn || typeof document === 'undefined' || !text) return;
+  pri = pri || 0;
+  var now = Date.now();
+  if (now - casterAt < 1300 && pri < casterPri) return;
+  casterAt = now; casterPri = pri;
+  var host = document.getElementById('caster');
+  if (!host) { host = document.createElement('div'); host.id = 'caster'; host.setAttribute('role', 'status'); host.setAttribute('aria-live', 'polite'); document.body.appendChild(host);
+    host.addEventListener('click', function () { host.innerHTML = ''; }); }
+  host.innerHTML = '<div class="cast"><span class="castmic" aria-hidden="true">' + MIC_ICON + '</span><span class="casttext">' + esc(text) + '</span></div>';
+  clearTimeout(casterTimer);
+  casterTimer = setTimeout(function () { var c = host.firstChild; if (c) { c.classList.add('out'); setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 250); } }, 2600 + text.length * 45);
+}
+var MIC_ICON = '<svg viewBox="0 0 20 20" width="14" height="14"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function casterOnce(k) { if (casterSaid[k]) return false; casterSaid[k] = true; return true; }
+/* Appelé après chaque rendu : regarde ce qui vient d'arriver et en parle une seule fois. */
+function casterTick() {
+  if (!G || !casterOn) return;
+  var scope = G.phase + ':' + G.round + ':' + (G.results ? G.results.length : 0);
+  if (scope !== casterScope) {
+    casterScope = scope; casterSaid = {};
+    if (G.phase === 'reward' && rewardsOf(G).length) say(castLine('reward'), 1);
+    else if (G.phase === 'recruit') say(castLine('recruit'), 1);
+    else if (G.phase === 'end') say(castLine(G.won === true ? 'win' : 'lose'), 2);
+    else if (G.phase === 'plan' && G.missions.some(function (m) { return m.big && m.day === G.round; })) say(castLine('dayJ'), 1);
+  }
+  if (G.phase === 'plan') casterPlan(); else casterAssign = null;
+  if (G.phase !== 'resolve') return;
+  var tl = timeline(), it = tl[G.reveal];
+  // « Tout afficher » saute à la fin : on ne commente que le moment présent.
+  if (!it) return;
+  if (it.type === 'test') {
+    var r = G.results[it.ri], st = r.steps[it.si], rec = st.rec;
+    if (it.si === 0 && casterOnce('m' + it.ri)) casterMissionStart(r);
+    if ((G.rphase || 0) >= 2 && casterOnce('t' + it.ri + ':' + it.si)) casterTest(r, it.si);
+  } else if (it.type === 'verdict' && casterOnce('v' + it.ri)) {
+    var rv = G.results[it.ri], big = rv.mission.big;
+    say(castLine(rv.success ? (big ? 'bigWon' : 'won') : (big ? 'bigLost' : 'lost')), big ? 2 : 1);
+  } else if (it.type === 'marks' && casterOnce('marks')) {
+    var x = G.newMarks[G.newMarks.length - 1];
+    if (x) say(castLine('mark', { a: x.agent, m: MARK_BY_ID[x.mark].nom }), 2);
+  }
+}
+function casterMissionStart(r) {
+  var names = [], seen = {};
+  r.steps.forEach(function (s) { if (!seen[s.rec.agentId]) { seen[s.rec.agentId] = true; names.push(s.rec.agent); } });
+  if (r.mission.big) say(castLine('bigGo'), 2);
+  else if (names.length === 1) say(castLine('solo', { a: names[0] }), 1);
+  else if (names.length === 2) say(castLine('duo', { a: names[0], b: names[1] }), 1);
+  else say(castLine('team'), 1);
+}
+function casterTest(r, k) {
+  var rec = r.steps[k].rec, odds = chance(rec.target), p = Math.round(odds * 100) + ' %', v = { a: rec.agent, p: p, x: ACTION_BY_ID[rec.action] ? ACTION_BY_ID[rec.action].label.toLowerCase() : '' };
+  var saves = 0; for (var i = 0; i < k; i++) { var q = r.steps[i].rec; if (q.fallback && q.agentId === rec.agentId && q.outcome !== 'fail') saves++; }
+  if (rec.hurts) {
+    var downSoFar = 0, stop = false; G.results.forEach(function (x) { x.steps.forEach(function (s, si) { if (stop) return; if (s.rec.hurts) downSoFar++; if (x === r && si === k) stop = true; }); });
+    return say(castLine(downSoFar >= 2 ? 'fallTwo' : (rec.node === rec.missionNodes ? 'fallLast' : 'fall'), v), 2);
+  }
+  if (rec.roll === 2 && rec.outcome !== 'fail') return say(castLine('snake', v), 1);
+  if (rec.roll === 12 && rec.outcome === 'fail') return say(castLine('boxcars', v), 1);
+  if (rec.fallback) return say(castLine(saves >= 1 ? 'savedAgain' : 'saved', v), 1);
+  if (rec.outcome === 'fail') return say(castLine(odds >= 0.83 ? 'upset' : 'miss', v), 1);
+  if (rec.outcome === 'cost') return say(castLine('edge', v), 1);
+  say(castLine(odds <= 0.42 ? 'hero' : (odds >= 0.83 ? 'easy' : 'good'), v), 1);
+}
+/* Pendant la planification : un mot quand je place un agent (le chiffre, la fatigue, une case de trop). */
+function casterPlan() {
+  var now = {}, added = null;
+  Object.keys(G.assign).forEach(function (k) { var a = agentById(G, G.assign[k]); if (a && ownerOf(a) === ME) now[k] = a.id; });
+  if (casterAssign) Object.keys(now).forEach(function (k) { if (casterAssign[k] !== now[k]) added = k; });
+  casterAssign = now;
+  if (!added) return;
+  var parts = added.split(':'), m = missionById(G, parts[0]), ni = parseInt(parts[1], 10), a = agentById(G, now[added]);
+  if (!m || !a || !m.nodes[ni] || m.nodes[ni].hidden) return;
+  var bd = breakdown(G, a, ACTION_BY_ID[m.nodes[ni].action], m, false, m.nodes[ni]), odds = chance(bd.target), v = { a: a.name, p: Math.round(odds * 100) + ' %' };
+  if (nodesHeld(G, m, a.id) >= 3) return say(castLine('placeMany', v), 0);
+  if (a.fatigue) return say(castLine('placeTired', v), 0);
+  if (odds >= 0.92) return say(castLine('placeHigh', v), 0);
+  if (odds <= 0.42) return say(castLine('placeLow', v), 0);
+  say(castLine('placeMid', v), 0);
 }
 
 function toTop() { try { window.scrollTo(0, 0); } catch (e) { /* sans effet */ } }
@@ -3741,6 +3906,9 @@ function netLeave() {
 /* Les boutons du réseau. Ils marchent même sans partie à l'écran (un invité qui n'a encore rien reçu). */
 function netClick(act) {
   if (act === 'notes') { notesOpen = true; menuOpen = false; render(); return true; }
+  if (act === 'gallery') { galOpen = true; menuOpen = false; render(); toTop(); return true; }
+  if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
+  if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
   if (act === 'notesClose') { notesOpen = false; render(); return true; }
   if (act === 'reload') { try { location.reload(); } catch (e) { /* sans effet */ } return true; }
   var input = document.getElementById('netname'), name = input ? String(input.value || '').trim().slice(0, 16) : (NET.name || '');
