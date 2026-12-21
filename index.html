@@ -2331,6 +2331,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.28', date: '21 décembre 2026', items: [
+    'Le début de la partie, et la première ronde de chaque acte, s\'ouvrent sur la grande mission et son plan. Les autres rondes s\'ouvrent toujours sur la première mission.' ] },
   { v: '0.3.27', date: '21 décembre 2026', items: [
     'Correctif : le passage à 5 agents s\'applique aussi quand le navigateur gardait une partie ou des réglages d\'une version d\'avant (l\'écran affichait encore 0/6).' ] },
   { v: '0.3.26', date: '21 décembre 2026', items: [
@@ -3600,7 +3602,8 @@ function syncView() {
   // Chaque ronde de planification s'ouvre sur la première mission, dans l'ordre du plan : c'est l'écran principal (« Retour au plan » pour la vue d'ensemble).
   // Le jour J, quand il ne reste que la grande mission, son écran l'est déjà.
   // À plusieurs, la vue d'ensemble des grandes missions reste la porte d'entrée : on y voit les missions de tout le monde.
-  else { var big = bigOf(G), first1 = big && bigsOf(G).length < 2 ? prepOrder(big).flat[0] : null; if (first1 && !soloBig()) openMission(first1.id); else { G.open = null; G.sel = null; } }
+  // Exception : la première ronde d'un acte (donc le début de la partie) s'ouvre sur la grande mission et son plan. On découvre le coup avant ses préparatifs.
+  else { var big = bigOf(G), actStart = (G.round - 1) % G.cfg.actLen === 0, first1 = big && bigsOf(G).length < 2 && !actStart ? prepOrder(big).flat[0] : null; if (first1 && !soloBig()) openMission(first1.id); else { G.open = null; G.sel = null; } }
   if (G.phase === 'resolve' && !G.reveal) startReveal(); else if (G.phase !== 'resolve') stopReveal();
   toTop();
 }
