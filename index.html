@@ -674,6 +674,7 @@ html.dlgopen { overflow: hidden; }
 /* Le récit : du texte d'ambiance, donc secondaire. Italique, plus petit, retrait sous la ligne du test ; le nom de l'agent ressort. */
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
+.mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
 .step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
 @keyframes talein { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -816,6 +817,30 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   @keyframes pop { from { transform: scale(1.45); } to { transform: none; } }
   @keyframes stamp { from { transform: scale(2) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes shake { 0% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } 100% { transform: rotate(-5deg); } }
+}
+
+/* Grand écran (PC) : le jeu a été réglé pour le téléphone ; ici on se sert de la place. Les visages passent avant tout :
+   les portraits grandissent partout, au même rythme (environ une fois et demie), et le tableau de mission s'élargit. */
+@media (min-width: 1100px) {
+  .wrap { max-width: 1320px; padding: 20px 28px 40px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .agent .name > span:first-child { white-space: normal; }
+  .portrait { width: 56px; height: 72px; }
+  .portrait.md { width: 120px; height: 160px; }
+  .portrait.lg { width: 200px; height: 266px; }
+  .slot .portrait, .agrow summary .portrait, .lg .portrait { width: 42px; height: 54px; }
+  .step.past .portrait { width: 46px; height: 58px; }
+  .plmate .portrait { width: 64px; height: 78px; }
+  /* Mission ouverte : le tableau à gauche (c'est là qu'on joue), la mission et son fil à droite, toujours visibles à côté. */
+  .mxview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); gap: 20px; align-items: start; }
+  .mxview > .missions { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  .mxview > .mx { grid-column: 1; grid-row: 1; }
+  .mx { max-width: 960px; --cell: 64px; --rh: 84px; --hh: 40px; gap: 10px; }
+  .mx.forks { --hh: 66px; }
+  .mxcells, .mxgrid { gap: 6px; } .mxleft { gap: 6px; min-width: 220px; max-width: 360px; }
+  .mx .mxc { font-size: 17px; }
+  .mx .mxname { font-size: 17px; }
+  .mx .mxwho { padding: 3px 10px 3px 3px; gap: 12px; }
 }
 </style>
 </head>
@@ -2181,6 +2206,7 @@ var PATCH_NOTES = [
     'Les cases du tableau sont carrées. Les cartes d\'agents restent fixes à gauche ; seules les cases défilent de côté, et le défilement reste où il était quand on touche une case.',
     'Résolution : pause, lecture et vitesse flottent en bas à droite, toujours à portée de main.',
     'Résolution : le récit. Quand il se passe quelque chose (un secours de trop, un coup contre toute attente, un double six), une ligne le raconte, sur place.',
+    'Sur grand écran, les portraits sont plus grands partout et le tableau de mission prend plus de place.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2854,9 +2880,9 @@ function viewMission(m) {
     '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '';
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
   var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>Retour au plan</span></button>' + pager + '</div>';
-  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + launchHtml() + rulesHtml() + '</div>';
+  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + '</div>' + launchHtml() + rulesHtml() + '</div>';
   // On peut lancer la ronde d'ici : pas besoin de revenir au plan quand tout est prêt.
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + launchHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="mxview"><div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>' + launchHtml() + '</div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
