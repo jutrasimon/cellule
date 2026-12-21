@@ -681,6 +681,11 @@ html.dlgopen { overflow: hidden; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
 .owntag.inline { position: static; display: inline-block; margin-right: 5px; vertical-align: 1px; box-shadow: none; }
 .portrait.md + .owntag, .portrait.lg + .owntag { right: 4px; bottom: 4px; min-width: 20px; height: 20px; font-size: 12px; line-height: 20px; }
+/* Résolution : la mission qui se joue ressort (cadre et halo jaunes) ; quand elle commence, elle grossit un instant et s'allume. */
+.missions .mission.live { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 36px rgba(242, 201, 76, .16); scroll-margin-top: 12px; }
+.missions .mission.live.entering { animation: missionin .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes missionin { 0% { transform: scale(.97); box-shadow: 0 0 0 1px var(--accent), 0 0 0 rgba(242, 201, 76, 0); } 45% { transform: scale(1.025); box-shadow: 0 0 0 2px var(--accent), 0 0 48px rgba(242, 201, 76, .45); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .missions .mission.live.entering { animation: none; } }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
 .step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
@@ -2225,6 +2230,8 @@ var PATCH_NOTES = [
     'Sur grand écran, les portraits sont plus grands partout et le tableau de mission prend plus de place.',
     'À plusieurs : chaque joueur a sa couleur, et chaque portrait porte l\'initiale de son joueur. On voit partout à qui est chaque agent.',
     'Ligne du temps : pendant la récompense et la recrue, on reste sur la ronde qui vient de finir, et l\'icône de recrue s\'allume sous elle.',
+    'Résolution : faire défiler ne met plus en pause. La résolution continue ; l\'écran arrête seulement de suivre le test en cours pendant quelques secondes.',
+    'Résolution : quand une mission commence, l\'écran l\'amène en haut, elle grossit un instant et s\'allume ; elle garde un cadre jaune tant qu\'elle se joue.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -3065,8 +3072,8 @@ function speedHtml() {
 
 function viewResolve() {
   var tl = timeline(), pos = G.reveal, done = pos >= tl.length, idx = 0;
-  var cards = G.results.map(function (r) {
-    var rows = '', started = false;
+  var cards = G.results.map(function (r, ri) {
+    var rows = '', started = false, firstIdx = idx;
     r.steps.forEach(function (st, k) {
       var i = idx++;
       if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k)); started = true; }
@@ -3084,7 +3091,9 @@ function viewResolve() {
       if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Acte réussi.') : (r.retry ? 'La grande mission a échoué. À retenter aujourd\'hui.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
     }
     // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
-    return '<div class="mission' + (started ? '' : ' soon') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
+    // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
+    var isLive = started && vi > pos, entering = isLive && pos === firstIdx && !(G.rphase > 0);
+    return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
       '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + '</div>';
   }).join('');
   var head = '';
@@ -3359,7 +3368,12 @@ function drawEndCharts(rs) {
 
 var afterRender = null; // une action peut demander un geste une fois l'écran redessiné (amener une zone à l'écran)
 /* Pendant la résolution, le test en cours reste à l'écran : sinon une mission plus bas se joue sans qu'on la voie. */
+var userScrolledAt = 0, liveMissionShown = null;
 function keepLiveInView() {
+  if (Date.now() - userScrolledAt < 4000) return; // le joueur regarde ailleurs : on le laisse faire
+  // Une nouvelle mission commence : on l'amène en haut de l'écran.
+  var lm = document.getElementById('livemission'), lkey = lm ? G.round + ':' + lm.getAttribute('data-ri') : null;
+  if (lm && lkey !== liveMissionShown) { liveMissionShown = lkey; try { lm.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* sans effet */ } return; }
   var el = document.getElementById('livestep');
   if (!el || !el.getBoundingClientRect) return;
   var r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
@@ -3965,8 +3979,9 @@ if (typeof document !== 'undefined') {
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
   window.addEventListener('popstate', onPopState);
-  // Faire défiler soi-même pendant la résolution la met en pause : on peut regarder ce qui s'est passé sans être ramené.
-  var userScroll = function () { if (G && G.phase === 'resolve' && !revealPaused && timeline()[G.reveal]) { revealPaused = true; stopReveal(); render(); } };
+  // Faire défiler soi-même pendant la résolution ne l'arrête pas (seul le bouton pause l'arrête) : la résolution continue,
+  // mais l'écran cesse de suivre le test en cours pendant quelques secondes, pour ne pas ramener le joueur malgré lui.
+  var userScroll = function () { userScrolledAt = Date.now(); };
   window.addEventListener('wheel', userScroll, { passive: true });
   window.addEventListener('touchmove', userScroll, { passive: true });
   document.addEventListener('input', onNameInput);
