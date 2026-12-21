@@ -91,6 +91,8 @@ p { margin: 0; }
 .hudscore b { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); }
 .hudtl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tl { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.tlr.recnow i { color: var(--accent); }
+.tlr.recnow i svg { transform: scale(1.35); filter: drop-shadow(0 0 4px var(--accent)); }
 /* Sur téléphone, l'en-tête tient en deux lignes : la ronde, la version et le menu en haut ; la ligne du temps dessous, sur une seule rangée.
    L'acte en cours garde ses cases pleines ; les autres actes se réduisent à de petits traits, qui gardent leur état (passé, jour J). */
 @media (max-width: 560px) {
@@ -674,6 +676,11 @@ html.dlgopen { overflow: hidden; }
 /* Le récit : du texte d'ambiance, donc secondaire. Italique, plus petit, retrait sous la ligne du test ; le nom de l'agent ressort. */
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
+.portrait.face { position: relative; }
+.pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
+.owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
+.owntag.inline { position: static; display: inline-block; margin-right: 5px; vertical-align: 1px; box-shadow: none; }
+.portrait.md + .owntag, .portrait.lg + .owntag { right: 4px; bottom: 4px; min-width: 20px; height: 20px; font-size: 12px; line-height: 20px; }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
 .step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
@@ -2097,12 +2104,21 @@ function markPill(id) {
 }
 var STAR = '<svg viewBox="0 0 20 20" width="10" height="10" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.2-4 5.7-.7z" fill="currentColor"/></svg>';
 /* Le portrait d'un personnage : toujours par cette fonction. Une vieille partie sans portrait n'affiche rien. */
+/* À plusieurs, chaque joueur a sa couleur, et chaque portrait porte l'initiale de son joueur dans cette couleur (coin bas droit).
+   C'est ici, dans portrait(), que ça se fait : partout où un agent est dessiné, on voit à qui il est. Couleurs choisies hors des stats et des états. */
+var PLAYER_COLORS = ['#2dd4bf', '#f472b6', '#a3e635', '#e5e7eb'];
+function playerColor(G, pid) { var i = playersOf(G).map(function (p) { return p.id; }).indexOf(pid); return PLAYER_COLORS[(i < 0 ? 0 : i) % PLAYER_COLORS.length]; }
+function playerInitial(G, pid) { return (playerName(G, pid).trim().charAt(0) || '?').toUpperCase(); }
+function ownerTag(a) {
+  if (!G || !multi(G) || !a.owner) return '';
+  return '<i class="owntag" style="--pc:' + playerColor(G, a.owner) + '" title="' + esc(playerName(G, a.owner)) + '" aria-label="À ' + esc(playerName(G, a.owner)) + '">' + esc(playerInitial(G, a.owner)) + '</i>';
+}
 function portrait(a, size) {
   if (!a.n) return '';
-  var src = 'img/' + (a.n < 10 ? '0' : '') + a.n + '.webp';
+  var src = 'img/' + (a.n < 10 ? '0' : '') + a.n + '.webp', tag = ownerTag(a);
   // petite carte : on zoome sur le visage ; ailleurs, le personnage entier
-  return size ? '<img class="portrait ' + size + '" src="' + src + '" alt="" loading="lazy" draggable="false">'
-    : '<span class="portrait face" style="background-image:url(' + src + ')"></span>';
+  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '" alt="" loading="lazy" draggable="false">' + (tag ? tag + '</span>' : '')
+    : '<span class="portrait face" style="background-image:url(' + src + ')">' + tag + '</span>';
 }
 function agentCard(a, opts) {
   opts = opts || {};
@@ -2207,6 +2223,8 @@ var PATCH_NOTES = [
     'Résolution : pause, lecture et vitesse flottent en bas à droite, toujours à portée de main.',
     'Résolution : le récit. Quand il se passe quelque chose (un secours de trop, un coup contre toute attente, un double six), une ligne le raconte, sur place.',
     'Sur grand écran, les portraits sont plus grands partout et le tableau de mission prend plus de place.',
+    'À plusieurs : chaque joueur a sa couleur, et chaque portrait porte l\'initiale de son joueur. On voit partout à qui est chaque agent.',
+    'Ligne du temps : pendant la récompense et la recrue, on reste sur la ronde qui vient de finir, et l\'icône de recrue s\'allume sous elle.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2351,12 +2369,14 @@ var PHASE_TITLE = { plan: 'Missions', resolve: 'Résolution', reward: 'Récompen
 var RECRUIT_ICON = '<svg viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><circle cx="8" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 16.5c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5v5M13.5 7.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 /* La ligne des rondes : une case par ronde, regroupées par acte. Sous une ronde, ce qui s'y passe : le jour J, ou une recrue qui arrive après. */
 function timelineHtml() {
-  var c = G.cfg, acts = actCount(G), out = '', now = Math.min(G.round, c.rounds);
+  // Récompense et recrue ferment la ronde qui vient de se jouer : la ligne du temps reste sur cette ronde-là, et la recrue s'allume sous elle.
+  var between = G.phase === 'reward' || G.phase === 'recruit';
+  var c = G.cfg, acts = actCount(G), out = '', now = Math.min(between ? G.round - 1 : G.round, c.rounds);
   for (var a = 0; a < acts; a++) {
     var first = a * c.actLen + 1, last = dayOf(G, a), cells = '';
     for (var r = first; r <= last; r++) {
       var day = r === last, rec = isRecruitRound(G, r);
-      cells += '<span class="tlr' + (r < now ? ' past' : (r === now ? ' now' : '')) + (day ? ' day' : '') + '"' +
+      cells += '<span class="tlr' + (r < now ? ' past' : (r === now ? ' now' : '')) + (day ? ' day' : '') + (rec && r === now && G.phase === 'recruit' ? ' recnow' : '') + '"' +
         tip(tipLines('Ronde ' + r, day ? 'Jour J : la grande mission part' : 'Préparatifs', rec ? 'Une recrue arrive après cette ronde' : '')) + '><b>' + r + '</b>' +
         '<i>' + (day ? STAR : '') + (rec ? RECRUIT_ICON : '') + '</i></span>';
     }
@@ -2468,7 +2488,7 @@ function playersHtml() {
     var d = doneOf(G, p.id), on = netOnline(p.id);
     return '<span class="pchip' + (d ? ' done' : '') + (p.id === ME ? ' me' : '') + (on ? '' : ' off') + '">' +
       '<i class="pdot' + (on ? ' on' : '') + '" role="img" aria-label="' + (on ? 'En ligne' : 'Hors ligne') + '"></i>' +
-      esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<b>' + (on ? (d ? 'Prêt' : 'En cours') : 'Hors ligne') + '</b></span>';
+      '<i class="owntag inline" style="--pc:' + playerColor(G, p.id) + '">' + esc(playerInitial(G, p.id)) + '</i>' + esc(playerName(G, p.id)) + (p.id === ME ? ' (toi)' : '') + '<b>' + (on ? (d ? 'Prêt' : 'En cours') : 'Hors ligne') + '</b></span>';
   }).join('') + '</div>';
 }
 function waitHtml() { return '<div class="card wait"><h3>En attente des autres</h3>' + playersHtml() + '</div>'; }
