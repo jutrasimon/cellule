@@ -1246,7 +1246,7 @@ var MARKS = [
 ].concat(ACTIONS.map(function (a) {
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
-  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
+  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi la dernière étape d\'une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
@@ -1799,7 +1799,8 @@ function launch(G) {
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
-      if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
+      // Baptême du feu : à l'agent qui a réussi la dernière étape d'une grande mission. Unique : un par partie (un par mission si deux réussissent la même ronde).
+      if (m.big) { var lastRec = steps[steps.length - 1].rec; earn('ancien', lastRec.agentId, lastRec); }
       // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
       G.pairs = G.pairs || {};
       crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
@@ -2327,6 +2328,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.25', date: '21 décembre 2026', items: [
+    'Baptême du feu : il ne va plus à toute l\'équipe d\'une grande mission réussie, seulement à l\'agent qui en a réussi la dernière étape. Unique, comme les autres marques (un par mission si deux grandes missions réussissent la même ronde).' ] },
   { v: '0.3.24', date: '21 décembre 2026', items: [
     'Fin de partie : le tableau par agent se trie en touchant ses en-têtes.',
     'Nouvelle marque de légende : le Duo. Deux agents qui réussissent 5 missions ensemble ; chacun a +1 quand l\'autre est sur la même mission. Unique, comme les autres marques.',
