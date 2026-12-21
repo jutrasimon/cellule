@@ -322,7 +322,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .calc, .slots { font-family: var(--mono); font-size: var(--fs-4); line-height: 1.4; color: var(--fine); margin-top: 4px; }
 .calc span { opacity: .8; }
 /* La case où l'on place un agent : la chance d'abord, le nom ensuite */
-.slot { flex: 0 0 136px; width: 136px; min-height: 44px; border-radius: 6px; border: 1px dashed var(--line); background: transparent; padding: 4px 8px 4px 4px; display: flex; align-items: center; gap: 7px; color: var(--ink); font: inherit; }
+.slot { flex: 0 0 136px; width: 136px; min-height: 44px; height: 44px; /* vide ou pris, même hauteur : rien ne bouge quand on place un agent */ border-radius: 6px; border: 1px dashed var(--line); background: transparent; padding: 4px 8px 4px 4px; display: flex; align-items: center; gap: 7px; color: var(--ink); font: inherit; }
 /* Mission ouverte : une ligne compacte par case */
 .crows { display: flex; flex-direction: column; }
 /* ---- Le fil d'une mission ----
@@ -736,6 +736,16 @@ html.dlgopen { overflow: hidden; }
 .mxrwrap.canl::before, .mxrwrap.canr::after { opacity: 1; }
 .mxstar { position: absolute; top: 2px; right: 3px; line-height: 0; color: var(--accent); }
 .mxtags { display: none; }
+.lstep { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.lbuild .pills { gap: 4px; margin-top: 6px; } .lbuild .pill { font-size: 11px; }
+.pstep { font-size: 12px; color: var(--fine); margin-left: 6px; }
+.inter { margin: 6px 0 12px; padding: 18px 16px; border-radius: 12px; text-align: center; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.inter.lost { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.inter.new { animation: missionin .7s cubic-bezier(.2, .8, .2, 1); }
+.interk { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.inter.lost .interk { color: var(--bad); }
+.intert { font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 6px 0; text-transform: uppercase; }
+.intern { font-size: 14px; color: var(--muted); } .intern b { color: var(--ink); }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
 .step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
@@ -787,6 +797,7 @@ th { color: var(--muted); font-weight: 500; }
 .chbox { position: relative; height: 260px; }
 .agtable { display: flex; flex-direction: column; }
 .aghead, .agrow summary { display: grid; grid-template-columns: 30px minmax(120px, 1fr) repeat(6, minmax(52px, 96px)); gap: 0 10px; align-items: center; }
+.agsort { all: unset; cursor: pointer; text-align: left; } .agsort:hover, .agsort.on { color: var(--ink); } .agsort.on { font-weight: 700; }
 .aghead { padding: 0 10px 6px 26px; font-size: 13px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
 .agrow { padding: 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
 .agrow summary { padding: 6px 10px 6px 0; cursor: pointer; list-style: none; font-weight: 400; }
@@ -891,6 +902,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .portrait.md { width: 120px; height: 160px; }
   .portrait.lg { width: 200px; height: 266px; }
   .slot .portrait, .agrow summary .portrait, .lg .portrait { width: 42px; height: 54px; }
+  .slot { height: 62px; }
   .aghead, .agrow summary { grid-template-columns: 46px minmax(140px, 1fr) repeat(6, minmax(52px, 96px)); } /* la colonne de la photo suit sa taille */
   .step.past .portrait { width: 46px; height: 58px; }
   .plmate .portrait { width: 64px; height: 78px; }
@@ -973,6 +985,7 @@ var DEFAULTS = {
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
   speed: 1,          // vitesse de la résolution, de 1 à 10
   jokerNeed: 3,      // secours réussis pour devenir le Joker
+  duoNeed: 5,        // missions réussies ensemble pour devenir le Duo
   virtuoseNeed: 5,   // tests réussis dans une action pour en devenir le Virtuose
   ancienCases: 6,    // longueur de la grande mission qui fait des Anciens
   loupCases: 3,      // longueur minimale d'une mission réussie seul pour le Loup solitaire
@@ -1234,12 +1247,15 @@ var MARKS = [
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
+  { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
 var MARK_BY_ID = {}; MARKS.forEach(function (k) { MARK_BY_ID[k.id] = k; });
 function marksOf(a) { return (a.marks || []).filter(function (id) { return MARK_BY_ID[id]; }); }
 function hasMark(a, id) { return marksOf(a).indexOf(id) >= 0; }
 function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 : 0); }
+/* Le Duo : deux agents qui ont réussi assez de missions ensemble. Chacun a +1 quand l'autre est sur la même mission. */
+function duoHelps(G, a, m) { return hasMark(a, 'duo') && !!a.duo && agentsIn(G, m).indexOf(a.duo) >= 0; }
 function ancienHelps(a, m) { return hasMark(a, 'ancien') && m.nodes.length >= 4 && m.diff > 0; }
 /* Provisoire : l'ancien effet du Loup solitaire (plusieurs cases sans fatigue) n'a plus de sens depuis que plusieurs cases ne fatiguent plus. */
 function loupHelps(a, m) { return hasMark(a, 'loup') && m.nodes.length <= 3 && m.diff > 0; }
@@ -1261,6 +1277,7 @@ function breakdown(G, a, action, m, isFallback, nd) {
   if (m.diff) parts.push({ label: 'difficulté', v: -m.diff });
   if (ancienHelps(a, m)) parts.push({ label: 'Baptême du feu', v: 1 });
   if (loupHelps(a, m)) parts.push({ label: 'Loup solitaire', v: 1 });
+  if (duoHelps(G, a, m)) parts.push({ label: 'Duo', v: 1 });
   if (nd && nd.bonus) parts.push({ label: nd.bonus.name, v: nd.bonus.v }); // un préparatif réussi a préparé cette case
   var raw = parts.reduce(function (n, x) { return n + x.v; }, 0), floor = floorFor(G, a);
   var t = Math.max(floor, Math.min(c.maxTarget, raw));
@@ -1268,7 +1285,7 @@ function breakdown(G, a, action, m, isFallback, nd) {
   return { parts: parts, raw: raw, target: t, k: action.stat };
 }
 /* Une marque de légende (Baptême du feu, Loup solitaire) compte dans ce chiffre : la case porte une petite étoile. */
-function markBoost(bd) { return !!(bd && bd.parts && bd.parts.some(function (x) { return x.label === 'Baptême du feu' || x.label === 'Loup solitaire'; })); }
+function markBoost(bd) { return !!(bd && bd.parts && bd.parts.some(function (x) { return x.label === 'Baptême du feu' || x.label === 'Loup solitaire' || x.label === 'Duo'; })); }
 function rawTarget(G, a, action, m, isFallback, nd) { return breakdown(G, a, action, m, isFallback, nd).raw; }
 function targetFor(G, a, action, m, isFallback) { return breakdown(G, a, action, m, isFallback).target; }
 function breakdownText(bd) {
@@ -1733,7 +1750,7 @@ function logMission(G, m, out, effect, steps) {
 }
 function launch(G) {
   G.roundTimes.push({ round: G.round, planSeconds: Math.round((Date.now() - G.roundStart) / 1000) });
-  var sent = {}, hurt = {}, earned = {}, kept = {};
+  var sent = {}, hurt = {}, earned = {}, kept = {}, duoPend = {};
   G.ready = {}; G.tries = (G.tries || 0) + 1;
   // La fatigue tombe tout de suite, pendant la mission : le test suivant du même agent la paie déjà.
   function tire(agent, rec) { if (!G.cfg.fatigueOn) return; agent.fatigue = fatiguePoints(agent) + 1; rec.fatigueNow = agent.fatigue; }
@@ -1783,6 +1800,12 @@ function launch(G) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
       if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
+      // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
+      G.pairs = G.pairs || {};
+      crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
+        var pk = [x, y].sort().join('|'); G.pairs[pk] = (G.pairs[pk] || 0) + 1;
+        if (G.pairs[pk] >= (G.cfg.duoNeed || 5) && !duoPend[x] && !duoPend[y]) { duoPend[x] = y; duoPend[y] = x; earn('duo', x, res); earn('duo', y, res); }
+      }); });
       if (crew.length === 1 && m.nodes.length >= G.cfg.loupCases) earn('loup', crew[0], res);
     } else {
       // Ratée : elle reste sur la table et se retente de zéro. Un préparatif, à une ronde suivante s'il n'expire pas.
@@ -1808,7 +1831,7 @@ function launch(G) {
   MARKS.forEach(function (k) {
     if (!earned[k.id]) return;
     Object.keys(earned[k.id]).forEach(function (aid) {
-      var a = agentById(G, aid); a.marks = marksOf(a).concat([k.id]); jot(a, { t: 'mark', k: k.id });
+      var a = agentById(G, aid); a.marks = marksOf(a).concat([k.id]); if (k.id === 'duo') a.duo = duoPend[aid]; jot(a, { t: 'mark', k: k.id });
       G.newMarks.push({ agentId: aid, agent: a.name, mark: k.id, round: G.round });
     });
     G.marksClosed[k.id] = G.round;
@@ -2107,6 +2130,7 @@ ACTION_ICON.miracule = '<path d="M10 2.5c.6 3.8 1.7 4.9 5.5 5.5-3.8.6-4.9 1.7-5.
 ACTION_ICON.joker = '<rect x="4.5" y="2.5" width="11" height="15" rx="1.8"/><path d="M10 6.5v5.5a1.8 1.8 0 0 1-3.4.8"/>';
 ACTION_ICON.ancien = '<path d="M10 2.5c.4 2.8 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2-4 .1 1.6.8 2.5 1.6 2.9C9 8.3 9.2 5.4 10 2.5z"/>';
 ACTION_ICON.loup = '<path d="M13.5 3.5a7 7 0 1 0 3 9.8 5.6 5.6 0 0 1-3-9.8z"/>';
+ACTION_ICON.duo = '<circle cx="7" cy="7" r="2.6"/><circle cx="13" cy="7" r="2.6"/><path d="M2.5 16c.4-3 2.2-4.6 4.5-4.6s4.1 1.6 4.5 4.6M8.5 16c.4-3 2.2-4.6 4.5-4.6s4.1 1.6 4.5 4.6"/>'; // deux silhouettes côte à côte
 function aIcon(id) { return '<svg class="ai" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ACTION_ICON[id] + '</svg>'; }
 function sName(k) { return sWrap(k, STAT_LABEL[k], TIP.stat(k)); }
 function sNum(k, v) { return sWrap(k, esc(v)); }
@@ -2304,6 +2328,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.23', date: '21 décembre 2026', items: [
+    'Fin de partie : le tableau par agent se trie en touchant ses en-têtes.',
+    'Nouvelle marque de légende : le Duo. Deux agents qui réussissent 5 missions ensemble ; chacun a +1 quand l\'autre est sur la même mission. Unique, comme les autres marques.',
+    'Fil de mission : toucher une étape à deux voies ne ramène plus en haut ; une case garde la même hauteur, vide ou prise.',
+    'Révélation synchronisée à plusieurs : l\'hôte la mène, tout le monde voit le même moment ; n\'importe quel joueur peut mettre en pause, changer la vitesse ou tout afficher, pour tous.',
+    'Révélation : le test en cours dit son étape (« Étape 3 sur 7 · Lancer la diversion ») et montre les tags et marques de l\'agent ; une mission en cours dit combien d\'étapes il lui reste.',
+    'Entre deux grandes missions, un intermède : la première a sa fin à elle, puis on annonce la suivante.',
     'Persos : nouveaux portraits pour Maître Leclair (en toge), Colombe (policière, badge au cou), David Awashish, Imani Okoro, Vaurien et Bà Huong. Moins de « Docteure » et de « Madame » : Agnès Roy, Finch, Shirin Tavakoli, Hiroko Ōta, Edith Varga.',
     'États des agents, partout pareils : blessé en noir et blanc avec un × rouge, fatigué avec un z rouge (la fatigue passe au rouge partout), placé sur une mission en pâle avec le numéro de la mission.',
     'Tableau : un agent placé ailleurs ou blessé a toute sa ligne éteinte, chiffres compris.',
@@ -2432,7 +2462,7 @@ var PATCH_NOTES = [
     'Chaque acte est plus dur : un cran de difficulté et une étape de plus.' ] }
 ];
 var VERSION = PATCH_NOTES[0].v;
-var notesOpen = false, newer = '', galOpen = false;
+var notesOpen = false, newer = '', galOpen = false, endSort = { k: '', dir: -1 };
 /* Le numéro dans le coin : toujours là, seul ou à plusieurs. On le touche pour lire les notes.
    S'il existe une version plus récente en ligne, ou si l'hôte n'a pas la même, il le dit et propose de recharger. */
 function verHtml() {
@@ -3032,6 +3062,8 @@ function timeline() {
   G.results.forEach(function (r, ri) {
     r.steps.forEach(function (st, si) { t.push({ type: 'test', ri: ri, si: si }); });
     t.push({ type: 'verdict', ri: ri });
+    var nx = G.results[ri + 1];
+    if (r.mission.big && nx && nx.mission.big) t.push({ type: 'inter', ri: ri }); // entre deux grandes missions, un intermède : on célèbre, puis on passe à l'autre
   });
   if (G.results.length) t.push({ type: 'total' });
   if (G.newMarks && G.newMarks.length) t.push({ type: 'marks' });
@@ -3135,7 +3167,7 @@ function taleOf(r, k) {
     .replace(/\{O\}/g, ORD_WORD[kind === 'fallAfter' ? n + 1 : n] || (n + 'e'));
 }
 function taleHtml(r, k) { var t = taleOf(r, k); return t ? '<p class="tale">' + t + '</p>' : ''; }
-function stepHtml(st, phase, fresh, past, tale) {
+function stepHtml(st, phase, fresh, past, tale, m) {
   var r = st.rec, a = ACTION_BY_ID[r.action], landed = phase >= 2, who = agentById(G, r.agentId) || { name: r.agent };
   var state = landed ? r.outcome : (phase === 1 ? 'rolling' : 'wait');
   var cls = 'step ' + state + (past ? ' past' : ' live') + (r.fallback ? ' fb' : '') + (fresh ? (landed ? ' land' : ' new') : '');
@@ -3145,17 +3177,22 @@ function stepHtml(st, phase, fresh, past, tale) {
   var tired = landed && G.cfg.fatigueOn && r.fatigueNow ? (who && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + fatiguePill(who, r.fatigueNow) : '';
   if (landed && r.hurts) tired += injuredPill();
   var tag = r.fallback ? '<span class="fbtag"' + tip(TIP.secours()) + '>Secours</span>' : '';
+  // Où on en est : le numéro de l'étape, et son nom quand la grande mission en a un (« Étape 3 sur 7 · Lancer la diversion »).
+  var nd = m && m.nodes ? m.nodes[r.node - 1] : null, label = nd && nd.label ? nd.label : '';
+  var where = 'Étape ' + r.node + ' sur ' + r.missionNodes + (label ? ' · ' + esc(label) : '');
   if (past) {
     return '<div class="' + cls + '">' + portrait(who) +
       // Ce que le test a fait à l'agent (fatigue, blessure, marque gagnée) : la rangée de pastilles habituelle, sous son nom. À droite, seulement la cible et le dé.
-      '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + tag + aName(a.id) + '</div>' +
+      '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + tag + aName(a.id) + (label && !r.fallback ? '<span class="pstep">' + esc(label) + '</span>' : '') + '</div>' +
       (tired || marksHtml(r) ? '<div class="pills">' + tired + marksHtml(r) + '</div>' : '') + '</div>' +
       '<div class="pres">' + need + '<b class="ddie">' + die + '</b></div></div>' + (tale || '');
   }
   var note = landed ? outNote(r) : '';
   return '<div id="livestep" class="' + cls + '">' + portrait(who, 'md') +
-    '<div class="lwho"><div class="lname">' + esc(r.agent) + '</div>' +
+    '<div class="lwho"><div class="lstep">' + where + '</div><div class="lname">' + esc(r.agent) + '</div>' +
     '<div class="lact">' + tag + aName(a.id) + '</div>' +
+    // Ses tags et ses marques, pour comprendre son chiffre (Virtuose, Baptême du feu…).
+    (agentById(G, r.agentId) ? '<div class="lbuild">' + tagsHtml(who, true) + '</div>' : '') +
     // ce que le test a fait à l'agent : sous son nom et son action, comme sur une ligne terminée
     (landed && (tired || marksHtml(r)) ? '<div class="pills lpills">' + tired + marksHtml(r) + '</div>' : '') +
     '</div>' +
@@ -3182,14 +3219,15 @@ function speedHtml() {
 function viewResolve() {
   var tl = timeline(), pos = G.reveal, done = pos >= tl.length, idx = 0;
   var cards = G.results.map(function (r, ri) {
-    var rows = '', started = false, firstIdx = idx;
+    var rows = '', started = false, firstIdx = idx, left = 0;
     r.steps.forEach(function (st, k) {
       var i = idx++;
-      if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k)); started = true; }
-      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false, taleHtml(r, k)); started = true; }
-      else if (!st.rec.fallback) rows += pendingHtml(st); // les étapes à venir, en aperçu ; un secours n'apparaît que s'il arrive
+      if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k), r.mission); started = true; }
+      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false, taleHtml(r, k), r.mission); started = true; }
+      else if (!st.rec.fallback) { rows += pendingHtml(st); left++; } // les étapes à venir, en aperçu ; un secours n'apparaît que s'il arrive
     });
-    var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? 'En cours' : 'À venir') + '</span></div>';
+    // Tant qu'elle se joue, la mission dit combien d'étapes il lui reste : on ne célèbre pas trop tôt.
+    var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? (left ? 'En cours, encore ' + plural(left, 'étape', 'étapes') : 'Dernière étape') : 'À venir') + '</span></div>';
     if (vi <= pos) {
       var fresh = vi === pos ? ' new' : '';
       verdict = r.success ? '<div class="verdict ok' + fresh + '"><b>Réussie</b>' + (r.effect ? '<span class="vfx">' + cap(fxWhat(r.effect, r.mission)) + '</span>' : '') + '</div>'
@@ -3203,7 +3241,16 @@ function viewResolve() {
     // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
     var isLive = started && vi > pos, entering = isLive && pos === firstIdx && !(G.rphase > 0);
     return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
-      '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + '</div>';
+      '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + '</div>' + interHtml(r, ri);
+    function interHtml(r, ri) {
+      var nx = G.results[ri + 1];
+      if (!(r.mission.big && nx && nx.mission.big)) return '';
+      var ii = idx++;
+      if (ii > pos) return '';
+      // L'intermède : la première grande mission a sa fin à elle, puis on annonce la suivante.
+      return '<div class="inter' + (ii === pos ? ' new' : '') + (r.success ? ' won' : ' lost') + '"><div class="interk">' + STAR + ' Grande mission ' + (ri + 1) + ' sur ' + G.results.filter(function (x) { return x.mission.big; }).length + '</div>' +
+        '<div class="intert">' + esc(r.mission.title) + (r.success ? ' : réussie!' : ' : ratée.') + '</div><div class="intern">Prochaine : <b>' + esc(nx.mission.title) + '</b></div></div>';
+    }
   }).join('');
   var head = '';
   var gone = G.expiredNow || [];
@@ -3316,7 +3363,7 @@ function sheetCard(a, big, mine) {
       '<div class="fcost">' + e.cost + (e.cost > 1 ? ' emplacements' : ' emplacement') + '</div>' +
       (mine && G.phase === 'reward' ? '<button class="btn ghost small" data-act="remove" data-id="' + k + '">' + (sure ? 'Confirmer' : 'Retirer') + '</button>' : '') + '</div>';
   }).join('');
-  var marks = marksOf(a).map(function (id) { var mk = MARK_BY_ID[id]; return '<div class="frow"><div class="ftag">' + markPill(id) + '</div><div class="ffx">' + esc(mk.effet(G.cfg)) + '.</div></div>'; }).join('');
+  var marks = marksOf(a).map(function (id) { var mk = MARK_BY_ID[id], mate = id === 'duo' && a.duo ? agentById(G, a.duo) : null; return '<div class="frow"><div class="ftag">' + markPill(id) + '</div><div class="ffx">' + esc(mk.effet(G.cfg)) + '.' + (mate ? ' Avec <b>' + esc(mate.name) + '</b>.' : '') + '</div></div>'; }).join('');
   return '<div class="fiche"><div class="fpic">' + agentPic(a, big ? 'lg' : 'md') + '</div>' +
     '<div class="fid"><h3 class="fname">' + esc(a.name) + '</h3>' + (a.title ? '<div class="frole">' + esc(a.title) + '</div>' : '') +
       (a.qui ? '<p class="fqui">' + esc(a.qui) + '</p>' : '') +
@@ -3431,7 +3478,13 @@ function viewEnd() {
   var s = summary(G), rs = roundStats(G), hurt = rs.reduce(function (n, x) { return n + x.hurt; }, 0);
   var fact = function (k, v) { return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
   // Un agent : une ligne qui s'ouvre sur tous ses tests.
-  var agents = agentStats(G).map(function (x) {
+  // Le tableau par agent se trie par ses en-têtes : un toucher trie, un second inverse.
+  var AGCOLS = [['name', 'Agent'], ['tests', 'Tests'], ['good', 'Réussis'], ['missions', 'Missions'], ['cost', 'De justesse'], ['fb', 'Secours'], ['hurt', 'Blessures']];
+  var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'tests' ? x.tests.length : k === 'good' ? (x.tests.length ? x.good / x.tests.length : -1) : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
+  var agList = agentStats(G);
+  if (endSort.k) agList.sort(function (p, q) { var a = agVal(p, endSort.k), b = agVal(q, endSort.k); var c = typeof a === 'string' ? a.localeCompare(b, 'fr') : a - b; return endSort.dir * c; });
+  var agHead = '<span></span>' + AGCOLS.map(function (c) { var on = endSort.k === c[0]; return '<button class="agsort' + (on ? ' on' : '') + '" data-act="agsort" data-id="' + c[0] + '" aria-sort="' + (on ? (endSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (on ? (endSort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }).join('');
+  var agents = agList.map(function (x) {
     var n = x.tests.length;
     var rows = x.tests.map(function (t) {
       return '<tr><td>' + t.round + '</td><td>' + esc(t.missionTitle) + '</td><td>' + aName(t.action) + (t.fallback ? ' <span class="fbtag">Secours</span>' : '') + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
@@ -3458,7 +3511,7 @@ function viewEnd() {
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
-    '<h2>Par agent</h2><div class="agtable"><div class="aghead"><span></span><span>Agent</span><span>Tests</span><span>Réussis</span><span>Missions</span><span>De justesse</span><span>Secours</span><span>Blessures</span></div>' + agents + '</div>' +
+    '<h2>Par agent</h2><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
@@ -3614,11 +3667,13 @@ function render() {
   if (dlg && !was) { root.style.paddingRight = Math.max(0, window.innerWidth - root.clientWidth) + 'px'; root.classList.add('dlgopen'); }
   if (!dlg && was) { root.classList.remove('dlgopen'); root.style.paddingRight = ''; }
   var mxr = document.getElementById('mxright'), mxScroll = mxr ? mxr.scrollLeft : 0, mxOpen = G && G.open;
+  var flw = document.querySelector('.mxview > .missions'), flScroll = flw ? flw.scrollTop : 0; // le fil à droite du tableau défile seul : il garde sa place
   document.getElementById('app').innerHTML = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
+  var flw2 = document.querySelector('.mxview > .missions'); if (flw2 && flScroll && mxOpen === (G && G.open)) flw2.scrollTop = flScroll;
   mxShade();
   if (NET.role !== 'guest') saveGame();
   navSync();
@@ -3775,13 +3830,17 @@ function startReveal() {
 var revealPaused = false; // la résolution se met en pause dès qu'on fait défiler soi-même ; lecture la reprend et ramène au test en cours
 function scheduleReveal() {
   stopReveal();
-  if (revealPaused) return;
   if (!G || G.phase !== 'resolve') return;
   var tl = timeline(), it = tl[G.reveal];
   if (!it) return;
+  if (NET.role === 'guest') { // l'hôte mène ; ici, seulement le dé qui roule
+    if (it.type === 'test' && G.rphase === 1 && !revealPaused) rollTimer = setInterval(function () { var el = document.querySelector('.rollnum'); if (el) el.textContent = String(2 + Math.floor(Math.random() * 11)); }, 70);
+    return;
+  }
+  if (revealPaused) return;
   var B = beat(), wait;
   if (it.type === 'test') wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0];
-  else wait = (it.type === 'verdict' ? 0.7 : (it.type === 'marks' ? 1 : 0.5)) * B;
+  else wait = Math.max(it.type === 'inter' ? 2600 : 0, (it.type === 'verdict' ? 0.7 : (it.type === 'inter' ? 2.5 : (it.type === 'marks' ? 1 : 0.5))) * B);
   if (it.type === 'test' && G.rphase === 1) {
     // Pendant que les dés roulent, le chiffre change sans arrêt.
     rollTimer = setInterval(function () {
@@ -3792,7 +3851,7 @@ function scheduleReveal() {
   timer = setTimeout(function () {
     if (it.type === 'test' && !quick() && (G.rphase || 0) < 2) G.rphase = (G.rphase || 0) + 1;
     else { G.reveal++; G.rphase = quick() ? 2 : 0; }
-    render(); scheduleReveal();
+    render(); scheduleReveal(); rvPublish();
   }, wait);
 }
 
@@ -3852,6 +3911,7 @@ function netConnect() {
     if (NET.client !== c) return;
     NET.on = true; NET.ever = true; NET.err = '';
     c.subscribe(netTopic('here/+'), { qos: 0 }, function () { netHere(); }); netPulse();
+    if (NET.role === 'guest') c.subscribe(netTopic('rv'), { qos: 0 });
     c.subscribe(netTopic(NET.role === 'host' ? 'op' : 'state'), { qos: 1 }, function () {
       if (NET.role === 'host') netPublish(); else netSend({ op: 'join', a: { name: NET.name }, pid: ME });
     });
@@ -3863,6 +3923,7 @@ function netConnect() {
     if (topic.indexOf(netTopic('here/')) === 0) netSeen(m);
     else if (NET.role === 'host' && topic === netTopic('op')) netOp(m);
     else if (NET.role === 'guest' && topic === netTopic('state')) netState(m);
+    else if (NET.role === 'guest' && topic === netTopic('rv')) netRv(m);
   });
   c.on('close', function () {
     if (NET.client !== c) return;
@@ -3900,6 +3961,30 @@ function netPulse() {
     if (now !== hereShown) { hereShown = now; if (G && !celebrating) render(); }
   }, HERE_EVERY);
 }
+/* La révélation est la même pour tous : l'hôte la fait avancer et publie où elle en est (petit message, à chaque pas).
+   N'importe quel joueur peut mettre en pause, changer la vitesse ou tout afficher : l'invité le demande à l'hôte, qui l'applique pour tous. */
+function rvPublish() {
+  if (NET.role !== 'host' || !NET.client || !NET.on || !G || G.phase !== 'resolve') return;
+  NET.client.publish(netTopic('rv'), JSON.stringify({ k: phaseKey(G), i: G.reveal, p: G.rphase || 0, paused: revealPaused, speed: cfg.speed }), { qos: 0 });
+}
+function netRv(m) {
+  if (!m || !G || G.phase !== 'resolve' || m.k !== phaseKey(G)) return;
+  var moved = G.reveal !== m.i || (G.rphase || 0) !== m.p || revealPaused !== !!m.paused || cfg.speed !== m.speed;
+  G.reveal = m.i; G.rphase = m.p; revealPaused = !!m.paused; cfg.speed = m.speed;
+  if (moved && !celebrating) { render(); scheduleReveal(); }
+}
+// Un réglage de la révélation : appliqué ici si je mène (solo ou hôte), sinon demandé à l'hôte.
+function rvControl(a) {
+  if (NET.role === 'guest') { netSend({ op: 'rvCtl', a: a, pid: ME }); return; }
+  rvApply(a);
+}
+function rvApply(a) {
+  if (a.all) { stopReveal(); G.reveal = timeline().length; G.rphase = 0; }
+  if (a.paused !== undefined) revealPaused = !!a.paused;
+  if (a.speed !== undefined) { cfg.speed = Math.max(1, Math.min(10, a.speed)); if (G.rphase < 2 && quick()) G.rphase = 2; }
+  if (revealPaused) stopReveal(); else scheduleReveal();
+  rvPublish(); render();
+}
 function netSend(m) { if (NET.client && NET.on) NET.client.publish(netTopic('op'), JSON.stringify(m), { qos: 1 }); }
 /* L'hôte publie la partie, sans ce qui ne regarde que son écran. Le journal des tests ne part qu'à la fin : il est gros et ne sert qu'au bilan. */
 var pubTimer = null;
@@ -3916,6 +4001,7 @@ function netPublish() {
 }
 /* L'hôte applique l'opération d'un invité, en son nom. */
 function netOp(m) {
+  if (m && m.op === 'rvCtl' && G && G.phase === 'resolve') { rvApply(m.a || {}); return; }
   if (!m || !OPS[m.op] || !m.pid || !G) return;
   var prev = ME; ME = m.pid;
   try { OPS[m.op](G, m.a || {}); } catch (e) { /* une opération invalide ne casse pas la partie */ } finally { ME = prev; }
@@ -3957,6 +4043,7 @@ function netLeave() {
 /* Les boutons du réseau. Ils marchent même sans partie à l'écran (un invité qui n'a encore rien reçu). */
 function netClick(act) {
   if (act === 'notes') { notesOpen = true; menuOpen = false; render(); return true; }
+  if (act === 'agsort') { var sk = arguments[1]; endSort = endSort.k === sk ? { k: sk, dir: -endSort.dir } : { k: sk, dir: sk === 'name' ? 1 : -1 }; render(); return true; }
   if (act === 'gallery') { galOpen = true; menuOpen = false; render(); toTop(); return true; }
   if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
@@ -4106,7 +4193,7 @@ function onClick(e) {
   var el = e.target.closest('[data-act]');
   if (!el) { if (menuOpen) { menuOpen = false; G.confirm = null; render(); } return; } // toucher ailleurs ferme le menu
   var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
-  if (netClick(act)) return;
+  if (netClick(act, id)) return;
   if (!G) return;
   if (act === 'menu') { menuOpen = !menuOpen; G.confirm = null; render(); return; }
   if (act !== 'newGame') menuOpen = false;
@@ -4217,17 +4304,9 @@ function onClick(e) {
     if (lb && G.confirm !== 'launch') G.confirm = 'launch'; else { G.confirm = null; op('ready'); }
   }
   else if (act === 'pass') { if (G.confirm === 'pass') { G.confirm = null; op('ready'); } else G.confirm = 'pass'; }
-  else if (act === 'revealAll') { stopReveal(); G.reveal = timeline().length; G.rphase = 0; }
-  else if (act === 'playPause') {
-    revealPaused = !revealPaused;
-    if (revealPaused) { stopReveal(); render(); } else { render(); scheduleReveal(); var lv = document.getElementById('livestep'); if (lv) try { lv.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* sans effet */ } }
-    return;
-  }
-  else if (act === 'slower' || act === 'faster') {
-    cfg.speed = Math.max(1, Math.min(10, cfg.speed + (act === 'faster' ? 1 : -1)));
-    if (G.rphase < 2 && quick()) G.rphase = 2;
-    render(); scheduleReveal(); return;
-  }
+  else if (act === 'revealAll') { rvControl({ all: true }); return; }
+  else if (act === 'playPause') { rvControl({ paused: !revealPaused }); if (revealPaused === false) { var lv = document.getElementById('livestep'); if (lv) try { lv.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* sans effet */ } } return; }
+  else if (act === 'slower' || act === 'faster') { rvControl({ speed: cfg.speed + (act === 'faster' ? 1 : -1) }); return; }
   else if (act === 'afterResolve') { stopReveal(); op('cont'); }
   else if (act === 'pickElement') { G.rewardPick = G.rewardPick === id ? null : id; if (G.rewardPick) afterRender = function () { var el = document.getElementById('pickgrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
   else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); } else G.confirm = 'skipReward'; }
