@@ -969,7 +969,7 @@ var DEFAULTS = {
   prepGrow: 1,       // préparatifs de plus à chaque acte : 12, 13, 14. Ce sont des repérages, la grande mission ayant une étape de plus à dévoiler
   prepRound: 4,      // préparatifs offerts au moins à chaque ronde de préparatifs ; plus s'il en faut pour vider le paquet de l'acte
   maxTable: 13,      // missions sur la table, grande mission comprise
-  rosterSize: 6,     // agents draftés au départ
+  rosterSize: 5,     // agents draftés au départ (6 jusqu'à la v0.3.25 ; 5 pour durcir le jeu, décision de Simon)
   draftPool: 12,     // candidats offerts au draft
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
@@ -2329,6 +2329,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.25', date: '21 décembre 2026', items: [
+    'On commence avec 5 agents au lieu de 6.',
     'Baptême du feu : il ne va plus à toute l\'équipe d\'une grande mission réussie, seulement à l\'agent qui en a réussi la dernière étape. Unique, comme les autres marques (un par mission si deux grandes missions réussissent la même ronde).' ] },
   { v: '0.3.24', date: '21 décembre 2026', items: [
     'Fin de partie : le tableau par agent se trie en touchant ses en-têtes.',
