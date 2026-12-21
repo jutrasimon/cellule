@@ -2038,6 +2038,7 @@ function withDefaults(c) {
   var old = !c || c.tuning !== DEFAULTS.tuning;
   for (var k in out) if (c && typeof c[k] === typeof out[k] && (!old || COMFORT.indexOf(k) >= 0)) out[k] = c[k];
   out.tuning = DEFAULTS.tuning;
+  out.rosterSize = DEFAULTS.rosterSize; // une règle du jeu, pas un réglage : une partie ou des réglages gardés d'une version d'avant ne la figent pas
   if (ROUND_CHOICES.indexOf(out.rounds) < 0) out.rounds = DEFAULTS.rounds;
   return out;
 }
@@ -2054,6 +2055,8 @@ function loadGame() {
     Object.keys(g.rewards || {}).forEach(function (pid) { g.rewards[pid].forEach(function (r) { r.offer = r.offer.filter(function (id) { return ELEMENT_BY_ID[id]; }); }); });
     if (!ELEMENT_BY_ID[g.rewardPick]) g.rewardPick = null;
     g.cfg = withDefaults(g.cfg);
+    // Un recrutement gardé d'une version où l'on prenait plus d'agents : on retire les choix en trop.
+    if (g.phase === 'draft' && g.picked) (g.players || [{ id: ME }]).forEach(function (pl) { var mineP = (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }); mineP.slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; }); });
     g.marksClosed = g.marksClosed || {}; g.newMarks = g.newMarks || []; // partie enregistrée avant les marques
     g.sheet = false; g.confirm = null; g.notice = null; g.sel = null; g.roundStart = Date.now();
     g.rng = makeRng(g);
@@ -2328,6 +2331,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.27', date: '21 décembre 2026', items: [
+    'Correctif : le passage à 5 agents s\'applique aussi quand le navigateur gardait une partie ou des réglages d\'une version d\'avant (l\'écran affichait encore 0/6).' ] },
   { v: '0.3.26', date: '21 décembre 2026', items: [
     'On commence avec 5 agents au lieu de 6.' ] },
   { v: '0.3.25', date: '21 décembre 2026', items: [
