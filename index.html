@@ -699,6 +699,30 @@ html.dlgopen { overflow: hidden; }
 @keyframes castin { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cast { animation: none; } }
 .otherteam { display: flex; align-items: center; margin-top: 18px; }
+/* La fiche */
+.fiche { padding: 16px 18px 4px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "pic id" "list list"; gap: 14px 18px; align-items: start; }
+.fpic { grid-area: pic; } .fpic .portrait { border-radius: 8px; }
+.fid { grid-area: id; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fname { margin: 0; font-family: var(--display); font-size: 28px; line-height: 1; text-transform: uppercase; letter-spacing: .02em; }
+.frole { color: var(--muted); font-size: 14px; }
+.fqui { margin: 2px 0 4px; font-style: italic; color: var(--fine); font-size: 14px; line-height: 1.35; }
+.fstats .stats { font-size: 30px; gap: 18px; }
+.fstats .stats i { font-size: 14px; }
+.fslots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fslotk { font-size: 13px; color: var(--muted); }
+.fstates { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fstate { font-size: 13px; color: var(--muted); } .fstate b { color: var(--ink); }
+.flist { grid-area: list; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.frow { display: grid; grid-template-columns: minmax(110px, auto) minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.ffx { font-size: 14px; line-height: 1.35; color: var(--ink); }
+.fcost { font-size: 12px; color: var(--fine); white-space: nowrap; }
+.fmarks .frow:last-child { border-bottom: 0; }
+@media (max-width: 560px) {
+  .fiche { padding: 14px 14px 4px; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 14px; }
+  .fpic .portrait.lg { width: 120px; height: 160px; }
+  .fname { font-size: 22px; } .fstats .stats { font-size: 24px; gap: 12px; }
+  .frow { grid-template-columns: auto minmax(0, 1fr) auto; } .frow .btn { grid-column: 1 / -1; justify-self: start; }
+}
 .mxc { position: relative; }
 .mxrwrap { position: relative; flex: 0 1 auto; min-width: 0; display: flex; }
 .mxrwrap > .mxright { flex: 1 1 auto; }
@@ -2276,6 +2300,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.23', date: '21 décembre 2026', items: [
+    'Fiche d\'agent refaite : grand portrait, rôle et phrase en italique, stats en grand, emplacements écrits en mots, chaque tag avec ce qu\'il fait, l\'état et la mission où il est placé.',
     'Sur grand écran, les portraits sont plus grands partout et le tableau de mission prend plus de place.',
     'À plusieurs : chaque joueur a sa couleur, et chaque portrait porte l\'initiale de son joueur. On voit partout à qui est chaque agent.',
     'Ligne du temps : pendant la récompense et la recrue, on reste sur la ronde qui vient de finir, et l\'icône de recrue s\'allume sous elle.',
@@ -3260,20 +3285,28 @@ function viewRecruit() {
 
 /* G.sheet vaut true pour tout l'effectif, ou l'identifiant d'un agent pour sa seule fiche. */
 /* La fiche d'un agent : une seule carte, pour l'écran Effectif comme pour la fenêtre de détails. */
+/* La fiche d'un agent : son portrait en grand, qui il est, ses stats, ce qu'il porte et ce que chaque chose fait.
+   Tout est écrit en mots (les emplacements, les effets) ; l'état garde les mêmes signes que partout. Rien d'orphelin. */
 function sheetCard(a, big, mine) {
+  var used = slotsUsed(a), tot = G.cfg.slots, add = G.phase === 'reward' && G.rewardPick && mine && !whyNot(G, a, G.rewardPick) ? ELEMENT_BY_ID[G.rewardPick].cost : 0;
+  var free = tot - used, slotsTxt = used + ' sur ' + tot + ' pris' + (add ? ', ' + add + ' de plus avec la récompense' : (free ? '' : ', complet'));
+  var at = missionOfAgent(G, a.id), atM = at ? missionById(G, at) : null;
+  var state = (a.injured ? injuredPill() : '') + (a.fatigue ? fatiguePill(a) : '') +
+    (atM ? '<span class="fstate">Sur la mission <b>' + esc(atM.title) + '</b></span>' : '');
   var rows = a.elements.map(function (id) {
     var e = ELEMENT_BY_ID[id], k = a.id + ':' + id, sure = G.confirm === k;
-    return '<div class="el-row"><div>' + elTags(e, 'lg') +
-      '<div class="slots">' + slotBar(e.cost, e.cost) + '</div></div>' +
+    return '<div class="frow"><div class="ftag">' + elTags(e) + '</div><div class="ffx">' + elEffects(e).map(esc).join('<br>') + '</div>' +
+      '<div class="fcost">' + e.cost + (e.cost > 1 ? ' emplacements' : ' emplacement') + '</div>' +
       (mine && G.phase === 'reward' ? '<button class="btn ghost small" data-act="remove" data-id="' + k + '">' + (sure ? 'Confirmer' : 'Retirer') + '</button>' : '') + '</div>';
   }).join('');
-  if (!rows) rows = '<div class="small">Aucun élément.</div>';
-  return '<div class="card"><div class="agent" style="border:0;padding:0;background:none">' + portrait(a, big ? 'lg' : 'md') +
-    '<div class="abody"><div class="name"><span>' + esc(a.name) + '</span>' +
-    '</div>' + (a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '') + statsHtml(a) + slotLine(a, G.phase === 'reward' && G.rewardPick && mine && !whyNot(G, a, G.rewardPick) ? ELEMENT_BY_ID[G.rewardPick].cost : 0) +
-    '</div></div>' +
-    (a.fatigue || a.injured ? '<div class="pills">' + statePills(a) + '</div>' : '') + rows +
-    marksOf(a).map(function (id) { var k = MARK_BY_ID[id]; return '<div class="mrow">' + markPill(id) + '<span>' + esc(k.effet(G.cfg)) + '.</span></div>'; }).join('') + '</div>';
+  var marks = marksOf(a).map(function (id) { var mk = MARK_BY_ID[id]; return '<div class="frow"><div class="ftag">' + markPill(id) + '</div><div class="ffx">' + esc(mk.effet(G.cfg)) + '.</div></div>'; }).join('');
+  return '<div class="fiche"><div class="fpic">' + portrait(a, big ? 'lg' : 'md') + '</div>' +
+    '<div class="fid"><h3 class="fname">' + esc(a.name) + '</h3>' + (a.title ? '<div class="frole">' + esc(a.title) + '</div>' : '') +
+      (a.qui ? '<p class="fqui">' + esc(a.qui) + '</p>' : '') +
+      '<div class="fstats">' + statsHtml(a) + '</div>' +
+      '<div class="fslots"><span class="hudk">Emplacements</span>' + slotBar(used, tot, add) + '<span class="fslotk">' + slotsTxt + '</span></div>' +
+      (state ? '<div class="fstates">' + state + '</div>' : '') + '</div>' +
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
