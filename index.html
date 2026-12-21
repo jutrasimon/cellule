@@ -847,6 +847,28 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .mxview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); gap: 20px; align-items: start; }
   .mxview > .missions { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
   .mxview > .mx { grid-column: 1; grid-row: 1; }
+  /* La colonne de droite est étroite : le fil y prend sa forme de téléphone (rail à gauche, agent à droite). Mêmes règles que plus haut, limitées à cette vue. */
+  .mxview .cstep { grid-template-columns: 26px minmax(0, 1fr) 136px; grid-template-areas: "num name name" "num act side"; justify-items: start; align-items: center; gap: 6px 10px; padding: 8px 0 18px; }
+  .mxview .cstep.last { padding-bottom: 6px; }
+  .mxview .cstep::before { left: 13px; }
+  .mxview .cstep.first::before { top: 22px; }
+  .mxview .cstep.last::before { bottom: auto; height: 22px; }
+  .mxview .cstep::after { left: 13px; bottom: 4px; width: 7px; height: 7px; margin-left: -4.5px; }
+  .mxview .fl-l { display: contents; }
+  .mxview .fl-l .cnum { grid-area: num; align-self: start; justify-self: center; position: relative; z-index: 1; margin-top: 4px; padding: 2px 0; background: var(--card); text-align: center; min-width: 18px; }
+  .mxview .fl-l .cname { grid-area: name; text-align: left; }
+  .mxview .fl-c { grid-area: act; justify-content: flex-start; min-width: 0; max-width: 100%; }
+  .mxview .fl-c .routes.fork { max-width: 100%; }
+  .mxview .fl-c .ropt { max-width: 100%; }
+  .mxview .fl-c .routes { padding: 0; }
+  .mxview .fl-r { grid-area: side; align-items: stretch; width: 100%; }
+  .mxview .fl-r.none { display: none; }
+  .mxview .fl-r.wide { grid-column: 2 / -1; grid-row: 3; }
+  .mxview .fl-r::before { display: none; }
+  .mxview .fl-r:not(.wide) { align-items: flex-end; }
+  .mxview .fl-r .slot { width: 136px; }
+  .mxview .cstep.general { grid-template-areas: "num act act"; }
+  .mxview .cstep.general .fl-r.wide { grid-row: 2; }
   .mx { max-width: 960px; --cell: 64px; --rh: 84px; --hh: 40px; gap: 10px; }
   .mx.forks { --hh: 66px; }
   .mxcells, .mxgrid { gap: 6px; } .mxleft { gap: 6px; min-width: 220px; max-width: 360px; }
@@ -2232,6 +2254,7 @@ var PATCH_NOTES = [
     'Ligne du temps : pendant la récompense et la recrue, on reste sur la ronde qui vient de finir, et l\'icône de recrue s\'allume sous elle.',
     'Résolution : faire défiler ne met plus en pause. La résolution continue ; l\'écran arrête seulement de suivre le test en cours pendant quelques secondes.',
     'Résolution : quand une mission commence, l\'écran l\'amène en haut, elle grossit un instant et s\'allume ; elle garde un cadre jaune tant qu\'elle se joue.',
+    'Grand écran : le fil de la mission, à droite du tableau, prend sa forme compacte et ne déborde plus.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
