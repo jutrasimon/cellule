@@ -689,6 +689,7 @@ html.dlgopen { overflow: hidden; }
 .missions .mission.live.entering { animation: missionin .7s cubic-bezier(.2, .8, .2, 1); }
 @keyframes missionin { 0% { transform: scale(.97); box-shadow: 0 0 0 1px var(--accent), 0 0 0 rgba(242, 201, 76, 0); } 45% { transform: scale(1.025); box-shadow: 0 0 0 2px var(--accent), 0 0 48px rgba(242, 201, 76, .45); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .missions .mission.live.entering { animation: none; } }
+.gmname { color: var(--accent); font-weight: 700; white-space: nowrap; } .gmname svg { margin-right: 3px; vertical-align: -1px; }
 .mxc { position: relative; }
 .mxrwrap { position: relative; flex: 0 1 auto; min-width: 0; display: flex; }
 .mxrwrap > .mxright { flex: 1 1 auto; }
@@ -2277,6 +2278,7 @@ var PATCH_NOTES = [
     'Plan à plusieurs : pas d\'initiale sur les petites pastilles rondes, elle cachait le visage ; ailleurs, elle rapetisse sur les petits portraits.',
     'Grand écran : les tags et marques reviennent sur les cartes du tableau. Une case dont le chiffre compte une marque de légende (Baptême du feu, Loup solitaire) porte une petite étoile.',
     'Tableau : quand des cases dépassent, une ombre au bord indique qu\'il reste à voir de ce côté. Sur grand écran, les cartes laissent plus de place aux cases.',
+    'Un préparatif nomme la grande mission qu\'il prépare (« Si réussie : Parc blindé : … ») : à plusieurs, on peut se dire laquelle.',
     'Une marque de légende gagnée par un agent qui fait ensuite tomber sa mission est dite pour ce qu\'elle est : une légende au goût amer.',
     'Tableau des chances : la carte d\'un agent n\'a plus que sa photo et son nom, toujours à la même hauteur (rien ne saute quand il prend deux cases). Les colonnes se partagent la largeur : plus de défilement de côté.',
     'En-tête du tableau plus bas ; le numéro de case est petit, dans le coin. Étape à deux voies : l\'autre voie est une petite icône pâle dessous, sans « ou ».',
@@ -2617,7 +2619,9 @@ function fxWhat(fx, m) {
 function fxHtmlOf(m) {
   if (m.big) return m.mods.length ? '<ul class="mods">' + m.mods.map(function (x) { return '<li>' + esc(x.title) + ' : ' + fxWhat(x.fx, m) + '</li>'; }).join('') + '</ul>' : '';
   if (!m.fx) return '';
-  return '<div class="fxline"><span class="fxk">Si réussie</span>' + '<span>Grande mission : ' + fxWhat(m.fx, m) + '</span></div>';
+  // La grande mission visée est nommée : à plusieurs, il y en a une par joueur, et il faut pouvoir se dire laquelle.
+  var big = bigFor(G, m);
+  return '<div class="fxline"><span class="fxk">Si réussie</span>' + '<span>' + (big ? '<b class="gmname">' + STAR + esc(big.title) + '</b> : ' : 'Grande mission : ') + fxWhat(m.fx, m) + '</span></div>';
 }
 /* Le nom d'une case : son action, et le bonus qu'un préparatif y a posé. Une case cachée ne dit rien. */
 function nodeName(nd) {
