@@ -211,7 +211,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .lgk { font-size: var(--fs-3); color: var(--muted); }
 .lg .pill { font-size: 13px; padding: 5px 8px; }
 .lgfx { flex: 1 1 220px; font-size: var(--fs-3); color: var(--muted); }
-.pill.st-fatigue { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+.pill.st-fatigue { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); } /* la fatigue est un malus : rouge, comme blessé */
 .pill.st-injured { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
 .pill.t-corps { color: var(--corps); border-color: color-mix(in srgb, var(--corps) 55%, var(--line)); }
 .pill.t-esprit { color: var(--esprit); border-color: color-mix(in srgb, var(--esprit) 55%, var(--line)); }
@@ -243,6 +243,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .agent.tired .stats { text-decoration: underline dotted; text-underline-offset: 4px; }
 /* La carte et son bouton de fiche, dans le coin : discret, mais avec une vraie zone de toucher */
 .acard { position: relative; display: flex; min-width: 0; }
+.grid { grid-auto-rows: 1fr; } /* toutes les cartes d'une liste ont la même hauteur, une ou deux lignes de tags */
 .acard > .agent { flex: 1 1 auto; width: 100%; }
 .acard .abody > :first-child { padding-right: 26px; }
 .fichebtn { position: absolute; top: 0; right: 0; width: 38px; height: 38px; display: grid; place-items: center; background: none; border: 0; border-radius: 6px; color: var(--fine); cursor: pointer; }
@@ -532,16 +533,20 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
   .plcrew .plmate { flex: 1 1 0; min-width: 40px; max-width: 76px; }
   .plcrew .plmate .portrait { width: 100%; height: auto; aspect-ratio: 42 / 51; }
 }
-.plmate.away .portrait { opacity: .38; }
 .plmate.here .portrait { opacity: 1; border-color: var(--accent); }
 .plno { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .plmate.hurt::before, .plmate.tired::before { display: none; }
 .plno.cur { background: var(--accent); }
 /* Signes d'état d'un portrait : en haut à droite, même dessin partout. */
 .bdg { position: absolute; z-index: 1; top: -5px; right: -4px; width: 16px; height: 16px; border-radius: 8px; font-family: var(--mono); font-size: 12px; font-weight: 800; line-height: 16px; text-align: center; }
-.bdg.tired { background: var(--warn); color: #1a1405; } .bdg.hurt { background: var(--bad); color: #1a0808; }
+.bdg.tired { background: var(--bad); color: #1a0808; } .bdg.hurt { background: var(--bad); color: #1a0808; }
 .zz { font-family: var(--mono); font-weight: 800; margin-right: 3px; }
 .mxpic { position: relative; flex: none; line-height: 0; }
+.apic { position: relative; display: inline-block; flex: none; line-height: 0; }
+.mxpic .apic { height: 100%; } .apic .portrait { display: block; }
+.plmate .apic { display: block; width: 100%; }
+.apic.placed .portrait { opacity: .4; }
+.apic.hurt .portrait { filter: grayscale(1); opacity: .4; }
 .mxpic .portrait { display: block; }
 .mxpic .plno { bottom: -4px; min-width: 16px; height: 16px; line-height: 16px; font-size: 10px; }
 .plall { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 42px; height: 51px; border: 1.5px dashed var(--line); border-radius: 4px; background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; }
@@ -563,15 +568,14 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mx .mxpic { height: 100%; }
 .mx .mxwho .portrait { height: 100%; width: auto; aspect-ratio: 34 / 42; }
 .mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 13px; text-align: left; }
-.mxlead.away .mxwho { opacity: .5; }
-.mxlead.here .mxpic .portrait { outline: 2px solid var(--accent); outline-offset: -1px; }
-.mxrow.here .mxpic .portrait, .plmate.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
+.mxlead.away .mxname, .mxlead.away .mxtags { opacity: .45; }
+.mxcells.away .mxc { opacity: .35; } /* placé ailleurs ou blessé : toute la ligne s'éteint, chiffres compris */
+.apic.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
 .mxrow.here .mxname { color: var(--ink); }
 .mxh { height: 30px; } .mxh i { position: absolute; top: 0; left: 2px; font-size: 9px; } .mxh { position: relative; }
 .mxalt { height: 22px; border-style: dashed; opacity: .55; } .mxalt:hover { opacity: 1; }
 .mxwho { border: 1px solid var(--line) !important; background: var(--panel) !important; cursor: pointer !important; } /* la carte d'un agent est toujours dessinée, et la toucher ouvre sa fiche */
 .plmate.away:not(.x)::after { display: none; content: ""; position: absolute; left: 4px; right: 4px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--accent); }
-.plmate.hurt .portrait { filter: grayscale(1); opacity: .4; }
 .plmate.hurt::before { content: "+"; position: absolute; z-index: 1; top: -5px; right: -4px; width: 15px; height: 15px; border-radius: 8px; background: var(--bad); color: #1a0808; font-family: var(--mono); font-size: 12px; font-weight: 700; line-height: 15px; text-align: center; }
 .plmate.tired::before { content: "z"; position: absolute; z-index: 1; top: -5px; right: -4px; width: 15px; height: 15px; border-radius: 8px; background: var(--warn); color: #1a1405; font-family: var(--mono); font-size: 10px; font-weight: 700; line-height: 15px; text-align: center; }
 @keyframes plflip { 0% { transform: rotateY(90deg) scale(1.25); border-color: var(--ink); } 60% { transform: rotateY(0) scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent); } 100% { transform: none; box-shadow: none; } }
@@ -1043,7 +1047,7 @@ var POOL = [
   {"n": 4, "name": "Bidouille", "title": "Le jeune génie", "qui": "Seize ans, trois brevets, zéro permis", "stats": {"esprit": 7, "corps": 6, "ame": 4}, "sf": "piratage", "trait": "debrouillard"},
   {"n": 5, "name": "Vénus", "title": "La femme fatale", "qui": "Elle obtient tout, et vous dites merci", "stats": {"ame": 9, "corps": 6, "esprit": 3}, "sf": "negociation", "trait": ""},
   {"n": 6, "name": "Lena Marsh", "title": "L'informatrice", "qui": "Écoute tout, note tout, n'oublie rien", "stats": {"ame": 8, "esprit": 7, "corps": 3}, "sf": "negociation", "trait": ""},
-  {"n": 7, "name": "Madame Ōta", "title": "La haute fonctionnaire", "qui": "Trente ans de cabinets ministériels", "stats": {"ame": 7, "esprit": 6, "corps": 4}, "sf": "negociation", "trait": "veteran"},
+  {"n": 7, "name": "Hiroko Ōta", "title": "La haute fonctionnaire", "qui": "Trente ans de cabinets ministériels", "stats": {"ame": 7, "esprit": 6, "corps": 4}, "sf": "negociation", "trait": "veteran"},
   {"n": 8, "name": "Major", "title": "L'ancien militaire", "qui": "A quitté l'armée, pas la guerre", "stats": {"corps": 7, "ame": 5, "esprit": 5}, "sf": "combat", "trait": "veteran"},
   {"n": 9, "name": "Bélier", "title": "Le militaire d'action", "qui": "Entre par le mur", "stats": {"corps": 9, "ame": 5, "esprit": 4}, "sf": "combat", "trait": ""},
   {"n": 10, "name": "Kelvin", "title": "Le binoclard froid", "qui": "Compte tout, ne ressent rien", "stats": {"esprit": 9, "corps": 5, "ame": 4}, "sf": "analyse", "trait": ""},
@@ -1062,7 +1066,7 @@ var POOL = [
   {"n": 23, "name": "Lt. Dixon", "title": "Le policier", "qui": "Vingt-huit ans de rue, plus rien ne l'étonne", "stats": {"ame": 6, "esprit": 7, "corps": 4}, "sf": "analyse", "trait": "veteran"},
   {"n": 24, "name": "Doc Linh", "title": "La médecin urgentiste", "qui": "Recoud d'abord, pose les questions après", "stats": {"esprit": 8, "ame": 7, "corps": 3}, "sf": "negociation", "trait": ""},
   {"n": 25, "name": "Fjord", "title": "Le secouriste", "qui": "Descend chercher ceux qu'on a abandonnés", "stats": {"corps": 7, "ame": 7, "esprit": 3}, "sf": "discours", "trait": "endurant"},
-  {"n": 26, "name": "Docteure Agnes", "title": "La médecin légiste", "qui": "Les morts lui disent tout", "stats": {"esprit": 9, "ame": 5, "corps": 4}, "sf": "analyse", "trait": ""},
+  {"n": 26, "name": "Agnès Roy", "title": "La médecin légiste", "qui": "Les morts lui disent tout", "stats": {"esprit": 9, "ame": 5, "corps": 4}, "sf": "analyse", "trait": ""},
   {"n": 27, "name": "Fouine", "title": "L'enquêteur au chapeau", "qui": "Juste une dernière petite question", "stats": {"ame": 8, "esprit": 7, "corps": 3}, "sf": "analyse", "trait": ""},
   {"n": 28, "name": "Apnée", "title": "La nageuse de combat", "qui": "Six minutes sous l'eau, sans une bulle", "stats": {"corps": 9, "esprit": 5, "ame": 4}, "sf": "discretion", "trait": ""},
   {"n": 29, "name": "Vieux Lazlo", "title": "Le perceur de coffres", "qui": "N'a jamais forcé une serrure de sa vie", "stats": {"esprit": 7, "corps": 7, "ame": 4}, "sf": "discretion", "trait": ""},
@@ -1086,13 +1090,13 @@ var POOL = [
   {"n": 47, "name": "Mendoza", "title": "La boxeuse de rue", "qui": "A appris dans les ruelles de Cali", "stats": {"corps": 8, "ame": 5, "esprit": 4}, "sf": "combat", "trait": "endurant"},
   {"n": 48, "name": "Gouttière", "title": "La monte-en-l'air", "qui": "Entre par où entrent les chats", "stats": {"corps": 9, "esprit": 6, "ame": 3}, "sf": "discretion", "trait": ""},
   {"n": 49, "name": "Milo", "title": "Le pickpocket", "qui": "Vous avez encore votre montre ?", "stats": {"corps": 8, "ame": 7, "esprit": 3}, "sf": "discretion", "trait": ""},
-  {"n": 50, "name": "Madame Edith", "title": "La faussaire", "qui": "Fabrique de vrais faux papiers", "stats": {"esprit": 9, "corps": 6, "ame": 3}, "sf": "analyse", "trait": ""},
+  {"n": 50, "name": "Edith Varga", "title": "La faussaire", "qui": "Fabrique de vrais faux papiers", "stats": {"esprit": 9, "corps": 6, "ame": 3}, "sf": "analyse", "trait": ""},
   {"n": 51, "name": "Atlas", "title": "La passeuse de frontières", "qui": "Connaît les cols que les cartes ignorent", "stats": {"corps": 7, "ame": 6, "esprit": 5}, "sf": "discretion", "trait": ""},
   {"n": 52, "name": "Stan", "title": "Le retraité des télécoms", "qui": "A câblé la moitié de la ville", "stats": {"esprit": 7, "corps": 6, "ame": 4}, "sf": "piratage", "trait": "veteran"},
   {"n": 53, "name": "Frelon", "title": "La pilote de drones", "qui": "Voit tout d'en haut", "stats": {"esprit": 7, "corps": 7, "ame": 3}, "sf": "piratage", "trait": "debrouillard"},
-  {"n": 54, "name": "Dr Finch", "title": "L'archiviste", "qui": "Sait dans quelle boîte dort votre secret", "stats": {"esprit": 8, "ame": 6, "corps": 4}, "sf": "analyse", "trait": ""},
+  {"n": 54, "name": "Finch", "title": "L'archiviste", "qui": "Sait dans quelle boîte dort votre secret", "stats": {"esprit": 8, "ame": 6, "corps": 4}, "sf": "analyse", "trait": ""},
   {"n": 55, "name": "Virgule", "title": "Le comptable de la pègre", "qui": "Deux livres de comptes, une seule vérité", "stats": {"esprit": 7, "ame": 6, "corps": 5}, "sf": "analyse", "trait": ""},
-  {"n": 56, "name": "Docteure Shirin", "title": "La cryptographe", "qui": "Casse les codes au crayon", "stats": {"esprit": 9, "ame": 6, "corps": 3}, "sf": "piratage", "trait": ""},
+  {"n": 56, "name": "Shirin Tavakoli", "title": "La cryptographe", "qui": "Casse les codes au crayon", "stats": {"esprit": 9, "ame": 6, "corps": 3}, "sf": "piratage", "trait": ""},
   {"n": 57, "name": "Desmond", "title": "Le journaliste d'enquête", "qui": "Publie ce que vous vouliez cacher", "stats": {"ame": 7, "esprit": 7, "corps": 3}, "sf": "analyse", "trait": "debrouillard"},
   {"n": 58, "name": "Madame Li", "title": "La joueuse de poker", "qui": "Ne bluffe jamais, c'est ça son bluff", "stats": {"ame": 8, "esprit": 6, "corps": 4}, "sf": "analyse", "trait": ""},
   {"n": 59, "name": "Révérend Amos", "title": "Le prédicateur", "qui": "Sa voix remplit une cathédrale", "stats": {"ame": 9, "corps": 5, "esprit": 4}, "sf": "discours", "trait": ""},
@@ -1208,7 +1212,7 @@ function slotBar(used, total, add) {
   var label = total === used && !add ? (used > 1 ? used + ' emplacements' : '1 emplacement') : used + ' pris sur ' + total + (add ? ', ' + add + ' de plus avec cet élément' : ', ' + free + (free > 1 ? ' libres' : ' libre'));
   return '<span class="slotbar" role="img" aria-label="' + label + '" data-tip="Emplacements\n' + label + '">' + out + '</span>';
 }
-function slotLine(a, add) { return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(slotsUsed(a), G.cfg.slots, add) + '</span>'; }
+function slotLine(a, add) { var u = slotsUsed(a), t = (G ? G.cfg : cfg).slots; return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
 function slotsUsed(a) { return a.elements.reduce(function (n, id) { return n + ELEMENT_BY_ID[id].cost; }, 0); }
 /* Pourquoi un agent ne peut pas prendre un élément. Chaîne vide : il peut. */
 function whyNot(G, a, elId) {
@@ -2207,7 +2211,7 @@ function agentCard(a, opts) {
   var note = opts.noteHtml ? '<div class="small">' + opts.noteHtml + '</div>' : (opts.note ? '<div class="small">' + esc(opts.note) + '</div>' : '');
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
-  return '<div class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + portrait(a, opts.rich ? 'md' : '') +
+  return '<div class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
     '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
@@ -2300,6 +2304,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
   { v: '0.3.23', date: '21 décembre 2026', items: [
+    'Persos : nouveaux portraits pour Maître Leclair (en toge), Colombe (policière, badge au cou), David Awashish, Imani Okoro, Vaurien et Bà Huong. Moins de « Docteure » et de « Madame » : Agnès Roy, Finch, Shirin Tavakoli, Hiroko Ōta, Edith Varga.',
+    'États des agents, partout pareils : blessé en noir et blanc avec un × rouge, fatigué avec un z rouge (la fatigue passe au rouge partout), placé sur une mission en pâle avec le numéro de la mission.',
+    'Tableau : un agent placé ailleurs ou blessé a toute sa ligne éteinte, chiffres compris.',
+    'Cartes : les emplacements se lisent partout, en mots (« 1 sur 4 »), même au recrutement ; toutes les cartes d\'une liste ont la même hauteur.',
     'Fiche d\'agent refaite : grand portrait, rôle et phrase en italique, stats en grand, emplacements écrits en mots, chaque tag avec ce qu\'il fait, l\'état et la mission où il est placé.',
     'Sur grand écran, les portraits sont plus grands partout et le tableau de mission prend plus de place.',
     'À plusieurs : chaque joueur a sa couleur, et chaque portrait porte l\'initiale de son joueur. On voit partout à qui est chaque agent.',
@@ -2544,7 +2552,8 @@ function settingsHtml() {
 function pickerHtml(pool, opts) {
   var shown = draftList(G, pool), filter = G.draftFilter || [];
   var cards = shown.map(function (a) {
-    var extra = opts.card ? opts.card(a) : {};
+    // Les emplacements se lisent sur toutes les cartes (recrutement, recrue, effectif), sans ouvrir la fiche.
+    var extra = opts.card ? opts.card(a) : { noteHtml: slotLine(a) };
     return agentCard(a, { act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
   }).join('');
   if (!shown.length) cards = '<p class="lead">Personne ne porte ces tags.</p>';
@@ -2769,7 +2778,7 @@ function matrixHtml(m) {
     }).join('');
     var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
-    left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + portrait(a) + badgesHtml(a) + '</span>' +
+    left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
       '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span><span class="mxtags">' + tagsHtml(a, true) + '</span></span></button></div>');
     right.push('<div class="mxcells' + rc + '">' + cells + '</div>');
     asks += ask;
@@ -2922,12 +2931,20 @@ function badgesHtml(a) {
   return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? '<span class="bdg tired" aria-label="Fatigué">z</span>' : '')) +
     (am ? '<span class="plno' + (G.open === at ? ' cur' : '') + '">' + missionNo(am) + '</span>' : '');
 }
+/* Un agent dessiné avec son état, partout pareil : la photo, puis ses signes.
+   Blessé : photo en noir et blanc, pâle, × rouge. Fatigué : z rouge. Placé sur une mission : photo pâle et numéro de la mission ;
+   placé sur la mission ouverte : cadre jaune, photo pleine. */
+function agentPic(a, size) {
+  var inGame = !!(G && G.roster && agentById(G, a.id)), at = inGame ? missionOfAgent(G, a.id) : null;
+  var cls = 'apic' + (a.injured ? ' hurt' : '') + (at ? (G.open === at ? ' here' : ' placed') : '');
+  return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) : '') + '</span>';
+}
 function crewHtml() {
   return '<div class="plcrew">' + mine(G.roster).map(function (a) {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
     // Un agent parti porte le numéro de sa mission : on voit qui part avec qui. Ceux de la mission ouverte sont soulignés en jaune.
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
-      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué' : 'Libre')))) + '>' + portrait(a) + badgesHtml(a) + '</button>';
+      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué' : 'Libre')))) + '>' + agentPic(a) + '</button>';
   }).join('') +
     // L'onglet Effectif n'existe plus : on y va d'ici.
     '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
@@ -3300,7 +3317,7 @@ function sheetCard(a, big, mine) {
       (mine && G.phase === 'reward' ? '<button class="btn ghost small" data-act="remove" data-id="' + k + '">' + (sure ? 'Confirmer' : 'Retirer') + '</button>' : '') + '</div>';
   }).join('');
   var marks = marksOf(a).map(function (id) { var mk = MARK_BY_ID[id]; return '<div class="frow"><div class="ftag">' + markPill(id) + '</div><div class="ffx">' + esc(mk.effet(G.cfg)) + '.</div></div>'; }).join('');
-  return '<div class="fiche"><div class="fpic">' + portrait(a, big ? 'lg' : 'md') + '</div>' +
+  return '<div class="fiche"><div class="fpic">' + agentPic(a, big ? 'lg' : 'md') + '</div>' +
     '<div class="fid"><h3 class="fname">' + esc(a.name) + '</h3>' + (a.title ? '<div class="frole">' + esc(a.title) + '</div>' : '') +
       (a.qui ? '<p class="fqui">' + esc(a.qui) + '</p>' : '') +
       '<div class="fstats">' + statsHtml(a) + '</div>' +
