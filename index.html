@@ -2436,6 +2436,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.43', date: '27 décembre 2026', items: [
+    'Onglet Missions pendant la résolution, la récompense ou la recrue : le bouton « Vue d\'ensemble » fonctionne, et l\'onglet s\'ouvre sur la vue d\'ensemble quand il y a plusieurs grandes missions.' ] },
   { v: '0.3.42', date: '26 décembre 2026', items: [
     'Onglet Effectif toujours présent, à côté de Missions.',
     'Un préparatif ouvert depuis la vue d\'ensemble : le bouton de retour s\'appelle « Vue d\'ensemble » et y ramène, au lieu d\'aller au plan d\'une grande mission.',
@@ -3074,13 +3076,15 @@ function needsHtml() {
   }).join('');
   return '<div class="needs"><div class="ndgrid"><div class="ndlab"><span class="ndt">' + (multi(G) ? 'La table' : 'La cellule') + '</span><span>Cases vides</span><span>Forts libres</span></div>' + cols + '</div><p class="ndnote">Fort libre : agent pas encore placé, à ' + pct(8) + ' ou plus dans cette action, sans compter la difficulté.' + (multi(G) ? ' Tous les joueurs comptent.' : '') + '</p></div>';
 }
-function viewBigs() {
-  // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
-  var cols = bigsOf(G).map(function (m, i) {
+function bigColsHtml() {
+  return bigsOf(G).map(function (m, i) {
     prepFull = true; var preps = prepOrder(m).flat.map(prepCard).join(''); prepFull = false;
     return '<div class="bigcol">' + bigCard(m, i) + (preps ? '<div class="cpreps">' + preps + '</div>' : '') + '</div>';
   }).join('');
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
+}
+function viewBigs() {
+  // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
+  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + bigColsHtml() + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -3250,7 +3254,9 @@ function planHtml(m) {
 var readOnly = false;
 function viewPeek() {
   var big = bigOf(G); readOnly = true;
-  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission sur la table.</p>') + '</div></div>';
+  // À plusieurs grandes missions, la consultation a aussi sa vue d'ensemble : le bouton « Vue d'ensemble » y ramène, comme pendant la planification.
+  var over = bigsOf(G).length > 1 && !G.bigView;
+  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + (over ? '<div class="missions bigs">' + bigColsHtml() + '</div>' : bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission sur la table.</p>') + '</div>') + '</div>';
   readOnly = false;
   return html;
 }
