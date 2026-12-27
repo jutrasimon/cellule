@@ -964,6 +964,63 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .mx .mxid { gap: 4px; min-width: 0; overflow: hidden; }
   .mxtags { display: block; } .mxtags .pills { gap: 3px; flex-wrap: wrap; max-height: 39px; overflow: hidden; } .mxtags .pill { font-size: 11px; padding: 0 6px; height: 18px; line-height: 16px; } /* deux rangées entières au plus : jamais une pastille coupée à moitié */
 }
+
+/* v0.3.42 : retours du test à trois */
+.state.want { color: var(--accent); font-weight: 600; }
+.fact.todo .v { color: var(--accent); } .fact.good .v { color: var(--good); }
+.bigtodo { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--accent); text-align: left; }
+.bigtodo b { font-family: var(--mono); font-size: 15px; }
+.plcard.lite.unveils .litefx { color: var(--accent); }
+.plcard.lite.unveils .litefx b { display: inline-block; min-width: 18px; padding: 0 4px; border: 1.5px solid var(--accent); border-radius: 3px; text-align: center; }
+.slotwrap { display: inline-flex; align-items: center; gap: 4px; }
+.helpbtn { flex: 0 0 28px; width: 28px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px dashed var(--line); border-radius: 6px; background: var(--card); color: var(--fine); cursor: pointer; }
+.helpbtn.on { border-style: solid; border-color: var(--accent); background: var(--accent); color: #1a1405; }
+.slot.want { border-color: var(--accent); } .slot.want .hint { color: var(--accent); font-weight: 600; }
+.sqwant { position: relative; display: inline-flex; }
+.sqwant::after { content: "!"; position: absolute; right: -5px; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); color: #1a1405; font: 700 10px/13px var(--mono); text-align: center; }
+.sqwant .sq { box-shadow: 0 0 0 1.5px var(--accent); }
+.retryk { margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--warn); }
+.fnote { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+/* Résolution : le titre de la mission est ce qu'on lit en premier. Jaune pour une grande mission, blanc et gros pour un préparatif. */
+.resolving .mission h3 { font-size: 22px; line-height: 1.05; }
+.resolving .mission.live h3 { font-size: 32px; }
+.resolving .mission.grande h3 { color: var(--accent); font-size: 26px; }
+.resolving .mission.grande.live h3 { font-size: 38px; }
+.rfor { display: flex; align-items: center; gap: 5px; font-size: var(--fs-4); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.gotline { margin-top: 8px; padding: 8px 10px; border: 1.5px solid var(--good); border-radius: 6px; background: color-mix(in srgb, var(--good) 12%, transparent); font-size: 15px; font-weight: 600; color: var(--ink); }
+.gotline .fxk { color: var(--good); }
+.actdone { margin: 10px 0; padding: 16px 18px; border: 2px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.actk { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+.actn { margin-top: 6px; font-size: 15px; color: var(--ink); }
+/* Les besoins de la ronde : une colonne par action, deux chiffres. Le manque est en rouge. */
+.ndgrid { display: grid; grid-template-columns: max-content repeat(6, minmax(26px, 54px)); gap: 2px 4px; align-items: center; justify-content: start; }
+.needs { margin: 14px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.ndlab, .ndcol { display: grid; grid-template-rows: 22px 22px 22px; align-items: center; }
+.ndlab { white-space: nowrap; font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; color: var(--fine); padding-right: 8px; }
+.ndlab .ndt { font-weight: 700; color: var(--muted); }
+.ndcol { justify-items: center; font-family: var(--mono); font-size: 15px; }
+.ndcol .ndneed { color: var(--ink); } .ndcol .ndhave { color: var(--muted); font-weight: 600; }
+.ndcol.none .ndneed { color: var(--fine); font-weight: 400; }
+.ndcol.short .ndhave { color: var(--bad); font-weight: 700; }
+.ndnote { margin: 6px 0 0; font-size: 12px; color: var(--fine); }
+.welcome { margin: 4px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--panel); }
+.welcome p { margin: 0 0 6px; font-size: 15px; line-height: 1.4; } .welcome .btn { margin-top: 4px; }
+/* Le test en cours a du poids : le portrait encaisse le résultat. */
+.step.live .portrait { transition: box-shadow .2s, filter .2s; }
+.step.live.success .portrait { box-shadow: 0 0 0 3px var(--good), 0 0 22px color-mix(in srgb, var(--good) 55%, transparent); }
+.step.live.cost .portrait { box-shadow: 0 0 0 3px var(--warn), 0 0 18px color-mix(in srgb, var(--warn) 45%, transparent); }
+.step.live.fail .portrait { box-shadow: 0 0 0 3px var(--bad); filter: saturate(.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .step.live.land.success .picbtn, .step.live.land.cost .picbtn { animation: hitup .45s cubic-bezier(.2, 1.6, .4, 1); }
+  .step.live.land.fail .picbtn { animation: hitdown .5s ease-out; }
+  .gotline.new, .actdone.new { animation: stamp .45s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes hitup { 0% { transform: scale(1); } 40% { transform: scale(1.14) rotate(-2deg); } 100% { transform: none; } }
+  @keyframes hitdown { 0% { transform: none; } 20% { transform: translateX(-6px) rotate(-3deg); } 45% { transform: translateX(5px) rotate(3deg); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
+}
+.plmate { line-height: 0; } .plst { display: flex; justify-content: center; gap: 5px; margin-top: 3px; font-family: var(--mono); font-size: 12px; line-height: 14px; height: 14px; }
+.plmate.hurt .plst, .plmate.away .plst { opacity: .45; }
+.helpbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; margin: 10px 0 0; }
+.helpbar .btn { display: inline-flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
@@ -1199,8 +1256,9 @@ function planActs(plan, n) { return planIdx(plan, n).map(function (i) { return P
 function freePlan(G) {
   G.usedPlans = G.usedPlans || {};
   var free = PLANS.filter(function (pl) { return !G.usedPlans[pl.id]; });
-  if (!free.length) { G.usedPlans = {}; free = PLANS; }
-  var pl = pick(G, free); G.usedPlans[pl.id] = true;
+  // Tous les plans ont servi : on repart, mais jamais avec un plan qu'une grande mission encore sur la table utilise déjà.
+  if (!free.length) { var live = {}; (G.livePlans || []).forEach(function (id) { live[id] = true; }); G.usedPlans = {}; free = PLANS.filter(function (pl) { return !live[pl.id]; }); if (!free.length) free = PLANS; }
+  var pl = pick(G, free); G.usedPlans[pl.id] = true; (G.livePlans = G.livePlans || []).push(pl.id);
   return pl;
 }
 
@@ -1499,7 +1557,14 @@ function prepGoal(G, fx) {
   var list = PREP_GOALS[fx.type === 'bonus' ? fx.action : fx.type] || ['Préparer le coup'], used = {};
   G.missions.forEach(function (m) { used[m.title] = true; });
   var free = list.filter(function (g) { return !used[g]; });
-  return pick(G, free.length ? free : list);
+  // Deux titres qui commencent pareil (« Couper l'alarme », « Couper le courant ») se confondent à voix haute : on les évite sur la même table.
+  var firsts = {}; G.missions.forEach(function (m) { firsts[String(m.title).split(' ')[0]] = true; });
+  var clear = free.filter(function (g) { return !firsts[g.split(' ')[0]]; });
+  if (clear.length || free.length) return pick(G, clear.length ? clear : free);
+  // Tous les titres de ce genre sont déjà sur la table : on prend un titre libre d'un autre genre plutôt que de répéter. Jamais deux fois le même titre en même temps.
+  var others = []; for (var t in PREP_GOALS) PREP_GOALS[t].forEach(function (g) { if (!used[g] && others.indexOf(g) < 0) others.push(g); });
+  var oclear = others.filter(function (g) { return !firsts[g.split(' ')[0]]; });
+  return pick(G, oclear.length ? oclear : (others.length ? others : list));
 }
 function prepFx(G, big, type, title) {
   var c = G.cfg;
@@ -1595,6 +1660,7 @@ function spawnMissions(G) {
   if (!bigs.length) {
     // Nouvel acte : une grande mission par joueur, et les blessés sont remis.
     G.missions = G.missions.filter(function (m) { return !m.big; });
+    G.livePlans = []; // nouvel acte : les plans de l'acte d'avant ne sont plus sur la table
     bigs = playersOf(G).map(function () { return makeBig(G, act); });
     G.missions = bigs.concat(G.missions);
     G.roster.forEach(function (a) { a.injured = false; });
@@ -1657,6 +1723,18 @@ function minOf(m) { return m.minAgents || 1; }
 function maxOf(m) { return m.maxAgents || m.nodes.length; }
 /* Une mission part si toutes ses cases sont couvertes et si elle a assez d'agents. */
 function isReady(G, m) { return !isLocked(G, m) && staffed(G, m) === m.nodes.length && agentsIn(G, m).length >= minOf(m); }
+/* Combien d'agents il manque à une mission dont toutes les cases sont prises. */
+function missingAgents(m) { return staffed(G, m) === m.nodes.length ? Math.max(0, minOf(m) - agentsIn(G, m).length) : 0; }
+function helpKeys(m) { var out = []; if (G.help) m.nodes.forEach(function (nd, i) { var k = key(m.id, i); if (G.help[k] && !G.assign[k]) out.push(k); }); return out; }
+/* L'état d'une mission, écrit pareil sur sa tuile, sa carte ouverte et la tuile de la grande mission. */
+function stateHtml(m) {
+  if (isLocked(G, m)) return '';
+  var st = staffed(G, m), miss = missingAgents(m);
+  if (isReady(G, m)) return '<span class="state ok">Prête</span>';
+  if (miss) return '<span class="state bad">Il manque ' + plural(miss, 'agent', 'agents') + '</span>';
+  if (helpKeys(m).length) return '<span class="state want">Cherche un agent</span>';
+  return st ? '<span class="state">' + st + ' sur ' + m.nodes.length + '</span>' : '';
+}
 function missionById(G, mid) { return G.missions.filter(function (x) { return x.id === mid; })[0] || null; }
 function missionOfAgent(G, aid) { for (var k in G.assign) if (G.assign[k] === aid) return k.split(':')[0]; return null; }
 function agentsIn(G, m) {
@@ -1693,6 +1771,7 @@ function assignAgent(G, mid, ni, aid) {
   if (why) return why;
   for (var k in G.assign) if (G.assign[k] === aid && k.split(':')[0] !== mid) delete G.assign[k]; // il quitte son autre mission
   G.assign[key(mid, ni)] = aid;
+  if (G.help) delete G.help[key(mid, ni)]; // la case a trouvé quelqu'un
   return '';
 }
 
@@ -1774,7 +1853,7 @@ function logMission(G, m, out, effect, steps) {
 function launch(G) {
   G.roundTimes.push({ round: G.round, planSeconds: Math.round((Date.now() - G.roundStart) / 1000) });
   var sent = {}, hurt = {}, earned = {}, kept = {}, duoPend = {};
-  G.ready = {}; G.tries = (G.tries || 0) + 1;
+  G.ready = {}; G.tries = (G.tries || 0) + 1; G.help = {}; G.retrying = false;
   // La fatigue tombe tout de suite, pendant la mission : le test suivant du même agent la paie déjà.
   function tire(agent, rec) { if (!G.cfg.fatigueOn) return; agent.fatigue = fatiguePoints(agent) + 1; rec.fatigueNow = agent.fatigue; }
   G.retry = false;
@@ -1901,7 +1980,7 @@ function afterResolve(G) {
   G.ready = {};
   if (G.won === true || G.won === false) { G.phase = 'end'; return; }
   // La grande mission a échoué mais la cellule tient encore : même jour J, on la retente.
-  if (G.retry) { G.retry = false; G.results = []; G.phase = 'plan'; G.roundStart = Date.now(); return; }
+  if (G.retry) { G.retry = false; G.retrying = true; G.results = []; G.phase = 'plan'; G.roundStart = Date.now(); return; }
   if (G.round >= G.cfg.rounds) { G.phase = 'end'; return; }
   var won = G.results.filter(function (r) { return r.success; }).length;
   // La ronde suivante commence ici : on retire ce qui expire et on tire les nouvelles missions AVANT la récompense et la recrue.
@@ -1991,6 +2070,7 @@ var OPS = {
   assign: function (G, a) { if (G.phase !== 'plan') return 'La ronde est déjà partie.'; var w = assignAgent(G, a.mid, a.ni, a.aid); if (!w) delete G.ready[ME]; return w; },
   unassign: function (G, a) { var k = key(a.mid, a.ni), ag = agentById(G, G.assign[k]); if (G.phase === 'plan' && ag && ownerOf(ag) === ME) { delete G.assign[k]; delete G.ready[ME]; } },
   route: function (G, a) { var m = missionById(G, a.mid); if (!m || !m.nodes[a.i]) return; if (a.keep) m.nodes[a.i].picked = true; else switchRoute(m, a.i); },
+  help: function (G, a) { if (G.phase !== 'plan' || !missionById(G, a.mid)) return; G.help = G.help || {}; var k = key(a.mid, a.ni); if (G.assign[k]) return; if (G.help[k]) delete G.help[k]; else G.help[k] = ME; },
   ready: function (G) { if (G.phase !== 'plan') return; G.ready[ME] = true; if (allReady(G)) launch(G); },
   unready: function (G) { if (G.ready) delete G.ready[ME]; },
   cont: function (G) { if (G.phase !== 'resolve') return; G.ready[ME] = true; if (allReady(G)) afterResolve(G); },
@@ -1999,7 +2079,7 @@ var OPS = {
   remove: function (G, a) { removeElement(G, a.aid, a.el); },
   recruit: function (G, a) { if (G.phase === 'recruit') recruitAgent(G, a.id); }
 };
-var LOCAL_OPS = { pick: 1, assign: 1, unassign: 1, route: 1, remove: 1, unready: 1 }; // sans dé : un invité les applique aussi sur sa copie
+var LOCAL_OPS = { help: 1, pick: 1, assign: 1, unassign: 1, route: 1, remove: 1, unready: 1 }; // sans dé : un invité les applique aussi sur sa copie
 function op(name, args) {
   args = args || {};
   if (NET.role === 'guest') { netSend({ op: name, a: args, pid: ME }); return LOCAL_OPS[name] ? OPS[name](G, args) : undefined; }
@@ -2356,6 +2436,24 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.42', date: '26 décembre 2026', items: [
+    'Onglet Effectif toujours présent, à côté de Missions.',
+    'Un préparatif ouvert depuis la vue d\'ensemble : le bouton de retour s\'appelle « Vue d\'ensemble » et y ramène, au lieu d\'aller au plan d\'une grande mission.',
+    'Rangée d\'agents du haut : les trois stats de chacun sous sa photo (Corps, Esprit, Âme, dans leur couleur).',
+    'Jamais deux préparatifs du même nom sur la table en même temps, ni deux grandes missions avec les mêmes étapes.',
+    'Résolution : le titre de la mission est gros, en jaune pour une grande mission. Un préparatif dit pour quelle grande mission il travaille, et ce qu\'il vient de lui donner s\'affiche dans un encadré vert.',
+    'Grande mission : sa tuile compte les préparatifs réussis et dit combien de cases restent inconnues ; les préparatifs qui dévoilent une case sont marqués en jaune.',
+    'Une mission pleine mais pas prête dit combien d\'agents il manque, partout, y compris sur la tuile de la grande mission.',
+    'Une case cachée vide dit qu\'on y place quand même quelqu\'un, à l\'aveugle.',
+    'Grande mission ratée : le jeu dit qu\'elle se rejoue, et la marque « Nouvelle tentative » au moment de replacer les agents.',
+    'Fin d\'acte annoncée en grand : acte réussi, et la partie continue.',
+    'Fiche : la fatigue et la blessure expliquent comment elles partent.',
+    'À plusieurs : sous le tableau d\'une mission, un bouton pour demander un agent sur la case choisie. La case est marquée d\'un « ! » pour tout le monde.',
+    'Sous les missions, un tableau : par action, les cases vides de la ronde et les agents forts encore libres, tous joueurs confondus.',
+    'Deux préparatifs dont le titre commence par le même mot ne sortent plus en même temps, quand c\'est possible.',
+    'Trois phrases d\'accueil à la première partie.',
+    'Résolution : le portrait de l\'agent encaisse le résultat (halo vert, secousse rouge).',
+    'À plusieurs, l\'écran ne se redessine plus quand rien n\'a changé : fini les clignotements qui ressemblaient à un rechargement.' ] },
   { v: '0.3.41', date: '26 décembre 2026', items: [
     'Baptême du feu : une grande mission retentée ne donne plus la marque quand une autre grande mission l\'a déjà donnée plus tôt dans la ronde. La nouvelle tentative vient après ; la marque est déjà prise.' ] },
   { v: '0.3.40', date: '26 décembre 2026', items: [
@@ -2602,7 +2700,7 @@ function topHtml(title, withSheet, tab) {
   var main = PHASE_TITLE[G.phase] || title, tabs = [{ id: 'main', label: main, act: 'tabMain' }];
   if (G.phase !== 'plan') tabs.push({ id: 'peek', label: 'Missions', act: 'tabPeek' });
   var cur = tab || 'main';
-  if (cur === 'sheet') tabs.push({ id: 'sheet', label: 'Effectif', act: 'sheetAll' }); // ouvert depuis la rangée : son onglet apparaît, pour s'y repérer
+  tabs.push({ id: 'sheet', label: 'Effectif', act: 'sheetAll' }); // toujours là : on passe des missions à l'effectif d'une touche
   return '<div class="top hud"><h1 class="sr">' + esc(title) + '</h1>' +
     '<div class="hudrow">' + timelineHtml() + '<span class="netchip">' + (NET.role === 'solo' ? '' : esc(NET.room) + ' ' + netStatus()) + verHtml() + '</span>' + menuHtml() + '</div>' +
     // L'effectif d'un coup d'œil, sous la ligne du temps, sur tous les écrans de la partie : qui est libre, parti, fatigué, blessé.
@@ -2676,6 +2774,7 @@ function viewDraft() {
   var solo = NET.role === 'solo';
   return '<div class="wrap">' + topHtml('Cellule') +
     '<div class="dhead"><h2>Recrute ta cellule</h2><p class="small">Choisis ' + need + ' agents parmi ' + cands.length + '. ' + sWrap('corps', 'C Corps') + ', ' + sWrap('esprit', 'E Esprit') + ', ' + sWrap('ame', 'Â Âme') + '.</p></div>' +
+    (welcomeSeen ? '' : '<div class="welcome"><p><b>Jeu coop :</b> la cellule gagne ou perd ensemble.</p><p>Chaque acte finit par une grande mission par joueur, jouée à sa dernière ronde. D\'ici là, les agents font des préparatifs qui la dévoilent et la rendent plus facile.</p><p>Chaque agent affiche sa chance de réussir une case : place-le là où son chiffre est le plus haut.</p><button class="btn ghost small" data-act="welcomeOk">Compris</button></div>') +
     (solo ? '' : netHtml()) +
     '<div class="dset">' + (solo ? '<label class="dfield"><span class="tsec first">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
     '<div class="dfield"><span class="tsec first">Longueur de la run</span><div class="seg">' + rounds + '</div></div></div>' +
@@ -2733,10 +2832,15 @@ function slotHtml(m, i) {
     return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" ' + (ownerOf(a) !== ME ? 'data-act="info" data-id="' + a.id + '"' : 'data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"') + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
       portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m)) + ' %' : pct(bd.target)) + '</span></button>';
   }
-  return '<button class="slot' + (selSlot ? ' sel' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">Vide</span></button>';
+  var hk = key(m.id, i), asked = G.help && G.help[hk];
+  // À plusieurs, une case vide peut appeler à l'aide : tout le monde la voit marquée sur la tuile de la mission.
+  var helpBtn = multi(G) && G.phase === 'plan' && !readOnly ? '<button class="helpbtn' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + i + '" aria-pressed="' + !!asked + '"' +
+    tip(asked ? tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked), 'Touche pour retirer la demande') : tipLines('Demander un agent', 'Les autres joueurs voient que cette case cherche quelqu\'un')) + '>' + HELP_ICON + '</button>' : '';
+  return '<span class="slotwrap"><button class="slot' + (selSlot ? ' sel' : '') + (asked ? ' want' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">' + (asked ? 'Cherche un agent' : (m.nodes[i].hidden ? 'Vide, à l\'aveugle' : 'Vide')) + '</span></button>' + helpBtn + '</span>';
 }
 
 /* Les trois faits d'une mission, identiques sur sa tuile et sur sa carte ouverte. */
+var HELP_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9M10 15.5v1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function missionFacts(m, agentsWrong) {
   var left = m.big ? m.day - G.round : m.expires - 1;
   var exp = m.big ? (left <= 0 ? '<span class="urgent">maintenant</span>' : plural(left, 'ronde', 'rondes'))
@@ -2760,7 +2864,7 @@ function sqHtml(nd, on) { return nd.alt ? '<span class="sqfork">' + sqOne(nd, on
 function kickerHtml(m) {
   if (!m.big) return '';
   var n = actCount(G);
-  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>';
+  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + (G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative : ratée tout à l\'heure, elle se rejoue tant qu\'elle n\'est pas réussie</div>' : '');
 }
 /* L'effet d'un préparatif, écrit pour l'écran : le nom d'une action garde son icône et sa couleur. */
 function fxWhat(fx, m) {
@@ -2809,7 +2913,7 @@ function missionHtml(m, opts) {
   // L'état de la mission est à côté de son titre, comme sur sa tuile. Un refus s'écrit sur une ligne qui a toujours sa place :
   // placer un agent ne déplace rien à l'écran.
   var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo;
-  var state = locked ? '' : (isReady(G, m) ? '<span class="state ok">Prête</span>' : (short ? '<span class="state bad">Trop peu d\'agents</span>' : (st ? '<span class="state">' + st + ' sur ' + n + '</span>' : '')));
+  var state = stateHtml(m);
   var msgs = '';
   return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
     state + '</div>' + (m.place ? '<div class="mplace">' + esc(m.place) + '</div>' : '') + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
@@ -2944,12 +3048,31 @@ function viewPlan() {
 function bigCard(m, i) {
   var seen = 0, total = 0, preps = G.missions.filter(function (p) { return p.forBig === m.id; }), ready = preps.filter(function (p) { return isReady(G, p); }).length;
   eachNode(m, function (nd) { total++; if (!nd.hidden) seen++; });
-  var st = staffed(G, m), state = isLocked(G, m) ? '' : (isReady(G, m) ? '<span class="state ok">Prête</span>' : (st ? '<span class="state">' + st + ' sur ' + m.nodes.length + '</span>' : ''));
+  var state = stateHtml(m), hid = total - seen;
+  var won = (G.history || []).filter(function (h) { return !h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id; }).length;
   return '<button class="mission tile grande bigcard" data-act="bigOpen" data-id="' + m.id + '">' + kickerHtml(m) +
     '<div class="head"><h3>' + esc(m.title) + '</h3>' + state + '</div>' + missionFacts(m) +
     '<div class="facts"><div class="fact"><span class="k">Étapes</span><span class="v">' + m.nodes.length + '</span></div>' +
-    '<div class="fact"><span class="k">Cases connues</span><span class="v">' + seen + ' sur ' + total + '</span></div>' +
-    (preps.length ? '<div class="fact"><span class="k">Préparatifs</span><span class="v">' + preps.length + (ready ? ', ' + plural(ready, 'prêt', 'prêts') : '') + '</span></div>' : '') + '</div></button>';
+    '<div class="fact' + (hid ? ' todo' : '') + '"><span class="k">Cases connues</span><span class="v">' + seen + ' sur ' + total + '</span></div>' +
+    (preps.length ? '<div class="fact"><span class="k">Préparatifs</span><span class="v">' + preps.length + (ready ? ', ' + plural(ready, 'prêt', 'prêts') : '') + '</span></div>' : '') +
+    // Ce que les préparatifs réussis ont déjà bâti pour cette grande mission : le compte de l'acte.
+    '<div class="fact' + (won ? ' good' : '') + '"><span class="k">Réussis</span><span class="v">' + won + '</span></div></div>' +
+    (hid && isLocked(G, m) ? '<div class="bigtodo"><b>?</b>' + plural(hid, 'case encore inconnue', 'cases encore inconnues') + ' : les préparatifs marqués « ? » les dévoilent</div>' : '') + '</button>';
+}
+/* Ce que la ronde demande, face à ce que la table a de libre : une colonne par action.
+   « Fort » : 72 % ou plus sans difficulté. Tous les joueurs comptent, c'est une partie d'équipe. */
+function needsHtml() {
+  if (G.phase !== 'plan') return '';
+  var need = {}, have = {}, any = false;
+  ACTIONS.forEach(function (a) { need[a.id] = 0; have[a.id] = 0; });
+  G.missions.forEach(function (m) { if (isLocked(G, m)) return; m.nodes.forEach(function (nd, i) { if (!nd.hidden && !G.assign[key(m.id, i)]) { need[nd.action]++; any = true; } }); });
+  if (!any) return '';
+  ableOf(G).forEach(function (a) { if (missionOfAgent(G, a.id)) return; ACTIONS.forEach(function (act) { if (targetFor(G, a, act, { diff: 0, nodes: [0] }, false) >= 8) have[act.id]++; }); });
+  var cols = ACTIONS.map(function (a) {
+    var short = need[a.id] > have[a.id];
+    return '<div class="ndcol' + (short ? ' short' : '') + (need[a.id] ? '' : ' none') + '"' + tip(tipLines(a.label, plural(need[a.id], 'case vide', 'cases vides'), plural(have[a.id], 'agent fort libre', 'agents forts libres'))) + '><span class="ndact s-' + a.stat + '">' + aIcon(a.id) + '</span><b class="ndneed">' + need[a.id] + '</b><b class="ndhave">' + have[a.id] + '</b></div>';
+  }).join('');
+  return '<div class="needs"><div class="ndgrid"><div class="ndlab"><span class="ndt">' + (multi(G) ? 'La table' : 'La cellule') + '</span><span>Cases vides</span><span>Forts libres</span></div>' + cols + '</div><p class="ndnote">Fort libre : agent pas encore placé, à ' + pct(8) + ' ou plus dans cette action, sans compter la difficulté.' + (multi(G) ? ' Tous les joueurs comptent.' : '') + '</p></div>';
 }
 function viewBigs() {
   // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
@@ -2957,7 +3080,7 @@ function viewBigs() {
     prepFull = true; var preps = prepOrder(m).flat.map(prepCard).join(''); prepFull = false;
     return '<div class="bigcol">' + bigCard(m, i) + (preps ? '<div class="cpreps">' + preps + '</div>' : '') + '</div>';
   }).join('');
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + cols + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -3007,18 +3130,18 @@ function fxShort(fx, big) {
    Le titre et les points, les cases, la bande de faits, puis la ligne « Si réussie ». Rien n'y est redessiné. */
 function prepCard(p) {
   var n = p.nodes.length, st = staffed(G, p), ready = isReady(G, p), short = st === n && !ready;
-  var state = ready ? '<span class="state ok">Prête</span>' : (short ? '<span class="state bad">Trop peu d\'agents</span>' : (st ? '<span class="state">' + st + ' sur ' + n + '</span>' : ''));
+  var state = stateHtml(p), wants = {}; helpKeys(p).forEach(function (k) { wants[k] = true; });
   // Une case occupée porte le portrait de son agent, en pastille sur le coin du carré : on voit d'un coup d'œil qui part où.
   var squares = p.nodes.map(function (nd, i) {
     var who = G.assign[key(p.id, i)] ? agentById(G, G.assign[key(p.id, i)]) : null;
-    return who ? '<span class="sqwho q-' + ACTION_BY_ID[nd.action].stat + '"' + tip(tipLines(who.name, ACTION_BY_ID[nd.action].label + ' : ' + pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target), who.fatigue ? 'Fatigué' : '')) + '>' + sqHtml(nd, true) + portrait(who) + '</span>' : sqHtml(nd, false);
+    return who ? '<span class="sqwho q-' + ACTION_BY_ID[nd.action].stat + '"' + tip(tipLines(who.name, ACTION_BY_ID[nd.action].label + ' : ' + pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target), who.fatigue ? 'Fatigué' : '')) + '>' + sqHtml(nd, true) + portrait(who) + '</span>' : (wants[key(p.id, i)] ? '<span class="sqwant"' + tip(tipLines('Cherche un agent', 'Demandé par ' + playerName(G, G.help[key(p.id, i)]))) + '>' + sqHtml(nd, false) + '</span>' : sqHtml(nd, false));
   }).join('');
   var tag = readOnly ? 'div' : 'button'; // en consultation, la tuile ne s'ouvre pas : rien à y placer
   // Vue d'ensemble à plusieurs grandes missions : beaucoup de tuiles d'un coup, donc une tuile courte, lue en trois temps.
   // 1. le nom ; 2. ce que ça donne (c'est la raison de la choisir) ; 3. en petit, ce que ça demande : cases, difficulté, agents.
   if (prepFull) {
     var lo = minOf(p), hi = maxOf(p);
-    return '<' + tag + ' class="mission tile plcard lite' + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '>' +
+    return '<' + tag + ' class="mission tile plcard lite' + (p.fx && p.fx.type === 'reveal' ? ' unveils' : '') + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '>' +
       '<div class="head"><h3>' + esc(p.title) + '</h3>' + state + '</div>' +
       (p.fx ? '<div class="litefx k-' + p.fx.type + '">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') +
       '<div class="litemeta"><div class="squares">' + squares + '</div><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span>' +
@@ -3060,7 +3183,9 @@ function crewHtml() {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
     // Un agent parti porte le numéro de sa mission : on voit qui part avec qui. Ceux de la mission ouverte sont soulignés en jaune.
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
-      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué' : 'Libre')))) + '>' + agentPic(a) + '</button>';
+      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
+      // Ses trois stats, en très court sous la photo : Corps, Esprit, Âme, chacune dans sa couleur.
+      '<span class="plst">' + ['corps', 'esprit', 'ame'].map(function (k) { return '<b class="s-' + k + '">' + effStat(a, k) + '</b>'; }).join('') + '</span></button>';
   }).join('') +
     // L'onglet Effectif n'existe plus : on y va d'ici.
     '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
@@ -3131,10 +3256,17 @@ function viewPeek() {
 }
 function viewOverview() {
   var big = bigOf(G);
-  return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission cette ronde.</p>') + '</div>' + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission cette ronde.</p>') + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
 }
 var CHEV_LEFT = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var CHEV_RIGHT = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* À plusieurs : demander un agent pour la case choisie. La ligne est toujours là, à la même place ; le bouton s'éteint quand aucune case vide n'est choisie. */
+function helpBarHtml(m) {
+  if (!multi(G) || isLocked(G, m)) return '';
+  var ni = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1, k = ni >= 0 ? key(m.id, ni) : '', can = ni >= 0 && !G.assign[k], asked = can && G.help && G.help[k];
+  return '<div class="helpbar"><button class="btn ghost small' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + ni + '"' + (can ? '' : ' disabled') + '>' + HELP_ICON +
+    '<span>' + (asked ? 'Demande envoyée pour la case ' + (ni + 1) + '. Retirer' : (can ? 'Demander un agent pour la case ' + (ni + 1) : 'Demander un agent : choisis une case vide')) + '</span></button></div>';
+}
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
   var list = prepOrder(bigOf(G)).flat, n = list.length, pos = list.indexOf(m) + 1;
@@ -3142,10 +3274,10 @@ function viewMission(m) {
     '<span class="pagerpos"><b>' + pos + '</b> sur ' + n + '</span>' +
     '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '';
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
-  var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>Retour au plan</span></button>' + pager + '</div>';
-  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + '</div>' + launchHtml() + rulesHtml() + '</div>';
+  var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>' + (G.fromBigs ? 'Vue d\'ensemble' : 'Retour au plan') + '</span></button>' + pager + '</div>';
+  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + '</div>' + helpBarHtml(m) + launchHtml() + rulesHtml() + '</div>';
   // On peut lancer la ronde d'ici : pas besoin de revenir au plan quand tout est prêt.
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="mxview"><div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>' + launchHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="mxview"><div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>' + helpBarHtml(m) + launchHtml() + '</div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
@@ -3327,17 +3459,19 @@ function viewResolve() {
     var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? (left ? 'En cours, encore ' + plural(left, 'étape', 'étapes') : 'Dernière étape') : 'À venir') + '</span></div>';
     if (vi <= pos) {
       var fresh = vi === pos ? ' new' : '';
-      verdict = r.success ? '<div class="verdict ok' + fresh + '"><b>Réussie</b>' + (r.effect ? '<span class="vfx">' + cap(fxWhat(r.effect, r.mission)) + '</span>' : '') + '</div>'
+      verdict = r.success ? '<div class="verdict ok' + fresh + '"><b>Réussie</b></div>'
         : '<div class="verdict ko' + fresh + '"><b>Échouée</b></div>';
     }
     var after = '';
+    var forBig = !r.mission.big && r.mission.forBig ? (missionById(G, r.mission.forBig) || { title: r.mission.forTitle }) : null;
+    if (vi <= pos && !r.mission.big && r.success && r.effect) after = '<div class="fxline won gotline' + (vi === pos ? ' new' : '') + '"><span class="fxk">Gagné</span><span>' + (forBig && forBig.title ? '<b class="gmname">' + STAR + esc(forBig.title) + '</b> : ' : '') + cap(fxWhat(r.effect, r.mission)) + '</span></div>';
     if (vi <= pos) {
-      if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Acte réussi.') : (r.retry ? 'La grande mission a échoué. À retenter aujourd\'hui.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
+      if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Grande mission réussie.') : (r.retry ? 'Ratée. On ne passe pas à la suite sans elle : la cellule la retente tout de suite, avec les agents encore valides.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
     }
     // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
     // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
     var isLive = started && vi > pos, entering = isLive && pos === firstIdx && !(G.rphase > 0);
-    return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
+    return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + (forBig && forBig.title ? '<div class="rfor">Préparatif pour ' + STAR + esc(forBig.title) + '</div>' : '') + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
       '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + '</div>' + interHtml(r, ri);
     function interHtml(r, ri) {
       var nx = G.results[ri + 1];
@@ -3361,6 +3495,12 @@ function viewResolve() {
     if (gone.length) parts.push(plural(gone.length, 'expirée', 'expirées'));
     head += '<div class="headline' + (idx === pos ? ' new' : '') + (bad.length || gone.length ? ' neg' : '') + '"><div class="k2">' + parts.join(', ') + '</div></div>' +
       gone.map(function (x) { return '<div class="gone"><span><b>' + esc(x.title) + '</b> : le jour J est passé. La cellule est défaite.</span></div>'; }).join('');
+  }
+  // L'acte est bouclé : on le dit en grand, avec ce qui vient. Personne ne doit se demander si la partie est finie.
+  var bigRes = G.results.filter(function (r) { return r.mission.big; });
+  if (bigRes.length && !G.retry && G.won !== true && G.won !== false && idx <= pos) {
+    var actN = bigRes[0].mission.act + 1, actT = actCount(G);
+    head += '<div class="actdone' + (idx === pos ? ' new' : '') + '"><div class="actk">Acte ' + actN + ' sur ' + actT + ' réussi</div><div class="actn">La partie continue : acte ' + (actN + 1) + ' sur ' + actT + ', avec de nouvelles grandes missions.</div></div>';
   }
   var legend = '';
   if (G.newMarks && G.newMarks.length && idx + 1 <= pos) {
@@ -3467,7 +3607,9 @@ function sheetCard(a, big, mine) {
       (a.qui ? '<p class="fqui">' + esc(a.qui) + '</p>' : '') +
       '<div class="fstats">' + statsHtml(a) + '</div>' +
       '<div class="fslots"><span class="hudk">Emplacements</span>' + slotBar(used, tot, add) + '<span class="fslotk">' + slotsTxt + '</span></div>' +
-      (state ? '<div class="fstates">' + state + '</div>' : '') + '</div>' +
+      (state ? '<div class="fstates">' + state + '</div>' : '') +
+      (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
+      (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
     '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
@@ -3745,8 +3887,9 @@ function onPopState(e) {
   if (G.open) openMission(G.open);
   render(); toTop();
 }
+var lastHtml = null;
 function render() {
-  if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
+  if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { lastHtml = null; document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
   try { document.documentElement.style.setProperty('--flow-t', '-' + (Date.now() % 3600) + 'ms'); } catch (e) { /* sans effet */ }
   var html = '';
@@ -3767,7 +3910,10 @@ function render() {
   if (!dlg && was) { root.classList.remove('dlgopen'); root.style.paddingRight = ''; }
   var mxr = document.getElementById('mxright'), mxScroll = mxr ? mxr.scrollLeft : 0, mxOpen = G && G.open;
   var flw = document.querySelector('.mxview > .missions'), flScroll = flw ? flw.scrollTop : 0; // le fil à droite du tableau défile seul : il garde sa place
-  document.getElementById('app').innerHTML = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
+  // L'écran n'est redessiné que s'il change. À plusieurs, l'état de la partie arrive souvent sans rien changer de visible :
+  // tout redessiner faisait clignoter la page et rejouait ses animations, comme un rechargement.
+  var out = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : html);
+  if (out !== lastHtml) { document.getElementById('app').innerHTML = out; lastHtml = out; }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
@@ -3785,6 +3931,8 @@ function render() {
    Elle réagit à ce qui se passe (chaque test, chaque mission, les marques, les placements, la récompense, la recrue) et ne bloque rien :
    une bulle en bas à gauche, qui s'efface toute seule et se ferme d'un toucher. Elle se coupe dans le menu.
    Les phrases ne disent jamais « il » ou « elle » d'un agent : on ne connaît pas son genre. */
+var WELCOME_KEY = 'cellule-accueil';
+var welcomeSeen = (function () { try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; } })();
 var CASTER_KEY = 'cellule-commentateur';
 var casterOn = (function () { try { return localStorage.getItem(CASTER_KEY) !== '0'; } catch (e) { return true; } })();
 var casterSaid = {}, casterScope = '', casterAssign = null, casterAt = 0, casterPri = 0, casterTimer = null;
@@ -3981,7 +4129,7 @@ function newParty() {
 var MQTT_SRC = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js';
 var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 var NET_KEY = 'cellule-net', PID_KEY = 'cellule-pid';
-var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'sortOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView'];
+var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'sortOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView', 'fromBigs'];
 function rid(n) { var s = '', a = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < n; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
 function netTopic(leaf) { return 'cellule-proto/v1/' + NET.room + '/' + leaf; }
 function netSave() { try { if (NET.role === 'solo') localStorage.removeItem(NET_KEY); else localStorage.setItem(NET_KEY, JSON.stringify({ role: NET.role, room: NET.room, name: NET.name })); } catch (e) { /* sans stockage */ } }
@@ -4125,7 +4273,7 @@ function netState(m) {
   var inIt = G.players.some(function (p) { return p.id === ME; });
   NET.late = !inIt && G.phase !== 'draft';
   if (!inIt && !NET.late && (!NET.askedAt || Date.now() - NET.askedAt > 2500)) { NET.askedAt = Date.now(); netSend({ op: 'join', a: { name: NET.name }, pid: ME }); }
-  if (!inIt && !NET.late) { document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
+  if (!inIt && !NET.late) { lastHtml = null; document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   render();
 }
 function netLeave() {
@@ -4146,6 +4294,7 @@ function netClick(act) {
   if (act === 'gallery') { galOpen = true; menuOpen = false; render(); toTop(); return true; }
   if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
+  if (act === 'welcomeOk') { welcomeSeen = true; try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) { /* sans effet */ } render(); return true; }
   if (act === 'notesClose') { notesOpen = false; render(); return true; }
   if (act === 'reload') { try { location.reload(); } catch (e) { /* sans effet */ } return true; }
   var input = document.getElementById('netname'), name = input ? String(input.value || '').trim().slice(0, 16) : (NET.name || '');
@@ -4302,7 +4451,7 @@ function onClick(e) {
   else if (act === 'newGame') { if (G.confirm === 'new') { menuOpen = false; newParty(); } else G.confirm = 'new'; }
   else if (act === 'rounds') { var r = parseInt(id, 10); if (NET.role !== 'guest') cfg.rounds = r; op('rounds', { r: r }); }
   else if (act === 'unready') { op('unready'); }
-  else if (act === 'bigOpen') { G.bigView = id; G.open = null; G.sel = null; toTop(); }
+  else if (act === 'bigOpen') { G.fromBigs = false; G.bigView = id; G.open = null; G.sel = null; toTop(); }
   else if (act === 'bigsBack') { G.bigView = null; G.open = null; G.sel = null; toTop(); }
   else if (act === 'bigPrev' || act === 'bigNext') { var bl = bigsOf(G), bi = bl.indexOf(bigOf(G)); if (bl.length) { G.bigView = bl[(bi + (act === 'bigNext' ? 1 : bl.length - 1)) % bl.length].id; G.open = null; G.sel = null; } }
   else if (act === 'dsort') { G.draftSort = G.draftSort === id ? '' : id; }
@@ -4368,6 +4517,7 @@ function onClick(e) {
     else if (held) { op('unassign', { mid: mid, ni: ni }); G.sel = { type: 'slot', mid: mid, ni: ni }; } // libérer une case la choisit, prête à être redonnée
     else G.sel = same ? null : { type: 'slot', mid: mid, ni: ni };
   }
+  else if (act === 'help') { op('help', { mid: el.getAttribute('data-mid'), ni: parseInt(el.getAttribute('data-ni'), 10) }); }
   else if (act === 'route') { var rm = missionById(G, el.getAttribute('data-mid') || G.open), rn = parseInt(id, 10); if (rm) { op('route', { mid: rm.id, i: rn, keep: !!el.getAttribute('data-keep') }); G.confirm = null; G.sel = isLocked(G, rm) ? null : { type: 'slot', mid: rm.id, ni: rn }; } }
   else if (act === 'col') { var cn = parseInt(id, 10), on = G.sel && G.sel.type === 'slot' && G.sel.mid === G.open && G.sel.ni === cn; G.sel = on ? null : { type: 'slot', mid: G.open, ni: cn }; }
   else if (act === 'cell' || act === 'rowpick') {
@@ -4394,8 +4544,8 @@ function onClick(e) {
     }
   }
   else if (act === 'auto') { autoAssign(G, id); G.sel = null; }
-  else if (act === 'open') { var om = missionById(G, id); if (om && om.forBig) G.bigView = om.forBig; openMission(id); toTop(); }
-  else if (act === 'close') { G.open = null; G.sel = null; toTop(); }
+  else if (act === 'open') { var om = missionById(G, id); G.fromBigs = !G.bigView && bigsOf(G).length > 1; /* ouverte de la vue d'ensemble : le retour y ramène */ if (om && om.forBig) G.bigView = om.forBig; openMission(id); toTop(); }
+  else if (act === 'close') { if (G.fromBigs) { G.bigView = null; G.fromBigs = false; } G.open = null; G.sel = null; toTop(); }
   else if (act === 'nextMission' || act === 'prevMission') { var ml = prepOrder(bigOf(G)).flat, mi = ml.indexOf(missionById(G, G.open)), nb = ml.length; if (nb && mi >= 0) openMission(ml[(mi + (act === 'nextMission' ? 1 : nb - 1)) % nb].id); toTop(); }
   else if (act === 'launch') {
     // Le bouton demande une confirmation quand des missions restent vides ou incomplètes, ou quand personne ne part.
