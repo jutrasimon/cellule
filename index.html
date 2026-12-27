@@ -101,7 +101,12 @@ p { margin: 0; }
 .hudscore { display: flex; flex-direction: column; gap: 2px; min-width: 54px; }
 .hudscore b { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); }
 .hudtl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.tl { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.tl { display: flex; flex-wrap: nowrap; gap: 4px 10px; } /* toujours sur une seule ligne */
+/* Un acte terminé se referme : il ne reste que son numéro. Sur un écran moyen, l'acte à venir aussi. */
+.tlact.done .tlr, .tlact.done .tlrec { display: none; }
+.tlact.done { padding: 3px 0; } .tlact.done .tlan { border-right: 0; margin: 0; min-width: 24px; }
+@media (max-width: 1100px) { .tlact:not(.cur) .tlr, .tlact:not(.cur) .tlrec { display: none; } .tlact:not(.cur) { padding: 3px 0; } .tlact:not(.cur) .tlan { border-right: 0; margin: 0; min-width: 24px; } }
+.hudtl { flex: 0 1 auto; }
 /* Chaque phase a sa case : ronde, récompense, recrue. Même hauteur, même bord ; une seule est allumée, celle où on est. */
 .tlrec { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; height: 22px; width: 22px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); } .tlrec svg { display: block; }
 .tlact .tlrec { margin: 0; }
@@ -2448,6 +2453,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.53', date: '27 décembre 2026', items: [
+    'Ligne du temps : un acte terminé se referme sur son numéro, et la ligne tient toujours sur une seule rangée.' ] },
   { v: '0.3.52', date: '27 décembre 2026', items: [
     'Préparatif ouvert : la ligne « Si réussie » est écrite comme sur la vue d\'ensemble, avec le numéro et le nom de l\'étape visée.',
     'Ligne du temps : la case des sous-missions est carrée comme les autres, avec une cible comme icône.',
