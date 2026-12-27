@@ -2244,7 +2244,8 @@ function loadGame() {
     g.rng = makeRng(g);
     cfg = withDefaults(data.cfg);
     G = g;
-    if (G.phase === 'resolve') { G.reveal = timeline().length; G.rphase = 0; }
+    // Rechargée en pleine résolution, la partie reprend au moment où elle en était, au lieu de sauter à la fin. Le démarrage de la page relance la lecture.
+    if (G.phase === 'resolve') { G.reveal = Math.max(0, Math.min(G.reveal || 0, timeline().length)); G.rphase = G.rphase || 0; }
     return true;
   } catch (e) { return false; }
 }
@@ -2515,6 +2516,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.61', date: '27 décembre 2026', items: [
+    'Recharger la page pendant la résolution ne bloque plus la partie. La résolution reprend au moment où elle en était, et l\'écran de l\'autre joueur suit.' ] },
   { v: '0.3.60', date: '27 décembre 2026', items: [
     'Les 77 portraits refaits : noir, gris, blanc, et une seule couleur vive par personnage, celle de sa meilleure stat. Corps orange, Esprit bleu, Âme mauve. À égalité au sommet : Corps et Esprit vert, Corps et Âme rouge rosé, Esprit et Âme indigo, trois stats égales or.' ] },
   { v: '0.3.59', date: '27 décembre 2026', items: [
@@ -4368,7 +4371,7 @@ function netPulse() {
   if (hereTimer) return;
   hereTimer = setInterval(function () {
     if (NET.role === 'solo') return;
-    netHere();
+    netHere(); rvPublish(); // un pas de révélation perdu en route se rattrape ici
     // Quelqu'un vient de passer hors ligne sans prévenir : l'écran le dit.
     var now = G ? playersOf(G).map(function (p) { return netOnline(p.id) ? '1' : '0'; }).join('') : '';
     if (now !== hereShown) { hereShown = now; if (G && !celebrating) render(); }
@@ -4410,6 +4413,7 @@ function netPublish() {
     var copy = {};
     for (var k in G) if (k !== 'rng' && k !== 'pool' && VIEW_KEYS.indexOf(k) < 0 && (k !== 'log' || G.phase === 'end')) copy[k] = G[k];
     NET.client.publish(netTopic('state'), JSON.stringify({ t: Date.now(), host: ME, ver: VERSION, G: copy }), { qos: 1, retain: true });
+    rvPublish(); // avec l'état, toujours où en est la révélation : celui qui arrive ou recharge se cale tout de suite
   }, 40);
 }
 /* L'hôte applique l'opération d'un invité, en son nom. */
@@ -4775,7 +4779,7 @@ if (typeof document !== 'undefined') {
     // La partie gardée n'est pas celle de ce joueur, ou c'était une partie à plusieurs qu'on n'héberge plus : on repart à neuf.
     if (G.players[0].id !== ME || (NET.role === 'solo' && multi(G))) fresh();
   }
-  render();
+  render(); scheduleReveal();
   if (NET.role !== 'solo' && !NET.pending) netConnect();
   if (typeof fetch !== 'undefined') { checkVersion(); setInterval(checkVersion, 5 * 60 * 1000); }
 } else {
