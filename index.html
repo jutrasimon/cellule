@@ -116,13 +116,13 @@ p { margin: 0; }
   /* Sur téléphone, seul l'acte en cours est déplié ; les autres se réduisent à leur numéro. */
   .tlact:not(.cur) .tlr, .tlact:not(.cur) .tlrec { display: none; }
   .tlact:not(.cur) { padding: 3px 0; } .tlact:not(.cur) .tlan { border-right: 0; margin: 0; min-width: 22px; }
-  .tlact.cur { gap: 2px; } .tlact.cur .tlr { min-width: 22px; } .tlact.cur .tlrec { width: 18px; } .tlact.cur .tlrec svg { width: 11px; height: 11px; }
+  .tlact.cur { gap: 2px; } .tlact.cur .tlr, .tlact.cur .tlrec { width: 20px; } .tlact.cur .tlr b { height: 20px; } .tlact.cur .tlrec { height: 20px; } .tlact.cur .tlrec svg, .tlact.cur .tlr svg { width: 11px; height: 11px; }
   .hud .tl { gap: 4px; }
 }
 .tlact { display: inline-flex; align-items: center; gap: 3px; padding: 3px 4px 3px 0; border: 1px solid var(--line); border-radius: 6px; }
 .tlan { align-self: stretch; display: grid; place-items: center; min-width: 20px; margin-right: 2px; border-right: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1; color: var(--muted); }
 .tlact.cur { border-color: var(--muted); } .tlact.cur .tlan { color: var(--ink); border-right-color: var(--muted); } .tlact.done .tlan { color: var(--fine); }
-.tlr { display: inline-flex; min-width: 26px; } .tlr b svg { display: block; }
+.tlr { display: inline-flex; width: 22px; } .tlr b svg { display: block; } /* carrée, comme les cases de récompense et de recrue */
 .tlr b { width: 100%; height: 22px; display: grid; place-items: center; border-radius: 4px; border: 1px solid var(--line); font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); }
 .tlr.past b { background: var(--panel-2); color: var(--fine); border-color: transparent; }
 .tlr.now b { background: var(--accent); border-color: var(--accent); color: #1a1405; font-weight: 700; }
@@ -972,8 +972,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .fact.todo .v { color: var(--accent); } .fact.good .v { color: var(--good); }
 .bigtodo { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--accent); text-align: left; }
 .bigtodo b { font-family: var(--mono); font-size: 15px; }
-.plcard.lite.unveils .litefx { color: var(--accent); }
-.plcard.lite.unveils .litefx b { display: inline-block; min-width: 18px; padding: 0 4px; border: 1.5px solid var(--accent); border-radius: 3px; text-align: center; }
+.plcard.lite.unveils .litefx, .litefx.unv { color: var(--accent); }
+.plcard.lite.unveils .litefx b, .litefx.unv b { display: inline-block; min-width: 18px; padding: 0 4px; border: 1.5px solid var(--accent); border-radius: 3px; text-align: center; }
 .slotwrap { display: inline-flex; align-items: center; gap: 4px; }
 .helpbtn { flex: 0 0 28px; width: 28px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px dashed var(--line); border-radius: 6px; background: var(--card); color: var(--fine); cursor: pointer; }
 .helpbtn.on { border-style: solid; border-color: var(--accent); background: var(--accent); color: #1a1405; }
@@ -2004,7 +2004,7 @@ function afterResolve(G) {
   playersOf(G).forEach(function (p) { G.rewards[p.id] = won ? [{ offer: offerElements(G) }] : []; });
   G.rewardSeen = false; G.draftSort = ''; G.draftFilter = [];
   G.rewardPick = null;
-  if (won) G.phase = 'reward'; else endRound(G);
+  endRound(G); // d'abord la recrue (si cette ronde en donne une), puis la récompense : on peut l'offrir au nouveau venu
 }
 
 function giveReward(G, elementId, agentId) {
@@ -2018,7 +2018,7 @@ function giveReward(G, elementId, agentId) {
 function nextReward(G) {
   var l = rewardsOf(G); if (l.length) l.shift();
   // L'offre choisie à l'écran (rewardPick) appartient à celui qui regarde : la récompense d'un autre joueur n'y touche pas. Elle est remise à zéro par le geste du joueur lui-même.
-  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) endRound(G);
+  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) nextRound(G);
 }
 function removeElement(G, agentId, elementId) {
   var a = agentById(G, agentId);
@@ -2030,6 +2030,7 @@ function removeElement(G, agentId, elementId) {
 }
 
 /* Après la récompense : une recrue si la ronde qui vient de finir en donnait une, puis la planification. */
+function hasRewards(G) { return playersOf(G).some(function (p) { return rewardsOf(G, p.id).length; }); }
 function endRound(G) {
   if (isRecruitRound(G, G.round - 1)) {
     // Chaque joueur a ses trois candidats, tirés du même paquet.
@@ -2037,7 +2038,8 @@ function endRound(G) {
     playersOf(G).forEach(function (p) { G.recruits[p.id] = [0, 1, 2].map(function () { var a = makeAgent(G); a.owner = p.id; return a; }); });
     G.draftSort = ''; G.draftFilter = [];
     G.phase = 'recruit';
-  } else nextRound(G);
+  } else if (hasRewards(G)) G.phase = 'reward';
+  else nextRound(G);
 }
 
 function recruitAgent(G, id) {
@@ -2045,7 +2047,7 @@ function recruitAgent(G, id) {
   if (!list) return;
   if (id) { var a = list.filter(function (x) { return x.id === id; })[0]; if (a) { G.roster.push(a); jot(a, { t: 'join' }); } }
   G.recruits[ME] = null;
-  if (playersOf(G).every(function (p) { return !recruitsOf(G, p.id); })) { G.recruits = null; nextRound(G); }
+  if (playersOf(G).every(function (p) { return !recruitsOf(G, p.id); })) { G.recruits = null; if (hasRewards(G)) G.phase = 'reward'; else nextRound(G); }
 }
 
 function nextRound(G) {
@@ -2446,6 +2448,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.52', date: '27 décembre 2026', items: [
+    'Préparatif ouvert : la ligne « Si réussie » est écrite comme sur la vue d\'ensemble, avec le numéro et le nom de l\'étape visée.',
+    'Ligne du temps : la case des sous-missions est carrée comme les autres, avec une cible comme icône.',
+    'La recrue arrive avant la récompense : on peut donner la récompense au nouveau venu. La ligne du temps suit le même ordre.' ] },
   { v: '0.3.51', date: '27 décembre 2026', items: [
     'Résolution : une réussite de justesse sans fatigue montre la marque Virtuose qui l\'épargne, avec « pas de fatigue ».',
     'Étape à deux voies tenue par l\'agent d\'un autre joueur : toucher l\'autre voie ne change plus la mission. Ton tableau montre seulement tes chances sur cette autre voie, pour toi.' ] },
@@ -2703,8 +2709,8 @@ function menuHtml() {
 var PHASE_TITLE = { plan: 'Missions', resolve: 'Résolution', reward: 'Récompense', recruit: 'Recrue' };
 var RECRUIT_ICON = '<svg viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><circle cx="8" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 16.5c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5v5M13.5 7.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 /* La ligne des rondes : une case par ronde, regroupées par acte. Sous une ronde, ce qui s'y passe : le jour J, ou une recrue qui arrive après. */
-/* La ligne du temps montre toutes les phases de la partie, une icône chacune : préparatifs (trois cases), récompense (cadeau), recrue, grande mission (étoile). */
-var PREP_ICON = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><rect x="0.7" y="2.7" width="3.4" height="4.6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="5.3" y="2.7" width="3.4" height="4.6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="9.9" y="2.7" width="3.4" height="4.6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+/* La ligne du temps montre toutes les phases de la partie, une icône chacune : préparatifs (une cible), récompense (cadeau), recrue, grande mission (étoile). */
+var PREP_ICON = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="1.1" fill="currentColor"/><path d="M7 .8v2.4M7 10.8v2.4M.8 7h2.4M10.8 7h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
 var REWARD_ICON = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2 6.2h10v6H2zM1.2 3.8h11.6v2.4H1.2zM7 3.8v8.4M7 3.8C5.6 3.8 4.2 3 4.6 1.9 5 .9 6.6 1.6 7 3.8zm0 0c1.4 0 2.8-.8 2.4-1.9C9 .9 7.4 1.6 7 3.8z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/></svg>';
 function timelineHtml() {
   // Récompense et recrue ferment la ronde qui vient de se jouer : la ligne du temps reste sur cette ronde-là, et la recrue s'allume sous elle.
@@ -2717,11 +2723,11 @@ function timelineHtml() {
       cells += '<span class="tlr' + (r < now || (r === now && between) ? ' past' : (r === now ? ' now' : '')) + (day ? ' day' : '') + '"' +
         tip(tipLines('Ronde ' + r, day ? 'Jour J : la grande mission part' : 'Préparatifs')) + '><b>' + (day ? STAR : PREP_ICON) + '</b></span>';
       // Après chaque ronde, la récompense : son signe est entre deux rondes, comme la recrue qui la suit. La dernière ronde de la partie n'en a pas.
-      var rwHtml = r >= c.rounds ? '' : '<span class="tlrec tlrw' + (a === actOf(G, now) ? ' cur' : '') + (r < now || (r === now && G.phase === 'recruit') ? ' past' : '') + (r === now && G.phase === 'reward' ? ' recnow' : '') + '"' + tip(tipLines('Récompense', 'Après la ronde ' + r + ', si une mission a réussi')) + '>' + REWARD_ICON + '</span>';
+      var rwHtml = r >= c.rounds ? '' : '<span class="tlrec tlrw' + (a === actOf(G, now) ? ' cur' : '') + (r < now ? ' past' : '') + (r === now && G.phase === 'reward' ? ' recnow' : '') + '"' + tip(tipLines('Récompense', 'Après la ronde ' + r + ', si une mission a réussi')) + '>' + REWARD_ICON + '</span>';
       // La recrue arrive APRÈS la ronde : son signe est entre deux cases, pas sous une case (on croyait qu'elle arrivait au début de la ronde).
-      var recHtml = !rec ? '' : '<span class="tlrec' + (a === actOf(G, now) ? ' cur' : '') + (r < now || (r === now && between && G.phase !== 'recruit') ? ' past' : '') + (r === now && G.phase === 'recruit' ? ' recnow' : '') + '"' + tip(tipLines('Nouvelle recrue', 'Après la ronde ' + r)) + '>' + RECRUIT_ICON + '</span>';
+      var recHtml = !rec ? '' : '<span class="tlrec' + (a === actOf(G, now) ? ' cur' : '') + (r < now || (r === now && G.phase === 'reward') ? ' past' : '') + (r === now && G.phase === 'recruit' ? ' recnow' : '') + '"' + tip(tipLines('Nouvelle recrue', 'Après la ronde ' + r)) + '>' + RECRUIT_ICON + '</span>';
       // Entre deux rondes d'un même acte, le signe reste dans l'acte ; après la dernière ronde, il se place entre les deux actes, à égale distance.
-      cells += rwHtml + recHtml; // tout ce qui suit une ronde reste dans son acte, grande mission comprise
+      cells += recHtml + rwHtml; // la recrue d'abord, puis la récompense ; tout ce qui suit une ronde reste dans son acte, grande mission comprise
     }
     // Un acte est un cadre numéroté (1, 2, 3) qui contient toutes ses phases. Les rondes n'ont plus de numéro : leur icône dit ce qu'elles sont.
     out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : (a < actOf(G, now) ? ' done' : '')) + '"' + tip('Acte ' + (a + 1)) + '><span class="tlan">' + (a + 1) + '</span>' + cells + '</span>';
@@ -2918,8 +2924,11 @@ function fxHtmlOf(m) {
   if (m.big) return m.mods.length ? '<ul class="mods">' + m.mods.map(function (x) { return '<li>' + esc(x.title) + ' : ' + fxWhat(x.fx, m) + '</li>'; }).join('') + '</ul>' : '';
   if (!m.fx) return '';
   // La grande mission visée est nommée : à plusieurs, il y en a une par joueur, et il faut pouvoir se dire laquelle.
-  var big = bigFor(G, m);
-  return '<div class="fxline"><span class="fxk">Si réussie</span>' + '<span>' + (big ? '<b class="gmname">' + STAR + esc(big.title) + '</b> : ' : 'Grande mission : ') + fxWhat(m.fx, m) + '</span></div>';
+  // Même phrase que sur la tuile de la vue d'ensemble : l'effet, l'étape visée par son numéro et son nom. La grande mission est déjà nommée au-dessus du titre.
+  var big = bigFor(G, m), was = prepFull; prepFull = true;
+  var line = '<div class="fxline"><span class="fxk">Si réussie</span><span class="litefx k-' + m.fx.type + (m.fx.type === 'reveal' ? ' unv' : '') + '">' + fxShort(m.fx, big) + '</span></div>';
+  prepFull = was;
+  return line;
 }
 /* Le nom d'une case : son action, et le bonus qu'un préparatif y a posé. Une case cachée ne dit rien. */
 function nodeName(nd) {
