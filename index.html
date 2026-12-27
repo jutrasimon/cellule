@@ -1782,7 +1782,7 @@ function launch(G) {
   function earn(id, aid, moment) {
     // Une marque se ferme à la fin de la ronde où elle a été gagnée, pas avant : une grande mission retentée et réussie la même ronde y a droit aussi.
     var gotBefore = agentById(G, aid) && hasMark(agentById(G, aid), id);
-    if ((G.marksClosed[id] && G.marksClosed[id] !== G.round) || gotBefore || (earned[id] && earned[id][aid])) return;
+    if (G.marksClosed[id] || gotBefore || (earned[id] && earned[id][aid])) return;
     (earned[id] = earned[id] || {})[aid] = true;
     // Le moment est un test, ou une mission entière : alors c'est le dernier test de cet agent dans la mission.
     var rec = moment && moment.steps ? null : moment;
@@ -2356,6 +2356,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.41', date: '26 décembre 2026', items: [
+    'Baptême du feu : une grande mission retentée ne donne plus la marque quand une autre grande mission l\'a déjà donnée plus tôt dans la ronde. La nouvelle tentative vient après ; la marque est déjà prise.' ] },
   { v: '0.3.40', date: '26 décembre 2026', items: [
     'Baptême du feu : retour à la règle du 21 décembre (l\'agent qui réussit la dernière étape d\'une grande mission). Correctif : une grande mission retentée et réussie la même ronde donne aussi sa marque ; avant, la marque était déjà fermée.',
     'Vue d\'ensemble à plusieurs grandes missions, plus lisible : chaque grande mission ressort en jaune, ses préparatifs pendent dessous en retrait, et chaque préparatif tient en trois lignes (son nom, ce qu\'il donne, puis en petit ses cases, sa difficulté et ses agents).' ] },
