@@ -73,7 +73,9 @@ p { margin: 0; }
 .note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-3); line-height: 1.35; color: var(--muted); }
 .players { display: flex; flex-wrap: wrap; gap: 6px; }
 .pchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-3); color: var(--muted); }
-.pchip b { font-weight: 600; font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; }
+.pchip { line-height: 1; } /* point, initiale, nom et état : tous centrés sur la même ligne */
+.pchip b { font-weight: 600; font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; line-height: 1; }
+.pchip .owntag.inline { margin: 0; vertical-align: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 .pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); flex: none; }
 .pdot.on { background: var(--good); }
 .pchip.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
@@ -2331,6 +2333,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.30', date: '26 décembre 2026', items: [
+    'Liste des joueurs : le point, l\'initiale, le nom et l\'état sont alignés sur la même ligne.' ] },
   { v: '0.3.29', date: '26 décembre 2026', items: [
     'Correctif : sur les cartes d\'agents, le compte des emplacements (« 1 sur 4 ») ne sort plus de la carte.' ] },
   { v: '0.3.28', date: '21 décembre 2026', items: [
