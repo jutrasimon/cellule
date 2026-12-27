@@ -1029,6 +1029,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .mxh.undec, .mxalt.undec { border-style: dashed; opacity: .85; }
 .fgain { display: inline-flex; align-items: center; gap: 6px; } .fplus { font-size: 12px; font-weight: 700; color: var(--bad); text-transform: uppercase; letter-spacing: .04em; }
 @media (prefers-reduced-motion: no-preference) { .step.live.land .fgain.up { animation: pop .45s cubic-bezier(.2, 1.7, .4, 1); transform-origin: left center; } }
+.rfor.on { color: var(--muted); margin-bottom: 2px; } .rfor.on svg { color: var(--accent); } .rfor.on b { color: var(--accent); font-size: 13px; letter-spacing: .06em; }
 </style>
 </head>
 <body>
@@ -2016,7 +2017,7 @@ function giveReward(G, elementId, agentId) {
 /* La récompense de ME est réglée. Quand tous les joueurs ont réglé les leurs, la ronde continue. */
 function nextReward(G) {
   var l = rewardsOf(G); if (l.length) l.shift();
-  G.rewardPick = null;
+  // L'offre choisie à l'écran (rewardPick) appartient à celui qui regarde : la récompense d'un autre joueur n'y touche pas. Elle est remise à zéro par le geste du joueur lui-même.
   if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) endRound(G);
 }
 function removeElement(G, agentId, elementId) {
@@ -2445,6 +2446,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.47', date: '27 décembre 2026', items: [
+    'Récompense à plusieurs : quand un autre joueur donne sa récompense, ton offre choisie reste choisie.',
+    'Préparatif ouvert : le nom de sa grande mission est écrit en jaune au-dessus de son titre.' ] },
   { v: '0.3.46', date: '27 décembre 2026', items: [
     'Ligne du temps : toutes les phases de la partie, une icône chacune. Trois cases sous une ronde de préparatifs, une étoile sous une grande mission, un cadeau pour la récompense, le signe de recrue pour le recrutement. La phase en cours est allumée.' ] },
   { v: '0.3.45', date: '27 décembre 2026', items: [
@@ -2942,7 +2946,7 @@ function missionHtml(m, opts) {
   var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo;
   var state = stateHtml(m);
   var msgs = '';
-  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
+  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + (!m.big && bigFor(G, m) ? '<div class="rfor on">Préparatif pour ' + STAR + '<b>' + esc(bigFor(G, m).title) + '</b></div>' : '') + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
     state + '</div>' + (m.place ? '<div class="mplace">' + esc(m.place) + '</div>' : '') + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
 }
 
@@ -4597,7 +4601,7 @@ function onClick(e) {
   else if (act === 'slower' || act === 'faster') { rvControl({ speed: cfg.speed + (act === 'faster' ? 1 : -1) }); return; }
   else if (act === 'afterResolve') { stopReveal(); op('cont'); }
   else if (act === 'pickElement') { G.rewardPick = G.rewardPick === id ? null : id; if (G.rewardPick) afterRender = function () { var el = document.getElementById('pickgrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
-  else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); } else G.confirm = 'skipReward'; }
+  else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); G.rewardPick = null; } else G.confirm = 'skipReward'; }
   else if (act === 'recruit') {
     var rc = id && el.closest ? el.closest('.acard') : null;
     if (rc) { popCard(rc, 'gainfx', '', function () { op('recruit', { id: id }); render(); }); return; }
