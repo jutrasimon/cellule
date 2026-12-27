@@ -930,8 +930,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .plmate .portrait { width: 64px; height: 78px; }
   /* Mission ouverte : le tableau à gauche (c'est là qu'on joue), la mission et son fil à droite, toujours visibles à côté. */
   .mxview { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 460px); gap: 20px; align-items: start; }
-  .mxview > .missions { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
-  .mxview > .mx { grid-column: 1; grid-row: 1; }
+  .mxview > .missions { grid-column: 2; grid-row: 1; } /* la mission suit la page : pas de défilement à elle */
+  .mxview > .mx { grid-column: 1; grid-row: 1; position: sticky; top: 12px; } /* le tableau reste en vue pendant qu'on descend le fil */
   /* La colonne de droite est étroite : le fil y prend sa forme de téléphone (rail à gauche, agent à droite). Mêmes règles que plus haut, limitées à cette vue. */
   .mxview .cstep { grid-template-columns: 26px minmax(0, 1fr) 136px; grid-template-areas: "num name name" "num act side"; justify-items: start; align-items: center; gap: 6px 10px; padding: 8px 0 18px; }
   .mxview .cstep.last { padding-bottom: 6px; }
@@ -1021,6 +1021,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .plmate.hurt .plst, .plmate.away .plst { opacity: .45; }
 .helpbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; margin: 10px 0 0; }
 .helpbar .btn { display: inline-flex; align-items: center; gap: 6px; }
+.mxc.na { color: var(--fine); border-style: dashed; background: transparent; cursor: default; } .mxc.na small { font-size: 11px; letter-spacing: .04em; }
+.mxh.undec, .mxalt.undec { border-style: dashed; opacity: .85; }
 </style>
 </head>
 <body>
@@ -2436,6 +2438,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.44', date: '27 décembre 2026', items: [
+    'À l\'ordi, la mission à droite du tableau n\'a plus son propre défilement : elle suit la page, et c\'est le tableau des agents qui reste en vue.',
+    'Le bouton « Demander un agent » n\'apparaît que lorsqu\'une case vide est choisie.',
+    'Étape à deux voies : tant qu\'aucune voie n\'est choisie, le tableau affiche « N/A » au lieu d\'une chance, et la case dit « Choisis une voie ». Les deux voies se choisissent en haut de la colonne.' ] },
   { v: '0.3.43', date: '27 décembre 2026', items: [
     'Onglet Missions pendant la résolution, la récompense ou la recrue : le bouton « Vue d\'ensemble » fonctionne, et l\'onglet s\'ouvre sur la vue d\'ensemble quand il y a plusieurs grandes missions.' ] },
   { v: '0.3.42', date: '26 décembre 2026', items: [
@@ -2838,7 +2844,7 @@ function slotHtml(m, i) {
   // À plusieurs, une case vide peut appeler à l'aide : tout le monde la voit marquée sur la tuile de la mission.
   var helpBtn = multi(G) && G.phase === 'plan' && !readOnly ? '<button class="helpbtn' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + i + '" aria-pressed="' + !!asked + '"' +
     tip(asked ? tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked), 'Touche pour retirer la demande') : tipLines('Demander un agent', 'Les autres joueurs voient que cette case cherche quelqu\'un')) + '>' + HELP_ICON + '</button>' : '';
-  return '<span class="slotwrap"><button class="slot' + (selSlot ? ' sel' : '') + (asked ? ' want' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">' + (asked ? 'Cherche un agent' : (m.nodes[i].hidden ? 'Vide, à l\'aveugle' : 'Vide')) + '</span></button>' + helpBtn + '</span>';
+  return '<span class="slotwrap"><button class="slot' + (selSlot ? ' sel' : '') + (asked ? ' want' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">' + (asked ? 'Cherche un agent' : (m.nodes[i].alt && !routePicked(G, m, i) ? 'Choisis une voie' : (m.nodes[i].hidden ? 'Vide, à l\'aveugle' : 'Vide'))) + '</span></button></span>';
 }
 
 /* Les trois faits d'une mission, identiques sur sa tuile et sur sa carte ouverte. */
@@ -2937,7 +2943,7 @@ function matrixHtml(m) {
   var rows = mine(G.roster).map(function (a) {
     return { a: a, at: missionOfAgent(G, a.id), cells: m.nodes.map(function (nd, i) {
       var bd = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd);
-      return { bd: bd, unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
+      return { bd: bd, open: !!nd.alt && !routePicked(G, m, i), unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
     }) };
   });
   // Un agent déjà parti sur une autre mission est toujours en bas de la liste, quelle que soit la case choisie. Les blessés viennent après lui.
@@ -2960,15 +2966,17 @@ function matrixHtml(m) {
     }
     return order[x.a.id] - order[y.a.id];
   });
-  var best = m.nodes.map(function (nd, i) { return nd.hidden ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
+  var best = m.nodes.map(function (nd, i) { return nd.hidden || (nd.alt && !routePicked(G, m, i)) ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
   var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
   var headCells = m.nodes.map(function (nd, i) {
     var act = ACTION_BY_ID[nd.action];
     // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
     var alt = nd.alt ? '<button class="mxalt' + (nd.alt.hidden ? '' : ' q-' + ACTION_BY_ID[nd.alt.action].stat) + '" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie"' +
       tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
-    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
-    return '<div class="mxhc"><button class="mxh q-' + act.stat + (selNi === i ? ' sel' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
+    var undec = !!nd.alt && !routePicked(G, m, i), hact = undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"';
+    if (undec) alt = alt.replace('class="mxalt', 'class="mxalt undec');
+    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
+    return '<div class="mxhc"><button class="mxh q-' + act.stat + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
   }).join('');
   var left = [], right = [], asks = '';
   rows.forEach(function (r) {
@@ -2979,6 +2987,8 @@ function matrixHtml(m) {
       var wait = G.confirm === cellKey(a.id, m.id, i);
       if (wait) ask = '<div class="mxask"><span><b>' + esc(a.name) + '</b> est sur <b>' + esc(missionById(G, r.at).title) + '</b>. Le déplacer sur la case ' + (i + 1) + ' ?</span>' +
         '<span class="mxaskbtns"><button class="btn small" data-act="moveYes">Déplacer</button><button class="btn ghost small" data-act="moveNo">Annuler</button></span></div>';
+      // Étape à deux voies, aucune choisie : pas de chance à montrer, elle dépend de la voie. La cellule le dit et ne place personne.
+      if (c.open) return '<button class="mxc na' + (selNi === i ? ' col' : '') + '" disabled' + tip(tipLines('Deux voies possibles', 'Choisis d\'abord une voie, en haut de la colonne')) + '><small>N/A</small></button>';
       var cls = 'mxc' + (c.on ? ' on' : '') + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       return '<button class="' + cls + '" data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
         tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[m.nodes[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + '</button>';
@@ -3270,8 +3280,9 @@ var CHEV_RIGHT = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="t
 function helpBarHtml(m) {
   if (!multi(G) || isLocked(G, m)) return '';
   var ni = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1, k = ni >= 0 ? key(m.id, ni) : '', can = ni >= 0 && !G.assign[k], asked = can && G.help && G.help[k];
-  return '<div class="helpbar"><button class="btn ghost small' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + ni + '"' + (can ? '' : ' disabled') + '>' + HELP_ICON +
-    '<span>' + (asked ? 'Demande envoyée pour la case ' + (ni + 1) + '. Retirer' : (can ? 'Demander un agent pour la case ' + (ni + 1) : 'Demander un agent : choisis une case vide')) + '</span></button></div>';
+  if (!can) return '<div class="helpbar" aria-hidden="true"></div>'; // rien à demander : la ligne garde sa place, vide
+  return '<div class="helpbar"><button class="btn ghost small' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + ni + '">' + HELP_ICON +
+    '<span>' + (asked ? 'Demande envoyée pour la case ' + (ni + 1) + '. Retirer' : 'Demander un agent pour la case ' + (ni + 1)) + '</span></button></div>';
 }
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
@@ -4531,6 +4542,7 @@ function onClick(e) {
     // S'il y est déjà, il la quitte. S'il vient d'une autre mission, une deuxième touche confirme.
     // Après un placement, la case vide suivante devient la case choisie.
     var cmid = G.open, cni = act === 'cell' ? parseInt(el.getAttribute('data-ni'), 10) : (G.sel && G.sel.mid === cmid ? G.sel.ni : -1);
+    var cmm = missionById(G, cmid); if (cni >= 0 && cmm && cmm.nodes[cni] && cmm.nodes[cni].alt && !routePicked(G, cmm, cni)) cni = -1; // deux voies, aucune choisie : on ne place personne
     if (cni >= 0) {
       var ck = key(cmid, cni), mk = cellKey(id, cmid, cni), was = G.confirm;
       G.confirm = null; G.notice = null;
