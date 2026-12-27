@@ -1023,6 +1023,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .helpbar .btn { display: inline-flex; align-items: center; gap: 6px; }
 .mxc.na { color: var(--fine); border-style: dashed; background: transparent; cursor: default; } .mxc.na small { font-size: 11px; letter-spacing: .04em; }
 .mxh.undec, .mxalt.undec { border-style: dashed; opacity: .85; }
+.fgain { display: inline-flex; align-items: center; gap: 6px; } .fplus { font-size: 12px; font-weight: 700; color: var(--bad); text-transform: uppercase; letter-spacing: .04em; }
+@media (prefers-reduced-motion: no-preference) { .step.live.land .fgain.up { animation: pop .45s cubic-bezier(.2, 1.7, .4, 1); transform-origin: left center; } }
 </style>
 </head>
 <body>
@@ -1328,7 +1330,7 @@ var MARKS = [
 ].concat(ACTIONS.map(function (a) {
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
-  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi la dernière étape d\'une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
+  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
@@ -1831,7 +1833,7 @@ function rollTest(G, m, ni, agent, action, isFallback) {
   var rec = {
     round: G.round, mission: m.id, missionTitle: m.title, missionNodes: m.nodes.length, diff: m.diff,
     node: ni + 1, fallback: isFallback, action: action.id, stat: action.stat, statValue: agent.stats[action.stat] + b.stat[action.stat],
-    hasTag: !!b.skills[action.id], fatigued: !!agent.fatigue,
+    hasTag: !!b.skills[action.id], fatigued: !!agent.fatigue, fatigueBefore: fatiguePoints(agent),
     rawTarget: raw, target: target, detail: breakdownText(bd), roll: roll, outcome: outcome, agent: agent.name, agentId: agent.id
   };
   G.log.push(rec);
@@ -1861,7 +1863,7 @@ function launch(G) {
   G.retry = false;
   // Une condition remplie : on retient qui, et on marque le moment (un test ou un verdict) pour l'éclat à l'écran.
   function earn(id, aid, moment) {
-    // Une marque se ferme à la fin de la ronde où elle a été gagnée, pas avant : une grande mission retentée et réussie la même ronde y a droit aussi.
+    // Une marque est unique : une fois donnée (à un ou plusieurs agents au même lancement), elle est fermée. Une nouvelle tentative est un lancement plus tard.
     var gotBefore = agentById(G, aid) && hasMark(agentById(G, aid), id);
     if (G.marksClosed[id] || gotBefore || (earned[id] && earned[id][aid])) return;
     (earned[id] = earned[id] || {})[aid] = true;
@@ -1905,8 +1907,9 @@ function launch(G) {
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
-      // Baptême du feu : à l'agent qui réussit la dernière étape d'une grande mission. Un par grande mission réussie pendant la même ronde, nouvelle tentative comprise.
-      if (m.big) { var lastRec = steps[steps.length - 1].rec; earn('ancien', lastRec.agentId, lastRec); }
+      // Baptême du feu (Simon, 27 déc.) : tous les agents d'une grande mission réussie le reçoivent. Plusieurs grandes missions réussies au même lancement : toutes leurs équipes.
+      // Une grande mission retentée vient plus tard : si la marque a déjà été donnée, elle est fermée (marksClosed), comme toute marque de légende.
+      if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
       // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
       G.pairs = G.pairs || {};
       crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
@@ -2438,6 +2441,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.45', date: '27 décembre 2026', items: [
+    'Baptême du feu : tous les agents d\'une grande mission réussie le reçoivent. Plusieurs grandes missions réussies au même lancement : toutes leurs équipes. Une grande mission retentée vient plus tard : si la marque a déjà été donnée, elle ne se donne plus.',
+    'Bà Huong retrouve son ancien portrait.',
+    'Le tableau « La table » (cases vides et agents forts libres) est retiré : il n\'était pas clair.',
+    'Résolution : la fatigue se voit pendant le test. Celle que l\'agent porte en arrivant est affichée dès l\'annonce, et un test qui en ajoute l\'écrit (« +1 fatigue »).' ] },
   { v: '0.3.44', date: '27 décembre 2026', items: [
     'À l\'ordi, la mission à droite du tableau n\'a plus son propre défilement : elle suit la page, et c\'est le tableau des agents qui reste en vue.',
     'Le bouton « Demander un agent » n\'apparaît que lorsqu\'une case vide est choisie.',
@@ -2732,7 +2740,7 @@ function rulesHtml() {
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
     '<p>Le but est de réussir le coup final. Une ronde avec au moins une mission réussie donne une récompense, à choisir parmi trois. Le score n\'est qu\'un bilan, montré à la fin.</p>' +
     '<p>Un agent a ' + c.slots + ' emplacements. Un élément en prend 1 ou 2. Toucher un agent ouvre sa fiche : ses éléments, leur effet, et le bouton pour en retirer un. Le bouton Effectif montre tout le monde.</p>' +
-    '<p>Marques de légende : un agent en gagne une par ce qu\'il accomplit. Elle ne prend aucun emplacement. Chaque marque est donnée une seule fois par partie, à la fin de la ronde où quelqu\'un la mérite en premier. Si plusieurs la méritent dans la même ronde, tous la reçoivent.</p>' +
+    '<p>Marques de légende : un agent en gagne une par ce qu\'il accomplit. Elle ne prend aucun emplacement. Chaque marque est donnée une seule fois par partie, à la fin de la ronde où quelqu\'un la mérite en premier. Si plusieurs la méritent au même moment, tous la reçoivent. Une grande mission retentée vient après : ce n\'est plus le même moment.</p>' +
     '<ul class="marklist">' + MARKS.filter(function (k) { return k.id.indexOf('virtuose:') !== 0; }).concat([{ nom: 'Virtuose, un par action', cond: function (x) { return x.virtuoseNeed + ' tests réussis dans cette action'; }, effet: function () { return 'Dans cette action, une réussite de justesse ne le fatigue plus'; } }]).map(function (k) {
       return '<li><b>' + esc(k.nom) + '</b> : ' + esc(k.cond(c)) + '. ' + esc(k.effet(c)) + '.</li>';
     }).join('') + '</ul>' +
@@ -3094,7 +3102,7 @@ function bigColsHtml() {
 }
 function viewBigs() {
   // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + bigColsHtml() + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + bigColsHtml() + '</div>' + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -3272,7 +3280,7 @@ function viewPeek() {
 }
 function viewOverview() {
   var big = bigOf(G);
-  return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission cette ronde.</p>') + '</div>' + needsHtml() + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="missions">' + (big ? planHtml(big) : '<p class="lead">Aucune mission cette ronde.</p>') + '</div>' + launchHtml() + rulesHtml() + '</div>';
 }
 var CHEV_LEFT = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var CHEV_RIGHT = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3420,7 +3428,9 @@ function stepHtml(st, phase, fresh, past, tale, m) {
   var die = landed ? String(r.roll) : (phase === 1 ? '<i class="rollnum">' + r.roll + '</i>' : '?');
   var need = '<span class="dneed"' + tip(tipLines('Cible ' + r.target, breakdownText(r.bd))) + '>' + sNum(a.stat, '≤ ' + r.target) + '</span>';
   // Un Endurant paie la moitié : son tag est montré à côté, sinon « −1 » chez l'un et « −2 » chez l'autre ne s'explique pas.
-  var tired = landed && G.cfg.fatigueOn && r.fatigueNow ? (who && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + fatiguePill(who, r.fatigueNow) : '';
+  // La fatigue se voit pendant le test : celle que l'agent porte en arrivant, dès l'annonce ; puis la nouvelle valeur, grossie, si le test en ajoute.
+  var fNow = landed && r.fatigueNow ? r.fatigueNow : (r.fatigueBefore || 0), gained = landed && !!r.fatigueNow;
+  var tired = G.cfg.fatigueOn && fNow ? (who && who.elements && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + '<span class="fgain' + (gained ? ' up' : '') + '">' + fatiguePill(who && who.elements ? who : null, fNow) + (gained ? '<b class="fplus">+' + (r.fatigueNow - (r.fatigueBefore || 0)) + ' fatigue</b>' : '') + '</span>' : '';
   if (landed && r.hurts) tired += injuredPill();
   var tag = r.fallback ? '<span class="fbtag"' + tip(TIP.secours()) + '>Secours</span>' : '';
   // Où on en est : le numéro de l'étape, et son nom quand la grande mission en a un (« Étape 3 sur 7 · Lancer la diversion »).
@@ -3440,7 +3450,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
     // Ses tags et ses marques, pour comprendre son chiffre (Virtuose, Baptême du feu…).
     (agentById(G, r.agentId) ? '<div class="lbuild">' + tagsHtml(who, true) + '</div>' : '') +
     // ce que le test a fait à l'agent : sous son nom et son action, comme sur une ligne terminée
-    (landed && (tired || marksHtml(r)) ? '<div class="pills lpills">' + tired + marksHtml(r) + '</div>' : '') +
+    (tired || (landed && marksHtml(r)) ? '<div class="pills lpills">' + tired + (landed ? marksHtml(r) : '') + '</div>' : '') +
     '</div>' +
     '<div class="duel"><div class="dgoal"><span class="dk">Il faut</span>' + need + '<span class="dodds">' + pct(r.target) + '</span></div>' +
     '<b class="ddie">' + die + '</b>' +
