@@ -1255,11 +1255,12 @@ var PLANS = [
 /* Les noms des n étapes d'un plan : on retire d'abord le second temps facultatif, puis le premier. */
 /* Ce que chaque étape d'un plan demande : deux actions qui ont du sens pour elle, dans l'ordre des étapes.
    Lettres : C combat, D discrétion, P piratage, A analyse, S discours, N négociation. Une étape à deux voies prend les deux. */
+// Dans chaque plan, chaque action figure exactement trois fois sur les dix-huit voies : une grande mission ne favorise aucune action.
 var PLAN_ACTS = {
-  releve: ['DN', 'ND', 'PD', 'CS', 'SC', 'PA', 'CD', 'CP', 'DA'],
-  toits: ['DC', 'DA', 'DC', 'PC', 'DC', 'PC', 'AP', 'AD', 'DN'],
-  'faux-ordres': ['NA', 'DN', 'SN', 'SN', 'DP', 'NC', 'PA', 'SA', 'SD'],
-  soulevement: ['SC', 'SN', 'CP', 'DA', 'CP', 'CD', 'NS', 'CS', 'SD']
+  releve: ['DN', 'NS', 'PD', 'CN', 'SC', 'PA', 'CA', 'SP', 'DA'],
+  toits: ['DC', 'AN', 'CD', 'PS', 'DN', 'CP', 'AP', 'SA', 'NS'],
+  'faux-ordres': ['NA', 'DC', 'SN', 'SP', 'DP', 'NC', 'PA', 'SA', 'CD'],
+  soulevement: ['SC', 'SN', 'CP', 'DA', 'PA', 'CD', 'NA', 'PN', 'SD']
 };
 var ACT_LETTER = { C: 'combat', D: 'discretion', P: 'piratage', A: 'analyse', S: 'discours', N: 'negociation' };
 function planIdx(plan, n) {
@@ -1512,18 +1513,19 @@ function caseLabels(n) {
 }
 /* Les six actions doivent sortir à parts égales sur une partie. Le thème d'une mission limite le choix, puis, parmi les actions possibles,
    on tire avec un poids qui favorise celles qui sont sorties le moins souvent jusqu'ici (G.actUse). Reste du hasard, mais sans action reine. */
-function pickAct(G, list) {
-  var use = G.actUse = G.actUse || {}, lo = Infinity;
+function pickAct(G, list, scope) {
+  // Deux comptes séparés : les préparatifs entre eux, les grandes missions entre elles. Chacun doit être à parts égales, pas l'un pour compenser l'autre.
+  var all = G.actUse = G.actUse || {}, use = all[scope || 'prep'] = all[scope || 'prep'] || {}, lo = Infinity;
   list.forEach(function (a) { var id = a.id || a; lo = Math.min(lo, use[id] || 0); });
-  var w = list.map(function (a) { var d = (use[a.id || a] || 0) - lo; return 1 / Math.pow(1 + d, 3); }), tot = w.reduce(function (x, y) { return x + y; }, 0);
+  var w = list.map(function (a) { var d = (use[a.id || a] || 0) - lo; return 1 / Math.pow(1 + d, 4); }), tot = w.reduce(function (x, y) { return x + y; }, 0);
   var r = G.rng() * tot, k = 0; for (var i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) { k = i; break; } }
   var got = list[k]; use[got.id || got] = (use[got.id || got] || 0) + 1;
   return got;
 }
-function makeNodes(G, n, pool) { // pool : les actions qui ont du sens pour cette mission (sinon toutes)
+function makeNodes(G, n, pool, blank) { // blank : des cases provisoires, que la grande mission remplit ensuite elle-même (elles ne comptent pas) // pool : les actions qui ont du sens pour cette mission (sinon toutes)
   var nodes = [], prev = null, from = pool ? ACTIONS.filter(function (a) { return pool.indexOf(a.id) >= 0; }) : ACTIONS;
   for (var i = 0; i < n; i++) {
-    var act = pickAct(G, from.filter(function (a) { return a.id !== prev; }).length ? from.filter(function (a) { return a.id !== prev; }) : from);
+    var opts = from.filter(function (a) { return a.id !== prev; }).length ? from.filter(function (a) { return a.id !== prev; }) : from, act = blank ? pick(G, opts) : pickAct(G, opts, 'prep');
     var fb = pick(G, ACTIONS.filter(function (a) { return a.id !== act.id; }));
     nodes.push({ uid: 'n' + (G.nextId++), action: act.id, text: pick(G, act.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: caseLabels(n)[i] });
     prev = act.id;
@@ -1539,17 +1541,24 @@ function routePicked(G, m, i) { return !!(m.nodes[i].picked || G.assign[key(m.id
 function stepNo(big, sid) { var n = 0; if (big) big.nodes.forEach(function (nd, i) { if (nd.sid === sid) n = i + 1; }); return n; }
 function hiddenCount(m) { var h = 0; eachNode(m, function (nd) { if (nd.hidden) h++; }); return h; }
 function makeBig(G, act) {
-  var c = G.cfg, n = Math.max(2, Math.min(9, c.bigSteps + act * c.bigGrow)), last = act === actCount(G) - 1, nodes = makeNodes(G, n), order = [];
+  var c = G.cfg, n = Math.max(2, Math.min(9, c.bigSteps + act * c.bigGrow)), last = act === actCount(G) - 1, nodes = makeNodes(G, n, null, true), order = [];
   var plan = freePlan(G), names = planSteps(plan, n), fits = planActs(plan, n);
   // L'action d'une étape vient de ce que l'étape raconte : « Couper les lignes » se pirate ou se fait en douce, elle ne se négocie pas.
-  nodes.forEach(function (nd, i) { nd.sid = nd.uid; nd.hidden = true; nd.label = names[i] || ''; order.push(i);
-    if (fits[i]) { G.actUse[nd.action]--; var a0 = pickAct(G, fits[i]), fb0 = pick(G, ACTIONS.filter(function (a) { return a.id !== a0; })); nd.action = a0; nd.text = pick(G, ACTION_BY_ID[a0].texts); nd.fallback = fb0.id; nd.fallbackText = pick(G, fb0.texts); } });
+  nodes.forEach(function (nd, i) { nd.sid = nd.uid; nd.hidden = true; nd.label = names[i] || ''; order.push(i); });
+  var setAct = function (nd, a0) { var fb0 = pick(G, ACTIONS.filter(function (a) { return a.id !== a0; })); nd.action = a0; nd.text = pick(G, ACTION_BY_ID[a0].texts); nd.fallback = fb0.id; nd.fallbackText = pick(G, fb0.texts); };
+  var bigUse = (G.actUse = G.actUse || {}).big = G.actUse.big || {}, count = function (id) { bigUse[id] = (bigUse[id] || 0) + 1; };
+  // D'abord les étapes à deux voies : elles prennent les deux actions de leur thème, on les compte toutes les deux.
+  var forked = {};
   shuffle(G, order.slice()).slice(0, Math.min(n, c.bigForks)).forEach(function (i) {
-    var nd = nodes[i], other = fits[i] ? fits[i].filter(function (x) { return x !== nd.action; })[0] : null;
-    var alt = other ? ACTION_BY_ID[other] : pick(G, ACTIONS.filter(function (a) { return a.id !== nd.action; })), fb = pick(G, ACTIONS.filter(function (a) { return a.id !== alt.id; }));
-    G.actUse[alt.id] = (G.actUse[alt.id] || 0) + 1; // l'autre voie compte aussi : les missions suivantes rééquilibrent
+    var nd = nodes[i], pair = fits[i] && fits[i].length > 1 ? shuffle(G, fits[i].slice()) : null;
+    var a0 = pair ? pair[0] : pickAct(G, ACTIONS.map(function (a) { return a.id; }), 'big');
+    var alt = pair ? ACTION_BY_ID[pair[1]] : ACTION_BY_ID[pickAct(G, ACTIONS.map(function (a) { return a.id; }).filter(function (x) { return x !== a0; }), 'big')], fb = pick(G, ACTIONS.filter(function (a) { return a.id !== alt.id; }));
+    setAct(nd, a0); if (pair) { count(a0); count(alt.id); } forked[i] = true;
     nd.alt = { uid: 'n' + (G.nextId++), sid: nd.sid, action: alt.id, text: pick(G, alt.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: nd.label, hidden: true };
   });
+  // Puis les étapes à une voie : parmi les actions de leur thème, celle qui est sortie le moins souvent dans les grandes missions jusqu'ici.
+  // L'action d'une étape vient toujours de ce qu'elle raconte : « Couper les lignes » se pirate ou se fait en douce, elle ne se négocie pas.
+  nodes.forEach(function (nd, i) { if (!forked[i]) setAct(nd, pickAct(G, fits[i] || ACTIONS.map(function (a) { return a.id; }), 'big')); });
   // Ce qu'on sait à l'annonce : l'objectif d'abord, puis l'entrée, puis la suite dans l'ordre.
   [n - 1].concat(order.slice(0, n - 1)).slice(0, c.bigSeen).forEach(function (i) { nodes[i].hidden = false; });
   var m = { id: 'm' + (G.nextId++), title: freePlace(G), diff: Math.min(3, c.bigDiff + act), nodes: nodes,
@@ -1566,15 +1575,16 @@ function makeBig(G, act) {
    Le lieu reste, en petit sous le nom. Un bonus prend son nom dans l'action de l'étape qu'il aide ; les autres effets ont les leurs.
    Trois noms par cas, pour qu'il y en ait rarement deux pareils sur la table. Première passe, à revoir avec Simon. */
 // Les actions qu'un préparatif demande, selon ce qu'il va chercher : voler des codes se pirate ou se fait en douce.
+// Chaque action figure dans autant de thèmes que les autres (12 fois sur 72) : aucune n'est favorisée par les titres.
 var GOAL_ACTS = {
-  'Récupérer des armes': 'CDN', 'Recruter des gros bras': 'NSC', 'Saboter le poste de garde': 'CDP',
+  'Récupérer des armes': 'CSN', 'Recruter des gros bras': 'NSC', 'Saboter le poste de garde': 'CDP',
   'Voler des uniformes': 'DCN', 'Repérer les rondes': 'AD', 'Trouver un passage': 'ADC',
-  'Voler les codes': 'PDA', 'Poser un mouchard': 'PDS', 'Copier les badges': 'PND',
-  'Obtenir les plans': 'AND', 'Étudier les horaires': 'AD', 'Écouter les fréquences': 'AP',
+  'Voler les codes': 'PSA', 'Poser un mouchard': 'PDS', 'Copier les badges': 'PND',
+  'Obtenir les plans': 'ANP', 'Étudier les horaires': 'AP', 'Écouter les fréquences': 'AP',
   'Préparer une diversion': 'SCD', 'Rallier la foule': 'SN', 'Répandre une rumeur': 'SNA',
   'Acheter un garde': 'NS', 'Soudoyer un fonctionnaire': 'NA', 'Trouver un contact': 'NSA',
   'Faire du repérage': 'AD', 'Interroger un informateur': 'NSC', 'Surveiller les lieux': 'ADP',
-  'Ouvrir un raccourci': 'CDA', 'Couper l\'alarme': 'PD', 'Neutraliser un obstacle': 'CP',
+  'Ouvrir un raccourci': 'CDA', 'Couper l\'alarme': 'PC', 'Neutraliser un obstacle': 'CP',
   'Affaiblir la sécurité': 'PSC', 'Infiltrer la garde': 'DNS', 'Couper le courant': 'PCD'
 };
 function goalActs(goal) { var g = GOAL_ACTS[goal]; return g ? g.split('').map(function (l) { return ACT_LETTER[l]; }) : null; }
@@ -1589,6 +1599,15 @@ var PREP_GOALS = {
   'case': ['Ouvrir un raccourci', 'Couper l\'alarme', 'Neutraliser un obstacle'],
   diff: ['Affaiblir la sécurité', 'Infiltrer la garde', 'Couper le courant']
 };
+/* Entre plusieurs titres possibles, on préfère celui dont le thème appelle les actions les moins sorties jusqu'ici dans les préparatifs.
+   C'est le deuxième levier de l'équilibre : le premier choisit l'action dans le thème, celui-ci choisit le thème. */
+function pickGoal(G, titles) {
+  var use = (G.actUse && G.actUse.prep) || {}, hi = 0; ACTIONS.forEach(function (a) { hi = Math.max(hi, use[a.id] || 0); });
+  var w = titles.map(function (t) { var acts = goalActs(t) || [], need = 0; acts.forEach(function (id) { need += hi - (use[id] || 0); }); return Math.pow(1 + (acts.length ? need / acts.length : 0), 3); });
+  var tot = w.reduce(function (x, y) { return x + y; }, 0), r = G.rng() * tot;
+  for (var i = 0; i < titles.length; i++) { r -= w[i]; if (r <= 0) return titles[i]; }
+  return titles[titles.length - 1];
+}
 function prepGoal(G, fx) {
   var list = PREP_GOALS[fx.type === 'bonus' ? fx.action : fx.type] || ['Préparer le coup'], used = {};
   G.missions.forEach(function (m) { used[m.title] = true; });
@@ -1596,11 +1615,11 @@ function prepGoal(G, fx) {
   // Deux titres qui commencent pareil (« Couper l'alarme », « Couper le courant ») se confondent à voix haute : on les évite sur la même table.
   var firsts = {}; G.missions.forEach(function (m) { firsts[String(m.title).split(' ')[0]] = true; });
   var clear = free.filter(function (g) { return !firsts[g.split(' ')[0]]; });
-  if (clear.length || free.length) return pick(G, clear.length ? clear : free);
+  if (clear.length || free.length) return pickGoal(G, clear.length ? clear : free);
   // Tous les titres de ce genre sont déjà sur la table : on prend un titre libre d'un autre genre plutôt que de répéter. Jamais deux fois le même titre en même temps.
   var others = []; for (var t in PREP_GOALS) PREP_GOALS[t].forEach(function (g) { if (!used[g] && others.indexOf(g) < 0) others.push(g); });
   var oclear = others.filter(function (g) { return !firsts[g.split(' ')[0]]; });
-  return pick(G, oclear.length ? oclear : (others.length ? others : list));
+  return pickGoal(G, oclear.length ? oclear : (others.length ? others : list));
 }
 function prepFx(G, big, type, title) {
   var c = G.cfg;
@@ -2496,6 +2515,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.59', date: '27 décembre 2026', items: [
+    'Les six actions à parts égales partout : dans les préparatifs comme dans les grandes missions, chacune avec son propre compte. Les thèmes ont été rééquilibrés : chaque action figure dans autant de titres de préparatifs et autant d\'étapes de chaque plan que les autres.' ] },
   { v: '0.3.58', date: '27 décembre 2026', items: [
     'Nouvelle règle : un agent ne retente jamais une mission qu\'il a ratée. Elle se retente avec une équipe de relève ; s\'il ne reste pas assez d\'agents pour une grande mission, la partie est perdue.',
     'Nouvelle récompense : Soins. Elle remet un blessé sur pied tout de suite, sans prendre d\'emplacement. Offerte seulement à un joueur qui a un blessé.',
