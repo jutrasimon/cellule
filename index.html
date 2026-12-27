@@ -753,7 +753,7 @@ html.dlgopen { overflow: hidden; }
 .inter.lost .interk { color: var(--bad); }
 .intert { font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 6px 0; text-transform: uppercase; }
 .intern { font-size: 14px; color: var(--muted); } .intern b { color: var(--ink); }
-.picbtn { all: unset; cursor: pointer; flex: none; line-height: 0; border-radius: 6px; } .picbtn:focus-visible { outline: 2px solid var(--accent); }
+.picbtn { all: unset; cursor: pointer; flex: none; line-height: 0; border-radius: 6px; display: inline-flex; } .picbtn .portrait { display: block; } /* sans ça, le portrait n'a plus de taille et il ne reste que l'initiale du joueur */ .picbtn:focus-visible { outline: 2px solid var(--accent); }
 .slot.theirs { cursor: pointer; }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
@@ -2344,6 +2344,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.37', date: '26 décembre 2026', items: [
+    'Correctif : à la résolution, les portraits des tests passés avaient disparu (il ne restait que l\'initiale du joueur, collée à gauche). Ils sont revenus.' ] },
   { v: '0.3.36', date: '26 décembre 2026', items: [
     'Un préparatif réussi prend moins de place dans le plan : une petite étiquette cochée, avec ce qu\'il a donné.' ] },
   { v: '0.3.35', date: '26 décembre 2026', items: [
