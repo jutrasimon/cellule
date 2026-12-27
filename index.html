@@ -1322,13 +1322,15 @@ function slotBar(used, total, add) {
   var label = total === used && !add ? (used > 1 ? used + ' emplacements' : '1 emplacement') : used + ' pris sur ' + total + (add ? ', ' + add + ' de plus avec cet élément' : ', ' + free + (free > 1 ? ' libres' : ' libre'));
   return '<span class="slotbar" role="img" aria-label="' + label + '" data-tip="Emplacements\n' + label + '">' + out + '</span>';
 }
-function slotLine(a, add) { var u = slotsUsed(a), t = (G ? G.cfg : cfg).slots; return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
+function slotLine(a, add) { var u = slotsUsed(a), t = slotsOf(a); return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
+function slotsOf(a) { return (G ? G.cfg : cfg).slots + (a && hasMark(a, 'complet') ? 2 : 0); } // la marque Suréquipé ajoute deux emplacements
 function slotsUsed(a) { return a.elements.reduce(function (n, id) { return n + ELEMENT_BY_ID[id].cost; }, 0); }
 /* Pourquoi un agent ne peut pas prendre un élément. Chaîne vide : il peut. */
 function whyNot(G, a, elId) {
-  var e = ELEMENT_BY_ID[elId], have = build(a).keys;
+  var e = ELEMENT_BY_ID[elId]; if (e.heal) return a.injured ? '' : 'N\'est pas blessé';
+  var have = build(a).keys;
   if (!e.fx.some(function (f) { return !have[fxKey(f)]; })) return 'A déjà ces tags';
-  if (slotsUsed(a) + e.cost > G.cfg.slots) return 'Pas assez de place';
+  if (slotsUsed(a) + e.cost > slotsOf(a)) return 'Pas assez de place';
   return '';
 }
 function canTake(G, a, elId) { return !whyNot(G, a, elId); }
@@ -1337,6 +1339,9 @@ function canTake(G, a, elId) { return !whyNot(G, a, elId); }
    Une marque est un tag gagné par ce qu'un agent a fait. Elle a son propre espace : elle ne prend aucun emplacement.
    Chaque marque est donnée une seule fois par partie, à la fin de la ronde où sa condition est remplie pour la première fois.
    Si plusieurs agents la remplissent dans cette même ronde, tous la reçoivent. Ensuite elle est fermée. */
+/* Une récompense qui n'est pas un tag : elle remet un blessé sur pied tout de suite. Elle ne prend aucun emplacement et n'est offerte qu'à un joueur qui a un blessé. */
+var HEAL = { id: 'x_soin', name: 'Soins', cost: 0, w: 8, heal: true, fx: [{ heal: true }] };
+ELEMENT_BY_ID[HEAL.id] = HEAL;
 var MARKS = [
   { id: 'miracule', nom: 'Miraculé', cond: function (c) { return 'A réussi un test à la chance la plus basse possible (' + pct((c || cfg).minTarget) + '), hors secours'; }, effet: function (c) { c = c || cfg; return 'Sa chance ne descend plus jamais sous ' + pct(c.minTarget + 1) + ', au lieu de ' + pct(c.minTarget); } },
   { id: 'joker', nom: 'Joker', cond: function (c) { return c.jokerNeed + ' secours réussis'; }, effet: function () { return 'Recourir au secours ne le fatigue plus'; } }
@@ -1345,6 +1350,9 @@ var MARKS = [
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
+  { id: 'complet', nom: 'Suréquipé', cond: function (c) { return 'Premier agent dont les ' + c.slots + ' emplacements sont pris'; }, effet: function () { return 'Deux emplacements de plus'; } },
+  { id: 'temeraire', nom: 'Téméraire', cond: function () { return 'Blessé pour la deuxième fois'; }, effet: function () { return 'Ne peut plus être blessé, même en ratant un secours'; } },
+  { id: 'sangfroid', nom: 'Sang-froid', cond: function (c) { return (c.sangNeed || 5) + ' réussites de justesse'; }, effet: function () { return 'Une réussite de justesse ne le fatigue plus, dans toutes les actions'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
 var MARK_BY_ID = {}; MARKS.forEach(function (k) { MARK_BY_ID[k.id] = k; });
@@ -1502,10 +1510,20 @@ function caseLabels(n) {
   while (l.length < n) l.splice(3, 0, l[3]);
   return l;
 }
+/* Les six actions doivent sortir à parts égales sur une partie. Le thème d'une mission limite le choix, puis, parmi les actions possibles,
+   on tire avec un poids qui favorise celles qui sont sorties le moins souvent jusqu'ici (G.actUse). Reste du hasard, mais sans action reine. */
+function pickAct(G, list) {
+  var use = G.actUse = G.actUse || {}, lo = Infinity;
+  list.forEach(function (a) { var id = a.id || a; lo = Math.min(lo, use[id] || 0); });
+  var w = list.map(function (a) { var d = (use[a.id || a] || 0) - lo; return 1 / Math.pow(1 + d, 3); }), tot = w.reduce(function (x, y) { return x + y; }, 0);
+  var r = G.rng() * tot, k = 0; for (var i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) { k = i; break; } }
+  var got = list[k]; use[got.id || got] = (use[got.id || got] || 0) + 1;
+  return got;
+}
 function makeNodes(G, n, pool) { // pool : les actions qui ont du sens pour cette mission (sinon toutes)
   var nodes = [], prev = null, from = pool ? ACTIONS.filter(function (a) { return pool.indexOf(a.id) >= 0; }) : ACTIONS;
   for (var i = 0; i < n; i++) {
-    var act = pick(G, from.filter(function (a) { return a.id !== prev; }).length ? from.filter(function (a) { return a.id !== prev; }) : from);
+    var act = pickAct(G, from.filter(function (a) { return a.id !== prev; }).length ? from.filter(function (a) { return a.id !== prev; }) : from);
     var fb = pick(G, ACTIONS.filter(function (a) { return a.id !== act.id; }));
     nodes.push({ uid: 'n' + (G.nextId++), action: act.id, text: pick(G, act.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: caseLabels(n)[i] });
     prev = act.id;
@@ -1525,10 +1543,11 @@ function makeBig(G, act) {
   var plan = freePlan(G), names = planSteps(plan, n), fits = planActs(plan, n);
   // L'action d'une étape vient de ce que l'étape raconte : « Couper les lignes » se pirate ou se fait en douce, elle ne se négocie pas.
   nodes.forEach(function (nd, i) { nd.sid = nd.uid; nd.hidden = true; nd.label = names[i] || ''; order.push(i);
-    if (fits[i]) { var a0 = pick(G, fits[i]), fb0 = pick(G, ACTIONS.filter(function (a) { return a.id !== a0; })); nd.action = a0; nd.text = pick(G, ACTION_BY_ID[a0].texts); nd.fallback = fb0.id; nd.fallbackText = pick(G, fb0.texts); } });
+    if (fits[i]) { G.actUse[nd.action]--; var a0 = pickAct(G, fits[i]), fb0 = pick(G, ACTIONS.filter(function (a) { return a.id !== a0; })); nd.action = a0; nd.text = pick(G, ACTION_BY_ID[a0].texts); nd.fallback = fb0.id; nd.fallbackText = pick(G, fb0.texts); } });
   shuffle(G, order.slice()).slice(0, Math.min(n, c.bigForks)).forEach(function (i) {
     var nd = nodes[i], other = fits[i] ? fits[i].filter(function (x) { return x !== nd.action; })[0] : null;
     var alt = other ? ACTION_BY_ID[other] : pick(G, ACTIONS.filter(function (a) { return a.id !== nd.action; })), fb = pick(G, ACTIONS.filter(function (a) { return a.id !== alt.id; }));
+    G.actUse[alt.id] = (G.actUse[alt.id] || 0) + 1; // l'autre voie compte aussi : les missions suivantes rééquilibrent
     nd.alt = { uid: 'n' + (G.nextId++), sid: nd.sid, action: alt.id, text: pick(G, alt.texts), fallback: fb.id, fallbackText: pick(G, fb.texts), label: nd.label, hidden: true };
   });
   // Ce qu'on sait à l'annonce : l'objectif d'abord, puis l'entrée, puis la suite dans l'ordre.
@@ -1775,6 +1794,7 @@ function whyNotAssign(G, m, ni, aid) {
   var who = agentById(G, aid);
   if (who && ownerOf(who) !== ME) return 'Cet agent n\'est pas à toi.';
   if (who && who.injured) return 'Blessé jusqu\'à la fin de l\'acte.';
+  if (m.tried && m.tried[aid]) return 'A déjà raté cette mission : elle se retente avec d\'autres agents.';
   var inM = agentsIn(G, m);
   if (inM.indexOf(aid) >= 0) return '';
   var cur = G.assign[key(m.id, ni)];
@@ -1885,12 +1905,15 @@ function launch(G) {
     if (moment && moment.steps) moment.steps.forEach(function (st) { if (st.rec.agentId === aid) rec = st.rec; });
     if (rec) (rec.marks = rec.marks || []).push(id);
   }
+  // La marque qui épargne la fatigue d'une réussite de justesse : Virtuose de cette action, ou Sang-froid.
+  function noCost(agent, actionId) { return hasMark(agent, 'virtuose:' + actionId) ? 'virtuose:' + actionId : (hasMark(agent, 'sangfroid') ? 'sangfroid' : ''); }
   function succeeded(agent, rec) {
     agent.tally = agent.tally || { fb: 0, act: {} };
     agent.tally.act[rec.action] = (agent.tally.act[rec.action] || 0) + 1;
     if (agent.tally.act[rec.action] >= G.cfg.virtuoseNeed) earn('virtuose:' + rec.action, agent.id, rec);
     if (rec.fallback) { agent.tally.fb++; if (agent.tally.fb >= G.cfg.jokerNeed) earn('joker', agent.id, rec); }
     else if (rec.target === G.cfg.minTarget) earn('miracule', agent.id, rec);
+    if (rec.outcome === 'cost') { agent.tally.cost = (agent.tally.cost || 0) + 1; if (agent.tally.cost >= (G.cfg.sangNeed || 5)) earn('sangfroid', agent.id, rec); }
   }
   G.results = [];
   G.missions.slice().forEach(function (m) {
@@ -1905,16 +1928,21 @@ function launch(G) {
       rec.nodesHeld = nodesHeld(G, m, agent.id);
       steps.push({ rec: rec, text: m.nodes[i].text, label: m.nodes[i].label });
       if (rec.outcome !== 'fail') succeeded(agent, rec);
-      if (rec.outcome === 'cost') { if (hasMark(agent, 'virtuose:' + rec.action)) rec.spared = 'virtuose:' + rec.action; else tire(agent, rec); } // épargné : on le dit à l'écran, sinon on croit à un oubli
+      if (rec.outcome === 'cost') { var sp1 = noCost(agent, rec.action); if (sp1) rec.spared = sp1; else tire(agent, rec); } // épargné : on le dit à l'écran, sinon on croit à un oubli
       if (rec.outcome === 'fail') {
         tire(agent, rec);
         var fb = rollTest(G, m, i, agent, ACTION_BY_ID[m.nodes[i].fallback], true);
         if (!hasMark(agent, 'joker')) tire(agent, fb); // le Joker ne paie pas le jet de secours
         // Même règle que pour tout test : un secours réussi de justesse coûte aussi son point. Raté puis sauvé de justesse : 3 points.
-        if (fb.outcome === 'cost') { if (hasMark(agent, 'virtuose:' + fb.action)) fb.spared = 'virtuose:' + fb.action; else tire(agent, fb); }
+        if (fb.outcome === 'cost') { var sp2 = noCost(agent, fb.action); if (sp2) fb.spared = sp2; else tire(agent, fb); }
         steps.push({ rec: fb, text: m.nodes[i].fallbackText, label: 'Secours' });
         // Secours raté : l'agent est blessé, hors jeu jusqu'à la fin de l'acte. La mission, elle, reste à faire.
-        if (fb.outcome === 'fail') { ok = false; hurt[agent.id] = true; fb.hurts = true; } else succeeded(agent, fb);
+        if (fb.outcome === 'fail') {
+          ok = false;
+          // Téméraire : la mission tombe quand même, mais lui ne se blesse plus.
+          if (hasMark(agent, 'temeraire')) fb.spared = 'temeraire';
+          else { hurt[agent.id] = true; fb.hurts = true; agent.hurtN = (agent.hurtN || 0) + 1; if (agent.hurtN >= 2) earn('temeraire', agent.id, fb); }
+        } else succeeded(agent, fb);
       }
     }
     for (var j = 0; j < m.nodes.length; j++) sent[G.assign[key(m.id, j)]] = true;
@@ -1936,8 +1964,10 @@ function launch(G) {
       // Ratée : elle reste sur la table et se retente de zéro. Un préparatif, à une ronde suivante s'il n'expire pas.
       // La grande mission, le jour J même, tant qu'il reste assez d'agents valides pour la lancer. Sinon la cellule est défaite.
       G.counts.fail++; kept[m.id] = true;
+      // Règle de Simon (27 déc.) : un agent ne retente jamais une mission qu'il a ratée. Une équipe de relève peut y aller, pas la même.
+      m.tried = m.tried || {}; crew.forEach(function (aid) { m.tried[aid] = true; });
       if (m.big) {
-        var left = G.roster.filter(function (a) { return !a.injured && !hurt[a.id]; }).length;
+        var left = G.roster.filter(function (a) { return !a.injured && !hurt[a.id] && !m.tried[a.id]; }).length;
         if (left >= minOf(m)) { G.retry = true; res.retry = true; }
         else { G.won = false; G.score -= pointsOf(m); }
       }
@@ -1983,8 +2013,9 @@ function launch(G) {
   G.phase = 'resolve';
 }
 
-function offerElements(G) {
+function offerElements(G, pid) {
   var pool = ELEMENTS.slice(), out = [];
+  if (pid && G.roster.some(function (a) { return a.owner === pid && a.injured; })) pool.push(HEAL);
   for (var n = 0; n < 3; n++) {
     var total = pool.reduce(function (s, e) { return s + e.w; }, 0);
     var x = G.rng() * total, idx = 0;
@@ -2011,7 +2042,7 @@ function afterResolve(G) {
   spawnMissions(G);
   // Chaque joueur reçoit sa propre récompense, avec ses propres offres, et choisit de son côté.
   G.rewards = {};
-  playersOf(G).forEach(function (p) { G.rewards[p.id] = won ? [{ offer: offerElements(G) }] : []; });
+  playersOf(G).forEach(function (p) { G.rewards[p.id] = won ? [{ offer: offerElements(G, p.id) }] : []; });
   G.rewardSeen = false; G.draftSort = ''; G.draftFilter = [];
   G.rewardPick = null;
   endRound(G); // d'abord la recrue (si cette ronde en donne une), puis la récompense : on peut l'offrir au nouveau venu
@@ -2020,7 +2051,12 @@ function afterResolve(G) {
 function giveReward(G, elementId, agentId) {
   var a = agentById(G, agentId), rw = rewardsOf(G)[0];
   if (!a || ownerOf(a) !== ME || !rw || rw.offer.indexOf(elementId) < 0 || !canTake(G, a, elementId)) return false;
-  a.elements.push(elementId);
+  if (ELEMENT_BY_ID[elementId].heal) { a.injured = false; jot(a, { t: 'heal' }); }
+  else {
+    a.elements.push(elementId);
+    // Suréquipé : le premier agent dont tous les emplacements sont pris. Donnée tout de suite ; ceux qui se remplissent pendant la même phase de récompense l'ont aussi.
+    if (!G.marksClosed.complet && !hasMark(a, 'complet') && slotsUsed(a) >= G.cfg.slots) { a.marks = marksOf(a).concat(['complet']); jot(a, { t: 'mark', k: 'complet' }); G.complGiven = true; }
+  }
   nextReward(G);
   return true;
 }
@@ -2028,7 +2064,7 @@ function giveReward(G, elementId, agentId) {
 function nextReward(G) {
   var l = rewardsOf(G); if (l.length) l.shift();
   // L'offre choisie à l'écran (rewardPick) appartient à celui qui regarde : la récompense d'un autre joueur n'y touche pas. Elle est remise à zéro par le geste du joueur lui-même.
-  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) nextRound(G);
+  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) { if (G.complGiven) { G.marksClosed.complet = G.round; G.complGiven = false; } nextRound(G); }
 }
 function removeElement(G, agentId, elementId) {
   var a = agentById(G, agentId);
@@ -2288,6 +2324,7 @@ function tagInfo(key) {
 }
 
 function fxPill(f) {
+  if (f.heal) return pillHtml('', 'Soins', { cls: 'heal', tip: tipLines('Soins', 'Remet un agent blessé sur pied tout de suite', 'Ne prend aucun emplacement') });
   if (f.skill) return pillHtml(ACTION_BY_ID[f.skill].stat, ACTION_BY_ID[f.skill].tag, { tip: TIP.fx(f), icon: f.skill });
   if (f.stat) return sPill(f.stat, STAT_LETTER[f.stat] + ' +1', false, TIP.fx(f)); // la lettre de la stat, comme sur la carte : C, E, Â
   return pillHtml('', FLAGS[f.flag].label, { tip: TIP.fx(f), icon: f.flag });
@@ -2299,12 +2336,13 @@ function elTags(e, size) { return '<span class="eltags' + (size ? ' ' + size : '
 function elEffects(e) {
   var c = G ? G.cfg : cfg;
   return e.fx.map(function (f) {
+    if (f.heal) return 'Remet un agent blessé sur pied tout de suite';
     if (f.skill) return '+' + c.tagBonus + ' aux tests de ' + ACTION_BY_ID[f.skill].label;
     if (f.stat) return '+1 en ' + ACTIONS.filter(function (a) { return a.stat === f.stat; }).map(function (a) { return a.label; }).join(' et ');
     var t = flagText(f.flag).split(' : ')[1]; return t.charAt(0).toUpperCase() + t.slice(1);
   });
 }
-function elLabel(e) { return e.fx.map(function (f) { return f.skill ? ACTION_BY_ID[f.skill].tag : (f.stat ? STAT_LABEL[f.stat] + ' +1' : FLAGS[f.flag].label); }).join(' + '); }
+function elLabel(e) { return e.fx.map(function (f) { return f.heal ? 'Soins' : f.skill ? ACTION_BY_ID[f.skill].tag : (f.stat ? STAT_LABEL[f.stat] + ' +1' : FLAGS[f.flag].label); }).join(' + '); }
 function breakdownHtml(bd) {
   return bd.parts.map(function (x, i) {
     var t = i === 0 ? x.label + ' ' + x.v : (x.v >= 0 ? '+' : '−') + Math.abs(x.v) + ' ' + x.label;
@@ -2458,6 +2496,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.58', date: '27 décembre 2026', items: [
+    'Nouvelle règle : un agent ne retente jamais une mission qu\'il a ratée. Elle se retente avec une équipe de relève ; s\'il ne reste pas assez d\'agents pour une grande mission, la partie est perdue.',
+    'Nouvelle récompense : Soins. Elle remet un blessé sur pied tout de suite, sans prendre d\'emplacement. Offerte seulement à un joueur qui a un blessé.',
+    'Trois marques de légende : Suréquipé (premier agent aux emplacements pleins : deux emplacements de plus), Téméraire (blessé une deuxième fois : ne peut plus être blessé), Sang-froid (5 réussites de justesse : elles ne le fatiguent plus).',
+    'Les six actions sortent maintenant à parts à peu près égales sur une partie (la discrétion sortait une fois sur quatre, la négociation une fois sur huit). Le thème de la mission limite toujours le choix.',
+    'Vue d\'ensemble : les préparatifs réussis restent sous leur grande mission, en petit, avec ce qu\'ils ont donné.' ] },
   { v: '0.3.57', date: '27 décembre 2026', items: [
     'Ligne du temps : toucher le numéro d\'un acte refermé le rouvre pour voir ses phases ; le retoucher le referme.' ] },
   { v: '0.3.56', date: '27 décembre 2026', items: [
@@ -2791,7 +2835,7 @@ function rulesHtml() {
     '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.baseBonus + ' de base, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + pct(c.maxTarget) + '.</p>' +
-    '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même, tant qu\'il reste assez d\'agents valides pour la lancer.</p>' +
+    '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
     '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe sur la cible ou un de moins) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
     '<p>Le but est de réussir le coup final. Une ronde avec au moins une mission réussie donne une récompense, à choisir parmi trois. Le score n\'est qu\'un bilan, montré à la fin.</p>' +
@@ -2936,7 +2980,7 @@ function sqHtml(nd, on) { return nd.alt ? '<span class="sqfork">' + sqOne(nd, on
 function kickerHtml(m) {
   if (!m.big) return '';
   var n = actCount(G);
-  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + (G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative : ratée tout à l\'heure, elle se rejoue tant qu\'elle n\'est pas réussie</div>' : '');
+  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + (G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative, avec une équipe de relève : un agent qui l\'a ratée n\'y retourne pas</div>' : '');
 }
 /* L'effet d'un préparatif, écrit pour l'écran : le nom d'une action garde son icône et sa couleur. */
 function fxWhat(fx, m) {
@@ -3160,6 +3204,8 @@ function needsHtml() {
 function bigColsHtml() {
   return bigsOf(G).map(function (m, i) {
     prepFull = true; var preps = prepOrder(m).flat.map(prepCard).join(''); prepFull = false;
+    // Les préparatifs réussis de cette grande mission restent là, en petit, avec ce qu'ils ont donné.
+    (G.history || []).forEach(function (h) { if (!h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id) preps += doneCard(h); });
     return '<div class="bigcol">' + bigCard(m, i) + (preps ? '<div class="cpreps">' + preps + '</div>' : '') + '</div>';
   }).join('');
 }
@@ -3495,7 +3541,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
   var fNow = landed && r.fatigueNow ? r.fatigueNow : (r.fatigueBefore || 0), gained = landed && !!r.fatigueNow;
   var tired = G.cfg.fatigueOn && fNow ? (who && who.elements && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + '<span class="fgain' + (gained ? ' up' : '') + '">' + fatiguePill(who && who.elements ? who : null, fNow) + (gained ? '<b class="fplus">+' + (r.fatigueNow - (r.fatigueBefore || 0)) + ' fatigue</b>' : '') + '</span>' : '';
   // De justesse sans fatigue : c'est sa marque Virtuose qui l'épargne. On la montre, avec les mots.
-  if (landed && r.spared && MARK_BY_ID[r.spared]) tired += '<span class="fgain">' + markPill(r.spared) + '<b class="fspare">pas de fatigue</b></span>';
+  if (landed && r.spared && MARK_BY_ID[r.spared]) tired += '<span class="fgain">' + markPill(r.spared) + '<b class="fspare">' + (r.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b></span>';
   if (landed && r.hurts) tired += injuredPill();
   var tag = r.fallback ? '<span class="fbtag"' + tip(TIP.secours()) + '>Secours</span>' : '';
   // Où on en est : le numéro de l'étape, et son nom quand la grande mission en a un (« Étape 3 sur 7 · Lancer la diversion »).
@@ -3562,7 +3608,7 @@ function viewResolve() {
     var forBig = !r.mission.big && r.mission.forBig ? (missionById(G, r.mission.forBig) || { title: r.mission.forTitle }) : null;
     var gain = ''; if (vi <= pos && !r.mission.big && r.success && r.effect) gain = '<div class="fxline won gotline' + (vi === pos ? ' new' : '') + '"><span class="fxk">Gagné</span><span>' + (forBig && forBig.title ? '<b class="gmname">' + STAR + esc(forBig.title) + '</b> : ' : '') + cap(fxWhat(r.effect, r.mission)) + '</span></div>';
     if (vi <= pos) {
-      if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Grande mission réussie.') : (r.retry ? 'Ratée. On ne passe pas à la suite sans elle : la cellule la retente tout de suite, avec les agents encore valides.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
+      if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last ? 'Le coup final a réussi. La cellule a gagné.' : 'Grande mission réussie.') : (r.retry ? 'Ratée. On ne passe pas à la suite sans elle : la cellule la retente tout de suite, avec une équipe de relève. Ceux qui viennent d\'y aller n\'y retournent pas.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
     }
     // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
     // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
@@ -3629,6 +3675,7 @@ function rarity(e) { return e.w <= 2 ? 'Épique' : (e.w <= 5 ? 'Rare' : 'Commun'
 function teamHas(actionId) { return mine(G.roster).filter(function (x) { return build(x).skills[actionId]; }).length; }
 /* Ce que l'élément change pour cet agent : une ligne par action touchée, ou l'effet du trait. */
 function gainHtml(a, e) {
+  if (e.heal) return '<span class="gain">De retour dès cette ronde</span>';
   // Le gain se juge sur l'agent reposé : la fatigue est passagère, l'élément est permanent. Un agent fatigué n'est pas montré plus faible qu'il ne l'est.
   var before = { stats: a.stats, elements: a.elements, fatigue: false, marks: a.marks };
   var after = { stats: a.stats, elements: a.elements.concat([e.id]), fatigue: false, marks: a.marks };
@@ -3686,7 +3733,7 @@ function viewRecruit() {
 /* La fiche d'un agent : son portrait en grand, qui il est, ses stats, ce qu'il porte et ce que chaque chose fait.
    Tout est écrit en mots (les emplacements, les effets) ; l'état garde les mêmes signes que partout. Rien d'orphelin. */
 function sheetCard(a, big, mine) {
-  var used = slotsUsed(a), tot = G.cfg.slots, add = G.phase === 'reward' && G.rewardPick && mine && !whyNot(G, a, G.rewardPick) ? ELEMENT_BY_ID[G.rewardPick].cost : 0;
+  var used = slotsUsed(a), tot = slotsOf(a), add = G.phase === 'reward' && G.rewardPick && mine && !whyNot(G, a, G.rewardPick) ? ELEMENT_BY_ID[G.rewardPick].cost : 0;
   var free = tot - used, slotsTxt = used + ' sur ' + tot + ' pris' + (add ? ', ' + add + ' de plus avec la récompense' : (free ? '' : ', complet'));
   var at = missionOfAgent(G, a.id), atM = at ? missionById(G, at) : null;
   var state = (a.injured ? injuredPill() : '') + (a.fatigue ? fatiguePill(a) : '') +
