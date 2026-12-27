@@ -751,6 +751,8 @@ html.dlgopen { overflow: hidden; }
 .inter.lost .interk { color: var(--bad); }
 .intert { font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 6px 0; text-transform: uppercase; }
 .intern { font-size: 14px; color: var(--muted); } .intern b { color: var(--ink); }
+.picbtn { all: unset; cursor: pointer; flex: none; line-height: 0; border-radius: 6px; } .picbtn:focus-visible { outline: 2px solid var(--accent); }
+.slot.theirs { cursor: pointer; }
 .mxview { display: flex; flex-direction: column; gap: 16px; }
 .tale b { font-style: normal; font-weight: 700; color: var(--ink); }
 .step.live + .tale { margin-left: 0; font-size: 16px; animation: talein .35s ease-out; }
@@ -842,6 +844,9 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .rwcard.rare .rwrar { color: var(--accent); }
 .rwgap { font-size: var(--fs-4); font-weight: 700; color: var(--accent); white-space: nowrap; }
 .rwhave { font-size: var(--fs-4); color: var(--fine); white-space: nowrap; }
+.rwmulti { display: inline-flex; align-items: center; gap: 8px; }
+.rwn { display: inline-flex; align-items: center; gap: 3px; color: var(--c); line-height: 1; }
+.rwn .ai { margin: 0; } .rwn b { font-family: var(--mono); font-weight: 700; color: var(--ink); } .rwn b.zero { color: var(--accent); }
 .slotbar { display: inline-flex; gap: 3px; vertical-align: middle; }
 .slotbar i { width: 11px; height: 5px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 28%, transparent); }
 .slotbar i.on { background: var(--muted); }
@@ -2336,6 +2341,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.34', date: '26 décembre 2026', items: [
+    'Récompense : pour un tag à deux savoir-faire, le compte « dans l\'équipe » est aligné, avec chaque icône à la couleur de sa stat.',
+    'On peut toucher un agent pour ouvrir sa fiche à d\'autres endroits : la case d\'un autre joueur dans le fil d\'une mission, les portraits de la résolution et ceux des marques de légende.' ] },
   { v: '0.3.33', date: '26 décembre 2026', items: [
     'Ligne du temps : le signe de la recrue est maintenant entre deux rondes, là où elle arrive (après la ronde), et non plus sous une case.' ] },
   { v: '0.3.32', date: '26 décembre 2026', items: [
@@ -2689,7 +2697,8 @@ function slotHtml(m, i) {
   var selSlot = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id && G.sel.ni === i;
   if (aid) {
     var a = agentById(G, aid), nd = m.nodes[i], bd = breakdown(G, a, action, m, false, nd);
-    return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"' + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
+    // La case d'un autre joueur ne se modifie pas : la toucher ouvre la fiche de son agent.
+    return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" ' + (ownerOf(a) !== ME ? 'data-act="info" data-id="' + a.id + '"' : 'data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"') + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
       portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m)) + ' %' : pct(bd.target)) + '</span></button>';
   }
   return '<button class="slot' + (selSlot ? ' sel' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">Vide</span></button>';
@@ -2999,6 +3008,11 @@ function agentPic(a, size) {
   var cls = 'apic' + (a.injured ? ' hurt' : '') + (at ? (G.open === at ? ' here' : ' placed') : '');
   return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) : '') + '</span>';
 }
+/* Un portrait qu'on peut toucher pour ouvrir la fiche : partout où un agent de la partie est montré hors d'un bouton. */
+function picBtn(who, size) {
+  if (!who || !who.id || !G || !agentById(G, who.id)) return portrait(who, size);
+  return '<button class="picbtn" data-act="info" data-id="' + who.id + '" aria-label="Fiche de ' + esc(who.name) + '">' + portrait(who, size) + '</button>';
+}
 function crewHtml() {
   return '<div class="plcrew">' + mine(G.roster).map(function (a) {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
@@ -3115,7 +3129,7 @@ function outNote(r) {
 // Une étape pas encore jouée : qui part, sur quelle action. Ni cible ni dé : la cible dépend de la fatigue prise avant, elle trahirait le résultat.
 function pendingHtml(st) {
   var r = st.rec, who = agentById(G, r.agentId) || { name: r.agent };
-  return '<div class="step past pend">' + portrait(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + '</div></div>' +
+  return '<div class="step past pend">' + picBtn(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + '</div></div>' +
     '<div class="pres"><b class="ddie">·</b></div></div>';
 }
 /* Le récit : une ligne quand il se passe quelque chose qui mérite d'être raconté, et seulement là.
@@ -3211,14 +3225,14 @@ function stepHtml(st, phase, fresh, past, tale, m) {
   var nd = m && m.nodes ? m.nodes[r.node - 1] : null, label = nd && nd.label ? nd.label : '';
   var where = 'Étape ' + r.node + ' sur ' + r.missionNodes + (label ? ' · ' + esc(label) : '');
   if (past) {
-    return '<div class="' + cls + '">' + portrait(who) +
+    return '<div class="' + cls + '">' + picBtn(who) +
       // Ce que le test a fait à l'agent (fatigue, blessure, marque gagnée) : la rangée de pastilles habituelle, sous son nom. À droite, seulement la cible et le dé.
       '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + tag + aName(a.id) + (label && !r.fallback ? '<span class="pstep">' + esc(label) + '</span>' : '') + '</div>' +
       (tired || marksHtml(r) ? '<div class="pills">' + tired + marksHtml(r) + '</div>' : '') + '</div>' +
       '<div class="pres">' + need + '<b class="ddie">' + die + '</b></div></div>' + (tale || '');
   }
   var note = landed ? outNote(r) : '';
-  return '<div id="livestep" class="' + cls + '">' + portrait(who, 'md') +
+  return '<div id="livestep" class="' + cls + '">' + picBtn(who, 'md') +
     '<div class="lwho"><div class="lstep">' + where + '</div><div class="lname">' + esc(r.agent) + '</div>' +
     '<div class="lact">' + tag + aName(a.id) + '</div>' +
     // Ses tags et ses marques, pour comprendre son chiffre (Virtuose, Baptême du feu…).
@@ -3303,7 +3317,7 @@ function viewResolve() {
         var k = MARK_BY_ID[x.mark], who = agentById(G, x.agentId);
         // Le jeu dit ce qui s'est passé : une légende gagnée dans une mission que ce même agent a fait tomber a un goût amer.
         var fell = null; G.results.forEach(function (r) { r.steps.forEach(function (st) { if (st.rec.hurts && st.rec.agentId === x.agentId) fell = r.mission; }); });
-        return '<div class="lg">' + (who ? portrait(who) : '') + '<span class="lgname">' + esc(x.agent) + '</span><span class="lgk">obtient</span>' + markPill(x.mark) + '<span class="lgfx">' + esc(k.effet(c)) + '</span>' +
+        return '<div class="lg">' + (who ? picBtn(who) : '') + '<span class="lgname">' + esc(x.agent) + '</span><span class="lgk">obtient</span>' + markPill(x.mark) + '<span class="lgfx">' + esc(k.effet(c)) + '</span>' +
           (fell ? '<p class="tale lgbit">Une légende au goût amer : c\'est sur ses épaules que la mission « ' + esc(fell.title) + ' » s\'est écroulée.</p>' : '') + '</div>';
       }).join('') + '</div>';
   }
@@ -3346,7 +3360,8 @@ function rewardCard(id, first, i) {
   var sk = e.fx.filter(function (f) { return f.skill; }), gaps = '';
   if (sk.length === 1) { var n1 = teamHas(sk[0].skill); gaps = n1 ? '<span class="rwhave">' + n1 + ' dans l\'équipe</span>' : '<span class="rwgap">Personne ne l\'a</span>'; }
   else if (sk.length) {
-    gaps = '<span class="rwhave">' + sk.map(function (f) { var n = teamHas(f.skill); return '<span class="' + (n ? '' : 'rwgap') + '">' + aIcon(f.skill) + n + '</span>'; }).join(' ') + ' dans l\'équipe</span>';
+    // Deux savoir-faire : chacun avec son icône à la couleur de sa stat, puis combien d'agents l'ont. Zéro ressort en jaune : c'est un trou à combler.
+    gaps = '<span class="rwhave rwmulti"><span>Dans l\'équipe</span>' + sk.map(function (f) { var n = teamHas(f.skill); return '<span class="rwn" style="--c:var(--' + ACTION_BY_ID[f.skill].stat + ')"' + tip(tipLines(ACTION_BY_ID[f.skill].label, n ? plural(n, 'agent l\'a', 'agents l\'ont') : 'Personne ne l\'a')) + '>' + aIcon(f.skill) + '<b class="' + (n ? '' : 'zero') + '">' + n + '</b></span>'; }).join('') + '</span>';
   }
   return '<button class="rwcard' + (sel ? ' sel' : (G.rewardPick ? ' dim' : ' ask')) + (rar === 'Épique' ? ' rare' : '') + (first ? ' deal' : '') + '" style="--i:' + i + '" data-act="pickElement" data-id="' + id + '" aria-pressed="' + sel + '"' + tip(tipLines.apply(null, [elLabel(e)].concat(elEffects(e)))) + '>' +
     '<div class="rwmain">' + elTags(e, 'xl') + (sel ? '<span class="rwfx">' + elEffects(e).map(esc).join('<br>') + '</span>' : '') + '</div>' +
