@@ -93,7 +93,8 @@ p { margin: 0; }
 .hudscore b { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); }
 .hudtl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tl { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-.tlrec { display: inline-flex; align-items: center; justify-content: center; height: 22px; padding: 0 1px; color: var(--muted); }
+.tlrec { display: inline-flex; align-items: center; justify-content: center; height: 22px; width: 15px; color: var(--muted); } .tlrec svg { display: block; }
+.tlact .tlrec { margin: 0 2px; }
 .tlrec.past { color: var(--fine); opacity: .55; }
 .tlrec.recnow { color: var(--accent); } .tlrec.recnow svg { transform: scale(1.35); filter: drop-shadow(0 0 4px var(--accent)); }
 /* Sur téléphone, l'en-tête tient en deux lignes : la ronde, la version et le menu en haut ; la ligne du temps dessous, sur une seule rangée.
@@ -106,7 +107,7 @@ p { margin: 0; }
   .tlact:not(.cur) .tlr { min-width: 7px; }
   .tlact:not(.cur) .tlr b { width: 7px; height: 22px; font-size: 0; border-radius: 2px; }
   .tlact:not(.cur) .tlr i { display: none; }
-  .tlact:not(.cur) .tlrec { display: none; } /* les actes repliés ne montrent que leurs rondes */
+  .tlact:not(.cur) .tlrec, .tl > .tlrec:not(.cur) { display: none; } /* les actes repliés ne montrent que leurs rondes */
   .tlact.cur .tlr { min-width: 28px; }
 }
 .tlact { display: inline-flex; gap: 3px; }
@@ -2344,6 +2345,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.38', date: '26 décembre 2026', items: [
+    'Ligne du temps : les signes de recrue sont centrés entre leurs deux rondes, y compris entre deux actes.' ] },
   { v: '0.3.37', date: '26 décembre 2026', items: [
     'Correctif : à la résolution, les portraits des tests passés avaient disparu (il ne restait que l\'initiale du joueur, collée à gauche). Ils sont revenus.' ] },
   { v: '0.3.36', date: '26 décembre 2026', items: [
@@ -2553,16 +2556,18 @@ function timelineHtml() {
   var between = G.phase === 'reward' || G.phase === 'recruit';
   var c = G.cfg, acts = actCount(G), out = '', now = Math.min(between ? G.round - 1 : G.round, c.rounds);
   for (var a = 0; a < acts; a++) {
-    var first = a * c.actLen + 1, last = dayOf(G, a), cells = '';
+    var first = a * c.actLen + 1, last = dayOf(G, a), cells = '', after = '';
     for (var r = first; r <= last; r++) {
       var day = r === last, rec = isRecruitRound(G, r);
       cells += '<span class="tlr' + (r < now ? ' past' : (r === now ? ' now' : '')) + (day ? ' day' : '') + '"' +
         tip(tipLines('Ronde ' + r, day ? 'Jour J : la grande mission part' : 'Préparatifs')) + '><b>' + r + '</b>' +
         '<i>' + (day ? STAR : '') + '</i></span>';
       // La recrue arrive APRÈS la ronde : son signe est entre deux cases, pas sous une case (on croyait qu'elle arrivait au début de la ronde).
-      if (rec) cells += '<span class="tlrec' + (r < now || (r === now && between && G.phase !== 'recruit') ? ' past' : '') + (r === now && G.phase === 'recruit' ? ' recnow' : '') + '"' + tip(tipLines('Nouvelle recrue', 'Après la ronde ' + r)) + '>' + RECRUIT_ICON + '</span>';
+      var recHtml = !rec ? '' : '<span class="tlrec' + (a === actOf(G, now) ? ' cur' : '') + (r < now || (r === now && between && G.phase !== 'recruit') ? ' past' : '') + (r === now && G.phase === 'recruit' ? ' recnow' : '') + '"' + tip(tipLines('Nouvelle recrue', 'Après la ronde ' + r)) + '>' + RECRUIT_ICON + '</span>';
+      // Entre deux rondes d'un même acte, le signe reste dans l'acte ; après la dernière ronde, il se place entre les deux actes, à égale distance.
+      if (day) after = recHtml; else cells += recHtml;
     }
-    out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : '') + '">' + cells + '</span>';
+    out += '<span class="tlact' + (a === actOf(G, now) ? ' cur' : '') + '">' + cells + '</span>' + after;
   }
   // Pas de libellé « Acte · Ronde » : la ligne du temps le montre. Il reste pour les lecteurs d'écran.
   var where = (acts > 1 ? 'Acte ' + (actOf(G, now) + 1) + '/' + acts + ' · ' : '') + 'Ronde ' + now + '/' + c.rounds;
