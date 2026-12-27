@@ -302,7 +302,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 /* Message d'erreur : rouge, encadré, collé aux faits qu'il concerne */
 .alert { font-size: var(--fs-3); line-height: 1.35; font-weight: 600; color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); border-left: 3px solid var(--bad); border-radius: 3px; padding: 6px 8px; }
 .alert.info { color: var(--muted); font-weight: 400; background: none; border-left-color: var(--line); }
-.step.pend { opacity: .45; }
+.step.pend { opacity: .45; } .step.pend.skipped { opacity: .3; } .pskip { font-size: var(--fs-4); text-transform: uppercase; letter-spacing: .06em; color: var(--fine); white-space: nowrap; }
 .mission.soon .mhead { opacity: .7; }
 .mplace { margin-top: -2px; font-size: var(--fs-3); font-style: italic; color: var(--fine); } /* le lieu : secondaire, sous le nom de ce qu'on va chercher */
 .hwhos { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--muted); }
@@ -1335,7 +1335,7 @@ function canTake(G, a, elId) { return !whyNot(G, a, elId); }
    Chaque marque est donnée une seule fois par partie, à la fin de la ronde où sa condition est remplie pour la première fois.
    Si plusieurs agents la remplissent dans cette même ronde, tous la reçoivent. Ensuite elle est fermée. */
 var MARKS = [
-  { id: 'miracule', nom: 'Miraculé', cond: function () { return 'A réussi un test au plancher, hors secours'; }, effet: function () { return 'Son plancher monte d\'un cran'; } },
+  { id: 'miracule', nom: 'Miraculé', cond: function (c) { return 'A réussi un test à la chance la plus basse possible (' + pct((c || cfg).minTarget) + '), hors secours'; }, effet: function (c) { c = c || cfg; return 'Sa chance ne descend plus jamais sous ' + pct(c.minTarget + 1) + ', au lieu de ' + pct(c.minTarget); } },
   { id: 'joker', nom: 'Joker', cond: function (c) { return c.jokerNeed + ' secours réussis'; }, effet: function () { return 'Recourir au secours ne le fatigue plus'; } }
 ].concat(ACTIONS.map(function (a) {
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
@@ -1893,6 +1893,8 @@ function launch(G) {
   G.missions.slice().forEach(function (m) {
     if (!isReady(G, m)) return;
     var steps = [], ok = true, crew = agentsIn(G, m);
+    // Toutes les étapes prévues, avec qui et quoi : l'écran les montre dès le début, même celles qu'un échec empêchera de jouer. Sinon la liste trahit la fin.
+    var planned = m.nodes.map(function (nd, pi) { var pa = agentById(G, G.assign[key(m.id, pi)]); return { node: pi + 1, agentId: pa.id, agent: pa.name, action: nd.action, label: nd.label || '' }; });
     // Prendre plusieurs cases d'une mission ne fatigue pas. Un point de fatigue : réussir de justesse, ou rater. Un de plus : chaque jet de secours.
     for (var i = 0; i < m.nodes.length && ok; i++) {
       var agent = agentById(G, G.assign[key(m.id, i)]);
@@ -1913,7 +1915,7 @@ function launch(G) {
       }
     }
     for (var j = 0; j < m.nodes.length; j++) sent[G.assign[key(m.id, j)]] = true;
-    var res = { mission: m, steps: steps, success: ok };
+    var res = { mission: m, steps: steps, success: ok, plan: planned };
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
@@ -2453,6 +2455,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.55', date: '27 décembre 2026', items: [
+    'Résolution : toutes les étapes d\'une mission sont listées dès le début, même celles qu\'un échec empêchera de jouer. La liste ne trahit plus la fin ; après un échec, les étapes jamais atteintes restent affichées, marquées « Pas jouée ».',
+    'Miraculé : son texte dit ce qu\'il fait. La chance de l\'agent ne descend plus jamais sous 42 %, au lieu de 28 %.' ] },
   { v: '0.3.54', date: '27 décembre 2026', items: [
     'Gouttière : sa corde est refaite, un seul rouleau sur l\'épaule.' ] },
   { v: '0.3.53', date: '27 décembre 2026', items: [
@@ -3384,10 +3389,10 @@ function outNote(r) {
   return '';
 }
 // Une étape pas encore jouée : qui part, sur quelle action. Ni cible ni dé : la cible dépend de la fatigue prise avant, elle trahirait le résultat.
-function pendingHtml(st) {
+function pendingHtml(st, skipped) {
   var r = st.rec, who = agentById(G, r.agentId) || { name: r.agent };
-  return '<div class="step past pend">' + picBtn(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + '</div></div>' +
-    '<div class="pres"><b class="ddie">·</b></div></div>';
+  return '<div class="step past pend' + (skipped ? ' skipped' : '') + '">' + picBtn(who) + '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + aName(r.action) + (r.label ? '<span class="pstep">' + esc(r.label) + '</span>' : '') + '</div></div>' +
+    '<div class="pres">' + (skipped ? '<span class="pskip">Pas jouée</span>' : '<b class="ddie">·</b>') + '</div></div>';
 }
 /* Le récit : une ligne quand il se passe quelque chose qui mérite d'être raconté, et seulement là.
    Tout vient des données du test (qui, combien de secours, la chance, le dé, l'étape) ; seule la façon de le dire est écrite.
@@ -3524,13 +3529,17 @@ function speedHtml() {
 function viewResolve() {
   var tl = timeline(), pos = G.reveal, done = pos >= tl.length, idx = 0;
   var cards = G.results.map(function (r, ri) {
-    var rows = '', started = false, firstIdx = idx, left = 0;
+    var rows = '', started = false, firstIdx = idx, left = 0, lastNode = 0;
     r.steps.forEach(function (st, k) {
       var i = idx++;
-      if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k), r.mission); started = true; }
-      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false, taleHtml(r, k), r.mission); started = true; }
-      else if (!st.rec.fallback) { rows += pendingHtml(st); left++; } // les étapes à venir, en aperçu ; un secours n'apparaît que s'il arrive
+      if (i < pos) { rows += stepHtml(st, 2, false, true, taleHtml(r, k), r.mission); started = true; lastNode = st.rec.node; }
+      else if (i === pos) { rows += stepHtml(st, G.rphase || 0, true, false, taleHtml(r, k), r.mission); started = true; lastNode = st.rec.node; }
+      else if (!r.plan && !st.rec.fallback) { rows += pendingHtml(st); left++; } // partie d'avant le plan complet : seulement les étapes jouées
     });
+    // Les étapes à venir viennent du plan de la mission, pas de ce qui a été joué : la liste est complète dès le début et ne dit rien de la fin.
+    // Une fois la mission tombée, les étapes jamais atteintes restent là, marquées « Pas jouée ».
+    var over = idx <= pos; // le verdict est tombé
+    (r.plan || []).forEach(function (pl) { if (pl.node > lastNode) { rows += pendingHtml({ rec: pl }, over); if (!over) left++; } });
     // Tant qu'elle se joue, la mission dit combien d'étapes il lui reste : on ne célèbre pas trop tôt.
     var vi = idx++, verdict = '<div class="verdict"><span>' + (started ? (left ? 'En cours, encore ' + plural(left, 'étape', 'étapes') : 'Dernière étape') : 'À venir') + '</span></div>';
     if (vi <= pos) {
