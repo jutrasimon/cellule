@@ -683,6 +683,7 @@ html.dlgopen { overflow: hidden; }
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
 .portrait.face { position: relative; }
+.sqwho .portrait.face { position: absolute; } /* la pastille reste accrochée au coin de sa case (la règle du dessus la décrochait) */
 .pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
 /* Sur les petits portraits, l'initiale rapetisse ; sur les pastilles rondes du plan (24 px), elle cacherait le visage : on ne la met pas. */
@@ -2333,6 +2334,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.31', date: '26 décembre 2026', items: [
+    'Correctif : sur les cartes du plan, la pastille de l\'agent est de nouveau accrochée au coin de sa case, au lieu de flotter à côté.' ] },
   { v: '0.3.30', date: '26 décembre 2026', items: [
     'Liste des joueurs : le point, l\'initiale, le nom et l\'état sont alignés sur la même ligne.' ] },
   { v: '0.3.29', date: '26 décembre 2026', items: [
