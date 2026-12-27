@@ -84,7 +84,16 @@ p { margin: 0; }
 .wait { display: flex; flex-direction: column; gap: 10px; }
 .missions.bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
 .bigcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.bigcol > .cpreps { padding: 0; margin: 0; grid-template-columns: 1fr; }
+.bigcol > .cpreps { padding: 0 0 0 12px; margin: 0 0 0 6px; grid-template-columns: 1fr; gap: 6px; border-left: 2px solid var(--line); } /* les préparatifs pendent sous leur grande mission, en retrait */
+.mission.bigcard h3 { font-size: 24px; color: var(--accent); }
+.plcard.lite { display: flex; flex-direction: column; gap: 5px; padding: 9px 12px; text-align: left; }
+.plcard.lite .head h3 { font-size: 16px; }
+.litefx { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--good); }
+.litefx b { font-family: var(--mono); margin-right: 5px; } .litefx.k-case { color: var(--ink); }
+.litemeta { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.litemeta .squares { gap: 3px; margin-right: auto; } .litemeta .sq { width: 20px; height: 20px; } .litemeta .sq .ai { width: 12px; height: 12px; }
+.litemeta .sqwho { margin: 0 12px 8px 0; } .litemeta .sqwho .portrait { width: 20px; height: 20px; right: -12px; bottom: -9px; }
+.litemeta .bad { color: var(--bad); }
 .mission.bigcard { text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: 10px; font: inherit; color: inherit; }
 .mission.bigcard .kicker { align-self: flex-start; }
 .slot.theirs { border-style: dotted; }
@@ -1259,7 +1268,7 @@ var MARKS = [
 ].concat(ACTIONS.map(function (a) {
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
-  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
+  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi la dernière étape d\'une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
@@ -1771,7 +1780,9 @@ function launch(G) {
   G.retry = false;
   // Une condition remplie : on retient qui, et on marque le moment (un test ou un verdict) pour l'éclat à l'écran.
   function earn(id, aid, moment) {
-    if (G.marksClosed[id] || (earned[id] && earned[id][aid])) return;
+    // Une marque se ferme à la fin de la ronde où elle a été gagnée, pas avant : une grande mission retentée et réussie la même ronde y a droit aussi.
+    var gotBefore = agentById(G, aid) && hasMark(agentById(G, aid), id);
+    if ((G.marksClosed[id] && G.marksClosed[id] !== G.round) || gotBefore || (earned[id] && earned[id][aid])) return;
     (earned[id] = earned[id] || {})[aid] = true;
     // Le moment est un test, ou une mission entière : alors c'est le dernier test de cet agent dans la mission.
     var rec = moment && moment.steps ? null : moment;
@@ -1813,8 +1824,8 @@ function launch(G) {
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
-      // Baptême du feu : à tous les agents qui ont fait la première grande mission réussie (essai du 21 déc. : seulement l'agent de la dernière étape ; Simon est revenu à toute l'équipe le 26).
-      if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
+      // Baptême du feu : à l'agent qui réussit la dernière étape d'une grande mission. Un par grande mission réussie pendant la même ronde, nouvelle tentative comprise.
+      if (m.big) { var lastRec = steps[steps.length - 1].rec; earn('ancien', lastRec.agentId, lastRec); }
       // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
       G.pairs = G.pairs || {};
       crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
@@ -2072,12 +2083,6 @@ function loadGame() {
     // Un recrutement gardé d'une version où l'on prenait plus d'agents : on retire les choix en trop.
     if (g.phase === 'draft' && g.picked) (g.players || [{ id: ME }]).forEach(function (pl) { var mineP = (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }); mineP.slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; }); });
     g.marksClosed = g.marksClosed || {}; g.newMarks = g.newMarks || []; // partie enregistrée avant les marques
-    // Partie commencée quand le Baptême du feu n'allait qu'à l'agent de la dernière étape : on le rend à toute l'équipe de la première grande mission réussie.
-    if (g.marksClosed.ancien) {
-      var bigOk = (g.history || []).filter(function (h) { return h.big && h.out === 'ok'; }), r0 = bigOk.length ? Math.min.apply(null, bigOk.map(function (h) { return h.round; })) : 0, names = {};
-      bigOk.forEach(function (h) { if (h.round === r0) (h.who || []).forEach(function (w) { names[w.a] = true; }); });
-      (g.roster || []).forEach(function (ag) { if (names[ag.name] && (ag.marks || []).indexOf('ancien') < 0) ag.marks = (ag.marks || []).concat(['ancien']); });
-    }
     g.sheet = false; g.confirm = null; g.notice = null; g.sel = null; g.roundStart = Date.now();
     g.rng = makeRng(g);
     cfg = withDefaults(data.cfg);
@@ -2351,6 +2356,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.40', date: '26 décembre 2026', items: [
+    'Baptême du feu : retour à la règle du 21 décembre (l\'agent qui réussit la dernière étape d\'une grande mission). Correctif : une grande mission retentée et réussie la même ronde donne aussi sa marque ; avant, la marque était déjà fermée.',
+    'Vue d\'ensemble à plusieurs grandes missions, plus lisible : chaque grande mission ressort en jaune, ses préparatifs pendent dessous en retrait, et chaque préparatif tient en trois lignes (son nom, ce qu\'il donne, puis en petit ses cases, sa difficulté et ses agents).' ] },
   { v: '0.3.39', date: '26 décembre 2026', items: [
     'Baptême du feu : il revient à tous les agents qui ont fait la grande mission réussie, pas seulement à celui de la dernière étape.' ] },
   { v: '0.3.38', date: '26 décembre 2026', items: [
@@ -3004,6 +3012,16 @@ function prepCard(p) {
     return who ? '<span class="sqwho q-' + ACTION_BY_ID[nd.action].stat + '"' + tip(tipLines(who.name, ACTION_BY_ID[nd.action].label + ' : ' + pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target), who.fatigue ? 'Fatigué' : '')) + '>' + sqHtml(nd, true) + portrait(who) + '</span>' : sqHtml(nd, false);
   }).join('');
   var tag = readOnly ? 'div' : 'button'; // en consultation, la tuile ne s'ouvre pas : rien à y placer
+  // Vue d'ensemble à plusieurs grandes missions : beaucoup de tuiles d'un coup, donc une tuile courte, lue en trois temps.
+  // 1. le nom ; 2. ce que ça donne (c'est la raison de la choisir) ; 3. en petit, ce que ça demande : cases, difficulté, agents.
+  if (prepFull) {
+    var lo = minOf(p), hi = maxOf(p);
+    return '<' + tag + ' class="mission tile plcard lite' + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '>' +
+      '<div class="head"><h3>' + esc(p.title) + '</h3>' + state + '</div>' +
+      (p.fx ? '<div class="litefx k-' + p.fx.type + '">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') +
+      '<div class="litemeta"><div class="squares">' + squares + '</div><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span>' +
+      '<span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></div></' + tag + '>';
+  }
   return '<' + tag + ' class="mission tile plcard' + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '><div class="mhead">' +
     '<div class="head"><h3>' + esc(p.title) + '</h3>' + ptsHtml(p) + '</div>' + (p.place ? '<div class="mplace">' + esc(p.place) + '</div>' : '') +
     '<div class="sqrow"><div class="squares">' + squares + '</div>' + state + '</div>' + missionFacts(p, short) +
