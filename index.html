@@ -713,7 +713,7 @@ html.dlgopen { overflow: hidden; }
 .fstats .stats { font-size: 30px; gap: 18px; }
 .fstats .stats i { font-size: 14px; }
 .fslots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.fslotk { font-size: 13px; color: var(--muted); }
+.fslotk { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .fstates { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .fstate { font-size: 13px; color: var(--muted); } .fstate b { color: var(--ink); }
 .flist { grid-area: list; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
@@ -841,7 +841,7 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .slotbar i { width: 11px; height: 5px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 28%, transparent); }
 .slotbar i.on { background: var(--muted); }
 .slotbar i.add { background: var(--accent); }
-.slotline { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.slotline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; min-width: 0; } /* sur une carte étroite, le compte passe sous la barre au lieu de sortir de la carte */
 .rwcard.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rwcard.dim { opacity: .5; }
 .rwlist { margin-bottom: 14px; }
@@ -2331,6 +2331,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.29', date: '26 décembre 2026', items: [
+    'Correctif : sur les cartes d\'agents, le compte des emplacements (« 1 sur 4 ») ne sort plus de la carte.' ] },
   { v: '0.3.28', date: '21 décembre 2026', items: [
     'Le début de la partie, et la première ronde de chaque acte, s\'ouvrent sur la grande mission et son plan. Les autres rondes s\'ouvrent toujours sur la première mission.' ] },
   { v: '0.3.27', date: '21 décembre 2026', items: [
