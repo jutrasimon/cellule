@@ -1259,7 +1259,7 @@ var MARKS = [
 ].concat(ACTIONS.map(function (a) {
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
-  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi la dernière étape d\'une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
+  { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A réussi une grande mission'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'loup', nom: 'Loup solitaire', cond: function (c) { return 'A réussi seul une mission de ' + c.loupCases + ' cases ou plus'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 3 cases et moins'; } }
 ]);
@@ -1813,8 +1813,8 @@ function launch(G) {
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
-      // Baptême du feu : à l'agent qui a réussi la dernière étape d'une grande mission. Unique : un par partie (un par mission si deux réussissent la même ronde).
-      if (m.big) { var lastRec = steps[steps.length - 1].rec; earn('ancien', lastRec.agentId, lastRec); }
+      // Baptême du feu : à tous les agents qui ont fait la première grande mission réussie (essai du 21 déc. : seulement l'agent de la dernière étape ; Simon est revenu à toute l'équipe le 26).
+      if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
       // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
       G.pairs = G.pairs || {};
       crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
@@ -2072,6 +2072,12 @@ function loadGame() {
     // Un recrutement gardé d'une version où l'on prenait plus d'agents : on retire les choix en trop.
     if (g.phase === 'draft' && g.picked) (g.players || [{ id: ME }]).forEach(function (pl) { var mineP = (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }); mineP.slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; }); });
     g.marksClosed = g.marksClosed || {}; g.newMarks = g.newMarks || []; // partie enregistrée avant les marques
+    // Partie commencée quand le Baptême du feu n'allait qu'à l'agent de la dernière étape : on le rend à toute l'équipe de la première grande mission réussie.
+    if (g.marksClosed.ancien) {
+      var bigOk = (g.history || []).filter(function (h) { return h.big && h.out === 'ok'; }), r0 = bigOk.length ? Math.min.apply(null, bigOk.map(function (h) { return h.round; })) : 0, names = {};
+      bigOk.forEach(function (h) { if (h.round === r0) (h.who || []).forEach(function (w) { names[w.a] = true; }); });
+      (g.roster || []).forEach(function (ag) { if (names[ag.name] && (ag.marks || []).indexOf('ancien') < 0) ag.marks = (ag.marks || []).concat(['ancien']); });
+    }
     g.sheet = false; g.confirm = null; g.notice = null; g.sel = null; g.roundStart = Date.now();
     g.rng = makeRng(g);
     cfg = withDefaults(data.cfg);
@@ -2345,6 +2351,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.39', date: '26 décembre 2026', items: [
+    'Baptême du feu : il revient à tous les agents qui ont fait la grande mission réussie, pas seulement à celui de la dernière étape.' ] },
   { v: '0.3.38', date: '26 décembre 2026', items: [
     'Ligne du temps : les signes de recrue sont centrés entre leurs deux rondes, y compris entre deux actes.' ] },
   { v: '0.3.37', date: '26 décembre 2026', items: [
