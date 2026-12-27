@@ -1025,9 +1025,11 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .helpbar .btn { display: inline-flex; align-items: center; gap: 6px; }
 .mxc.na { color: var(--fine); border-style: dashed; background: transparent; cursor: default; } .mxc.na small { font-size: 11px; letter-spacing: .04em; }
 .mxh.undec, .mxalt.undec { border-style: dashed; opacity: .85; }
-.fgain { display: inline-flex; align-items: center; gap: 6px; } .fplus { font-size: 12px; font-weight: 700; color: var(--bad); text-transform: uppercase; letter-spacing: .04em; }
+.fgain { display: inline-flex; align-items: center; gap: 6px; } .fspare { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.fplus { font-size: 12px; font-weight: 700; color: var(--bad); text-transform: uppercase; letter-spacing: .04em; }
 @media (prefers-reduced-motion: no-preference) { .step.live.land .fgain.up { animation: pop .45s cubic-bezier(.2, 1.7, .4, 1); transform-origin: left center; } }
 .rfor.on { color: var(--muted); margin-bottom: 2px; } .rfor.on svg { color: var(--accent); } .rfor.on b { color: var(--accent); font-size: 13px; letter-spacing: .06em; }
+.mxh.peeked { border-bottom-style: dotted; opacity: .8; } /* l'autre voie, regardée seulement */
 </style>
 </head>
 <body>
@@ -1893,13 +1895,13 @@ function launch(G) {
       rec.nodesHeld = nodesHeld(G, m, agent.id);
       steps.push({ rec: rec, text: m.nodes[i].text, label: m.nodes[i].label });
       if (rec.outcome !== 'fail') succeeded(agent, rec);
-      if (rec.outcome === 'cost' && !hasMark(agent, 'virtuose:' + rec.action)) tire(agent, rec);
+      if (rec.outcome === 'cost') { if (hasMark(agent, 'virtuose:' + rec.action)) rec.spared = 'virtuose:' + rec.action; else tire(agent, rec); } // épargné : on le dit à l'écran, sinon on croit à un oubli
       if (rec.outcome === 'fail') {
         tire(agent, rec);
         var fb = rollTest(G, m, i, agent, ACTION_BY_ID[m.nodes[i].fallback], true);
         if (!hasMark(agent, 'joker')) tire(agent, fb); // le Joker ne paie pas le jet de secours
         // Même règle que pour tout test : un secours réussi de justesse coûte aussi son point. Raté puis sauvé de justesse : 3 points.
-        if (fb.outcome === 'cost' && !hasMark(agent, 'virtuose:' + fb.action)) tire(agent, fb);
+        if (fb.outcome === 'cost') { if (hasMark(agent, 'virtuose:' + fb.action)) fb.spared = 'virtuose:' + fb.action; else tire(agent, fb); }
         steps.push({ rec: fb, text: m.nodes[i].fallbackText, label: 'Secours' });
         // Secours raté : l'agent est blessé, hors jeu jusqu'à la fin de l'acte. La mission, elle, reste à faire.
         if (fb.outcome === 'fail') { ok = false; hurt[agent.id] = true; fb.hurts = true; } else succeeded(agent, fb);
@@ -2077,7 +2079,7 @@ var OPS = {
   },
   assign: function (G, a) { if (G.phase !== 'plan') return 'La ronde est déjà partie.'; var w = assignAgent(G, a.mid, a.ni, a.aid); if (!w) delete G.ready[ME]; return w; },
   unassign: function (G, a) { var k = key(a.mid, a.ni), ag = agentById(G, G.assign[k]); if (G.phase === 'plan' && ag && ownerOf(ag) === ME) { delete G.assign[k]; delete G.ready[ME]; } },
-  route: function (G, a) { var m = missionById(G, a.mid); if (!m || !m.nodes[a.i]) return; if (a.keep) m.nodes[a.i].picked = true; else switchRoute(m, a.i); },
+  route: function (G, a) { var m = missionById(G, a.mid); if (!m || !m.nodes[a.i] || heldByOther(m, a.i)) return; /* la voie d'une case tenue par l'agent d'un autre ne se change pas */ if (a.keep) m.nodes[a.i].picked = true; else switchRoute(m, a.i); },
   help: function (G, a) { if (G.phase !== 'plan' || !missionById(G, a.mid)) return; G.help = G.help || {}; var k = key(a.mid, a.ni); if (G.assign[k]) return; if (G.help[k]) delete G.help[k]; else G.help[k] = ME; },
   ready: function (G) { if (G.phase !== 'plan') return; G.ready[ME] = true; if (allReady(G)) launch(G); },
   unready: function (G) { if (G.ready) delete G.ready[ME]; },
@@ -2444,6 +2446,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.51', date: '27 décembre 2026', items: [
+    'Résolution : une réussite de justesse sans fatigue montre la marque Virtuose qui l\'épargne, avec « pas de fatigue ».',
+    'Étape à deux voies tenue par l\'agent d\'un autre joueur : toucher l\'autre voie ne change plus la mission. Ton tableau montre seulement tes chances sur cette autre voie, pour toi.' ] },
   { v: '0.3.50', date: '27 décembre 2026', items: [
     'Ligne du temps refaite : trois cadres numérotés 1, 2, 3 pour les actes, et dedans une case par phase. Plus de numéro de ronde ni de signe sous les cases : trois petites cases pour des préparatifs, un cadeau pour la récompense, le signe de recrue, une étoile pour la grande mission.',
     'Colombe : cheveux pâles.' ] },
@@ -2966,12 +2971,15 @@ function blindRange(a, m) {
 }
 function blindText(r) { return r.lo === r.hi ? String(r.lo) : r.lo + '–' + r.hi; }
 function cellKey(aid, mid, ni) { return 'move:' + aid + ':' + mid + ':' + ni; }
+function heldByOther(m, i) { var h = agentById(G, G.assign[key(m.id, i)]); return !!h && ownerOf(h) !== ME; }
 function matrixHtml(m) {
   var n = m.nodes.length, selNi = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
+  // Une étape à deux voies tenue par l'agent d'un autre joueur : on ne change pas sa voie. On peut seulement regarder l'autre voie, pour soi (G.viewAlt).
+  var shown = m.nodes.map(function (nd, i) { return nd.alt && G.viewAlt && G.viewAlt[key(m.id, i)] && heldByOther(m, i) ? nd.alt : nd; });
   var rows = mine(G.roster).map(function (a) {
-    return { a: a, at: missionOfAgent(G, a.id), cells: m.nodes.map(function (nd, i) {
-      var bd = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd);
-      return { bd: bd, open: !!nd.alt && !routePicked(G, m, i), unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
+    return { a: a, at: missionOfAgent(G, a.id), cells: m.nodes.map(function (nd0, i) {
+      var nd = shown[i], bd = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd);
+      return { bd: bd, open: !!nd0.alt && !routePicked(G, m, i), unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
     }) };
   });
   // Un agent déjà parti sur une autre mission est toujours en bas de la liste, quelle que soit la case choisie. Les blessés viennent après lui.
@@ -2994,17 +3002,18 @@ function matrixHtml(m) {
     }
     return order[x.a.id] - order[y.a.id];
   });
-  var best = m.nodes.map(function (nd, i) { return nd.hidden || (nd.alt && !routePicked(G, m, i)) ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
+  var best = m.nodes.map(function (nd0, i) { var nd = shown[i]; return nd.hidden || (nd0.alt && !routePicked(G, m, i)) ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
   var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
-  var headCells = m.nodes.map(function (nd, i) {
+  var headCells = m.nodes.map(function (nd0, i) {
+    var nd = shown[i], peeked = nd !== nd0; if (nd0.alt) nd = { action: nd.action, hidden: nd.hidden, alt: peeked ? nd0 : nd0.alt };
     var act = ACTION_BY_ID[nd.action];
     // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
     var alt = nd.alt ? '<button class="mxalt' + (nd.alt.hidden ? '' : ' q-' + ACTION_BY_ID[nd.alt.action].stat) + '" data-act="route" data-id="' + i + '" data-mid="' + m.id + '" aria-label="Prendre l\'autre voie"' +
       tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
-    var undec = !!nd.alt && !routePicked(G, m, i), hact = undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"';
+    var undec = !!nd.alt && !routePicked(G, m, i), peekCls = peeked ? ' peeked' : '', hact = undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"';
     if (undec) alt = alt.replace('class="mxalt', 'class="mxalt undec');
-    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
-    return '<div class="mxhc"><button class="mxh q-' + act.stat + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
+    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
+    return '<div class="mxhc"><button class="mxh q-' + act.stat + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
   }).join('');
   var left = [], right = [], asks = '';
   rows.forEach(function (r) {
@@ -3019,7 +3028,7 @@ function matrixHtml(m) {
       if (c.open) return '<button class="mxc na' + (selNi === i ? ' col' : '') + '" disabled' + tip(tipLines('Deux voies possibles', 'Choisis d\'abord une voie, en haut de la colonne')) + '><small>N/A</small></button>';
       var cls = 'mxc' + (c.on ? ' on' : '') + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       return '<button class="' + cls + '" data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[m.nodes[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + '</button>';
     }).join('');
     var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
@@ -3451,6 +3460,8 @@ function stepHtml(st, phase, fresh, past, tale, m) {
   // La fatigue se voit pendant le test : celle que l'agent porte en arrivant, dès l'annonce ; puis la nouvelle valeur, grossie, si le test en ajoute.
   var fNow = landed && r.fatigueNow ? r.fatigueNow : (r.fatigueBefore || 0), gained = landed && !!r.fatigueNow;
   var tired = G.cfg.fatigueOn && fNow ? (who && who.elements && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + '<span class="fgain' + (gained ? ' up' : '') + '">' + fatiguePill(who && who.elements ? who : null, fNow) + (gained ? '<b class="fplus">+' + (r.fatigueNow - (r.fatigueBefore || 0)) + ' fatigue</b>' : '') + '</span>' : '';
+  // De justesse sans fatigue : c'est sa marque Virtuose qui l'épargne. On la montre, avec les mots.
+  if (landed && r.spared && MARK_BY_ID[r.spared]) tired += '<span class="fgain">' + markPill(r.spared) + '<b class="fspare">pas de fatigue</b></span>';
   if (landed && r.hurts) tired += injuredPill();
   var tag = r.fallback ? '<span class="fbtag"' + tip(TIP.secours()) + '>Secours</span>' : '';
   // Où on en est : le numéro de l'étape, et son nom quand la grande mission en a un (« Étape 3 sur 7 · Lancer la diversion »).
@@ -3871,7 +3882,7 @@ function syncView() {
   if (k === viewKey) return;
   var first = viewKey === null; viewKey = k;
   if (first) return;
-  G.confirm = null; G.rewardPick = null; G.rewardSeen = false; G.bigView = null;
+  G.confirm = null; G.rewardPick = null; G.rewardSeen = false; G.bigView = null; G.viewAlt = {};
   if (G.phase !== 'plan') { G.open = null; G.sel = null; }
   // Chaque ronde de planification s'ouvre sur la première mission, dans l'ordre du plan : c'est l'écran principal (« Retour au plan » pour la vue d'ensemble).
   // Le jour J, quand il ne reste que la grande mission, son écran l'est déjà.
@@ -4176,7 +4187,7 @@ function newParty() {
 var MQTT_SRC = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js';
 var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 var NET_KEY = 'cellule-net', PID_KEY = 'cellule-pid';
-var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'sortOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView', 'fromBigs'];
+var VIEW_KEYS = ['open', 'sel', 'sheet', 'peek', 'confirm', 'notice', 'draftSort', 'draftFilter', 'teamOpen', 'sortOpen', 'rewardPick', 'rewardSeen', 'reveal', 'rphase', 'bigView', 'fromBigs', 'viewAlt'];
 function rid(n) { var s = '', a = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < n; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
 function netTopic(leaf) { return 'cellule-proto/v1/' + NET.room + '/' + leaf; }
 function netSave() { try { if (NET.role === 'solo') localStorage.removeItem(NET_KEY); else localStorage.setItem(NET_KEY, JSON.stringify({ role: NET.role, room: NET.room, name: NET.name })); } catch (e) { /* sans stockage */ } }
@@ -4565,7 +4576,7 @@ function onClick(e) {
     else G.sel = same ? null : { type: 'slot', mid: mid, ni: ni };
   }
   else if (act === 'help') { op('help', { mid: el.getAttribute('data-mid'), ni: parseInt(el.getAttribute('data-ni'), 10) }); }
-  else if (act === 'route') { var rm = missionById(G, el.getAttribute('data-mid') || G.open), rn = parseInt(id, 10); if (rm) { op('route', { mid: rm.id, i: rn, keep: !!el.getAttribute('data-keep') }); G.confirm = null; G.sel = isLocked(G, rm) ? null : { type: 'slot', mid: rm.id, ni: rn }; } }
+  else if (act === 'route') { var rm = missionById(G, el.getAttribute('data-mid') || G.open), rn = parseInt(id, 10); if (rm && heldByOther(rm, rn)) { G.viewAlt = G.viewAlt || {}; var vk = key(rm.id, rn); if (G.viewAlt[vk]) delete G.viewAlt[vk]; else G.viewAlt[vk] = true; /* juste pour voir : la mission ne change pas */ } else if (rm) { op('route', { mid: rm.id, i: rn, keep: !!el.getAttribute('data-keep') }); G.confirm = null; G.sel = isLocked(G, rm) ? null : { type: 'slot', mid: rm.id, ni: rn }; } }
   else if (act === 'col') { var cn = parseInt(id, 10), on = G.sel && G.sel.type === 'slot' && G.sel.mid === G.open && G.sel.ni === cn; G.sel = on ? null : { type: 'slot', mid: G.open, ni: cn }; }
   else if (act === 'cell' || act === 'rowpick') {
     // Placer un agent sur une case : par sa cellule, ou par sa ligne quand une case est choisie.
