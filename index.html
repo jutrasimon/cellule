@@ -515,6 +515,8 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .cpreps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 380px)); gap: 6px; }
 .plcard { background: var(--panel-2); transition: border-color .12s ease, transform .12s ease; }
 .plcard:hover { border-color: var(--muted); transform: translateX(2px); }
+.plcard.done { opacity: .6; border-style: dashed; background: transparent; } .plcard.done .head h3 { color: var(--muted); }
+.donewho { font-size: 12.5px; color: var(--fine); }
 .plcard.still { cursor: default; } .plcard.still:hover { border-color: var(--line); transform: none; }
 .plcard .head h3 { font-size: 17px; }
 .sqwho { position: relative; display: inline-flex; margin: 0 16px 12px 0; }
@@ -1756,7 +1758,8 @@ function logMission(G, m, out, effect, steps) {
   G.history = G.history || [];
   // Qui a fait quoi : une ligne par case jouée (le secours compris), pour le détail du journal de l'acte.
   var who = (steps || []).map(function (st) { return { a: st.rec.agent, act: st.rec.action, out: st.rec.outcome, fb: !!st.rec.fallback }; });
-  G.history.push({ act: actOf(G, G.round), round: G.round, title: m.title, out: out, pts: pointsOf(m), big: !!m.big, fx: fx ? fxText(fx, big) : '', got: !!effect, who: who });
+  G.history.push({ act: actOf(G, G.round), round: G.round, title: m.title, out: out, pts: pointsOf(m), big: !!m.big, fx: fx ? fxText(fx, big) : '', got: !!effect, who: who,
+    place: m.place || '', sid: m.fx && m.fx.sid || '', forBig: m.forBig || (big ? big.id : '') }); // de quoi la remontrer à sa place dans le plan, une fois réussie
 }
 function launch(G) {
   G.roundTimes.push({ round: G.round, planSeconds: Math.round((Date.now() - G.roundStart) / 1000) });
@@ -2341,6 +2344,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.35', date: '26 décembre 2026', items: [
+    'Un préparatif réussi reste visible dans le plan, à sa place : éteint, coché « Réussie », avec qui l\'a fait et ce qu\'il a donné. Il ne s\'ouvre plus.' ] },
   { v: '0.3.34', date: '26 décembre 2026', items: [
     'Récompense : pour un tag à deux savoir-faire, le compte « dans l\'équipe » est aligné, avec chaque icône à la couleur de sa stat.',
     'On peut toucher un agent pour ouvrir sa fiche à d\'autres endroits : la case d\'un autre joueur dans le fil d\'une mission, les portraits de la résolution et ceux des marques de légende.' ] },
@@ -3060,9 +3065,21 @@ function prepOrder(m) {
   });
   return { at: at, general: general, flat: flat };
 }
+/* Un préparatif réussi reste dans le plan, à sa place : on voit ce qui a été fait. Il est éteint, coché, et ne s'ouvre pas. */
+function doneCard(h) {
+  var crew = [], seen = {}; (h.who || []).forEach(function (w) { if (!seen[w.a]) { seen[w.a] = true; crew.push(w.a); } });
+  return '<div class="mission tile plcard still done"><div class="mhead"><div class="head"><h3>' + esc(h.title) + '</h3><span class="state ok">✓ Réussie</span></div>' +
+    (h.place ? '<div class="mplace">' + esc(h.place) + '</div>' : '') +
+    (crew.length ? '<div class="donewho">' + esc(crew.join(', ')) + ' · ronde ' + h.round + '</div>' : '') +
+    (h.fx ? '<div class="fxline gainline"><span class="fxk">Fait</span><span>' + esc(h.fx) + '</span></div>' : '') + '</div></div>';
+}
 function planHtml(m) {
   var ord = prepOrder(m), at = {}, general = ord.general.map(prepCard).join('');
   for (var sid in ord.at) at[sid] = ord.at[sid].map(prepCard).join('');
+  (G.history || []).forEach(function (h) {
+    if (h.big || h.out !== 'ok' || h.act !== m.act || (h.forBig && h.forBig !== m.id)) return;
+    if (h.sid && stepNo(m, h.sid)) at[h.sid] = (at[h.sid] || '') + doneCard(h); else general += doneCard(h);
+  });
   return missionHtml(m, { plan: true, attach: at, fresh: planFresh(m),
     mid: actSummaryHtml(m.act),
     // Un préparatif qui vise toute la mission s'accroche comme les autres : une ligne en tête de liste, ses tuiles dessous. Pas de boîte dans la boîte.
