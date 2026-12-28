@@ -1231,7 +1231,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdtitle b { display: block; margin: 10px 0 14px; font-weight: 900; line-height: .92; color: var(--accent); }
 .bdk { display: flex; align-items: center; gap: 10px; font-size: 34px; font-weight: 800; line-height: 1; } .bdk svg { width: 32px; height: 32px; color: var(--accent); }
 .bdd { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; line-height: 1; color: #c9d2da; } .bdd .pip { width: 20px; height: 20px; }
-.bdstamp { right: 40px; bottom: 60px; rotate: -8deg; border: 10px solid currentColor; padding: 6px 22px 12px; font: 900 84px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; background: #0c1018e6; } .bdstamp.ok { color: var(--good); } .bdstamp.ko { color: #ff4d5e; }
+.bdstamp { left: 50%; top: 76%; translate: -50% -50%; rotate: -9deg; z-index: 4; padding: .13em .27em .2em; border: .09em solid currentColor; outline: .03em solid currentColor; outline-offset: -.17em; font: 900 120px/1 "Big Shoulders Display", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; background: #0c1018d9;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); } .bdstamp.ok { color: #5ee39a; } .bdstamp.ko { color: #ff4d5e; }
 /* la mission : papier blanc, à gauche */
 .bdms { display: flex; flex-direction: column; align-items: flex-start; z-index: 3; font-family: "Big Shoulders Display", Impact, sans-serif; }
 .bdti { background: #fff; color: #000; border: 5px solid #000; font-size: 36px; font-weight: 800; line-height: 1; text-transform: uppercase; padding: 7px 13px 9px; } .bdti small { display: block; font-size: 21px; font-weight: 600; line-height: 1.1; color: #5f6972; margin-bottom: 2px; }
@@ -1244,9 +1245,9 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 /* Ce qui est gagné : le coupon, posé sous la bande, sur le même papier. */
 .bdgain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: -18px; padding: 8px 14px 14px; background: #fff; color: #000; border-radius: 0 0 8px 8px; } .bdgain > b { font: 900 26px/1 var(--display); text-transform: uppercase; } .bdgain .coupon { flex: 0 1 460px; } .bdgain > span:last-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; } .bdgain svg { flex: none; }
 @media (max-width: 600px) { .bdgain .coupon { flex: 1 1 100%; } }
-.bdgoal { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; pointer-events: auto; } .bdgoal b { border: 6px solid #000; font: 900 56px/1 "Big Shoulders Display", Impact, sans-serif; padding: 4px 16px 9px; box-shadow: 7px 7px 0 #000; white-space: nowrap; }
+.bdgoal { display: flex; flex-direction: column; align-items: center; gap: 5px; z-index: 5; pointer-events: auto; } .bdgoal b { border: 6px solid #000; font: 900 56px/1 "Big Shoulders Display", Impact, sans-serif; padding: 4px 16px 9px; box-shadow: 7px 7px 0 #000; white-space: nowrap; }
 .bdgoal i { font: italic 700 34px/1 "IBM Plex Sans", sans-serif; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; white-space: nowrap; }
-.bdnum { display: flex; align-items: flex-start; gap: 14px; } .bdms .bdnum { margin-top: 14px; }
+.bdnum { display: flex; align-items: center; gap: 14px; } .bdms .bdnum { margin-top: 14px; }
 .bddie { position: relative; flex: none; width: 226px; height: 160px; display: grid; place-items: center; z-index: 4; background: #000; clip-path: polygon(100% 50%, 86% 61%, 92% 77%, 75% 79%, 71% 95%, 55% 88%, 43% 100%, 34% 86%, 17% 92%, 18% 76%, 2% 71%, 12% 58%, 0% 43%, 14% 38%, 8% 23%, 25% 21%, 29% 5%, 45% 12%, 57% 0%, 66% 14%, 83% 8%, 82% 24%, 98% 29%, 88% 42%); }
 .bddie b { font: 900 118px/1 "Big Shoulders Display", Impact, sans-serif; color: #fff; padding-bottom: 6px; }
 .landed.success .bddie b { color: var(--good); } .landed.cost .bddie b { color: var(--warn); } .landed.fail .bddie b { color: #ff4d5e; }
@@ -1259,7 +1260,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdtags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px 10px; margin-top: 8px; }
 .bdover .pill { display: inline-flex; align-items: center; height: 40px; font-size: 24px; padding: 0 11px 0 9px; border-width: 2px; border-radius: 7px; background: #141b23; border-color: currentColor; box-shadow: 0 0 0 3px #000; } .bdover .pill .ai, .bdover .pill.mark svg { width: 23px; height: 23px; margin-right: 7px; vertical-align: 0; }
 .bdover .pill.own { color: #000; } .bdover .pill.own.t-corps { background: var(--corps); border-color: var(--corps); } .bdover .pill.own.t-esprit { background: var(--esprit); border-color: var(--esprit); } .bdover .pill.own.t-ame { background: var(--ame); border-color: var(--ame); }
-.bdover .fgain { gap: 10px; } .bdover .fplus, .bdover .fspare { font-size: 24px; background: #000; padding: 7px 10px; border-radius: 7px; } .bdover .pill.st-injured { background: #ff4d5e; border-color: #ff4d5e; color: #000; }
+.bdover .fgain { gap: 10px; } .bdover .fplus, .bdover .fspare { white-space: nowrap; font-size: 24px; background: #000; padding: 7px 10px; border-radius: 7px; } .bdover .pill.st-injured { background: #ff4d5e; border-color: #ff4d5e; color: #000; }
 .bdres { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 6; }
 .bdout { translate: -50% -50%; rotate: -8deg; z-index: 5; color: #fff; font: 400 100px/1 Bangers, Impact, sans-serif; -webkit-text-stroke: 16px #000; paint-order: stroke fill; white-space: nowrap; letter-spacing: .02em; } .fb .bdout { rotate: -4deg; -webkit-text-stroke-width: 12px; }
 .pend .bdti, .pend .bdact, .pend .bdnm { border-width: 3px; } .pend .bdti { color: #4a545d; font-size: 30px; } .pend .bdnm { font-size: 28px; color: #4a545d; } .pend .bdact { font-size: 24px; margin-top: -3px; } .pend .bdjo { font-size: 19px; }
@@ -1278,7 +1279,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdtale { z-index: 6; padding: 9px 14px 11px; background: #fff; color: #000; border: 4px solid #000; font: italic 400 30px/1.22 "IBM Plex Sans", sans-serif; } .bdtale b { font-style: normal; font-weight: 700; } .tall .bdtale { font-size: 25px; } .fb .bdtale { font-size: 20px; line-height: 1.18; padding: 5px 9px 7px; border-width: 3px; }
 .bdsub .fb .bddie { width: 166px; height: 112px; } .bdsub .fb .bddie b { font-size: 84px; } .bdsub .fb .bdfat { flex-direction: column; align-items: flex-end; gap: 6px; } .bdsub .fb .fgain { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .bdsub:not(.tall) .bdti { font-size: 34px; } .bdsub:not(.tall) .bdact { font-size: 36px; } .bdsub:not(.tall) .bdact .ai { width: 32px; height: 32px; } .bdsub:not(.tall) .bdjo { font-size: 27px; } .bdsub:not(.tall) .bdnm { font-size: 42px; } .bdsub:not(.tall) .bdover .pill { height: 46px; font-size: 28px; } .bdsub:not(.tall) .bdgoal i { font-size: 38px; }
-.bdsub .bdstamp { right: 56px; bottom: 44px; border-width: 8px; font-size: 60px; } .bdsub.tall .bdstamp { right: 44px; bottom: 34px; font-size: 56px; }
+.bdsub .bdstamp { top: 79%; } .bdsub.tall .bdstamp { left: 72%; top: 66%; }
 /* « +1 fatigue » d'abord, puis le total sur le rouge plein. */
 .fgain.up .pill.st-fatigue { background: var(--bad); border-color: var(--bad); color: #000; }
 @media (max-width: 759px) { .bdstage { height: min(66vh, 118vw); margin: 0 -6px; width: calc(100% + 12px); } }
@@ -2800,6 +2801,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.77', date: '28 décembre 2026', items: [
+    'BD : le verdict de la mission est un vrai tampon, en grand et centré dans la case titre.' ] },
   { v: '0.3.76', date: '28 décembre 2026', items: [
     'BD : un secours s’annonce en grand, avec un bord jaune et un titre qui déborde de la case.',
     'BD : le résultat est en plein centre de la case, et tout le décor prend sa couleur. Vert : réussite. Jaune orangé : de justesse. Rouge : raté.',
@@ -4166,7 +4169,7 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
   var t = String(r.mission.title), words = t.split(/\s+/), longest = words.reduce(function (m, w) { return Math.max(m, w.length); }, 1);
   var strip = tall && n % 2 === 0, fs = strip ? Math.min(150, Math.floor(1240 / (t.length * .43))) : Math.min(112, Math.floor(410 / (longest * .46))); if (strip && fs < 66) fs = 66;
   var ph = BIG_PHOTO[t], tb = bdBox(pg.T), title = '<div class="bdtitle" style="width:' + (tb.w - (strip ? 90 : 80)) + 'px"><span class="bdk">' + STAR + 'Grande mission</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
-    (over ? '<div class="bdstamp ' + (r.success ? 'ok' : 'ko') + (vi === pos ? ' new' : '') + '">' + (r.success ? 'Réussie' : 'Échouée') + '</div>' : '');
+    (over ? bdStamp(r.success, vi === pos, tb) : '');
   var hits = over ? pg.p.map(function (q, i) { var b = bdBox(q); return '<button class="bdhit" data-act="bdZoom" data-id="' + ri + ':' + i + '" aria-label="' + (z === i ? 'Revoir toute la page' : 'Voir de près l\'étape ' + (i + 1)) + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"></button>'; }).join('') : '';
   var vm = over && r.success ? verdictMarks(r) : [];
   return '<div class="bdcard"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage"' + (live || vi === pos ? ' id="livestep"' : '') + ' data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="' + (cam ? [cam.x, cam.y, cam.w, cam.h].join(',') : 'all') + '"><div class="bdpage" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
@@ -4328,6 +4331,10 @@ function introClick(act, id) {
    Comme Simon le veut ici, la phrase du récit et l'étiquette (Réussite, De justesse, Raté) restent. */
 var BDSUB_KEY = 'cellule-bd-prep', bdSubOn = prefOn(BDSUB_KEY);
 function subOk(r) { return !!(bdSubOn && !r.mission.big && r.plan && r.plan.length && BIG_PHOTO[r.mission.place]); }
+/* Le tampon final de la mission : en travers de la case titre, aussi large qu'elle le permet. */
+function bdStamp(ok, fresh, tb) {
+  return '<div class="bdstamp ' + (ok ? 'ok' : 'ko') + (fresh ? ' new' : '') + '" style="font-size:' + Math.round(Math.min(190, tb.h * .3, tb.w * .86 / 4.5)) + 'px">' + (ok ? 'Réussie' : 'Échouée') + '</div>';
+}
 function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall, true), over = vi <= pos, live = pos >= first && !over, panels = '', insets = '', spot = null;
   pg.tall = tall; pg.sub = true; pg.front = ''; pg.scene = 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp';
@@ -4340,7 +4347,7 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   });
   var t = String(r.mission.title), tb = bdBox(pg.T), room = tb.w - 92, longest = t.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1), fs = Math.min(tall ? 74 : 96, Math.floor(room / (longest * .47)));
   var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">Préparatif</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdpl">' + esc(r.mission.place) + '</span>' + (forBig && forBig.title ? '<span class="bdfor">Pour ' + STAR + esc(forBig.title) + '</span>' : '') + '<span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
-    (over ? '<div class="bdstamp ' + (r.success ? 'ok' : 'ko') + (vi === pos ? ' new' : '') + '">' + (r.success ? 'Réussie' : 'Échouée') + '</div>' : '');
+    (over ? bdStamp(r.success, vi === pos, tb) : '');
   if (over) spot = vi === pos ? tb : null;
   return '<div class="bdcard' + (pos < first ? ' soon' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
     bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div></div>' + after + '</div>';
