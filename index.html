@@ -1197,6 +1197,14 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdvm { display: grid; gap: 8px; }
 .bdwin { display: grid; gap: 10px; z-index: 7; } .bdwin .markwin { border: 6px solid #000; border-radius: 0; box-shadow: 9px 9px 0 #000; padding: 12px 20px 14px; gap: 5px; rotate: -2deg; } .bdwin .mwk { font-size: 24px; gap: 9px; } .bdwin .mwk svg { width: 26px; height: 26px; } .bdwin .mwn { font-size: 1em; font-weight: 900; gap: .22em; } .bdwin .mwn .ai { width: .8em; height: .8em; flex: none; } .bdwin .mwf { font-size: 24px; font-weight: 500; line-height: 1.25; }
 .fb .bdwin .markwin { padding: 8px 14px 10px; } .fb .bdwin .mwk { font-size: 20px; } .fb .bdwin .mwf { display: none; }
+/* La bande d'un préparatif : tout est vu de plus loin, donc les petits textes sont plus gros. */
+.bdstage.bdstrip { height: auto; } .bdcard.soon { opacity: .42; } .bdspot { position: absolute; pointer-events: none; }
+.bdpl { display: block; margin: -4px 0 10px; font: italic 400 26px/1.2 "IBM Plex Sans", sans-serif; text-transform: none; color: #c9d2da; } .bdfor { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; } .bdfor svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
+.bddw { flex: none; display: flex; flex-direction: column; align-items: center; } .bdword { position: relative; z-index: 5; margin-top: -8px; padding: 5px 12px 7px; background: #000; font: 800 30px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .landed.success .bdword { color: var(--good); } .landed.cost .bdword { color: var(--warn); } .landed.fail .bdword { color: #ff4d5e; }
+.bdtale { z-index: 6; padding: 9px 14px 11px; background: #fff; color: #000; border: 4px solid #000; font: italic 400 30px/1.22 "IBM Plex Sans", sans-serif; } .bdtale b { font-style: normal; font-weight: 700; } .fb .bdtale, .tall .bdtale { font-size: 25px; } .tall .fb .bdtale { font-size: 23px; padding: 7px 11px 8px; }
+.bdsub .fb .bddie { width: 166px; height: 112px; } .bdsub .fb .bddie b { font-size: 84px; } .bdsub .fb .bdfat { flex-direction: column; align-items: flex-end; gap: 6px; } .bdsub .fb .fgain { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.bdsub:not(.tall) .bdti { font-size: 34px; } .bdsub:not(.tall) .bdact { font-size: 36px; } .bdsub:not(.tall) .bdact .ai { width: 32px; height: 32px; } .bdsub:not(.tall) .bdjo { font-size: 27px; } .bdsub:not(.tall) .bdnm { font-size: 42px; } .bdsub:not(.tall) .bdover .pill { height: 46px; font-size: 28px; } .bdsub:not(.tall) .bdgoal i { font-size: 38px; }
+.bdsub .bdstamp { right: 56px; bottom: 44px; border-width: 8px; font-size: 60px; } .bdsub.tall .bdstamp { right: 44px; bottom: 34px; font-size: 56px; }
 /* « +1 fatigue » d'abord, puis le total sur le rouge plein. */
 .fgain.up .pill.st-fatigue { background: var(--bad); border-color: var(--bad); color: #000; }
 @media (max-width: 759px) { .bdstage { height: min(66vh, 118vw); margin: 0 -6px; width: calc(100% + 12px); } }
@@ -2712,6 +2720,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.70', date: '28 décembre 2026', items: [
+    'Les préparatifs se révèlent aussi en BD : une bande par sous-mission, tout visible d’un coup, avec la photo du lieu en décor. La phrase et l’étiquette (Réussite, De justesse, Raté) restent.',
+    'Menu : « Révélation des préparatifs » passe de la BD à l’ancienne, séparément des grandes missions.' ] },
   { v: '0.3.69', date: '28 décembre 2026', items: [
     'Le mur est refait autour de ce qui se joue maintenant : les préparatifs sont les grandes cartes blanches, avec la photo de leur lieu.',
     'Chaque carte montre toutes ses cases : l’agent placé, son nom et sa chance, ou la case vide. Le lieu est revenu, et l’étape aidée est écrite au complet.',
@@ -3031,6 +3042,7 @@ function menuHtml() {
     (missedRecruit(G, ME) ? '<button class="menuitem" role="menuitem" data-act="lateRecruit">Reprendre la recrue refusée</button>' : '') +
     '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' +
     '<button class="menuitem" role="menuitem" data-act="bdMode">Révélation des grandes missions : ' + (bdOn ? 'BD' : 'ancienne') + '</button>' +
+    '<button class="menuitem" role="menuitem" data-act="bdSubMode">Révélation des préparatifs : ' + (bdSubOn ? 'BD' : 'ancienne') + '</button>' +
     '<button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
   return '<div class="menu"><button class="menubtn' + (menuOpen ? ' on' : '') + '" data-act="menu" aria-label="Menu" aria-expanded="' + (menuOpen ? 'true' : 'false') + '">' + MENU_ICON + '</button>' + panel + '</div>';
 }
@@ -3924,15 +3936,17 @@ function markWin(id, who, fresh) {
 function bdOk(r) { return !!(bdOn && r.mission.big && r.plan && r.plan.length && r.plan.every(function (p) { return BD_SCENE[p.label]; })); }
 /* Le découpage de la page. Téléphone : une ou deux cases par rangée. Ordinateur : deux ou trois. Les gouttières penchent un coup d'un bord, un coup de l'autre. */
 function bdTall() { return (window.innerWidth || 1000) < 760; }
-function bdLayout(n, tall) {
-  var W = tall ? 1400 : 2400, M = 40, g = 15, rows, y = M, i, left, out = { w: W, p: [] };
-  if (tall) { rows = n % 2 ? [[0, 1]] : [[0]]; left = n - n % 2; while (left > 0) { rows.push([1, 1]); left -= 2; } }
+function bdLayout(n, tall, sub) { // sub : la bande d'un préparatif, vue en entier, sans caméra
+  var W = tall ? (sub ? 760 : 1400) : 2400, M = 40, g = 15, rows, y = M, i, left, out = { w: W, p: [] };
+  if (sub && tall) { rows = [[0]]; for (left = n; left > 0; left--) rows.push([1]); }
+  else if (sub && (n === 1 || n === 3)) rows = [n === 1 ? [0, 1] : [0, 1, 1, 1]];
+  else if (tall) { rows = n % 2 ? [[0, 1]] : [[0]]; left = n - n % 2; while (left > 0) { rows.push([1, 1]); left -= 2; } }
   else { rows = [[0, 1, 1]]; left = n - 2; while (left > 0) { var k = left === 4 || left === 2 ? 2 : Math.min(3, left); rows.push(k === 3 ? [1, 1, 1] : (k === 2 ? [1, 1] : [1])); left -= k; } }
-  var H = rows.map(function (r) { return tall ? (r[0] === 0 && r.length === 1 ? 430 : 620) : 720; });
+  var H = rows.map(function (r) { return tall ? (r[0] === 0 && r.length === 1 ? (sub ? 380 : 430) : (sub ? 700 : 620)) : 720; });
   var lines = [y]; H.forEach(function (h) { y += h; lines.push(y); }); out.h = y + M;
   function ly(j, x, side) { var edge = j === 0 || j === lines.length - 1, t = edge ? 0 : (j % 2 ? 1 : -1) * 13; return Math.round(lines[j] + t * (x / W - .5) * 2 + (edge ? 0 : side * g)); }
   rows.forEach(function (r, j) {
-    var ws = j === 0 && r.length > 1 ? (tall ? [560, 760] : [500, 910, 910]) : r.map(function (q, c) { return r.length === 2 ? (((j + c) % 2) ? 1.06 : .94) : 1; }), sum = ws.reduce(function (a, b) { return a + b; }, 0), xs = [M];
+    var ws = j === 0 && r.length > 1 ? (tall ? [560, 760] : (r.length === 2 ? [800, 1520] : (r.length === 4 ? [450, 623, 623, 624] : [500, 910, 910]))) : r.map(function (q, c) { return r.length === 2 ? (((j + c) % 2) ? 1.06 : .94) : 1; }), sum = ws.reduce(function (a, b) { return a + b; }, 0), xs = [M];
     ws.forEach(function (w, c) { xs.push(c === ws.length - 1 ? W - M : xs[c] + (W - 2 * M) * w / sum); });
     r.forEach(function (q, c) {
       var sl = c === 0 ? 0 : ((j + c) % 2 ? 1 : -1) * 30, sr = c === r.length - 1 ? 0 : ((j + c + 1) % 2 ? 1 : -1) * 30, gl = c === 0 ? 0 : g, gr = c === r.length - 1 ? 0 : g;
@@ -3944,7 +3958,7 @@ function bdLayout(n, tall) {
   return out;
 }
 function bdBox(q) { var X = q.map(function (p) { return p[0]; }), Y = q.map(function (p) { return p[1]; }), x = Math.min.apply(0, X), y = Math.min.apply(0, Y); return { x: x, y: y, w: Math.max.apply(0, X) - x, h: Math.max.apply(0, Y) - y }; }
-function bdInset(q, tall) { var b = bdBox(q), w = Math.min(tall ? 580 : 640, b.w - 90), h = tall ? 336 : 390, r = Math.min(q[1][0], q[2][0]) + 4, d = b.y + b.h - 2; return [[r - w, d - h + 14], [r - 8, d - h - 12], [r, d - 16], [r - w - 12, d]]; }
+function bdInset(q, tall, sub) { var b = bdBox(q), w = Math.min(tall ? 580 : 640, b.w - 90), h = sub ? (tall ? 384 : 412) : (tall ? 336 : 390), r = Math.min(q[1][0], q[2][0]) + 4, d = b.y + b.h - 2; return [[r - w, d - h + 14], [r - 8, d - h - 12], [r, d - 16], [r - w - 12, d]]; }
 /* Une case : le cadre découpé (décor, teinte, rayons, portrait), son trait, puis les textes par-dessus. */
 function bdFrame(q, inner, over, cls, white, pg) {
   var b = bdBox(q), px = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px';
@@ -3964,37 +3978,38 @@ function bdTags(a, act, max) {
   return own + rest.slice(0, extra > 0 ? room - 1 : room).join('') + (extra > 0 ? '<span class="pill">+' + (extra + 1) + '</span>' : '');
 }
 /* phase : -1 à venir, 0 annoncé, 1 le dé roule, 2 le résultat. live : c'est le test en cours, il s'anime. */
-function bdShot(rec, label, phase, live, q, pg, i, n, skipped) {
+function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale : la phrase du récit, dans les bandes de préparatif seulement
   var b = bdBox(q), a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, was = asLeft(a), act = ACTION_BY_ID[rec.action], fb = !!rec.fallback, col = agentHex(a);
   var pend = phase < 0, landed = phase >= 2, small = b.w < 700, pad = small ? 20 : 26;
   var L = Math.max(q[0][0], q[3][0]) - b.x + pad, R = b.x + b.w - Math.min(q[1][0], q[2][0]) + pad, Tp = Math.max(0, q[0][1] - b.y) + 22, BL = b.y + b.h - q[3][1] + 22, BR = b.y + b.h - q[2][1] + 22;
   var cls = (pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait')) + (fb ? ' fb' : '') + (live ? ' live ph' + phase : '') + (skipped ? ' skipped' : '');
   // le cadre
   var ih = b.h * (fb ? 1.5 : (pg.tall ? 1.36 : 1.26)), iw = ih * .75, cx = b.w > 1200 ? .72 : (small ? .69 : .71), top = b.h * (fb ? .04 : .13);
-  var inner = '<img class="bdsc" decoding="sync" alt="" src="img/bd/' + BD_SCENE[label] + '.webp"><i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--c:' + col + ';--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
+  var inner = '<img class="bdsc" decoding="sync" alt="" src="' + (pg.scene || 'img/bd/' + BD_SCENE[label] + '.webp') + '"' + (pg.scene ? ' style="object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%"' : '') + '><i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--c:' + col + ';--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
     (a.n ? '<img class="bdman" decoding="sync" alt="" src="img/hd/' + (a.n < 10 ? '0' : '') + a.n + '.webp" style="left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">' : '') + (live && landed ? '<i class="bdflash"></i>' : '');
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
   var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i></div>' +
-    (phase >= 1 ? '<div class="bddie"><b' + (landed ? '' : ' class="rollnum"') + '>' + rec.roll + '</b></div>' : '');
-  var ms = '<span class="bdti">' + (fb ? 'Secours' : '<small>Étape ' + (i + 1) + ' sur ' + n + '</small>' + esc(label)) + '</span><span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
+    (phase >= 1 ? '<div class="bddw"><div class="bddie"><b' + (landed ? '' : ' class="rollnum"') + '>' + rec.roll + '</b></div>' + (pg.sub && landed ? '<b class="bdword">' + OUT_WORD[rec.outcome] + '</b>' : '') + '</div>' : '');
+  var ms = (pg.sub && !fb ? (n > 1 ? '<span class="bdti">Étape ' + (i + 1) + ' sur ' + n + '</span>' : '') : '<span class="bdti">' + (fb ? 'Secours' : '<small>Étape ' + (i + 1) + ' sur ' + n + '</small>' + esc(label)) + '</span>') + '<span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
   // Sur une étape, ce bloc est sur le calque du devant : la case du secours, qui se pose par-dessus, ne cache jamais un chiffre.
   var o = '', at = 'left:' + L + 'px;top:' + Tp + 'px;max-width:' + (b.w - L - R) + 'px';
   if (fb) o = '<div class="bdms" style="' + at + '">' + ms + '</div>' + (goal ? '<div class="bdnum" style="left:' + L + 'px;bottom:' + BL + 'px">' + goal + '</div>' : '');
-  else pg.front += '<div class="bdover ' + cls + (small ? ' sm' : '') + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><div class="bdms" style="' + at + '">' + ms + (goal ? '<div class="bdnum">' + goal + '</div>' : '') + '</div></div>';
+  else pg.front += '<div class="bdover ' + cls + (small || pg.sub ? ' sm' : '') + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><div class="bdms" style="' + at + '">' + ms + (goal ? '<div class="bdnum">' + goal + '</div>' : '') + '</div></div>';
   // le personnage
   var owner = multi(G) && a.owner ? '<span class="bdjo"><i style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' + esc(playerName(G, a.owner)) + '</span>' : '';
   var tags = '';
   if (!pend) {
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-    tags = (fb && pg.tall ? '' : '<div class="bdtags">' + bdTags(was, rec.action, fb ? 2 : (small ? 4 : 5)) + '</div>') +
+    tags = (fb && (pg.tall || pg.sub) ? '' : '<div class="bdtags">' + bdTags(was, rec.action, fb ? 2 : (small ? 4 : 5)) + '</div>') +
       (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueGain(a, rec, landed) : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + esc(a.name) + '</span>' + tags + '</div>';
   if (landed) {
     var mk = testMarks(rec), noise = rec.outcome === 'fail' ? (fb ? BD_ONO.hurt : BD_ONO[act.id][1]) : (rec.outcome === 'cost' ? BD_ONO.cost : BD_ONO[act.id][0]);
-    var mid = (b.w - L - R) * .53, fs = Math.round(Math.min(fb ? 92 : 172, mid * 1.02 / (noise.length * .4)));
-    if (mk.length) o += '<div class="bdwin" style="left:' + (L - 8) + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + (BL + 4)) + 'px;width:' + Math.round(mid * 1.08) + 'px;font-size:' + Math.round(Math.min(fb ? 44 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>';
-    else o += '<div class="bdono" style="left:' + Math.round(L + mid * .52) + 'px;top:' + (fb ? 44 : 70) + '%;font-size:' + fs + 'px">' + noise + '</div>';
+    var mid = (b.w - L - R) * .53, fs = Math.round(Math.min(fb ? 92 : (pg.sub ? 128 : 172), mid * 1.02 / (noise.length * .4)));
+    if (mk.length) o += '<div class="bdwin" style="left:' + (L - 8) + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + (BL + (tale ? 128 : 4))) + 'px;width:' + Math.round(mid * 1.08) + 'px;font-size:' + Math.round(Math.min(fb ? 44 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>';
+    if (tale) o += '<div class="bdtale" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + BL) + 'px;max-width:' + Math.round((b.w - L - R) * (fb ? .56 : .5)) + 'px">' + tale + '</div>';
+    if (!mk.length && !(fb && tale)) o += '<div class="bdono" style="left:' + Math.round(L + mid * .52) + 'px;top:' + (fb ? 44 : (pg.sub ? (tale ? 60 : 66) : 70)) + '%;font-size:' + fs + 'px">' + noise + '</div>';
   }
   if (skipped) o += '<div class="bdskip">Pas jouée</div>';
   return bdFrame(q, inner, o, cls, fb, pg);
@@ -4132,6 +4147,28 @@ function introClick(act, id) {
   var sl = document.querySelector('.inslide'); // la diapo qui tombe devant la lampe
   if (sl && sl.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) sl.animate([{ filter: 'brightness(3)', transform: 'translateY(-6%)' }, { filter: 'brightness(1.4)', transform: 'none', offset: .5 }, {}], { duration: 260, easing: 'ease-out' });
 }
+/* ---- La bande d'un préparatif ----
+   La même BD, en plus court : une bande par sous-mission, tout visible d'un coup, sans caméra. Le décor est la photo du lieu, cadrée autrement à chaque case.
+   Comme Simon le veut ici, la phrase du récit et l'étiquette (Réussite, De justesse, Raté) restent. */
+var BDSUB_KEY = 'cellule-bd-prep', bdSubOn = prefOn(BDSUB_KEY);
+function subOk(r) { return !!(bdSubOn && !r.mission.big && r.plan && r.plan.length && BIG_PHOTO[r.mission.place]); }
+function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
+  var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall, true), over = vi <= pos, live = pos >= first && !over, panels = '', insets = '', spot = null;
+  pg.tall = tall; pg.sub = true; pg.front = ''; pg.scene = 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp';
+  r.plan.forEach(function (pl, i) {
+    var main = null, fb = null, mi = 0, fi = 0, mt = '', ft = '', q = pg.p[i];
+    r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; ft = taleOf(r, k); } else { main = st.rec; mi = first + k; mt = taleOf(r, k); } });
+    if (main && mi <= pos) { panels += bdShot(main, '', mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) spot = bdBox(q); }
+    else panels += bdShot(pl, '', -1, false, q, pg, i, n, over);
+    if (fb && fi <= pos) { var iq = bdInset(q, tall, true); insets += bdShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) spot = bdBox(iq); }
+  });
+  var t = String(r.mission.title), tb = bdBox(pg.T), room = tb.w - 92, longest = t.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1), fs = Math.min(tall ? 74 : 96, Math.floor(room / (longest * .47)));
+  var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">Préparatif</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdpl">' + esc(r.mission.place) + '</span>' + (forBig && forBig.title ? '<span class="bdfor">Pour ' + STAR + esc(forBig.title) + '</span>' : '') + '<span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
+    (over ? '<div class="bdstamp ' + (r.success ? 'ok' : 'ko') + (vi === pos ? ' new' : '') + '">' + (r.success ? 'Réussie' : 'Échouée') + '</div>' : '');
+  if (over) spot = vi === pos ? tb : null;
+  return '<div class="bdcard' + (pos < first ? ' soon' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
+    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div></div>' + after + '</div>';
+}
 function viewResolve() {
   var tl = timeline(), pos = G.reveal, done = pos >= tl.length, idx = 0;
   var cards = G.results.map(function (r, ri) {
@@ -4162,6 +4199,7 @@ function viewResolve() {
     // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
     // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
     if (bdOk(r)) return bdHtml(r, ri, firstIdx, vi, pos, after, ti) + interHtml(r, ri); // une grande mission se révèle en planche de BD
+    if (subOk(r)) return bdSubHtml(r, ri, firstIdx, vi, pos, gain + (vi <= pos && r.success ? verdictMarks(r).map(function (x) { return markWin(x.id, x.who, vi === pos); }).join('') : ''), forBig) + interHtml(r, ri);
     var onTitle = pos === ti, isLive = (started || onTitle) && vi > pos, entering = isLive && pos === (ti >= 0 ? ti : firstIdx) && !(G.rphase > 0);
     return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started || onTitle ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + (forBig && forBig.title ? '<div class="rfor">Préparatif pour ' + STAR + esc(forBig.title) + '</div>' : '') + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
       '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + gain + (vi <= pos && r.success ? verdictMarks(r).map(function (x) { return markWin(x.id, x.who, vi === pos); }).join('') : '') + '</div>' + interHtml(r, ri);
@@ -4821,7 +4859,7 @@ function scheduleReveal() {
   if (revealPaused) return;
   var B = beat(), wait;
   if (it.type === 'test') {
-    var rt = G.results[it.ri], pace = bdOk(rt) ? 1.25 : 1;
+    var rt = G.results[it.ri], pace = bdOk(rt) ? 1.25 : (subOk(rt) ? 1.1 : 1);
     wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0] * pace;
     if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 0.9 * B; // un tag gagné : on prend le temps de le lire
   }
@@ -5034,6 +5072,7 @@ function netClick(act) {
   if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
   if (act === 'bdMode') { bdOn = !bdOn; prefSet(BD_KEY, bdOn); render(); return true; }
+  if (act === 'bdSubMode') { bdSubOn = !bdSubOn; prefSet(BDSUB_KEY, bdSubOn); render(); return true; }
   if (act === 'wallMode') { wallOn = !wallOn; prefSet(WALL_KEY, wallOn); render(); return true; }
   if (act.indexOf('intro') === 0) { if (G && (G.phase === 'plan' || G.peek)) introClick(act, arguments[1]); return true; }
   if (act === 'peekNote') { notify('Les agents se placent quand la prochaine ronde commence.'); return true; }
