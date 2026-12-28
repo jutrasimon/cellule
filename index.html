@@ -1180,6 +1180,16 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 @media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 62px minmax(80px, 1fr) repeat(3, 44px); gap: 0 8px; } .aghead .agsort:nth-child(n+6) { display: none; } .agrow summary { padding-left: 20px; } .aghead { padding-left: 20px; font-size: 12px; } .agrow summary .portrait.md { width: 62px; height: 80px; } .agwho .agname { font-size: 17px; } .agwho .plst { font-size: 15px; gap: 8px; margin: 3px 0 5px; } .agwho .pills .pl { display: none; } .psbest img { height: 200px; bottom: -40px; right: -44px; } }
 @media (max-width: 620px) { .endpanel { height: 400px; } .epcrew { height: 50%; bottom: 66px; left: 0; right: 0; } .epword { left: 14px; top: 40px; } .epword b { font-size: 96px; -webkit-text-stroke-width: 12px; } .epnote { left: 0; right: 0; bottom: 0; background: #fff; border-top: 4px solid #000; height: 66px; display: grid; align-items: center; } .epnote span { margin: 0; border: 0; padding: 0 14px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .epbg, .epcrew, .markpop { animation: none; } }
+.rwnow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 26px 0 16px; } .rwnow p { margin: 0; font-size: 17px; }
+.mxodds { display: flex; align-items: baseline; gap: 10px; height: 38px; margin: 0 0 6px; white-space: nowrap; } .mxodds span { font-size: 14px; opacity: .8; } .mxodds b { font: 900 30px/1 var(--display); min-width: 62px; } .mxodds small { font-size: 13px; opacity: .65; } .mxodds.off b { opacity: .4; }
+.mx2 { display: flex; gap: 3px; min-width: 0; height: var(--cell); align-self: center; } .mx.bd .mx2 { height: 100%; } .mx .mx2 .mxc.way { flex: 1 1 0; width: auto; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 16px; padding: 0; } .mx2 .way i { display: inline-flex; background: #0c1018; padding: 3px; } .mx2 .way i svg { width: 13px; height: 13px; margin: 0; }
+@media (max-width: 720px) { .mx:not(.bd) .mx2 { flex-direction: column; gap: 2px; } .mx:not(.bd) .mx2 .mxc.way { font-size: 12px; gap: 2px; } .mx:not(.bd) .mx2 .way i { padding: 1px; } .mx:not(.bd) .mx2 .way i svg { width: 11px; height: 11px; } }
+.gshot { position: relative; display: block; width: 100%; padding: 0; border: 2px solid #000; background: #2b3743 var(--trame) center / cover no-repeat; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3; } .gshot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; } .gshot:hover, .gshot:focus-visible { border-color: var(--accent); } .gshot.redo { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad); } .gshot b { position: absolute; left: 0; bottom: 0; padding: 4px 10px 5px; background: #000; color: #fff; font-size: 14px; }
+.gtop { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 10px; margin-bottom: 22px; } .gposes { display: grid; grid-template-columns: 96px repeat(6, minmax(0, 1fr)); gap: 8px; align-items: center; } .ghd { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; } .grw { font: 900 21px/1 var(--display); text-transform: uppercase; } .grw.o-success { color: var(--good); } .grw.o-cost { color: var(--warn); } .grw.o-fail { color: var(--bad); }
+.gshot b.sm { display: none; } .gzbar .btn { white-space: nowrap; }
+@media (max-width: 820px) { .gshot b.sm { display: block; font-size: 12px; padding: 2px 6px 3px; } .gzoom .gzbox img { height: auto; aspect-ratio: 4 / 3; } .gzoom .gzbar { flex-wrap: wrap; } .gzoom .gzbar > div { flex: 1 1 100%; order: -1; } .gposes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gposes > span:first-child, .ghd { display: none; } .grw { grid-column: 1 / 3; margin-top: 14px; } }
+.gzoom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(6, 9, 14, .9); padding: 14px; } .gzbox { width: min(1000px, 100%); } .gzbox img { display: block; width: 100%; height: min(76vh, 750px); object-fit: contain; object-position: 50% 100%; background: #3a4854 var(--trame) center / cover no-repeat; border: 4px solid #000; } .gzbar { display: flex; align-items: center; gap: 8px; margin-top: 10px; } .gzbar > div { flex: 1 1 auto; min-width: 0; } .gzbar b { display: block; font: 900 24px/1 var(--display); text-transform: uppercase; } .gzbar span { font-size: 14px; color: var(--muted); }
+.gcopy { margin: 12px 0; } .gcopy textarea { width: 100%; background: var(--panel); color: inherit; border: 1px solid var(--line); font: 14px/1.4 var(--mono); padding: 10px; }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -1240,7 +1250,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdover { pointer-events: none; isolation: isolate; }
 .bdpn img { max-width: none; }
 .bdsc { left: -4%; top: -4%; width: 108%; height: 108%; object-fit: cover; filter: brightness(1.05); }
-.bdsc.near { -webkit-mask-image: linear-gradient(transparent 52%, #000 78%); mask-image: linear-gradient(transparent 52%, #000 78%); transform-origin: 50% 100%; } .bdman { transform-origin: 50% 80%; }
+.bdsc.near { -webkit-mask-image: linear-gradient(transparent 52%, #000 78%); mask-image: linear-gradient(transparent 52%, #000 78%); transform-origin: 50% 100%; } .bdsc.near.cut { -webkit-mask-image: none; mask-image: none; } .bdman { transform-origin: 50% 80%; }
 .bdtint { inset: 0; mix-blend-mode: multiply; background: #7d8d9b; }
 .bdman { object-fit: fill; }
 .bdpn.landed { --rc: #35b56c; } .bdpn.landed.cost { --rc: #f0a81c; } .bdpn.landed.fail { --rc: #c4203a; } .bdpn.landed .bdsc { filter: brightness(1.35); } .bdpn.landed .bdtint { background: var(--rc); }
@@ -1615,7 +1625,7 @@ function slotsOf(a) { return (G ? G.cfg : cfg).slots + (a && hasMark(a, 'complet
 function slotsUsed(a) { return a.elements.reduce(function (n, id) { return n + ELEMENT_BY_ID[id].cost; }, 0); }
 /* Pourquoi un agent ne peut pas prendre un élément. Chaîne vide : il peut. */
 function whyNot(G, a, elId) {
-  var e = ELEMENT_BY_ID[elId]; if (e.heal) return a.injured ? '' : 'N\'est pas blessé';
+  var e = ELEMENT_BY_ID[elId]; if (e.heal) return a.injured ? '' : 'N\'est pas blessé'; if (e.rest || e.hire) return 'Ne se donne pas à un agent';
   var have = build(a).keys;
   if (!e.fx.some(function (f) { return !have[fxKey(f)]; })) return 'A déjà ces tags';
   if (slotsUsed(a) + e.cost > slotsOf(a)) return 'Pas assez de place';
@@ -1630,6 +1640,13 @@ function canTake(G, a, elId) { return !whyNot(G, a, elId); }
 /* Une récompense qui n'est pas un tag : elle remet un blessé sur pied tout de suite. Elle ne prend aucun emplacement et n'est offerte qu'à un joueur qui a un blessé. */
 var HEAL = { id: 'x_soin', name: 'Soins', cost: 0, w: 22, heal: true, fx: [{ heal: true }] };
 ELEMENT_BY_ID[HEAL.id] = HEAL;
+/* Deux autres récompenses qui ne sont pas des tags (Simon, 28 déc.). Repos : toute l'équipe perd sa fatigue. Renfort : une recrue tout de suite, parmi trois. */
+var REST = { id: 'x_repos', name: 'Repos', cost: 0, w: 10, rest: true, fx: [{ rest: true }] }, HIRE = { id: 'x_renfort', name: 'Renfort', cost: 0, w: 5, hire: true, fx: [{ hire: true }] };
+ELEMENT_BY_ID[REST.id] = REST; ELEMENT_BY_ID[HIRE.id] = HIRE;
+var DIRECT = { heal: { name: 'Soins', what: 'Remet un agent blessé sur pied tout de suite', meta: 'Remet un blessé en jeu, tout de suite' },
+  rest: { name: 'Repos', what: 'Toute ton équipe perd sa fatigue', meta: 'Efface la fatigue de toute ton équipe' },
+  hire: { name: 'Renfort', what: 'Une recrue rejoint ta cellule tout de suite, parmi trois', meta: 'Une recrue tout de suite' } };
+function directOf(x) { return x.heal ? DIRECT.heal : x.rest ? DIRECT.rest : x.hire ? DIRECT.hire : null; }
 var MARKS = [
   { id: 'miracule', nom: 'Miraculé', cond: function (c) { return 'A réussi un test à la chance la plus basse possible (' + pct((c || cfg).minTarget) + '), secours compris'; }, effet: function (c) { c = c || cfg; return 'Sa chance ne descend plus jamais sous ' + pct(c.minTarget + 1) + ', au lieu de ' + pct(c.minTarget); } },
   { id: 'joker', nom: 'Joker', cond: function (c) { return c.jokerNeed + ' secours réussis'; }, effet: function () { return 'Recourir au secours ne le fatigue plus'; } }
@@ -1719,7 +1736,7 @@ function allReady(G) { return playersOf(G).every(function (p) { return G.ready &
 function myPicks(G, pid) { pid = pid || ME; return G.candidates.filter(function (a) { return a.owner === pid && G.picked[a.id]; }); }
 function rewardsOf(G, pid) { return (G.rewards && G.rewards[pid || ME]) || []; }
 function recruitsOf(G, pid) { return (G.recruits && G.recruits[pid || ME]) || null; }
-function allRecruits(G) { var out = []; if (G.recruits) for (var k in G.recruits) if (G.recruits[k]) out = out.concat(G.recruits[k]); return out; }
+function allRecruits(G) { var out = []; if (G.recruits) for (var k in G.recruits) if (G.recruits[k]) out = out.concat(G.recruits[k]); for (var q in (G.rewards || {})) (G.rewards[q] || []).forEach(function (rw) { if (rw.recs) out = out.concat(rw.recs); }); return out; }
 /* Un joueur a-t-il fini ce que la phase attend de lui ? */
 function doneOf(G, pid) {
   if (G.phase === 'reward') return !rewardsOf(G, pid).length;
@@ -1779,7 +1796,9 @@ function isLocked(G, m) { return !!m.big && G.round < m.day; }
 /* Les points d'une mission : une seule source. Une grande mission garde sa valeur même quand les préparatifs lui retirent des cases. */
 function pointsOf(m) { return m.pts || m.nodes.length; }
 
-function freePlace(G) {
+/* Où chaque préparatif a du sens. Tant qu'un de ces lieux est libre, il y va ; sinon, n'importe quel lieu libre. */
+var GOAL_PLACES = {"Récupérer des armes": ["Dépôt d'armes", "Caserne nord", "Garnison sud", "Arsenal", "Parc blindé", "Port militaire", "Entrepôt des douanes", "Poste frontière"], "Recruter des gros bras": ["Fonderie", "Mine de charbon", "Chantier naval", "Abattoirs", "Usine d'État", "Stade national", "Dépôt des tramways", "Raffinerie", "Silo à grain"], "Saboter le poste de garde": ["Poste de contrôle", "Poste frontière", "Prison centrale", "Camp de travail", "Pont du fleuve", "Barrage", "Résidence du gouverneur", "Centrale électrique"], "Voler des uniformes": ["Caserne nord", "Garnison sud", "Académie des officiers", "Hôpital militaire", "Opéra", "Aérodrome militaire", "Quartier général de la police"], "Repérer les rondes": ["Quartier général de la police", "Prison centrale", "Banque centrale", "Résidence du gouverneur", "Ministère de l'Intérieur", "Musée national", "Arsenal", "Camp de travail", "Hôtel des monnaies"], "Trouver un passage": ["Tunnel ferroviaire", "Mine de charbon", "Station de pompage", "Barrage", "Pont du fleuve", "Gare de triage", "Abattoirs", "Poste frontière"], "Voler les codes": ["Banque centrale", "Central téléphonique", "Ministère de l'Intérieur", "Centre de fichage", "Quartier général de la police", "Hôtel des monnaies", "Ambassade", "Laboratoire d'État"], "Poser un mouchard": ["Ambassade", "Ministère de l'Intérieur", "Résidence du gouverneur", "Palais de justice", "Opéra", "Central téléphonique", "Station de relais", "Tribunal militaire"], "Copier les badges": ["Laboratoire d'État", "Centre de fichage", "Centrale électrique", "Université d'État", "Radio d'État", "Usine d'État", "Hôpital militaire", "Imprimerie du régime"], "Obtenir les plans": ["Archives du ministère", "Université d'État", "Chantier naval", "Centre de fichage", "Ministère de l'Intérieur", "Musée national", "Hôtel des monnaies"], "Étudier les horaires": ["Gare de triage", "Dépôt des tramways", "Aérodrome militaire", "Port militaire", "Convoi de prisonniers", "Tunnel ferroviaire", "Entrepôt des douanes"], "Écouter les fréquences": ["Tour de communication", "Station de relais", "Radio d'État", "Central téléphonique", "Observatoire", "Aérodrome militaire"], "Préparer une diversion": ["Stade national", "Dépôt de carburant", "Raffinerie", "Opéra", "Silo à grain", "Gare de triage", "Pont du fleuve"], "Rallier la foule": ["Stade national", "Université d'État", "Usine d'État", "Mine de charbon", "Palais de justice", "Fonderie", "Chantier naval", "Dépôt des tramways"], "Répandre une rumeur": ["Radio d'État", "Imprimerie du régime", "Opéra", "Université d'État", "Bureau de la censure", "Ambassade", "Caserne nord"], "Acheter un garde": ["Prison centrale", "Camp de travail", "Musée national", "Arsenal", "Banque centrale", "Dépôt d'armes", "Résidence du gouverneur", "Poste de contrôle"], "Soudoyer un fonctionnaire": ["Ministère de l'Intérieur", "Archives du ministère", "Palais de justice", "Bureau de la censure", "Entrepôt des douanes", "Hôtel des monnaies", "Tribunal militaire"], "Trouver un contact": ["Ambassade", "Port militaire", "Opéra", "Poste frontière", "Université d'État", "Hôpital militaire", "Abattoirs"], "Faire du repérage": ["Observatoire", "Pont du fleuve", "Tour de communication", "Barrage", "Silo à grain", "Stade national", "Aérodrome militaire"], "Interroger un informateur": ["Convoi de prisonniers", "Prison centrale", "Hôpital militaire", "Abattoirs", "Port militaire", "Camp de travail", "Dépôt des tramways", "Tribunal militaire"], "Surveiller les lieux": ["Résidence du gouverneur", "Banque centrale", "Quartier général de la police", "Musée national", "Ambassade", "Laboratoire d'État", "Parc blindé"], "Ouvrir un raccourci": ["Tunnel ferroviaire", "Station de pompage", "Barrage", "Mine de charbon", "Gare de triage", "Pont du fleuve"], "Couper l'alarme": ["Banque centrale", "Musée national", "Arsenal", "Hôtel des monnaies", "Laboratoire d'État", "Centrale électrique", "Dépôt d'armes"], "Neutraliser un obstacle": ["Poste de contrôle", "Parc blindé", "Pont du fleuve", "Poste frontière", "Dépôt de carburant", "Tunnel ferroviaire"], "Affaiblir la sécurité": ["Quartier général de la police", "Garnison sud", "Caserne nord", "Prison centrale", "Ministère de l'Intérieur", "Académie des officiers"], "Infiltrer la garde": ["Académie des officiers", "Garnison sud", "Caserne nord", "Résidence du gouverneur", "Palais de justice", "Tribunal militaire"], "Couper le courant": ["Centrale électrique", "Barrage", "Station de relais", "Usine d'État", "Station de pompage", "Dépôt des tramways"]};
+function freePlace(G, want) {
   var free = PLACES.filter(function (pl) { return !G.usedPlaces[pl]; });
   if (!free.length) {
     // Tous les lieux ont servi : on repart, sauf ceux encore à l'écran (missions sur la table, bonus posés sur la grande mission).
@@ -1788,6 +1807,7 @@ function freePlace(G) {
     G.usedPlaces = seen; free = PLACES.filter(function (pl) { return !seen[pl]; });
     if (!free.length) free = PLACES;
   }
+  var fit = want ? free.filter(function (pl) { return want.indexOf(pl) >= 0; }) : []; if (fit.length) free = fit;
   var title = pick(G, free); G.usedPlaces[title] = true;
   return title;
 }
@@ -1950,10 +1970,10 @@ function prepShape(G, type, act) {
 function makeMission(G, big) {
   var act = actOf(G, G.round), c = G.cfg;
   if (!big || !big.deck || !big.deck.length) return null;
-  var title = freePlace(G), fx = null, order = [big.deck.pop(), 'reveal', 'bonus'];
-  for (var t = 0; t < order.length && !fx; t++) fx = prepFx(G, big, order[t], title);
-  if (!fx) { delete G.usedPlaces[title]; return null; }
-  var place = title; title = prepGoal(G, fx); if (fx.type === 'bonus') fx.name = title;
+  var fx = null, order = [big.deck.pop(), 'reveal', 'bonus'];
+  for (var t = 0; t < order.length && !fx; t++) fx = prepFx(G, big, order[t], '');
+  if (!fx) return null;
+  var title = prepGoal(G, fx), place = freePlace(G, GOAL_PLACES[title]); if (fx.type === 'bonus') fx.name = title;
   var shape = prepShape(G, fx.type, act), n = shape.n;
   var diff = Math.min(3, act + (G.rng() < 0.25 ? 1 : 0));
   // Fourchette d'agents. À 4 cases et plus, il est rare de pouvoir envoyer un agent par case : il faut que quelqu'un en prenne deux.
@@ -2328,6 +2348,9 @@ function launch(G) {
 function offerElements(G, pid) {
   var pool = ELEMENTS.slice(), out = [];
   if (pid && G.roster.some(function (a) { return a.owner === pid && a.injured; })) pool.push(HEAL);
+  // Repos : seulement s'il y a de quoi effacer, au moins trois points de fatigue dans l'équipe.
+  if (pid && G.cfg.fatigueOn && G.roster.reduce(function (n, a) { return n + (a.owner === pid && !a.injured ? fatiguePoints(a) : 0); }, 0) >= 3) pool.push(REST);
+  if (pid) pool.push(HIRE);
   for (var n = 0; n < 3; n++) {
     var total = pool.reduce(function (s, e) { return s + e.w; }, 0);
     var x = G.rng() * total, idx = 0;
@@ -2355,13 +2378,21 @@ function afterResolve(G) {
   // Chaque joueur reçoit sa propre récompense, avec ses propres offres, et choisit de son côté.
   G.rewards = {};
   playersOf(G).forEach(function (p) { G.rewards[p.id] = won ? [{ offer: offerElements(G, p.id) }] : []; });
+  // Renfort : ses trois candidats sont tirés avec l'offre, pour que tous les écrans voient les mêmes.
+  playersOf(G).forEach(function (p) { G.rewards[p.id].forEach(function (rw) { if (rw.offer.indexOf(HIRE.id) >= 0) rw.recs = [0, 1, 2].map(function () { var a = makeAgent(G); a.owner = p.id; return a; }); }); });
   G.rewardSeen = false; G.draftSort = ''; G.draftFilter = [];
   G.rewardPick = null;
   endRound(G); // d'abord la recrue (si cette ronde en donne une), puis la récompense : on peut l'offrir au nouveau venu
 }
 
 function giveReward(G, elementId, agentId) {
-  var a = agentById(G, agentId), rw = rewardsOf(G)[0];
+  var a = agentById(G, agentId), rw = rewardsOf(G)[0], sp = ELEMENT_BY_ID[elementId];
+  if (!rw || !sp || rw.offer.indexOf(elementId) < 0) return false;
+  if (sp.rest) { G.roster.forEach(function (x) { if (ownerOf(x) === ME) x.fatigue = 0; }); nextReward(G); return true; }
+  if (sp.hire) {
+    var rec = (rw.recs || []).filter(function (x) { return x.id === agentId; })[0]; if (!rec) return false;
+    G.roster.push(rec); jot(rec, { t: 'join', by: 'renfort' }); nextReward(G); return true;
+  }
   if (!a || ownerOf(a) !== ME || !rw || rw.offer.indexOf(elementId) < 0 || !canTake(G, a, elementId)) return false;
   if (ELEMENT_BY_ID[elementId].heal) { a.injured = false; jot(a, { t: 'heal' }); }
   else {
@@ -2405,7 +2436,7 @@ function endRound(G) {
 function lastRecruitRound(G) { for (var r = G.round - 1; r > 0; r--) if (isRecruitRound(G, r)) return r; return 0; }
 function missedRecruit(G, pid) {
   var L = lastRecruitRound(G); if (!L || (G.phase !== 'plan' && G.phase !== 'reward')) return false;
-  return !G.roster.some(function (a) { return a.owner === pid && (a.log || []).some(function (e) { return e.t === 'join' && e.r > L; }); });
+  return !G.roster.some(function (a) { return a.owner === pid && (a.log || []).some(function (e) { return e.t === 'join' && !e.by && e.r > L; }); });
 }
 function lateRecruit(G) {
   if (!missedRecruit(G, ME)) return;
@@ -2663,7 +2694,7 @@ function tagInfo(key) {
 }
 
 function fxPill(f) {
-  if (f.heal) return pillHtml('', 'Soins', { cls: 'heal', tip: tipLines('Soins', 'Remet un agent blessé sur pied tout de suite', 'Ne prend aucun emplacement') });
+  var dr = directOf(f); if (dr) return pillHtml('', dr.name, { cls: 'heal', tip: tipLines(dr.name, dr.what, 'Ne prend aucun emplacement') });
   if (f.skill) return pillHtml(ACTION_BY_ID[f.skill].stat, ACTION_BY_ID[f.skill].tag, { tip: TIP.fx(f), icon: f.skill });
   if (f.stat) return sPill(f.stat, STAT_LETTER[f.stat] + ' +1', false, TIP.fx(f)); // la lettre de la stat, comme sur la carte : C, E, Â
   return pillHtml('', FLAGS[f.flag].label, { tip: TIP.fx(f), icon: f.flag });
@@ -2675,13 +2706,13 @@ function elTags(e, size) { return '<span class="eltags' + (size ? ' ' + size : '
 function elEffects(e) {
   var c = G ? G.cfg : cfg;
   return e.fx.map(function (f) {
-    if (f.heal) return 'Remet un agent blessé sur pied tout de suite';
+    if (directOf(f)) return directOf(f).what;
     if (f.skill) return '+' + c.tagBonus + ' aux tests de ' + ACTION_BY_ID[f.skill].label;
     if (f.stat) return '+1 en ' + ACTIONS.filter(function (a) { return a.stat === f.stat; }).map(function (a) { return a.label; }).join(' et ');
     var t = flagText(f.flag).split(' : ')[1]; return t.charAt(0).toUpperCase() + t.slice(1);
   });
 }
-function elLabel(e) { return e.fx.map(function (f) { return f.heal ? 'Soins' : f.skill ? ACTION_BY_ID[f.skill].tag : (f.stat ? STAT_LABEL[f.stat] + ' +1' : FLAGS[f.flag].label); }).join(' + '); }
+function elLabel(e) { return e.fx.map(function (f) { return directOf(f) ? directOf(f).name : f.skill ? ACTION_BY_ID[f.skill].tag : (f.stat ? STAT_LABEL[f.stat] + ' +1' : FLAGS[f.flag].label); }).join(' + '); }
 function breakdownHtml(bd) {
   return bd.parts.map(function (x, i) {
     var t = i === 0 ? x.label + ' ' + x.v : (x.v >= 0 ? '+' : '−') + Math.abs(x.v) + ' ' + x.label;
@@ -2854,6 +2885,13 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.84', date: '28 décembre 2026', items: [
+    'Tous les agents du jeu : toucher un agent montre toutes ses images (portrait, victoire, dix-huit poses), en grand, avec un bouton « À refaire » et une liste à copier.',
+    'Nouvelles récompenses : Repos efface la fatigue de toute ton équipe ; Renfort fait entrer une recrue tout de suite, parmi trois.',
+    'Attribution : la chance de réussir toute la mission, secours et fatigue compris.',
+    'Étape à deux voies : la case montre la chance des deux voies. Toucher l’une prend la voie et place l’agent.',
+    'Les préparatifs se passent dans un lieu qui leur va.',
+    'BD : les décors sont découpés pour vrai. Le devant glisse plus vite que le fond.' ] },
   { v: '0.3.83', date: '28 décembre 2026', items: [
     'Une vraie image de victoire pour chacun des 77 personnages, à l’écran de fin.',
     'Commentateurs : il ne reste que des phrases dites pendant les parties. Les blagues inventées sont parties.',
@@ -3562,6 +3600,32 @@ function whyHtml(m, selNi, rows, shown) {
   return '<div class="mxwhy' + (open ? ' open' : '') + '"><button data-act="whyToggle" aria-expanded="' + open + '">D\'où viennent les chiffres de la case ' + (i + 1) + '<span class="wycar">' + CHEV_RIGHT + '</span></button>' +
     (open ? '<ul>' + l.map(function (r) { return '<li><b>' + esc(r.a.name) + '</b><strong>' + Math.round(chance(r.cells[i].bd.target) * 100) + ' %</strong><span>' + breakdownHtml(r.cells[i].bd) + '</span></li>'; }).join('') + '</ul><p>Il faut rouler ce total ou moins avec deux dés. Plus le total est haut, plus la chance est grande.</p>' : '') + '</div>';
 }
+/* La chance que toute la mission passe, secours et fatigue compris : le calcul exact, case après case, avec la fatigue que chaque jet ajoute. */
+function missionChance(m) {
+  if (!isReady(G, m) || m.nodes.some(function (nd) { return nd.hidden; })) return null;
+  var who = m.nodes.map(function (nd, i) { return agentById(G, G.assign[key(m.id, i)]); }), keep = who.map(function (a) { return a.fatigue; }), memo = {}, on = G.cfg.fatigueOn;
+  function add(a, n, fn) { var f = a.fatigue; if (on && n) a.fatigue = fatiguePoints(a) + n; var v = fn(); a.fatigue = f; return v; }
+  function spare(a, act) { return hasMark(a, 'virtuose:' + act) || hasMark(a, 'sangfroid'); }
+  function go(i) {
+    if (i === m.nodes.length) return 1;
+    var k = i + '|' + who.map(function (a) { return fatiguePoints(a); }).join(','); if (memo[k] !== undefined) return memo[k];
+    var a = who[i], nd = m.nodes[i], t = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd).target, ps = chance(t - 2), pc = chance(t) - ps, next = function () { return go(i + 1); };
+    var v = ps * next() + pc * add(a, spare(a, nd.action) ? 0 : 1, next);
+    if (1 - ps - pc > 0) v += (1 - ps - pc) * add(a, 1, function () {
+      var t2 = breakdown(G, a, ACTION_BY_ID[nd.fallback], m, true, nd).target, fs = chance(t2 - 2), fc = chance(t2) - fs, base = hasMark(a, 'joker') ? 0 : 1;
+      return fs * add(a, base, next) + fc * add(a, base + (spare(a, nd.fallback) ? 0 : 1), next);
+    });
+    return memo[k] = v;
+  }
+  var out = go(0); who.forEach(function (a, i) { a.fatigue = keep[i]; });
+  return out;
+}
+/* La même ligne, de la même hauteur, que la mission soit complète ou non : rien ne bouge quand on place quelqu'un. */
+function oddsHtml(m) {
+  var c = missionChance(m), dark = m.nodes.filter(function (nd) { return nd.hidden; }).length, st = staffed(G, m), n = m.nodes.length;
+  return '<div class="mxodds' + (c === null ? ' off' : '') + '"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><span>Toute la mission</span><b>' + (c === null ? '–' : Math.round(c * 100) + ' %') + '</b><small>' +
+    (c !== null ? 'secours et fatigue compris' : st < n ? plural(n - st, 'case à remplir', 'cases à remplir') : dark ? plural(dark, 'étape encore cachée', 'étapes encore cachées') : 'il manque des agents') + '</small></div>';
+}
 function matrixHtml(m, comic) {
   var n = m.nodes.length, selNi = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
   // Une étape à deux voies tenue par l'agent d'un autre joueur : on ne change pas sa voie. On peut seulement regarder l'autre voie, pour soi (G.viewAlt).
@@ -3623,7 +3687,11 @@ function matrixHtml(m, comic) {
       if (wait) ask = '<div class="mxask"><span><b>' + esc(a.name) + '</b> est sur <b>' + esc(missionById(G, r.at).title) + '</b>. Le déplacer sur la case ' + (i + 1) + ' ?</span>' +
         '<span class="mxaskbtns"><button class="btn small" data-act="moveYes">Déplacer</button><button class="btn ghost small" data-act="moveNo">Annuler</button></span></div>';
       // Étape à deux voies, aucune choisie : pas de chance à montrer, elle dépend de la voie. La cellule le dit et ne place personne.
-      if (c.open) return '<button class="mxc na' + (selNi === i ? ' col' : '') + '" disabled' + tip(tipLines('Deux voies possibles', 'Choisis d\'abord une voie, en haut de la colonne')) + '><small>N/A</small></button>';
+      // Deux voies, aucune prise : la case montre les deux chances. Toucher l'une prend cette voie et place l'agent, d'un seul geste.
+      if (c.open) return '<span class="mx2' + (selNi === i ? ' col' : '') + '">' + [m.nodes[i], m.nodes[i].alt].map(function (w, wi) {
+        var x = breakdown(G, a, ACTION_BY_ID[w.action], m, false, w), ac = ACTION_BY_ID[w.action];
+        return '<button class="mxc way' + (c.why ? ' no' : '') + '" data-act="cell" data-way="' + wi + '" data-id="' + a.id + '" data-ni="' + i + '"' + tip(c.why ? c.why : w.hidden ? 'Voie cachée' : tipLines(a.name + ' : ' + ac.label, breakdownText(x))) + '>' + (w.hidden ? '<b>?</b>' : '<i class="s-' + ac.stat + '">' + aIcon(ac.id) + '</i><span>' + Math.round(chance(x.target) * 100) + '</span>') + '</button>';
+      }).join('') + '</span>';
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
@@ -3638,7 +3706,7 @@ function matrixHtml(m, comic) {
   });
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
-  return '<div class="mx' + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
+  return oddsHtml(m) + '<div class="mx' + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
     '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + whyHtml(m, selNi, rows, shown);
 }
 
@@ -4225,6 +4293,8 @@ function bdFrame(q, inner, over, cls, white, pg) {
 var POSES = true, poseSeen = {};
 function hdSrc(a) { return 'img/hd/' + (a.n < 10 ? '0' : '') + a.n + '.webp'; }
 function poseSrc(a, rec) { return 'img/pose/' + (a.n < 10 ? '0' : '') + a.n + '-' + rec.action + '-' + rec.outcome + '.webp'; }
+/* Les deux plans d'un décor, découpés d'après sa profondeur : -f, le fond ; -n, le devant (transparent). Sans eux (POSES faux), l'image entière sert aux deux. */
+function planeSrc(src, k) { return POSES ? src.replace(/\.webp$/, '-' + k + '.webp') : src; }
 function poseImg(a, rec, b, fb, cx, mv) {
   var h = b.h * (fb ? 1.16 : 1.04), w = h * 4 / 3; if (!fb && b.w < 700) cx = .66;
   return '<img class="bdman pose" decoding="sync" alt="" src="' + poseSrc(a, rec) + '" style="' + mv + 'left:' + Math.round(b.w * cx - w / 2) + 'px;top:' + Math.round(b.h - h + b.h * .03) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px">';
@@ -4232,7 +4302,8 @@ function poseImg(a, rec, b, fb, cx, mv) {
 /* Les poses de la ronde se chargent dès le lancement : aucune n'arrive en retard sur son dé. */
 function posePreload() {
   if (!POSES || typeof Image === 'undefined' || !G || !G.results) return;
-  G.results.forEach(function (r) { r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (!a || !a.n) return; var u = poseSrc(a, st.rec); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].onerror = function () { if (POSES) { POSES = false; render(); } }; /* pas de poses à cette adresse : on garde les portraits */ poseSeen[u].src = u; } }); });
+  G.results.forEach(function (r) { (r.plan || []).forEach(function (st) { var sn = r.mission.big ? 'img/bd/' + BD_SCENE[st.label] + '.webp' : BIG_PHOTO[r.mission.place] ? 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp' : ''; if (sn) ['f', 'n'].forEach(function (k) { var u = planeSrc(sn, k); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].src = u; } }); });
+    r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (!a || !a.n) return; var u = poseSrc(a, st.rec); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].onerror = function () { if (POSES) { POSES = false; render(); } }; /* pas de poses à cette adresse : on garde les portraits */ poseSeen[u].src = u; } }); });
 }
 /* Le mouvement d'une case : l'agent avance très lentement, le décor glisse derrière lui, plus lent au loin que devant. Il ne repart pas quand l'écran est redessiné
    ni quand la pose change : le temps écoulé est gardé par test. Une case passée reste figée où elle en était. */
@@ -4251,8 +4322,8 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var cls = (pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait')) + (fb ? ' fb' : '') + (live ? ' live ph' + phase : '') + (skipped ? ' skipped' : '');
   // le cadre
   var ih = b.h * (fb ? 1.5 : (pg.tall ? 1.36 : 1.26)), iw = ih * .75, cx = b.w > 1200 ? .72 : (small ? .69 : .71), top = b.h * (fb ? .04 : .13);
-  var mv = pend ? '' : bdTime(pg.k, live, true), sc = ' decoding="sync" alt="" src="' + (pg.scene || 'img/bd/' + BD_SCENE[label] + '.webp') + '" style="' + mv + (pg.scene ? 'object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%' : '') + '">';
-  var inner = '<img class="bdsc far"' + sc + (pend ? '' : '<img class="bdsc near"' + sc) + '<i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
+  var mv = pend ? '' : bdTime(pg.k, live, true), scn = pg.scene || 'img/bd/' + BD_SCENE[label] + '.webp', sc = ' style="' + mv + (pg.scene ? 'object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%' : '') + '">';
+  var inner = '<img class="bdsc far" decoding="sync" alt="" src="' + (pend ? scn : planeSrc(scn, 'f')) + '"' + sc + (pend ? '' : '<img class="bdsc near' + (POSES ? ' cut' : '') + '" decoding="sync" alt="" src="' + planeSrc(scn, 'n') + '"' + sc) + '<i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
     (a.n ? (landed && POSES ? poseImg(a, rec, b, fb, cx, mv) : '<img class="bdman" decoding="sync" alt="" src="' + hdSrc(a) + '" style="' + (live && !phase ? '' : mv) + 'left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">') : '') + (live && landed ? '<i class="bdflash"></i>' : '');
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
   var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i></div>' +
@@ -4599,9 +4670,9 @@ function rewardCard(id, first, i) {
     // Deux savoir-faire : chacun avec son icône à la couleur de sa stat, puis combien d'agents l'ont. Zéro ressort en jaune : c'est un trou à combler.
     gaps = '<span class="rwhave rwmulti"><span>Dans l\'équipe</span>' + sk.map(function (f) { var n = teamHas(f.skill); return '<span class="rwn" style="--c:var(--' + ACTION_BY_ID[f.skill].stat + ')"' + tip(tipLines(ACTION_BY_ID[f.skill].label, n ? plural(n, 'agent l\'a', 'agents l\'ont') : 'Personne ne l\'a')) + '>' + aIcon(f.skill) + '<b class="' + (n ? '' : 'zero') + '">' + n + '</b></span>'; }).join('') + '</span>';
   }
-  return '<button class="rwcard' + (sel ? ' sel' : (G.rewardPick ? ' dim' : ' ask')) + (rar === 'Épique' ? ' rare' : '') + (e.heal ? ' heal' : '') + (first ? ' deal' : '') + '" style="--i:' + i + '" data-act="pickElement" data-id="' + id + '" aria-pressed="' + sel + '"' + tip(tipLines.apply(null, [elLabel(e)].concat(elEffects(e)))) + '>' +
-    '<div class="rwmain">' + elTags(e, 'xl') + (sel ? '<span class="rwfx">' + elEffects(e).map(esc).join('<br>') + '</span>' : '') + '</div>' +
-    '<div class="rwmeta">' + (e.heal ? '<span class="rwheal">Remet un blessé en jeu, tout de suite</span>' : '') + (rar ? '<span class="rwrar">' + rar + '</span>' : '') + gaps +
+  return '<button class="rwcard' + (sel ? ' sel' : (G.rewardPick ? ' dim' : ' ask')) + (rar === 'Épique' ? ' rare' : '') + (directOf(e) ? ' heal' : '') + (first ? ' deal' : '') + '" style="--i:' + i + '" data-act="pickElement" data-id="' + id + '" aria-pressed="' + sel + '"' + tip(tipLines.apply(null, [elLabel(e)].concat(elEffects(e)))) + '>' +
+    '<div class="rwmain">' + elTags(e, 'xl') + (sel && !directOf(e) ? '<span class="rwfx">' + elEffects(e).map(esc).join('<br>') + '</span>' : '') + '</div>' +
+    '<div class="rwmeta">' + (directOf(e) ? '<span class="rwheal">' + directOf(e).meta + '</span>' : '') + (rar ? '<span class="rwrar">' + rar + '</span>' : '') + gaps +
     slotBar(e.cost, e.cost) + '</div></button>';
 }
 function viewReward() {
@@ -4609,6 +4680,14 @@ function viewReward() {
   if (!rw) return '<div class="wrap">' + topHtml('Récompense', true) + waitHtml() + '</div>';
   G.rewardSeen = true;
   var cards = rw.offer.map(function (id, i) { return rewardCard(id, first, i); }).join('');
+  var skip = '<div class="row"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? 'Confirmer : aucune récompense' : 'Passer la récompense') + '</button></div>';
+  if (pick && pick.rest) {
+    var tired = mine(G.roster).filter(function (a) { return a.fatigue && !a.injured; });
+    return '<div class="wrap">' + topHtml('Récompense', true) + '<div class="rwlist">' + cards + '</div><div class="rwnow" id="pickgrid"><p><b>Repos</b> : ' + plural(tired.length, 'agent récupère', 'agents récupèrent') + '.</p><button class="btn" data-act="takeRest">Reposer toute l\'équipe</button></div>' +
+      '<div class="grid">' + tired.map(function (a) { return agentCard(a, { act: 'none', rich: true }); }).join('') + '</div>' + skip + '</div>';
+  }
+  if (pick && pick.hire) return '<div class="wrap">' + topHtml('Récompense', true) + '<div class="rwlist">' + cards + '</div>' +
+    pickerHtml(rw.recs || [], { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: '<b>Renfort</b> : qui rejoint la cellule ?' }) + skip + '</div>';
   return '<div class="wrap">' + topHtml('Récompense', true) +
     '<div class="rwlist">' + cards + '</div>' +
     pickerHtml(mine(G.roster), { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')',
@@ -4618,7 +4697,7 @@ function viewReward() {
       var no = whyNot(G, a, pick.id);
       return no ? { cls: 'full', noteHtml: slotLine(a) + '<span class="notice">' + esc(no) + '</span>' } : { cls: 'ask', noteHtml: slotLine(a, pick.cost) + gainHtml(a, pick) };
     } }) +
-    '<div class="row"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? 'Confirmer : aucune récompense' : 'Passer la récompense') + '</button></div></div>';
+    skip + '</div>';
 }
 
 function viewRecruit() {
@@ -4675,11 +4754,46 @@ function galAgents() {
     return { id: 'gal' + p.n, n: p.n, name: p.name, title: p.title, qui: p.qui, stats: { corps: p.stats.corps, esprit: p.stats.esprit, ame: p.stats.ame }, elements: el, fatigue: false, marks: [], tally: { fb: 0, act: {} } };
   }).sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
 }
+/* La revue des images : pour chaque agent, son portrait, sa victoire et ses dix-huit poses. Toucher une image l'agrandit ; les flèches passent à la suivante.
+   « À refaire » se garde sur cet appareil, et la liste se copie d'un coup. */
+var galPick = 0, galZoom = -1, REDO_KEY = 'cellule-refaire', GAL_OUT = [['success', 'Réussi'], ['cost', 'De justesse'], ['fail', 'Raté']], galRedo = {};
+try { galRedo = JSON.parse(localStorage.getItem(REDO_KEY) || '{}') || {}; } catch (e) { galRedo = {}; }
+function galShots(a) {
+  var l = [{ k: 'portrait', t: 'Portrait', u: hdSrc(a) }, { k: 'win', t: 'Victoire', u: 'img/pose/' + (a.n < 10 ? '0' : '') + a.n + '-win.webp' }];
+  GAL_OUT.forEach(function (o) { ACTIONS.forEach(function (ac) { l.push({ k: ac.id + '-' + o[0], t: ac.label + ', ' + o[1].toLowerCase(), u: poseSrc(a, { action: ac.id, outcome: o[0] }), ac: ac, o: o[0] }); }); });
+  return l;
+}
+function galId(a, x) { return a.n + ':' + x.k; }
+function galStep(d) { var l = galAgents(), i = l.map(function (a) { return a.n; }).indexOf(galPick); galPick = l[(i + d + l.length) % l.length].n; }
+function galTile(a, x, i, big) { return '<button class="gshot' + (big ? ' big' : '') + (galRedo[galId(a, x)] ? ' redo' : '') + '" data-act="galZoom" data-id="' + i + '" aria-label="' + esc(a.name + ' : ' + x.t) + '"><img loading="lazy" alt="" src="' + x.u + '">' + '<b' + (big ? '' : ' class="sm"') + '>' + x.t + '</b>' + '</button>'; }
+function redoText() { var names = {}; galAgents().forEach(function (a) { galShots(a).forEach(function (x) { if (galRedo[galId(a, x)]) (names[a.name] = names[a.name] || []).push(x.t); }); }); return Object.keys(names).map(function (n) { return n + ' : ' + names[n].join(' ; '); }).join('\n'); }
+function redoBar() { var n = Object.keys(galRedo).length; return n ? '<button class="btn small" data-act="galCopy">Copier la liste à refaire (' + n + ')</button>' : ''; }
+function galAgentView(a) {
+  var sh = galShots(a), z = galZoom >= 0 ? sh[galZoom] : null;
+  var h = '<div class="wrap">' + brandHtml() + '<div class="row"><button class="btn ghost small" data-act="galBack">‹ Tous les agents</button><button class="btn ghost small" data-act="galPrev">‹ Précédent</button><button class="btn ghost small" data-act="galNext">Suivant ›</button>' + redoBar() + '</div>' +
+    '<div class="dhead"><h2>' + esc(a.name) + '</h2><p class="lead">' + esc(a.title) + '. Touche une image pour l\'agrandir.</p></div>' +
+    '<div class="gtop">' + galTile(a, sh[0], 0, true) + galTile(a, sh[1], 1, true) + '</div><div class="gposes"><span></span>' +
+    ACTIONS.map(function (ac) { return '<span class="ghd s-' + ac.stat + '">' + aIcon(ac.id) + esc(ac.label) + '</span>'; }).join('') +
+    GAL_OUT.map(function (o, oi) { return '<span class="grw o-' + o[0] + '">' + o[1] + '</span>' + ACTIONS.map(function (ac, ai) { var i = 2 + oi * 6 + ai; return galTile(a, sh[i], i); }).join(''); }).join('') + '</div></div>';
+  if (z) h += '<div class="gzoom" data-act="galZoom" data-id="-1"><div class="gzbox" data-act="none"><img alt="" src="' + z.u + '"><div class="gzbar"><button class="btn ghost" data-act="galZoom" data-id="' + ((galZoom + 19) % 20) + '" aria-label="Image précédente">‹</button><div><b>' + esc(a.name) + '</b><span>' + z.t + ' · ' + (galZoom + 1) + ' sur 20</span></div><button class="btn' + (galRedo[galId(a, z)] ? '' : ' ghost') + '" data-act="galRedo" data-id="' + galId(a, z) + '">À refaire</button><button class="btn ghost" data-act="galZoom" data-id="' + ((galZoom + 1) % 20) + '" aria-label="Image suivante">›</button><button class="btn ghost" data-act="galZoom" data-id="-1" aria-label="Fermer">' + CLOSE_ICON + '</button></div></div></div>';
+  return h;
+}
+function galClick(act, id) {
+  if (act === 'galPick') { galPick = +String(id).replace('gal', ''); galZoom = -1; render(); toTop(); return true; }
+  if (act === 'galBack') { var was = galPick; galPick = 0; galZoom = -1; render(); var c = document.querySelector('[data-act="galPick"][data-id="gal' + was + '"]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); return true; }
+  if (act === 'galPrev' || act === 'galNext') { galStep(act === 'galNext' ? 1 : -1); galZoom = -1; render(); toTop(); return true; }
+  if (act === 'galZoom') { galZoom = +id; render(); return true; }
+  if (act === 'galRedo') { if (galRedo[id]) delete galRedo[id]; else galRedo[id] = 1; try { localStorage.setItem(REDO_KEY, JSON.stringify(galRedo)); } catch (e) { /* sans effet */ } render(); return true; }
+  if (act === 'galCopy') { copyOut(redoText()); galSaid = true; render(); return true; }
+  return false;
+}
+var galSaid = false;
 function viewGallery() {
-  var list = galAgents();
-  return '<div class="wrap">' + brandHtml() + '<div class="row"><button class="btn ghost small" data-act="galClose">‹ Retour à la partie</button></div>' +
-    '<div class="dhead"><h2>Tous les agents du jeu</h2><p class="lead">' + list.length + ' agents. Leurs stats et leurs tags de départ, avant toute partie.</p></div>' +
-    '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'none', rich: true, noteHtml: '<i>' + esc(a.qui) + '</i>', noInfo: true }); }).join('') + '</div></div>';
+  var list = galAgents(), one = galPick ? list.filter(function (a) { return a.n === galPick; })[0] : null, said = galSaid && exportText ? '<div class="gcopy"><p>' + esc(copyMsg) + '</p><textarea readonly rows="4">' + esc(exportText) + '</textarea></div>' : '';
+  if (one) return galAgentView(one).replace('<div class="dhead">', said + '<div class="dhead">');
+  return '<div class="wrap">' + brandHtml() + '<div class="row"><button class="btn ghost small" data-act="galClose">‹ Retour à la partie</button>' + redoBar() + '</div>' + said +
+    '<div class="dhead"><h2>Tous les agents du jeu</h2><p class="lead">' + list.length + ' agents. Leurs stats et leurs tags de départ, avant toute partie. Touche un agent pour voir toutes ses images.</p></div>' +
+    '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'galPick', rich: true, noteHtml: '<i>' + esc(a.qui) + '</i>', noInfo: true }); }).join('') + '</div></div>';
 }
 /* ---- La fenêtre de détails ----
    La fiche d'un agent s'ouvre par-dessus l'écran en cours, sans le quitter : on garde sa place et son défilement.
@@ -5493,7 +5607,8 @@ function netLeave() {
 function netClick(act) {
   if (act === 'notes') { notesOpen = true; menuOpen = false; render(); return true; }
   if (act === 'agsort') { var sk = arguments[1]; endSort = endSort.k === sk ? { k: sk, dir: -endSort.dir } : { k: sk, dir: sk === 'name' ? 1 : -1 }; render(); return true; }
-  if (act === 'gallery') { galOpen = true; menuOpen = false; render(); toTop(); return true; }
+  if (act.indexOf('gal') === 0 && act !== 'gallery' && act !== 'galClose') return galClick(act, arguments[1]);
+  if (act === 'gallery') { galOpen = true; galPick = 0; galZoom = -1; galSaid = false; menuOpen = false; render(); toTop(); return true; }
   if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
   if (act === 'bdMode') { bdOn = !bdOn; prefSet(BD_KEY, bdOn); render(); return true; }
@@ -5714,6 +5829,7 @@ function onClick(e) {
       // L'élément est choisi, l'agent aussi : c'est déjà deux gestes voulus, on donne tout de suite.
       G.confirm = null;
       var ga = agentById(G, id), gel = G.rewardPick;
+      if (ELEMENT_BY_ID[gel].hire) { popCard(el.closest('.acard'), 'gainfx', '', function () { op('give', { el: gel, aid: id }); G.rewardPick = null; render(); }); return; }
       if (ga && canTake(G, ga, gel)) { celebrate(el.closest('.acard'), gel, function () { op('give', { el: gel, aid: id }); G.rewardPick = null; render(); }); return; }
     }
     else G.confirm = null; // rien n'attend d'agent : la fiche s'ouvre par son bouton
@@ -5741,7 +5857,7 @@ function onClick(e) {
     // S'il y est déjà, il la quitte. S'il vient d'une autre mission, une deuxième touche confirme.
     // Après un placement, la case vide suivante devient la case choisie.
     var cmid = G.open, cni = act === 'cell' ? parseInt(el.getAttribute('data-ni'), 10) : (G.sel && G.sel.mid === cmid ? G.sel.ni : -1);
-    var cmm = missionById(G, cmid); if (cni >= 0 && cmm && cmm.nodes[cni] && cmm.nodes[cni].alt && !routePicked(G, cmm, cni)) cni = -1; // deux voies, aucune choisie : on ne place personne
+    var cmm = missionById(G, cmid); if (cni >= 0 && cmm && cmm.nodes[cni] && cmm.nodes[cni].alt && !routePicked(G, cmm, cni)) { var cway = el.getAttribute('data-way'); if (cway === null || whyNotAssign(G, cmm, cni, id)) cni = -1; else op('route', cway === '1' ? { mid: cmid, i: cni } : { mid: cmid, i: cni, keep: true }); } // deux voies, aucune choisie : la moitié touchée dit laquelle
     if (cni >= 0) {
       var ck = key(cmid, cni), mk = cellKey(id, cmid, cni), was = G.confirm;
       G.confirm = null; G.notice = null;
@@ -5777,6 +5893,7 @@ function onClick(e) {
   else if (act === 'afterResolve') { stopReveal(); op('cont'); }
   else if (act === 'pickElement') { G.rewardPick = G.rewardPick === id ? null : id; if (G.rewardPick) afterRender = function () { var el = document.getElementById('pickgrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
   else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); G.rewardPick = null; } else G.confirm = 'skipReward'; }
+  else if (act === 'takeRest') { op('give', { el: REST.id, aid: '' }); G.rewardPick = null; }
   else if (act === 'lateRecruit') { op('lateRecruit'); }
   else if (act === 'recruit') {
     if (!id && G.confirm !== 'noRecruit') { G.confirm = 'noRecruit'; render(); return; } // refuser une recrue se confirme
@@ -5820,6 +5937,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('input', onNameInput); document.addEventListener('change', onNameDone);
   document.addEventListener('keydown', function (e) {
     if (e.target && NAME_IDS.indexOf(e.target.id) >= 0) { if (e.key === 'Enter') e.target.blur(); return; }
+    if (galOpen && galPick && (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { var gd = e.key === 'ArrowRight' ? 1 : -1; if (e.key === 'Escape') { if (galZoom >= 0) galClick('galZoom', -1); else galClick('galBack'); } else if (galZoom >= 0) galClick('galZoom', (galZoom + gd + 20) % 20); else galClick(gd > 0 ? 'galNext' : 'galPrev'); e.preventDefault(); return; }
     if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
     if (e.key === 'Escape' && !dlgAgent() && !introShown() && popOn()) { var px = document.querySelector('.popbar [data-act="close"]'); if (px) px.click(); e.preventDefault(); return; }
     if (document.querySelector('.intro') && (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { introClick(e.key === 'Escape' ? 'introClose' : (e.key === 'ArrowRight' ? 'introNext' : 'introPrev')); e.preventDefault(); return; }
