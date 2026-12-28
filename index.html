@@ -722,10 +722,19 @@ html.dlgopen { overflow: hidden; }
 .scorehow { margin: 6px 0 0; max-width: 220px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 /* Le commentateur : une bulle en bas à gauche, par-dessus tout, qui s'efface d'elle-même. Un toucher la ferme. */
 #caster { position: fixed; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 55; max-width: min(420px, calc(100vw - 24px)); cursor: pointer; }
-.cast { display: flex; align-items: flex-start; gap: 8px; padding: 9px 13px 9px 10px; border-radius: 14px 14px 14px 4px; background: #f4d35e; color: #1a1405; font-weight: 700; font-size: 15px; line-height: 1.3; box-shadow: 0 10px 30px rgba(0,0,0,.55); animation: castin .22s cubic-bezier(.2,.8,.2,1); }
-.cast.out { opacity: 0; transform: translateY(6px); transition: opacity .22s, transform .22s; }
-.castmic { flex: none; width: 22px; height: 22px; border-radius: 11px; background: #1a1405; color: #f4d35e; display: inline-flex; align-items: center; justify-content: center; }
-@keyframes castin { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.cast { display: flex; align-items: center; gap: 20px; transform-origin: 0 100%; }
+/* Le commentateur est une bulle de BD qui sort de son micro. Une réplique qui compte (blessé, grande mission, légende) crie : bulle jaune, plus grosse. */
+.castmic { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #000; border: 4px solid #000; box-shadow: 0 0 0 2px #fff, 4px 6px 0 2px #000; rotate: -8deg; } .castmic svg { width: 32px; height: 32px; }
+.casttext { position: relative; padding: 11px 18px 10px; background: #fff; color: #000; border: 4px solid #000; border-radius: 22px 26px 20px 28px; box-shadow: 0 0 0 2px #fff, 5px 7px 0 2px #000; font: 400 22px/1.1 Bangers, Impact, sans-serif; letter-spacing: .035em; text-wrap: balance; }
+.casttext::before, .casttext::after { content: ""; position: absolute; left: -23px; bottom: 9px; width: 26px; height: 24px; background: #000; clip-path: polygon(100% 0, 100% 78%, 0 100%); } .casttext::after { left: -10px; bottom: 15px; width: 15px; height: 13px; background: #fff; }
+.cast.loud .casttext { background: var(--accent); font-size: 28px; padding: 13px 20px 12px; rotate: -1.5deg; } .cast.loud .casttext::after { background: var(--accent); }
+.cast.out { opacity: 0; transform: translateY(6px) scale(.94); transition: opacity .2s, transform .2s; }
+@media (max-width: 560px) { .cast { gap: 17px; } .castmic { width: 46px; height: 46px; } .castmic svg { width: 26px; height: 26px; } .casttext { font-size: 19px; padding: 9px 14px 8px; } .cast.loud .casttext { font-size: 23px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .castmic { animation: castmic .3s cubic-bezier(.2, 1.6, .4, 1); } @keyframes castmic { from { transform: scale(0) rotate(-40deg); } }
+  .casttext { transform-origin: 0 100%; animation: castin .3s cubic-bezier(.2, 1.5, .4, 1) .07s both; } @keyframes castin { from { transform: scale(0) rotate(-6deg); } }
+  .cast.loud .casttext { animation: castin .3s cubic-bezier(.2, 1.7, .4, 1) .07s both, castloud .3s linear .37s; } @keyframes castloud { 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, 1px); } }
+}
 @media (prefers-reduced-motion: reduce) { .cast { animation: none; } }
 .otherteam { display: flex; align-items: center; margin-top: 18px; }
 /* La fiche */
@@ -1026,7 +1035,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   @keyframes hitdown { 0% { transform: none; } 20% { transform: translateX(-6px) rotate(-3deg); } 45% { transform: translateX(5px) rotate(3deg); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
 }
 .plmate { line-height: 0; } .plst { display: flex; justify-content: center; gap: 5px; margin-top: 3px; font-family: var(--mono); font-size: 12px; line-height: 14px; height: 14px; }
-.plmate.hurt .plst, .plmate.away .plst { opacity: .45; }
+.plmate.hurt .plst, .plmate.away .plst, .mxlead.away .plst { opacity: .45; }
+.mxid .plst { margin-top: 0; gap: 8px; } @media (min-width: 761px) { .mxid .plst { font-size: 14px; } }
 .helpbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; margin: 10px 0 0; }
 .helpbar .btn { display: inline-flex; align-items: center; gap: 6px; }
 .mxc.na { color: var(--fine); border-style: dashed; background: transparent; cursor: default; } .mxc.na small { font-size: 11px; letter-spacing: .04em; }
@@ -1067,7 +1077,11 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 /* Un préparatif : une note grise accrochée sous l'étape qu'il aide. Le nom, ce que ça demande, ce que ça donne. */
 .wnotes { display: flex; flex-direction: column; gap: 9px; margin: 9px 0 0 12px; } .wallside .wnotes { margin: 0; }
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
-button.wnote { cursor: pointer; } button.wnote:hover { background: #fff; } .wnote.ready { border-color: var(--accent); outline: 2px solid #000; }
+.wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
+.wgo { display: grid; place-items: center; width: 24px; height: 24px; margin: -2px -3px -2px 0; background: #000; color: var(--accent); } .wgo svg { width: 16px; height: 16px; } .wnh b { flex: 1 1 auto; min-width: 0; } .wnote .wnh { flex-wrap: nowrap; align-items: flex-start; } .innotes .wnote:hover { transform: rotate(1deg) translateY(-3px); }
+/* La photo entière se touche ; ses pastilles et le portrait gardent leur propre bulle. */
+.wzoom { position: absolute; inset: 0 0 auto; z-index: 1; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 1.35; } .wcard .wzoom { bottom: 0; aspect-ratio: auto; inset: 0; } .wpaper { transition: transform .12s ease, box-shadow .12s ease; }
+.wzoom:hover ~ .wpaper { transform: rotate(0) translateY(-4px) scale(1.02); box-shadow: 0 0 0 3px var(--accent), 7px 12px 0 rgba(0, 0, 0, .5); } .wnote.ready { border-color: var(--accent); outline: 2px solid #000; }
 .wnh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; } .wnh b { font: 800 18px/1.05 var(--display); text-transform: uppercase; }
 .wnote .state { padding: 2px 6px; background: #000; color: #fff; } .wnote .state.ok, .wnote .state.want { color: var(--accent); } .wnote .state.bad { color: #ff8d98; }
 .wnote .litemeta { margin-top: 7px; color: #2c343b; } .wnote .sq { width: 23px; height: 23px; background-color: #0c1018; } .wnote .sq.on { background-color: var(--c); } .wnote .sq.unk { --c: #c9d2da; } .wnote .sqwho .portrait { box-shadow: 0 0 0 2px #000; }
@@ -2664,6 +2678,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.64', date: '28 décembre 2026', items: [
+    'Chaque lieu de grande mission a sa photo : les 52 sont dessinés, au mur et sur la première diapo de la projection.',
+    'Tableau des agents, dans une mission : les trois stats de chacun (Corps, Esprit, Âme) sont sous son nom.',
+    'Le mur se touche partout : une photo ouvre l’étape en grand, avec ses préparatifs ; une note de préparatif s’ouvre, au mur comme dans la projection. Une flèche le montre, et tout réagit au survol.',
+    'Correctif : le bouton « Projection » ne faisait rien entre deux rondes, dans l’onglet Missions.',
+    'Le commentateur parle dans une bulle de BD. Ses répliques importantes crient : bulle jaune, plus grosse.' ] },
   { v: '0.3.63', date: '28 décembre 2026', items: [
     'La grande mission s’affiche en tableau de braquage : chaque étape est une photo épinglée au mur, un fil jaune les relie dans l’ordre, et chaque préparatif est accroché sous l’étape qu’il aide.',
     'Chaque acte s’ouvre sur une projection du coup, une étape par diapo. Le bouton « Projection », au-dessus du mur, la rejoue.',
@@ -3301,9 +3321,9 @@ function matrixHtml(m) {
         tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + '</button>';
     }).join('');
     var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
-    // La carte : la photo et le nom, rien d'autre. Stats et tags sont dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
+    // La carte : la photo, le nom, les trois stats et les tags (sur grand écran). Le reste est dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
     left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
-      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span><span class="mxtags">' + tagsHtml(a, true) + '</span></span></button></div>');
+      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + miniStats(a) + '<span class="mxtags">' + tagsHtml(a, true) + '</span></span></button></div>');
     right.push('<div class="mxcells' + rc + '">' + cells + '</div>');
     asks += ask;
   });
@@ -3505,6 +3525,10 @@ function picBtn(who, size) {
   if (!who || !who.id || !G || !agentById(G, who.id)) return portrait(who, size);
   return '<button class="picbtn" data-act="info" data-id="' + who.id + '" aria-label="Fiche de ' + esc(who.name) + '">' + portrait(who, size) + '</button>';
 }
+/* Les trois stats en très court : Corps, Esprit, Âme, chacune dans sa couleur. Sous une photo de l'effectif et dans le tableau des chances. */
+function miniStats(a) {
+  return '<span class="plst">' + ['corps', 'esprit', 'ame'].map(function (k) { return '<b class="s-' + k + '">' + effStat(a, k) + '</b>'; }).join('') + '</span>';
+}
 function crewHtml() {
   return '<div class="plcrew">' + mine(G.roster).map(function (a) {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
@@ -3512,7 +3536,7 @@ function crewHtml() {
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
       tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (a.fatigue ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
       // Ses trois stats, en très court sous la photo : Corps, Esprit, Âme, chacune dans sa couleur.
-      '<span class="plst">' + ['corps', 'esprit', 'ame'].map(function (k) { return '<b class="s-' + k + '">' + effStat(a, k) + '</b>'; }).join('') + '</span></button>';
+      miniStats(a) + '</button>';
   }).join('') +
     // L'onglet Effectif n'existe plus : on y va d'ici.
     '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
@@ -3945,7 +3969,8 @@ function prefOn(k) { try { return localStorage.getItem(k) !== '0'; } catch (e) {
 function prefSet(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) { /* sans effet */ } }
 var WALL_KEY = 'cellule-mur', BD_KEY = 'cellule-bd', wallOn = prefOn(WALL_KEY), bdOn = prefOn(BD_KEY);
 var introOn = false, introAt = 0;
-var BIG_PHOTO = { 'Quartier général de la police': 'qg' }; // les lieux déjà dessinés ; les autres ont leur fiche sans photo
+// La photo de chaque lieu (img/plan). Un lieu ajouté à PLACES sans photo garde sa fiche sans image.
+var BIG_PHOTO = {"Quartier général de la police": "qg", "Dépôt d'armes": "depot-armes", "Tour de communication": "tour-communication", "Convoi de prisonniers": "convoi-prisonniers", "Archives du ministère": "archives-ministere", "Usine d'État": "usine-etat", "Poste de contrôle": "poste-controle", "Imprimerie du régime": "imprimerie-regime", "Banque centrale": "banque-centrale", "Caserne nord": "caserne-nord", "Station de relais": "station-relais", "Port militaire": "port-militaire", "Palais de justice": "palais-justice", "Centrale électrique": "centrale-electrique", "Gare de triage": "gare-triage", "Bureau de la censure": "bureau-censure", "Entrepôt des douanes": "entrepot-douanes", "Résidence du gouverneur": "residence-gouverneur", "Centre de fichage": "centre-fichage", "Prison centrale": "prison-centrale", "Aérodrome militaire": "aerodrome-militaire", "Radio d'État": "radio-etat", "Hôpital militaire": "hopital-militaire", "Académie des officiers": "academie-officiers", "Dépôt de carburant": "depot-carburant", "Central téléphonique": "central-telephonique", "Chantier naval": "chantier-naval", "Pont du fleuve": "pont-fleuve", "Barrage": "barrage", "Raffinerie": "raffinerie", "Silo à grain": "silo-grain", "Arsenal": "arsenal", "Tribunal militaire": "tribunal-militaire", "Camp de travail": "camp-travail", "Laboratoire d'État": "laboratoire-etat", "Hôtel des monnaies": "hotel-monnaies", "Ambassade": "ambassade", "Musée national": "musee-national", "Opéra": "opera", "Stade national": "stade-national", "Université d'État": "universite-etat", "Poste frontière": "poste-frontiere", "Tunnel ferroviaire": "tunnel-ferroviaire", "Observatoire": "observatoire", "Abattoirs": "abattoirs", "Dépôt des tramways": "depot-tramways", "Station de pompage": "station-pompage", "Fonderie": "fonderie", "Parc blindé": "parc-blinde", "Ministère de l'Intérieur": "ministere-interieur", "Garnison sud": "garnison-sud", "Mine de charbon": "mine-charbon"};
 var SWAP_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var PLAY_ICON = '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>';
 function wallOk(m) { return !!(m && m.big && m.nodes.length && m.nodes.every(function (nd) { return BD_SCENE[nd.label]; })); }
@@ -3959,30 +3984,30 @@ function modeBar(m) {
 function planView(m) { return modeBar(m) + (wallOn && wallOk(m) ? wallHtml(m) : '<div class="missions">' + planHtml(m) + '</div>'); }
 /* Les voies d'une étape. Une fois la voie prise, l'autre s'éteint. */
 function wayChips(m, nd, i, orCls) {
-  var chip = function (x, off) { return '<span class="wchip' + (off ? ' not' : '') + '">' + nodeName(x) + '</span>'; };
+  var chip = function (x, off) { return '<span class="wchip' + (off ? ' not' : '') + '"' + (x.bonus && !x.hidden ? tip(x.bonus.name + ' : +' + x.bonus.v) : '') + '>' + (x.hidden ? nodeName(x) : aName(x.action) + (x.bonus ? '<span class="nbonus">+' + x.bonus.v + '</span>' : '')) + '</span>'; };
   return chip(nd) + (nd.alt ? '<span class="' + (orCls || '') + '">ou</span>' + chip(nd.alt, !isLocked(G, m) && routePicked(G, m, i)) : '');
 }
 /* La fiche du coup : la même au mur et à la projection. Au mur, le jour J est sur sa note jaune, pas sur la fiche. */
 function bigPaper(m, withDay) {
   var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.title];
   return '<div class="wpaper">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + '<div class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div><h3 class="wt">' + esc(m.title) + '</h3>' +
-    factsHtml([fact('Difficulté', '<span class="pips">' + pips(m.diff) + '</span>', '', TIP.difficulte())].concat(withDay ? [fact('Jour J', dayText(m), '', TIP.jourJ())] : []).concat([fact('Agents', agentsN(lo === hi ? String(lo) : lo + ' à ' + hi), '', TIP.agents())])) + fxHtmlOf(m) + '</div>';
+    factsHtml([fact('Difficulté', '<span class="pips">' + pips(m.diff) + '</span>', '', TIP.difficulte())].concat(withDay ? [fact('Jour J', dayText(m), '', TIP.jourJ())] : []).concat([fact('Agents', agentsN(lo === hi ? String(lo) : lo + ' à ' + hi), '', TIP.agents())])) + (withDay ? fxHtmlOf(m) : '') + '</div>'; // au mur, les préparatifs réussis ont déjà leur note
 }
 function dayText(m) { var left = m.day - G.round; return left <= 0 ? '<span class="urgent">maintenant</span>' : plural(left, 'ronde', 'rondes'); }
-function wallNote(p, still) {
-  var lo = minOf(p), hi = maxOf(p), tag = still || readOnly ? 'div' : 'button', short = staffed(G, p) === p.nodes.length && !isReady(G, p);
-  return '<' + tag + ' class="wnote' + (isReady(G, p) ? ' ready' : '') + '"' + (tag === 'div' ? '' : ' data-act="open" data-id="' + p.id + '"') + '><div class="wnh"><b>' + esc(p.title) + '</b>' + stateHtml(p) + '</div>' +
+function wallNote(p) {
+  var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p);
+  return '<button class="wnote' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '"><div class="wnh"><b>' + esc(p.title) + '</b>' + stateHtml(p) + (look ? '' : '<span class="wgo">' + CHEV_RIGHT + '</span>') + '</div>' +
     '<div class="litemeta"><div class="squares">' + prepSquares(p) + '</div><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></div>' +
-    (p.fx ? '<div class="wgain">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') + '</' + tag + '>';
+    (p.fx ? '<div class="wgain">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') + '</button>';
 }
 function wallHtml(m) {
   var ord = prepOrder(m), done = doneByStep(m), fresh = planFresh(m), notes = function (s) { return s ? '<div class="wnotes">' + s + '</div>' : ''; };
   var steps = m.nodes.map(function (nd, i) {
     var who = G.assign[key(m.id, i)] ? agentById(G, G.assign[key(m.id, i)]) : null, anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-    return '<div class="wstep' + (anim ? ' ' + anim : '') + '"><div class="wpaper" style="--r:' + [-1, .8, -.6, 1.1, .7, -.9, .6][i % 7] + 'deg"><img alt="" src="' + scenePic(nd) + '"><div class="wname"><i>' + (i + 1) + '</i><span>' + esc(nd.label) + '</span></div>' +
+    return '<div class="wstep' + (anim ? ' ' + anim : '') + '"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':' + i + '" aria-label="Voir l\'étape ' + (i + 1) + ' : ' + esc(nd.label) + '"></button><div class="wpaper" style="--r:' + [-1, .8, -.6, 1.1, .7, -.9, .6][i % 7] + 'deg"><img alt="" src="' + scenePic(nd) + '"><div class="wname"><i>' + (i + 1) + '</i><span>' + esc(nd.label) + '</span></div>' +
       '<div class="wways">' + wayChips(m, nd, i) + (who ? picBtn(who) : '') + '</div></div><span class="wpin"></span>' + notes((ord.at[nd.sid] || []).map(function (p) { return wallNote(p); }).join('') + (done.at[nd.sid] || '')) + '</div>';
   }).join('');
-  return '<div class="wall"><svg class="wstr under" aria-hidden="true"></svg><svg class="wstr over" aria-hidden="true"></svg><div class="wallg"><div class="wallside"><div class="wcard">' + bigPaper(m) + '<span class="wpin"></span></div>' +
+  return '<div class="wall"><svg class="wstr under" aria-hidden="true"></svg><svg class="wstr over" aria-hidden="true"></svg><div class="wallg"><div class="wallside"><div class="wcard"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':-1" aria-label="Voir le plan"></button>' + bigPaper(m) + '<span class="wpin"></span></div>' +
     '<div class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></div>' + notes(ord.general.map(function (p) { return wallNote(p); }).join('') + done.general) + '</div><div class="wallsteps">' + steps + '</div></div></div>' + actSummaryHtml(m.act);
 }
 /* Le fil jaune, d'épingle en épingle : par-dessus les photos dans une rangée, dessous quand il change de rangée (il ne barre jamais un texte). */
@@ -3998,7 +4023,7 @@ function introSlides() {
   bigsOf(G).filter(wallOk).forEach(function (m) { out.push({ m: m, i: -1 }); m.nodes.forEach(function (nd, i) { out.push({ m: m, i: i }); }); });
   return out;
 }
-function introShown() { return introOn && wallOn && G && G.phase === 'plan' && !G.sheet && !galOpen && introSlides().length > 0; }
+function introShown() { return introOn && wallOn && G && (G.phase === 'plan' || G.peek) && !G.sheet && !galOpen && introSlides().length > 0; }
 function introStep(d) { var n = introSlides().length; introAt += d; if (introAt >= n) introOn = false; introAt = Math.max(0, Math.min(introAt, n - 1)); }
 function introHtml() {
   var all = introSlides(), at = Math.min(introAt, all.length - 1), s = all[at], m = s.m, nd = s.i < 0 ? null : m.nodes[s.i], ord = prepOrder(m), ph = BIG_PHOTO[m.title];
@@ -4012,11 +4037,12 @@ function introHtml() {
     (nd ? '<div class="inways">' + wayChips(m, nd, s.i, 'or') + '</div>' : '') + '</div>' +
     '<button class="inarr prev" data-act="introPrev" aria-label="Diapo précédente"' + (at ? '' : ' disabled') + '>' + CHEV_LEFT + '</button><button class="inarr next" data-act="introNext" aria-label="' + (last ? 'Voir le mur' : 'Diapo suivante') + '">' + CHEV_RIGHT + '</button></div>' +
     '<div class="inthumbs">' + thumbs + '</div>' +
-    (list.length ? '<div class="innotes"><div class="inprep">' + plural(list.length, 'Préparatif', 'Préparatifs') + '</div>' + list.map(function (p) { return wallNote(p, true); }).join('') + '</div>' : '') +
+    (list.length ? '<div class="innotes"><div class="inprep">' + plural(list.length, 'Préparatif', 'Préparatifs') + '</div>' + list.map(function (p) { return wallNote(p); }).join('') + '</div>' : '') +
     '<button class="btn ingo" data-act="introClose">Voir le mur</button></div></div>';
 }
 function introClick(act, id) {
-  if (act === 'introOpen') { var m = bigOf(G); introSlides().some(function (s, k) { if (s.m === m) { introAt = k; return true; } return false; }); introOn = true; }
+  if (act === 'introStepOpen') { var ip = String(id).split(':'); introSlides().some(function (s, k) { if (s.m.id === ip[0] && s.i === +ip[1]) { introAt = k; return true; } return false; }); introOn = true; }
+  else if (act === 'introOpen') { var m = bigOf(G); introSlides().some(function (s, k) { if (s.m === m) { introAt = k; return true; } return false; }); introOn = true; }
   else if (act === 'introClose') introOn = false;
   else if (act === 'introGo') introAt = parseInt(id, 10) || 0;
   else introStep(act === 'introNext' ? 1 : -1);
@@ -4575,11 +4601,11 @@ function say(text, pri) {
   var host = document.getElementById('caster');
   if (!host) { host = document.createElement('div'); host.id = 'caster'; host.setAttribute('role', 'status'); host.setAttribute('aria-live', 'polite'); document.body.appendChild(host);
     host.addEventListener('click', function () { host.innerHTML = ''; }); }
-  host.innerHTML = '<div class="cast"><span class="castmic" aria-hidden="true">' + MIC_ICON + '</span><span class="casttext">' + esc(text) + '</span></div>';
+  host.innerHTML = '<div class="cast' + (pri >= 2 ? ' loud' : '') + '"><span class="castmic" aria-hidden="true">' + MIC_ICON + '</span><span class="casttext">' + esc(text) + '</span></div>';
   clearTimeout(casterTimer);
   casterTimer = setTimeout(function () { var c = host.firstChild; if (c) { c.classList.add('out'); setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 250); } }, 2600 + text.length * 45);
 }
-var MIC_ICON = '<svg viewBox="0 0 20 20" width="14" height="14"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var MIC_ICON = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="14" height="18" rx="7" fill="#fff"/><path d="M9.5 8.5h13M9.5 13h13M16 3v17"/><path d="M5.5 13.5c0 6.5 4.5 10.5 10.5 10.5s10.5-4 10.5-10.5M16 24v5M10 29.5h12"/></svg>';
 function casterOnce(k) { if (casterSaid[k]) return false; casterSaid[k] = true; return true; }
 /* Appelé après chaque rendu : regarde ce qui vient d'arriver et en parle une seule fois. */
 function casterTick() {
@@ -4890,7 +4916,8 @@ function netClick(act) {
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
   if (act === 'bdMode') { bdOn = !bdOn; prefSet(BD_KEY, bdOn); render(); return true; }
   if (act === 'wallMode') { wallOn = !wallOn; prefSet(WALL_KEY, wallOn); render(); return true; }
-  if (act.indexOf('intro') === 0) { if (G && G.phase === 'plan') introClick(act, arguments[1]); return true; }
+  if (act.indexOf('intro') === 0) { if (G && (G.phase === 'plan' || G.peek)) introClick(act, arguments[1]); return true; }
+  if (act === 'peekNote') { notify('Les agents se placent quand la prochaine ronde commence.'); return true; }
   if (act === 'welcomeOk') { welcomeSeen = true; try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) { /* sans effet */ } render(); return true; }
   if (act === 'tlAct') { var ta = arguments[1]; if (tlOpen[ta]) delete tlOpen[ta]; else tlOpen[ta] = true; render(); return true; }
   if (act === 'notesClose') { notesOpen = false; render(); return true; }
@@ -5149,7 +5176,7 @@ function onClick(e) {
     }
   }
   else if (act === 'auto') { autoAssign(G, id); G.sel = null; }
-  else if (act === 'open') { var om = missionById(G, id); G.fromBigs = !G.bigView && bigsOf(G).length > 1; /* ouverte de la vue d'ensemble : le retour y ramène */ if (om && om.forBig) G.bigView = om.forBig; openMission(id); toTop(); }
+  else if (act === 'open') { introOn = false; var om = missionById(G, id); G.fromBigs = !G.bigView && bigsOf(G).length > 1; /* ouverte de la vue d'ensemble : le retour y ramène */ if (om && om.forBig) G.bigView = om.forBig; openMission(id); toTop(); }
   else if (act === 'close') { if (G.fromBigs) { G.bigView = null; G.fromBigs = false; } G.open = null; G.sel = null; toTop(); }
   else if (act === 'nextMission' || act === 'prevMission') { var ml = prepOrder(bigOf(G)).flat, mi = ml.indexOf(missionById(G, G.open)), nb = ml.length; if (nb && mi >= 0) openMission(ml[(mi + (act === 'nextMission' ? 1 : nb - 1)) % nb].id); toTop(); }
   else if (act === 'launch') {
