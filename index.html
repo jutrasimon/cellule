@@ -1160,6 +1160,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 /* La question « le déplacer ? » : noir sur jaune, au-dessus du pied. */
 .bdpop .mxask, .bx .mxask { bottom: 104px; width: min(620px, calc(100vw - 32px)); padding: 14px 16px; border: 5px solid #000; border-radius: 0; background: var(--accent) !important; color: #000; box-shadow: 8px 9px 0 rgba(0, 0, 0, .6); font-size: 17px; }
 .mxask .btn { white-space: nowrap; } .bdpop .mxask .btn, .bx .mxask .btn { min-height: 42px; border: 3px solid #000; border-radius: 0; background: #000; color: var(--accent); font: 900 19px/1 var(--display); text-transform: uppercase; } .bdpop .mxask .btn.ghost, .bx .mxask .btn.ghost { background: #fff; color: #000; }
+.unkact { font-style: italic; opacity: .85; }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -2801,6 +2802,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.78', date: '28 décembre 2026', items: [
+    'Préparatifs : un bonus ou une étape retirée dit toujours le savoir-faire de l’étape visée, dans la liste comme en BD. Si la case est encore cachée, c’est écrit.' ] },
   { v: '0.3.77', date: '28 décembre 2026', items: [
     'BD : le verdict de la mission est un vrai tampon, en grand et centré dans la case titre.' ] },
   { v: '0.3.76', date: '28 décembre 2026', items: [
@@ -3669,14 +3672,21 @@ function stepRef(big, sid) {
   var n = big ? stepNo(big, sid) : 0, nd = big && n ? big.nodes[n - 1] : null;
   return 'étape ' + n + (nd && nd.label ? ' · ' + esc(nd.label) : '');
 }
+/* Le savoir-faire de l'étape visée : ce qu'on renforce ou retire se lit sans aller chercher l'étape. Une case encore cachée le dit. */
+function stepActs(big, fx) {
+  var nd = big ? big.nodes.filter(function (x) { return x.sid === fx.sid; })[0] : null; if (!nd) return '';
+  var one = function (x) { return x.hidden ? '<span class="unkact"' + tip(TIP.cachee()) + '>? Inconnue</span>' : aName(x.action); };
+  if (fx.type === 'bonus') return nd.alt ? aName(fx.action) : one(nd); // une étape à deux voies : seulement celle qui reçoit le bonus
+  return one(nd) + (nd.alt ? ' ou ' + one(nd.alt) : '');
+}
 function fxShort(fx, big) {
   if (fx.type === 'bonus') {
     // Sur une étape à deux voies, on dit laquelle reçoit le bonus. Sinon, la place de la carte le dit déjà.
     var forked = false; if (big) big.nodes.forEach(function (nd) { if (nd.sid === fx.sid && nd.alt) forked = true; });
-    if (prepFull) return '<b>+' + fx.v + '</b> ' + (forked ? aName(fx.action) + ', ' : '') + stepRef(big, fx.sid);
+    if (prepFull) return '<b>+' + fx.v + '</b> ' + stepActs(big, fx) + ', ' + stepRef(big, fx.sid);
     return '<b>+' + fx.v + '</b> ' + (forked ? 'sur la voie ' + aName(fx.action) : 'sur cette étape');
   }
-  if (fx.type === 'case') return '<b>✕</b> Retire ' + (prepFull ? 'l\'' + stepRef(big, fx.sid) : 'cette étape');
+  if (fx.type === 'case') return '<b>✕</b> Retire ' + (prepFull ? 'l\'' + stepRef(big, fx.sid) + ' : ' + stepActs(big, fx) : 'cette étape');
   if (fx.type === 'reveal') return '<b>?</b> Dévoile ' + (prepFull ? 'l\'' + stepRef(big, fx.sid) : 'cette étape');
   return '<b>−1</b> Difficulté';
 }
@@ -4238,9 +4248,9 @@ function prepGain(p, won) { // won : l'effet appliqué, une fois la mission réu
   var fx = won || p.fx, big = bigFor(G, p); if (!fx) return '';
   var at = fx.sid && big ? stepNo(big, fx.sid) : 0, nd = at ? big.nodes[at - 1] : null, no = won && fx.n || at, name = won && fx.label ? esc(fx.label) : nd && nd.label ? esc(nd.label) : '';
   var out = function (k, sign, over, main) { return '<span class="coupon g-' + k + '"><b class="gsign">' + sign + '</b><span class="gtxt"><small>' + over + '</small><span class="gmain">' + main + '</span></span></span>'; };
-  if (fx.type === 'bonus') return out('bonus', '+' + fx.v, '<span>Étape ' + no + '</span>' + (nd && nd.alt ? aName(fx.action) : ''), name);
+  if (fx.type === 'bonus') return out('bonus', '+' + fx.v, '<span>Étape ' + no + '</span>' + (nd ? stepActs(big, fx) : ''), name);
   if (fx.type === 'reveal') return out('reveal', '?', won ? 'Étape ' + no + ' dévoilée' : 'Dévoile l\'étape ' + no, name);
-  if (fx.type === 'case') return out('case', '✕', won ? 'Étape ' + no + ' retirée' : 'Retire l\'étape ' + no, '<s>' + name + '</s>');
+  if (fx.type === 'case') return out('case', '✕', won ? 'Étape ' + no + ' retirée' : '<span>Retire l\'étape ' + no + '</span>' + stepActs(big, fx), '<s>' + name + '</s>');
   return out('diff', '−1', 'Toute la mission', 'Difficulté' + (big ? ' <span class="gpips">' + pips(won && fx.from || big.diff) + '<i>›</i>' + pips(Math.max(0, (won && fx.from || big.diff) - 1)) + '</span>' : ''));
 }
 function wallPrep(p) {
