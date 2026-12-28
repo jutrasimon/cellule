@@ -405,7 +405,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .routes { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .ropt { display: inline-flex; flex-wrap: wrap; row-gap: 3px; max-width: 100%; text-align: left; align-items: center; min-height: 30px; padding: 3px 10px; border-radius: 15px; border: 1.5px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: var(--fs-2); font-weight: 600; line-height: 1.2; opacity: .7; }
 button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: var(--muted); }
-.ropt .nbonus { margin-left: 6px; }
+.ropt .nbonus { margin: 0 -4px 0 8px; }
 .ropt.idle { opacity: 1; }
 .ropt.on { opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); }
 .ropt.on::before { content: "✓"; margin-right: 6px; color: var(--accent); font-weight: 700; }
@@ -413,7 +413,7 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .unkname { color: var(--fine); }
 .nw { white-space: nowrap; }
 .cwhat .act { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
-.nbonus { margin-left: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--good); color: var(--good); font-size: var(--fs-4); font-weight: 600; white-space: nowrap; }
+.nbonus { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--good); color: #06180f; font: 700 13px/1 var(--mono); white-space: nowrap; }
 .cnum { flex: none; font-family: var(--mono); font-size: var(--fs-3); font-weight: 600; color: var(--fine); }
 .cwhat { flex: 1 1 auto; min-width: 0; }
 .cwhat .ctx { margin-top: 1px; }
@@ -729,6 +729,7 @@ html.dlgopen { overflow: hidden; }
 .casttext { position: relative; padding: 11px 18px 10px; background: #fff; color: #000; border: 4px solid #000; border-radius: 22px 26px 20px 28px; box-shadow: 0 0 0 2px #fff, 5px 7px 0 2px #000; font: 400 22px/1.1 Bangers, Impact, sans-serif; letter-spacing: .035em; text-wrap: balance; }
 .casttext::before, .casttext::after { content: ""; position: absolute; left: -23px; bottom: 9px; width: 26px; height: 24px; background: #000; clip-path: polygon(100% 0, 100% 78%, 0 100%); } .casttext::after { left: -10px; bottom: 15px; width: 15px; height: 13px; background: #fff; }
 .cast.loud .casttext { background: var(--accent); font-size: 28px; padding: 13px 20px 12px; rotate: -1.5deg; } .cast.loud .casttext::after { background: var(--accent); }
+.cast.bad .casttext, .cast.bad .casttext::after, .cast.bad .castmic { background: var(--bad); }
 .cast.out { opacity: 0; transform: translateY(6px) scale(.94); transition: opacity .2s, transform .2s; }
 @media (max-width: 560px) { .cast { gap: 17px; } .castmic { width: 46px; height: 46px; } .castmic svg { width: 26px; height: 26px; } .casttext { font-size: 19px; padding: 9px 14px 8px; } .cast.loud .casttext { font-size: 23px; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -2694,6 +2695,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.67', date: '28 décembre 2026', items: [
+    'Le commentateur a plus du double de phrases, tirées de la partie du 26 décembre. Il ne répète pas une phrase avant d’avoir passé les autres.',
+    'Il suit les agents : la recrue qui veut faire ses preuves, celui qui vient se reprendre après un échec, la légende, la série de ratés, l’équipe de la dernière chance.',
+    'Sa bulle est rouge quand une mission tombe. Un test raté qu’un secours peut encore sauver reste blanc.',
+    'Le bonus d’un préparatif est un « +1 » vert à côté du savoir-faire, sur la même ligne. Son nom est dans la bulle d’info.' ] },
   { v: '0.3.66', date: '28 décembre 2026', items: [
     'Une recrue refusée par erreur se reprend : bouton « Choisir une recrue » en haut de l’écran, ou « Reprendre la recrue refusée » dans le menu. Valable jusqu’à la recrue suivante, et dans les parties déjà commencées.',
     'À l’écran de recrue, « Personne » demande maintenant une confirmation.' ] },
@@ -3242,7 +3248,7 @@ function fxHtmlOf(m) {
 /* Le nom d'une case : son action, et le bonus qu'un préparatif y a posé. Une case cachée ne dit rien. */
 function nodeName(nd) {
   if (nd.hidden) return '<span class="unkname">? Inconnue</span>';
-  return '<span class="nw">' + aName(nd.action) + '</span>' + (nd.bonus ? '<span class="nbonus">' + esc(nd.bonus.name) + ' +' + nd.bonus.v + '</span>' : '');
+  return '<span class="nw">' + aName(nd.action) + '</span>' + (nd.bonus ? '<span class="nbonus"' + tip(nd.bonus.name + ' : +' + nd.bonus.v) + '>+' + nd.bonus.v + '</span>' : '');
 }
 /* Mission ouverte : toute la ligne tient à l'écran. Une ligne par case : son numéro, son action, ce qu'on y fait, qui la prend. */
 function missionHtml(m, opts) {
@@ -4012,7 +4018,7 @@ function modeBar(m) {
 function planView(m) { return modeBar(m) + (wallOn && wallOk(m) ? wallHtml(m) : '<div class="missions">' + planHtml(m) + '</div>'); }
 /* Les voies d'une étape. Une fois la voie prise, l'autre s'éteint. */
 function wayChips(m, nd, i, orCls) {
-  var chip = function (x, off) { return '<span class="wchip' + (off ? ' not' : '') + '"' + (x.bonus && !x.hidden ? tip(x.bonus.name + ' : +' + x.bonus.v) : '') + '>' + (x.hidden ? nodeName(x) : aName(x.action) + (x.bonus ? '<span class="nbonus">+' + x.bonus.v + '</span>' : '')) + '</span>'; };
+  var chip = function (x, off) { return '<span class="wchip' + (off ? ' not' : '') + '">' + nodeName(x) + '</span>'; };
   return chip(nd) + (nd.alt ? '<span class="' + (orCls || '') + '">ou</span>' + chip(nd.alt, !isLocked(G, m) && routePicked(G, m, i)) : '');
 }
 /* La fiche du coup : la même au mur et à la projection. Au mur, le jour J est sur sa note jaune, pas sur la fiche. */
@@ -4581,47 +4587,72 @@ var CASTER_KEY = 'cellule-commentateur';
 var casterOn = (function () { try { return localStorage.getItem(CASTER_KEY) !== '0'; } catch (e) { return true; } })();
 var casterSaid = {}, casterScope = '', casterAssign = null, casterAt = 0, casterPri = 0, casterTimer = null;
 var CAST = {
-  easy: ['Easy peasy.', '{A}, les mains dans les poches.', 'Flac. C\'est fait.', 'Aucun stress, {A}.', '{A} fait son travail.', 'Du travail de pro, {A}.', 'Tranquille.'],
-  good: ['Yes! {A} passe!', '{A} livre la marchandise.', 'Pas donné, mais {A} l\'a eu.', 'Bien joué, {A}!', 'Ça, c\'est du travail.'],
-  hero: ['Quoi?! {A} à {P}! Personne y croyait!', 'Oh là là, {A}! Ça, c\'est un héros!', '{P}, man. {A} s\'en fout des chiffres.', 'Prenons le gamble, qu\'y disaient. {A} l\'a pris!'],
+  easy: ['Easy peasy.', '{A}, les mains dans les poches.', 'Flac. C\'est fait.', 'Aucun stress, {A}.', '{A} fait son travail.', 'Du travail de pro, {A}.', 'Tranquille.', 'No stress, {A}.', 'Au calme.', 'Facile, {A}.', 'Un jeu d\'enfant.', 'Plac! Easy peasy.', 'Sans problème.', 'Bien propre, {A}.'],
+  good: ['Yes! {A} passe!', '{A} livre la marchandise.', 'Pas donné, mais {A} l\'a eu.', 'Bien joué, {A}!', 'Ça, c\'est du travail.', 'Paf paf paf, {A}!', 'Oh yes! OK, OK, OK!', 'Nice. Bien fait, {A}.', 'Ah oui, bam bam!', 'Plac, plac, plac, plac!', 'C\'est bon, c\'est bon, c\'est bon!', '{A} fait le travail.'],
+  hero: ['Quoi?! {A} à {P}! Personne y croyait!', 'Oh là là, {A}! Ça, c\'est un héros!', '{P}, man. {A} s\'en fout des chiffres.', 'Prenons le gamble, qu\'y disaient. {A} l\'a pris!', 'À {P}! {A} l\'a eu!', 'Waouh, waouh, waouh, {A}!', 'Oh my God, {A}!', '{A} pète des gueules comme jamais!', 'Legendary, {A}! À {P}!'],
   snake: ['Double un! Les dés sont avec nous ce soir!', 'Oh, double un! Magnifique!', 'Double un! Flac flac flac!'],
-  edge: ['Oh, de justesse! De justesse!', 'Au millimètre, {A}. Ça passe, mais ça fatigue.', 'Ouf. Ça passe, mais ça laisse des traces.', 'De justesse, c\'est ce qu\'il fallait!'],
-  miss: ['Oh non, {A}! Faut un secours.', 'Raté. Allez, {A}, rattrape-toi!', 'Shit. Le {X} passe pas.', 'Ah non! On s\'en va au secours.'],
-  upset: ['Une formalité sur papier. Le papier avait tort.', 'Quoi? À {P}? Voyons donc, {A}!', 'Non, non, non! {A}, c\'était dans la poche!'],
+  edge: ['Oh, de justesse! De justesse!', 'Au millimètre, {A}. Ça passe, mais ça fatigue.', 'Ouf. Ça passe, mais ça laisse des traces.', 'De justesse, c\'est ce qu\'il fallait!', 'De justesse, mais {A} l\'a eu!', 'La fatigue rentre, mais {A} l\'a fait.', 'Sur le fil du rasoir. Ça coûte cher.', 'Ouf, ouf, ouf. OK, OK, OK.'],
+  miss: ['Oh non, {A}! Faut un secours.', 'Raté. Allez, {A}, rattrape-toi!', 'Shit. Le {X} passe pas.', 'Ah non! On s\'en va au secours.', 'Oh non, {A}!', 'Shit, shit, shit!', 'Ah non, pourquoi, {A}?', 'Oh là là là là!', 'C\'est pas vrai. Come on, {A}!', 'Ça, c\'est pas nice.', 'Je le savais! J\'avais dit : {X}!'],
+  upset: ['Une formalité sur papier. Le papier avait tort.', 'Quoi? À {P}? Voyons donc, {A}!', 'Non, non, non! {A}, c\'était dans la poche!', '{P}, et pourtant!', 'Raté sur un {P}! Un {P}!', '{A} a raté sur sa force!', 'Un {P}, ça se transforme vite en merde.'],
   boxcars: ['Double six. Rien n\'aurait pu aller plus mal.', 'Double six! Oh non, oh non!', 'Double six. La nuit tourne au vinaigre.'],
-  saved: ['{A} rattrape le coup!', 'Le secours passe! {A}, t\'es là pour ça!', 'Ouf! {A} sauve la mise.', 'Il restait du gaz dans le réservoir, {A}!'],
-  savedAgain: ['Encore {A}! Tout est sur {A}!', '{A} rattrape encore. Quelle machine!', 'Encore un secours, encore {A}. Ça tient!'],
-  fall: ['Oh non, {A}! À terre!', 'Ah non! {A} s\'effondre. Ça fait mal.', 'Ça fait mal, oh là là. {A} est hors jeu.', 'Oh non... {A} tombe. Personne s\'attendait à ça.'],
-  fallTwo: ['Deux blessés. C\'est grave, c\'est grave.', 'Oh non, encore un blessé! C\'est très grave.'],
-  fallLast: ['Si près du but! {A} s\'effondre sur la ligne d\'arrivée!', 'À la dernière étape! Oh non, {A}!'],
-  team: ['C\'est le gros team. Allez!', 'Gros team, gros travail. Go!', 'C\'est des spécialistes. Allez, allez!'],
-  duo: ['{A} et {B}. On connaît leur dynamique.', '{A} et {B}, quelle belle équipe!', '{A} avec {B}. Ça devrait rouler.'],
-  solo: ['{A} y va solo. Les mains dans les poches.', '{A}, en solo. Aucun stress.', 'Solo, {A}? C\'est risqué. J\'aime ça.'],
-  bigGo: ['C\'est le jour J. Tout le monde respire.', 'La grande mission. C\'est maintenant ou jamais.', 'C\'est sérieux, là. C\'est sérieux.'],
-  won: ['Mission réussie! Flac flac flac!', 'C\'est fait. Easy peasy.', 'Réussi comme des pros.', 'Yes! Une de plus.'],
-  lost: ['Mission ratée. Ça fait mal.', 'Ah non. On l\'a échappée.', 'Raté. On la retentera.'],
-  bigWon: ['ON LES DÉTRUIT! La grande mission est à nous!', 'Ils l\'ont fait! Ils l\'ont fait!', 'Wow. La grande mission tombe. Quelle équipe!'],
-  bigLost: ['Oh non... La grande mission tombe.', 'Ah non. Le jour J nous échappe.'],
-  mark: ['{A}, {M}! Une légende est née.', 'Oh! {A} entre dans la légende : {M}!', '{M}! C\'est {A}, ça!'],
-  placeHigh: ['{P}, c\'est easy.', 'Ça, c\'est solide.', '{A} à {P}. Bon choix.'],
-  placeMid: ['{A} à {P}. Ça se tente.', 'On prend. {P}.', '{P}. Correct, correct.'],
-  placeLow: ['{P}... ça vaut-tu la peine?', 'Prenons le gamble!', '{A} à {P}? C\'est des gros risques.'],
-  placeTired: ['Fatigue sur {A}. On croise les doigts.', 'Fatigue sur {A}. Risqué, risqué.'],
-  placeMany: ['Encore {A}? Tout est sur {A}!', '{A}, troisième case. La fatigue va frapper.'],
-  reward: ['Grosse update! Choisis bien.', 'Récompense! À qui on donne ça?', 'Des bonus! On buff qui?'],
-  recruit: ['Nouvelle recrue! Qui on va chercher?', 'Du sang neuf. Qu\'est-ce qu\'on a de besoin?'],
-  dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Le jour J. On place les 97, les 92.'],
-  win: ['Victoire! On les a éclatés!', 'C\'est fini! On les détruit!'],
-  lose: ['Défaite. Ça fait mal. On les aura la prochaine fois.', 'C\'est fini. La cellule est tombée.']
+  saved: ['{A} rattrape le coup!', 'Le secours passe! {A}, t\'es là pour ça!', 'Ouf! {A} sauve la mise.', 'Il restait du gaz dans le réservoir, {A}!', 'Rattrapé! {A} est là pour l\'équipe.', 'Oh, la pression! Mais {A} rattrape.'],
+  savedAgain: ['Encore {A}! Tout est sur {A}!', '{A} rattrape encore. Quelle machine!', 'Encore un secours, encore {A}. Ça tient!', '{A} a tout tenu, man!'],
+  fall: ['Oh non, {A}! À terre!', 'Ah non! {A} s\'effondre. Ça fait mal.', 'Ça fait mal, oh là là. {A} est hors jeu.', 'Oh non... {A} tombe. Personne s\'attendait à ça.', 'Oh non, {A} s\'effondre! Qu\'est-ce qui se passe?', '{A} est hors jeu. Ça, c\'est grave.', 'C\'est dramatique. {A} reste derrière.', 'Merde. {A}, hors jeu. Ça va faire mal, ça.'],
+  fallTwo: ['Deux blessés. C\'est grave, c\'est grave.', 'Oh non, encore un blessé! C\'est très grave.', 'Encore à terre! C\'est vraiment dramatique.', 'Oh là là, l\'équipe est défoncée.'],
+  fallLast: ['Si près du but! {A} s\'effondre sur la ligne d\'arrivée!', 'À la dernière étape! Oh non, {A}!', 'Oh non. Oh non. Si près du but!'],
+  team: ['C\'est le gros team. Allez!', 'Gros team, gros travail. Go!', 'C\'est des spécialistes. Allez, allez!', 'Ça, c\'est un gros team.', 'Oh, ça, c\'est un beau team, là!', 'C\'est un team de choix, là.', 'Tout le team est au rendez-vous.', 'Allez, allez, allez!'],
+  duo: ['{A} et {B}. On connaît leur dynamique.', '{A} et {B}, quelle belle équipe!', '{A} avec {B}. Ça devrait rouler.', '{A} et {B}, ça, c\'est une belle team.', '{A} et {B}. C\'est un bon duo, là.', '{A}, {B}, allez claquer ça!'],
+  solo: ['{A} y va solo. Les mains dans les poches.', '{A}, en solo. Aucun stress.', 'Solo, {A}? C\'est risqué. J\'aime ça.', 'Ready for solo, {A}.', 'Allez, {A}. Grosse pression.', '{A}, c\'est toi pour cette mission. On te fait confiance.'],
+  bigGo: ['C\'est le jour J. Tout le monde respire.', 'La grande mission. C\'est maintenant ou jamais.', 'C\'est sérieux, là. C\'est sérieux.', 'Oh man, ça stresse. La grosse mission.', 'Grosse pression. Allez, allez.', 'Ça va être tough, ça va être tough. Allez!'],
+  won: ['Mission réussie! Flac flac flac!', 'C\'est fait. Easy peasy.', 'Réussi comme des pros.', 'Yes! Une de plus.', 'Tout réussi, bien propre.', 'Parfait, ça.', 'Ils font le travail. Magnifique.', 'Nice, nice. Parfait, bien fait.'],
+  lost: ['Mission ratée. Ça fait mal.', 'Ah non. On l\'a échappée.', 'Raté. On la retentera.', 'Raté. Merde, merde.', 'Oh là là, je suis pas bien.', 'C\'est moche, man. C\'est moche.'],
+  bigWon: ['ON LES DÉTRUIT! La grande mission est à nous!', 'Ils l\'ont fait! Ils l\'ont fait!', 'Wow. La grande mission tombe. Quelle équipe!', 'Waouh! Ils ont fait le travail! Magnifique!'],
+  bigLost: ['Oh non... La grande mission tombe.', 'Ah non. Le jour J nous échappe.', 'Le team s\'effondre. C\'est dramatique.', 'Notre team s\'est désagrégé.', 'Oh là là, quelle catastrophe!'],
+  mark: ['{A}, {M}! Une légende est née.', 'Oh! {A} entre dans la légende : {M}!', '{M}! C\'est {A}, ça!', '{M}! Ça, c\'est puissant. C\'est puissant, {A}!', '{A} va chercher {M}!'],
+  placeHigh: ['{P}, c\'est easy.', 'Ça, c\'est solide.', '{A} à {P}. Bon choix.', '{A} à {P}. Ben oui, ben oui.', '{P}. Au calme.', '{A} à {P}. OK, nice.'],
+  placeMid: ['{A} à {P}. Ça se tente.', 'On prend. {P}.', '{P}. Correct, correct.', '{P}. Ça peut valoir la peine.', '{A} à {P}. C\'est un peu risqué, un peu risqué.', '{P}. On répartit le risque.'],
+  placeLow: ['{P}... ça vaut-tu la peine?', 'Prenons le gamble!', '{A} à {P}? C\'est des gros risques.', '{A} à {P}? C\'est une mission suicide.', '{P}... J\'ai mal, j\'ai peur.', '{A} se sacrifie pour le team.', '{P}. C\'est très, très risqué, là.'],
+  placeTired: ['Fatigue sur {A}. On croise les doigts.', 'Fatigue sur {A}. Risqué, risqué.', '{A} pourrait se reposer, là.', 'Fatigue sur {A}. Gros risque que ça chie.'],
+  placeMany: ['Encore {A}? Tout est sur {A}!', '{A}, troisième case. La fatigue va frapper.', 'Tous nos œufs sur {A}. C\'est risqué.', 'Encore {A}? Faut répartir le risque.'],
+  reward: ['Grosse update! Choisis bien.', 'Récompense! À qui on donne ça?', 'Des bonus! On buff qui?', 'C\'est un gros choix, là.', 'Oh oui. Ça, je veux ça, c\'est sûr.'],
+  recruit: ['Nouvelle recrue! Qui on va chercher?', 'Du sang neuf. Qu\'est-ce qu\'on a de besoin?', 'Qui on pogne?', 'Ça nous prend des spécialistes.', 'Ah, du monde qu\'on voit pas souvent.'],
+  dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Le jour J. On place les 97, les 92.', 'Là, ça va être tough.', 'Là, je stresse.'],
+  win: ['Victoire! On les a éclatés!', 'C\'est fini! On les détruit!', 'Waouh, waouh, waouh! C\'est bien cool, ça!'],
+  lose: ['Défaite. Ça fait mal. On les aura la prochaine fois.', 'C\'est fini. La cellule est tombée.', 'Je pense que c\'est la fin.', 'Notre team s\'est désagrégé. C\'est dead, là.'],
+  // Les moments qui racontent une histoire : la recrue, le retour, la légende, la série noire.
+  star: ['{A}, c\'est trop fort. Trop fort!', '{A}! Quelle brute!', '{A}, c\'est mon top perso.'],
+  missTired: ['Raté. Ça, c\'est la fatigue.', '{A} rate à cause de la fatigue. Oh non.'],
+  missAgain: ['{A} chie encore ça dans la pelle!', '{A} me rend nerveux, man. Nerveux comme tout.', 'Encore {A}? Qu\'est-ce qui se passe?'],
+  fallMany: ['Le team s\'effondre!', 'Oh là là, quelle catastrophe!', 'Tout le monde crève!', 'C\'est catastrophique. C\'est la fin.'],
+  fallStar: ['Oh non, {A}! C\'était notre top perso! C\'est grave comme tout.', '{A} était au sommet! Qu\'est-ce qui se passe?'],
+  newGo: ['{A}, c\'est ta chance de te faire voir.', '{A} vient de rejoindre l\'équipe et veut faire ses preuves.', '{A} is the new kid in town.'],
+  newOk: ['{A} vient de rejoindre l\'équipe, et ça claque!', '{A} fait ses preuves!'],
+  backGo: ['{A} vient se reprendre.', '{A} doit se faire pardonner.', '{A}, de retour sur le terrain.'],
+  backOk: ['C\'était une anomalie tantôt. {A} est de retour!', '{A} gravit les échelons, finalement!'],
+  lastChance: ['C\'est le team de la dernière chance.', 'On est là. On est au mieux qu\'on peut. Allez!'],
+  dayRetry: ['Le team de la dernière chance. Ça va être tough.', 'Ça nous prend du monde frais.']
 };
-function castPick(kind) { var l = CAST[kind]; return l[Math.floor(Math.random() * l.length)]; }
+/* Chaque liste se vide comme un paquet mélangé : une phrase ne revient pas avant que les autres aient passé. */
+var castBag = {};
+function castPick(kind) {
+  var b = castBag[kind]; if (!b || !b.length) b = castBag[kind] = CAST[kind].slice();
+  return b.splice(Math.floor(Math.random() * b.length), 1)[0];
+}
+/* Rouge : la mission vient de tomber. Un test raté qu'un secours peut encore sauver reste blanc. */
+var CAST_BAD = { fall: 1, fallTwo: 1, fallMany: 1, fallStar: 1, fallLast: 1, lost: 1, bigLost: 1, lose: 1 };
+function castSay(pri, kind, v) { say(castLine(kind, v), pri, !!CAST_BAD[kind]); }
+/* Ce que l'agent a vécu avant cette ronde : seulement le passé, jamais la suite de la mission en cours. */
+function castPast(aid) {
+  var a = agentById(G, aid), log = (a && a.log || []).filter(function (e) { return e.r < G.round || e.t === 'join'; }), ms = log.filter(function (e) { return e.t === 'mission'; }), join = log.filter(function (e) { return e.t === 'join'; })[0];
+  return { fresh: !!join && join.r > 1 && !ms.length, back: !!ms.length && !ms[ms.length - 1].ok, choke: log.some(function (e) { return e.t === 'test' && e.out === 'fail'; }), star: !!a && marksOf(asLeft(a)).length >= 2 };
+}
 function castLine(kind, v) {
   v = v || {};
   return castPick(kind).replace(/\{A\}/g, v.a || '').replace(/\{B\}/g, v.b || '').replace(/\{P\}/g, v.p || '').replace(/\{M\}/g, v.m || '').replace(/\{X\}/g, v.x || '')
     .replace(/\{N\}/g, v.n || '').replace(/\{O\}/g, v.o || '');
 }
 // pri : 2 ce qui compte (blessure, grande mission, marque), 1 un test, 0 un placement. Une ligne récente ne cède qu'à plus important qu'elle.
-function say(text, pri) {
+function say(text, pri, bad) {
   if (!casterOn || typeof document === 'undefined' || !text) return;
   pri = pri || 0;
   var now = Date.now();
@@ -4630,7 +4661,7 @@ function say(text, pri) {
   var host = document.getElementById('caster');
   if (!host) { host = document.createElement('div'); host.id = 'caster'; host.setAttribute('role', 'status'); host.setAttribute('aria-live', 'polite'); document.body.appendChild(host);
     host.addEventListener('click', function () { host.innerHTML = ''; }); }
-  host.innerHTML = '<div class="cast' + (pri >= 2 ? ' loud' : '') + '"><span class="castmic" aria-hidden="true">' + MIC_ICON + '</span><span class="casttext">' + esc(text) + '</span></div>';
+  host.innerHTML = '<div class="cast' + (pri >= 2 ? ' loud' : '') + (bad ? ' bad' : '') + '"><span class="castmic" aria-hidden="true">' + MIC_ICON + '</span><span class="casttext">' + esc(text) + '</span></div>';
   clearTimeout(casterTimer);
   casterTimer = setTimeout(function () { var c = host.firstChild; if (c) { c.classList.add('out'); setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 250); } }, 2600 + text.length * 45);
 }
@@ -4642,10 +4673,10 @@ function casterTick() {
   var scope = G.phase + ':' + G.round + ':' + (G.results ? G.results.length : 0);
   if (scope !== casterScope) {
     casterScope = scope; casterSaid = {};
-    if (G.phase === 'reward' && rewardsOf(G).length) say(castLine('reward'), 1);
-    else if (G.phase === 'recruit') say(castLine('recruit'), 1);
-    else if (G.phase === 'end') say(castLine(G.won === true ? 'win' : 'lose'), 2);
-    else if (G.phase === 'plan' && G.missions.some(function (m) { return m.big && m.day === G.round; })) say(castLine('dayJ'), 1);
+    if (G.phase === 'reward' && rewardsOf(G).length) castSay(1, 'reward');
+    else if (G.phase === 'recruit') castSay(1, 'recruit');
+    else if (G.phase === 'end') castSay(2, G.won === true ? 'win' : 'lose');
+    else if (G.phase === 'plan' && G.missions.some(function (m) { return m.big && m.day === G.round; })) castSay(1, G.retrying ? 'dayRetry' : 'dayJ');
   }
   if (G.phase === 'plan') casterPlan(); else casterAssign = null;
   if (G.phase !== 'resolve') return;
@@ -4658,33 +4689,41 @@ function casterTick() {
     if ((G.rphase || 0) >= 2 && casterOnce('t' + it.ri + ':' + it.si)) casterTest(r, it.si);
   } else if (it.type === 'verdict' && casterOnce('v' + it.ri)) {
     var rv = G.results[it.ri], big = rv.mission.big;
-    say(castLine(rv.success ? (big ? 'bigWon' : 'won') : (big ? 'bigLost' : 'lost')), big ? 2 : 1);
+    castSay(big ? 2 : 1, rv.success ? (big ? 'bigWon' : 'won') : (big ? 'bigLost' : 'lost'));
   } else if (it.type === 'marks' && casterOnce('marks')) {
     var x = G.newMarks[G.newMarks.length - 1];
-    if (x) say(castLine('mark', { a: x.agent, m: MARK_BY_ID[x.mark].nom }), 2);
+    if (x) castSay(2, 'mark', { a: x.agent, m: MARK_BY_ID[x.mark].nom });
   }
 }
 function casterMissionStart(r) {
-  var names = [], seen = {};
-  r.steps.forEach(function (s) { if (!seen[s.rec.agentId]) { seen[s.rec.agentId] = true; names.push(s.rec.agent); } });
-  if (r.mission.big) say(castLine('bigGo'), 2);
-  else if (names.length === 1) say(castLine('solo', { a: names[0] }), 1);
-  else if (names.length === 2) say(castLine('duo', { a: names[0], b: names[1] }), 1);
-  else say(castLine('team'), 1);
+  var names = [], ids = [], seen = {};
+  // L'équipe prévue au départ, pas seulement ceux qui ont eu le temps de jouer : sinon « solo » vendait un échec dès la première étape.
+  (r.plan && r.plan.length ? r.plan : r.steps.map(function (s) { return s.rec; })).forEach(function (x) { if (x.agentId && !seen[x.agentId]) { seen[x.agentId] = true; names.push(x.agent); ids.push(x.agentId); } });
+  // Une grande mission déjà ratée : l'historique contient aussi ce lancement-ci, on ne compte que les échecs d'avant.
+  var flops = r.mission.big ? (G.history || []).filter(function (h) { return h.big && h.out === 'ko' && h.title === r.mission.title; }).length - (r.success ? 0 : 1) : 0;
+  if (flops > 0) return castSay(2, 'lastChance');
+  // Seul le premier à jouer est nommé : dire qui part ensuite n'apprend rien sur la fin.
+  if (!r.mission.big && Math.random() < .7) { var p0 = castPast(ids[0]); if (p0.fresh || p0.back) return castSay(1, p0.fresh ? 'newGo' : 'backGo', { a: names[0] }); }
+  if (r.mission.big) castSay(2, 'bigGo');
+  else if (names.length === 1) castSay(1, 'solo', { a: names[0] });
+  else if (names.length === 2) castSay(1, 'duo', { a: names[0], b: names[1] });
+  else castSay(1, 'team');
 }
 function casterTest(r, k) {
   var rec = r.steps[k].rec, odds = chance(rec.target), p = Math.round(odds * 100) + ' %', v = { a: rec.agent, p: p, x: ACTION_BY_ID[rec.action] ? ACTION_BY_ID[rec.action].label.toLowerCase() : '' };
   var saves = 0; for (var i = 0; i < k; i++) { var q = r.steps[i].rec; if (q.fallback && q.agentId === rec.agentId && q.outcome !== 'fail') saves++; }
+  var past = castPast(rec.agentId), often = Math.random() < .6;
   if (rec.hurts) {
     var downSoFar = 0, stop = false; G.results.forEach(function (x) { x.steps.forEach(function (s, si) { if (stop) return; if (s.rec.hurts) downSoFar++; if (x === r && si === k) stop = true; }); });
-    return say(castLine(downSoFar >= 2 ? 'fallTwo' : (rec.node === rec.missionNodes ? 'fallLast' : 'fall'), v), 2);
+    return castSay(2, downSoFar >= 3 ? 'fallMany' : (rec.node === rec.missionNodes ? 'fallLast' : (past.star ? 'fallStar' : (downSoFar >= 2 ? 'fallTwo' : 'fall'))), v);
   }
-  if (rec.roll === 2 && rec.outcome !== 'fail') return say(castLine('snake', v), 1);
-  if (rec.roll === 12 && rec.outcome === 'fail') return say(castLine('boxcars', v), 1);
-  if (rec.fallback) return say(castLine(saves >= 1 ? 'savedAgain' : 'saved', v), 1);
-  if (rec.outcome === 'fail') return say(castLine(odds >= 0.83 ? 'upset' : 'miss', v), 1);
-  if (rec.outcome === 'cost') return say(castLine('edge', v), 1);
-  say(castLine(odds <= 0.42 ? 'hero' : (odds >= 0.83 ? 'easy' : 'good'), v), 1);
+  if (rec.roll === 2 && rec.outcome !== 'fail') return castSay(1, 'snake', v);
+  if (rec.roll === 12 && rec.outcome === 'fail') return castSay(1, 'boxcars', v);
+  if (rec.fallback) return castSay(1, saves >= 1 ? 'savedAgain' : 'saved', v);
+  if (rec.outcome === 'fail') return castSay(1, odds >= 0.83 ? 'upset' : (rec.fatigueBefore > 0 && often ? 'missTired' : (past.choke && often ? 'missAgain' : 'miss')), v);
+  if (rec.outcome === 'cost') return castSay(1, 'edge', v);
+  if (odds > 0.42 && often && (past.fresh || past.back || past.star)) return castSay(1, past.star ? 'star' : (past.fresh ? 'newOk' : 'backOk'), v);
+  castSay(1, odds <= 0.42 ? 'hero' : (odds >= 0.83 ? 'easy' : 'good'), v);
 }
 /* Pendant la planification : un mot quand je place un agent (le chiffre, la fatigue, une case de trop). */
 function casterPlan() {
@@ -4696,11 +4735,11 @@ function casterPlan() {
   var parts = added.split(':'), m = missionById(G, parts[0]), ni = parseInt(parts[1], 10), a = agentById(G, now[added]);
   if (!m || !a || !m.nodes[ni] || m.nodes[ni].hidden) return;
   var bd = breakdown(G, a, ACTION_BY_ID[m.nodes[ni].action], m, false, m.nodes[ni]), odds = chance(bd.target), v = { a: a.name, p: Math.round(odds * 100) + ' %' };
-  if (nodesHeld(G, m, a.id) >= 3) return say(castLine('placeMany', v), 0);
-  if (a.fatigue) return say(castLine('placeTired', v), 0);
-  if (odds >= 0.92) return say(castLine('placeHigh', v), 0);
-  if (odds <= 0.42) return say(castLine('placeLow', v), 0);
-  say(castLine('placeMid', v), 0);
+  if (nodesHeld(G, m, a.id) >= 3) return castSay(0, 'placeMany', v);
+  if (a.fatigue) return castSay(0, 'placeTired', v);
+  if (odds >= 0.92) return castSay(0, 'placeHigh', v);
+  if (odds <= 0.42) return castSay(0, 'placeLow', v);
+  castSay(0, 'placeMid', v);
 }
 
 function toTop() { try { window.scrollTo(0, 0); } catch (e) { /* sans effet */ } }
