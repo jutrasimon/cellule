@@ -247,7 +247,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 /* Portrait : cadré sur le visage dans les cartes, entier dans la fiche */
 .portrait { flex: 0 0 auto; width: 40px; height: 52px; object-fit: cover; object-position: 50% 6%; border-radius: 4px; background: var(--slate, #2a3644); pointer-events: none; }
 .portrait.face { background-repeat: no-repeat; background-size: 210% auto; background-position: 46% 3%; }
-.portrait.md, .portrait.lg, .agsheet > img { background: #2b3743 var(--trame) center / cover no-repeat; }
+.portrait.md, .portrait.lg { background: #2b3743 var(--trame) center / cover no-repeat; }
 .portrait.md { width: 72px; height: 96px; }
 .portrait.lg { width: 132px; height: 176px; object-position: 50% 0; }
 .arole { font-size: var(--fs-4); line-height: 1.25; color: var(--fine); margin-top: -5px; }
@@ -943,9 +943,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
   .portrait { width: 56px; height: 72px; }
   .portrait.md { width: 120px; height: 160px; }
   .portrait.lg { width: 200px; height: 266px; }
-  .slot .portrait, .agrow summary .portrait, .lg .portrait { width: 42px; height: 54px; }
+  .slot .portrait, .lg .portrait { width: 42px; height: 54px; }
   .slot { height: 62px; }
-  .aghead, .agrow summary { grid-template-columns: 46px minmax(140px, 1fr) repeat(6, minmax(52px, 96px)); } /* la colonne de la photo suit sa taille */
   .step.past .portrait { width: 46px; height: 58px; }
   .plmate .portrait { width: 64px; height: 78px; }
   /* Mission ouverte : le tableau à gauche (c'est là qu'on joue), la mission et son fil à droite, toujours visibles à côté. */
@@ -1170,8 +1169,10 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .epsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .epword { position: absolute; left: 24px; top: 26px; } .epnote { position: absolute; left: 22px; bottom: 18px; right: 22px; } .epword b { display: block; rotate: -4deg; transform-origin: 0 100%; font: 400 clamp(70px, 13vw, 168px)/.95 Bangers, Impact, sans-serif; letter-spacing: .02em; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; } .epnote span { display: inline-block; margin-top: 8px; padding: 7px 13px 9px; background: #fff; color: #000; border: 4px solid #000; font-size: 17px; font-weight: 700; }
 .pscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; } .pscard { border: 3px solid #000; background: var(--panel); overflow: hidden; } .pscard header { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--pc); color: #000; } .pscard header i { display: grid; place-items: center; width: 30px; height: 30px; background: #000; color: var(--pc); font: 700 17px/1 var(--mono); font-style: normal; } .pscard header h3 { margin: 0; font: 900 27px/1 var(--display); text-transform: uppercase; color: #000; }
 .psbig { display: flex; align-items: center; gap: 14px; padding: 13px 14px 6px; } .psbig b { font: 900 62px/.9 var(--display); white-space: nowrap; } .psbig span { font-size: 14px; line-height: 1.35; color: var(--muted); } .psfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; padding: 6px 14px 14px; } .psfacts b { display: block; font: 700 21px/1.1 var(--mono); } .psfacts span { font-size: 13px; color: var(--muted); } .psfacts .s-warn { color: var(--warn); } .psfacts .s-bad { color: var(--bad); }
-.psbest { position: relative; display: flex; align-items: flex-end; height: 128px; overflow: hidden; border-top: 3px solid #000; background: color-mix(in srgb, var(--pc) 24%, #0c1018); } .psbest img { position: absolute; right: -12px; bottom: -66px; height: 186px; } .psbest > div { position: relative; padding: 0 14px 12px; } .psbest span { display: block; font-size: 13px; color: #dfe4e8; } .psbest b { display: block; margin: 3px 0 2px; font: 900 27px/1 var(--display); text-transform: uppercase; color: #fff; } .psbest em { font-style: normal; font-size: 14px; color: #dfe4e8; }
-.agsheet { display: flex; align-items: flex-start; gap: 14px; padding: 6px 0 12px 26px; } .agsheet > img { width: 92px; height: 116px; object-fit: cover; object-position: 50% 0; } .agsheet .plst { justify-content: flex-start; gap: 14px; margin: 2px 0 12px; font-size: 24px; line-height: 28px; height: 28px; } .agsheet .pills { flex-wrap: wrap; }
+.psbest { position: relative; display: flex; align-items: flex-end; height: 190px; overflow: hidden; border-top: 3px solid #000; background: color-mix(in srgb, var(--pc) 24%, #0c1018); } .psbest img { position: absolute; right: -18px; bottom: -58px; height: 238px; } .psbest > div { position: relative; padding: 0 14px 12px; } .psbest span { display: block; font-size: 13px; color: #dfe4e8; } .psbest b { display: block; margin: 3px 0 2px; font: 900 27px/1 var(--display); text-transform: uppercase; color: #fff; } .psbest em { font-style: normal; font-size: 14px; color: #dfe4e8; }
+.agrow summary .portrait.md { width: 84px; height: 106px; object-position: 50% 0; border-radius: 0; } .agrow summary .pwrap { line-height: 0; } .agrow .portrait.md + .owntag { min-width: 18px; height: 18px; font-size: 11px; line-height: 18px; right: 3px; bottom: 3px; }
+.aghead, .agrow summary { grid-template-columns: 84px minmax(180px, 1fr) repeat(6, minmax(52px, 96px)); gap: 0 14px; } .agwho { display: block; min-width: 0; } .agwho .agname { display: block; font-size: 22px; line-height: 1.1; } .agwho .plst { justify-content: flex-start; gap: 12px; margin: 5px 0 8px; font-size: 19px; line-height: 22px; height: 22px; } .agwho .pills { flex-wrap: wrap; margin: 0; }
+@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 62px minmax(80px, 1fr) repeat(3, 44px); gap: 0 8px; } .aghead .agsort:nth-child(n+6) { display: none; } .agrow summary { padding-left: 20px; } .aghead { padding-left: 20px; font-size: 12px; } .agrow summary .portrait.md { width: 62px; height: 80px; } .agwho .agname { font-size: 17px; } .agwho .plst { font-size: 15px; gap: 8px; margin: 3px 0 5px; } .agwho .pills .pl { display: none; } .psbest img { height: 200px; bottom: -40px; right: -44px; } }
 @media (max-width: 620px) { .endpanel { height: 400px; } .epcrew { height: 50%; bottom: 66px; left: 0; right: 0; } .epword { left: 14px; top: 40px; } .epword b { font-size: 96px; -webkit-text-stroke-width: 12px; } .epnote { left: 0; right: 0; bottom: 0; background: #fff; border-top: 4px solid #000; height: 66px; display: grid; align-items: center; } .epnote span { margin: 0; border: 0; padding: 0 14px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .epbg, .epcrew, .markpop { animation: none; } }
 /* La note compacte, dans la projection. */
@@ -2830,6 +2831,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.82', date: '28 décembre 2026', items: [
+    'Fin de partie : une pose de victoire choisie pour chaque personnage, et l’agent de la partie en plus grand.',
+    'Fin de partie : une seule rangée par agent, avec une grande photo, ses stats et ses tags toujours visibles. L’ouvrir ne montre que ses jets.' ] },
   { v: '0.3.81', date: '28 décembre 2026', items: [
     'Fin de partie : le verdict est une grande case de BD avec l’équipe du dernier coup. Bilan par joueur : réussite, chance moyenne, justesses, secours, blessures, agent de la partie.',
     'Fin de partie : toucher un agent montre ses stats et ses tags avec tous ses jets.',
@@ -4712,6 +4716,9 @@ function agentStats(G) {
 }
 var OUT_SHORT = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
 function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
+/* La pose de victoire de chacun, choisie à l'œil : le coup de poing, sauf ceux qui lèvent vraiment les bras et La Diva à son micro. */
+var HERO_POSE = { 19: 'discours', 30: 'discours', 42: 'discours', 48: 'discours', 60: 'discours', 63: 'discours', 64: 'discours', 65: 'discours', 66: 'discours', 78: 'discours', 61: 'negociation' };
+function heroSrc(a) { return POSES ? poseSrc(a, { action: HERO_POSE[a.n] || 'combat', outcome: 'success' }) : hdSrc(a); }
 /* Le bilan de chaque joueur : ses agents mis ensemble, et son meilleur. « Chance » est la moyenne visée : au-dessus, il a eu de la chance ; en dessous, non. */
 function playerStatsHtml(list) {
   if (!multi(G)) return '';
@@ -4723,7 +4730,7 @@ function playerStatsHtml(list) {
     return '<section class="pscard" style="--pc:' + playerColor(G, p.id) + '"><header><i>' + esc(playerInitial(G, p.id)) + '</i><h3>' + esc(playerName(G, p.id)) + '</h3></header>' +
       '<div class="psbig"><b>' + (pctOf(t.good, t.n) || '–') + '</b><span>de jets réussis<br>chance moyenne : ' + (pctOf(t.want, t.n) || '–') + '</span></div>' +
       '<div class="psfacts">' + f('Jets', t.n) + f('Missions', Object.keys(ms).length) + f('De justesse', t.cost, 's-warn') + f('Secours', t.fb) + f('Blessures', t.hurt, t.hurt ? 's-bad' : '') + f('Légendes', marks) + '</div>' +
-      (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + (POSES ? poseSrc(best.a, { action: best.a.sf || 'discours', outcome: 'success' }) : hdSrc(best.a)) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + best.good + ' sur ' + best.tests.length + '</em></div></div>' : '') + '</section>';
+      (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + heroSrc(best.a) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + best.good + ' sur ' + best.tests.length + '</em></div></div>' : '') + '</section>';
   }).join('') + '</div>';
 }
 /* La dernière case : le lieu du coup, l'équipe qui y était, et le verdict. */
@@ -4731,7 +4738,7 @@ function endPanel() {
   var last = G.log.filter(function (t) { return t.big || BIG_PHOTO[t.missionTitle]; }).pop() || G.log[G.log.length - 1], seen = {}, crew = [];
   if (last) G.log.forEach(function (t) { if (t.mission === last.mission && !seen[t.agentId]) { seen[t.agentId] = true; var a = agentById(G, t.agentId); if (a && a.n) crew.push(a); } });
   crew = crew.slice(0, 5); var ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
-  return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><div class="epcrew" style="--n:' + Math.max(1, crew.length) + '">' + crew.map(function (a, i) { return '<span><img alt="' + esc(a.name) + '" src="' + (POSES ? poseSrc(a, { action: acts[i], outcome: win ? 'success' : 'fail' }) : hdSrc(a)) + '"></span>'; }).join('') + '</div>' +
+  return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><div class="epcrew" style="--n:' + Math.max(1, crew.length) + '">' + crew.map(function (a, i) { return '<span><img alt="' + esc(a.name) + '" src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i], outcome: 'fail' }) : hdSrc(a)) + '"></span>'; }).join('') + '</div>' +
     '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b></div><div class="epnote"><span>' + (win ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div></div>';
 }
 function viewEnd() {
@@ -4750,10 +4757,9 @@ function viewEnd() {
       return '<tr><td>' + t.round + '</td><td>' + esc(t.missionTitle) + '</td><td>' + (t.fallback ? '<span class="fbtag">Secours</span>' : '') + aName(t.action) + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
         '<td class="o-' + t.outcome + '"><b>' + t.roll + '</b></td><td class="o-' + t.outcome + '">' + OUT_SHORT[t.outcome] + (t.hurts ? ', blessé' : '') + '</td></tr>';
     }).join('');
-    return '<details class="agrow"><summary>' + portrait(x.a) + '<span class="agname">' + esc(x.a.name) + '</span>' +
+    return '<details class="agrow"><summary>' + portrait(x.a, 'md') + '<span class="agwho"><span class="agname">' + esc(x.a.name) + '</span>' + miniStats(x.a) + tagsHtml(x.a, true) + '</span>' +
       '<span class="agnum"><b>' + n + '</b></span><span class="agnum"><b>' + pctOf(x.good, n) + '</b></span><span class="agnum">' + Object.keys(x.missions).length + '</span>' +
       '<span class="agnum">' + x.cost + '</span><span class="agnum">' + x.fb + '</span><span class="agnum">' + x.hurt + '</span></summary>' +
-      '<div class="agsheet">' + (x.a.n ? '<img alt="" src="' + hdSrc(x.a) + '">' : '') + '<div>' + miniStats(x.a) + tagsHtml(x.a, true) + '</div></div>' +
       (n ? '<div class="tablebox"><table><tr><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
   }).join('');
   var actions = Object.keys(s.byAction).map(function (k) {
@@ -4772,7 +4778,7 @@ function viewEnd() {
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
-    '<h2>Par agent</h2><p class="small">Touche un agent pour voir sa fiche et tous ses jets. « Jets » compte chaque lancer, « Missions » chaque mission jouée.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
+    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Jets » compte chaque lancer, « Missions » chaque mission jouée.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
@@ -4876,7 +4882,7 @@ function markPop() {
   var id = G.seed + '', all = {}; G.roster.forEach(function (a) { marksOf(a).forEach(function (k) { all[a.id + ':' + k] = a; }); });
   var old = markSeen; markSeen = { id: id, all: all }; if (!old || old.id !== id || G.phase === 'resolve' || G.phase === 'end') return;
   var k = Object.keys(all).filter(function (x) { return !old.all[x] && x.split(':')[1] === 'complet'; })[0]; if (!k) return;
-  var a = all[k], h = document.createElement('div'); h.className = 'markpop'; h.innerHTML = '<div>' + (a.n ? '<img alt="" src="' + (POSES ? poseSrc(a, { action: 'discours', outcome: 'success' }) : hdSrc(a)) + '">' : '') + markWin('complet', [a.name], true) + '</div>';
+  var a = all[k], h = document.createElement('div'); h.className = 'markpop'; h.innerHTML = '<div>' + (a.n ? '<img alt="" src="' + heroSrc(a) + '">' : '') + markWin('complet', [a.name], true) + '</div>';
   document.body.appendChild(h); var out = function () { if (h.parentNode) h.parentNode.removeChild(h); }; h.addEventListener('click', out); setTimeout(out, 4200);
 }
 function dropToast(dir) {
