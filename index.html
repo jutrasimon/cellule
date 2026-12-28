@@ -1146,6 +1146,13 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 /* Les cases d'une carte : une seule grille serrée, une colonne d'icônes noire, un filet entre les rangées. */
 .wprep .wslots { gap: 0; border: 2px solid #000; } .wprep .wslot { min-height: 32px; background: #fff; } .wprep .wslot + .wslot { border-top: 1px solid #c9d2da; } .wprep .wslot .sq { height: 100%; min-height: 32px; } .wprep .wslot .portrait { height: 32px; } .wprep .wslot:not(.void) { background: #e6e9ec; }
 .wprep .wslot.void { box-shadow: none; color: #59636d; } .wprep .wslot.want { background: var(--accent); color: #000; }
+.popbox.bdpop { width: min(1120px, 100%); height: auto; max-height: 100%; background: #fff; color: #000; border: 5px solid #000; border-radius: 0; box-shadow: 10px 12px 0 rgba(0, 0, 0, .75); }
+.bdpop .popbar { gap: 14px; padding: 10px 12px; border: 0; } .bdpop .popbar .coupon { flex: 0 1 420px; margin-right: auto; min-height: 48px; } .bdpop .iconbtn { width: 48px; height: 48px; border: 0; border-radius: 0; background: #000; color: var(--accent); } .bdpop .iconbtn:hover { background: var(--accent); color: #000; }
+.bdpop .pager { color: #000; } .bdpop .pagerpos { color: #2c343b; font: 800 19px/1 var(--display); text-transform: uppercase; } .bdpop .pagerpos b { color: #000; font: 900 27px/1 var(--display); }
+.bdpop .popbody { padding: 4px 12px 12px; } .bdpop .mx.bd .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .bdpop .mxrwrap { flex: 1 1 auto; } .bdpop .mxrwrap::before { background: linear-gradient(90deg, #fff, transparent); } .bdpop .mxrwrap::after { background: linear-gradient(270deg, #fff, transparent); }
+.bdpop .popfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 12px; border-top: 4px solid #000; background: #dfe4e8; } .bdpop .popfoot .row { margin: 0; }
+.bdpop .popfoot .btn { border: 3px solid #000; border-radius: 0; background: #fff; color: #000; font: 900 20px/1 var(--display); text-transform: uppercase; } .bdpop .popfoot .btn:not(.ghost) { background: var(--accent); } .bdpop .popfoot .btn:hover { background: #000; color: var(--accent); } .bdpop .popfoot .btn.small { font-size: 16px; } .bdpop .popfoot .btn.on { background: var(--accent); }
+.bdpop .popfoot .helpbar { margin: 0; } .bdpop .pchip { background: #0c1018; border-radius: 0; }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -2781,6 +2788,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.74', date: '28 décembre 2026', items: [
+    'Le popup d’un préparatif est entièrement en BD : cadre, flèches, bouton de lancement. L’en-tête tient sur une seule rangée, avec ce que la mission rapporte.' ] },
   { v: '0.3.73', date: '28 décembre 2026', items: [
     'Attribution en planche de BD (grand écran) : chaque étape est une case en tête de sa colonne, avec sa scène, sa voie et l’agent placé. Tout est au même endroit, le fil de droite disparaît. Les préparatifs aussi.',
     'Attribution : une case déjà prise, par toi ou par un autre joueur, montre son agent en tête de colonne, et ses chances pâlissent. En mode alternatif et sur téléphone aussi.',
@@ -3815,6 +3824,9 @@ function missionPager(m) {
     '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '';
 }
 function missionPop(m) {
+  // En planche : une seule rangée en haut (se déplacer, ce que ça rapporte, fermer), le tableau, puis lancer. Le cadre a la hauteur de son contenu.
+  if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+    '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml() + helpBarHtml(m) + '</div></div></div>';
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
     '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + launchHtml() + '</div></div></div>';
 }
