@@ -2678,6 +2678,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.65', date: '28 décembre 2026', items: [
+    'Correctif : un préparatif réussi affiche le numéro actuel de son étape. Après une étape retirée, il gardait l’ancien.' ] },
   { v: '0.3.64', date: '28 décembre 2026', items: [
     'Chaque lieu de grande mission a sa photo : les 52 sont dessinés, au mur et sur la première diapo de la projection.',
     'Tableau des agents, dans une mission : les trois stats de chacun (Corps, Esprit, Âme) sont sous son nom.',
@@ -3579,17 +3581,17 @@ function prepOrder(m) {
   return { at: at, general: general, flat: flat };
 }
 /* Un préparatif réussi reste dans le plan, à sa place : on voit ce qui a été fait. Il est éteint, coché, et ne s'ouvre pas. */
-function doneCard(h) {
+function doneCard(h, now) { // now : le numéro actuel de son étape, qui change quand un préparatif en retire une autre
   var crew = [], seen = {}; (h.who || []).forEach(function (w) { if (!seen[w.a]) { seen[w.a] = true; crew.push(w.a); } });
   // Petite : une ligne pour le titre, une pour ce qu'elle a donné. Le détail (qui, quelle ronde) est au survol.
   return '<div class="donecard"' + tip(tipLines(h.title, 'Réussie à la ronde ' + h.round, crew.join(', '))) + '><span class="donek">✓</span><span class="donet">' + esc(h.title) + '</span>' +
-    (h.fx ? '<span class="donefx">' + esc(h.fx) + '</span>' : '') + '</div>';
+    (h.fx ? '<span class="donefx">' + esc(now ? h.fx.replace(/étape \d+/, 'étape ' + now) : h.fx) + '</span>' : '') + '</div>';
 }
 function doneByStep(m) {
   var o = { at: {}, general: '' };
   (G.history || []).forEach(function (h) {
     if (h.big || h.out !== 'ok' || h.act !== m.act || (h.forBig && h.forBig !== m.id)) return;
-    if (h.sid && stepNo(m, h.sid)) o.at[h.sid] = (o.at[h.sid] || '') + doneCard(h); else o.general += doneCard(h);
+    if (h.sid && stepNo(m, h.sid)) o.at[h.sid] = (o.at[h.sid] || '') + doneCard(h, stepNo(m, h.sid)); else o.general += doneCard(h);
   });
   return o;
 }
