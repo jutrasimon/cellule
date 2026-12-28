@@ -1335,6 +1335,84 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
   .bdstamp.new { animation: bdstamp .4s cubic-bezier(.3, 0, .2, 1) .5s both; } @keyframes bdstamp { from { transform: scale(4); opacity: 0; } }
 }
 .bdflash { opacity: 0; }
+/* ============ Mode BD ============
+   Une peau, posée par la classe « bdmode » sur la page. La page est un fond noir tramé ; tout ce qui se lit est une case blanche, trait noir épais, ombre dure.
+   Deux portées de couleurs : la case blanche (encres foncées) et l'étiquette noire (couleurs vives). Les composants gardent leurs règles, seules les variables changent. */
+.barbtns { display: flex; gap: 6px; }
+.modebtn { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; white-space: nowrap; } .hudrow > .modebtn { margin-left: auto; } .hudrow > .modebtn + .netchip { margin-left: 0; } .seg.nums .btn { padding: 2px; } .seg.nums b { font-family: var(--mono); font-size: 16px; } .dset .dfield { flex-basis: 260px; }
+.modebtn svg, .modeico svg { width: 15px; height: 15px; }
+html.bdmode { --bg: #17181b; --panel: #23252a; --panel-2: #2d3036; --line: #4a4e57; --ink: #fff; --muted: #b9bdc5; --fine: #999ea8; }
+html.bdmode body { background: #17181b radial-gradient(circle, #26282d 1.6px, transparent 2px) 0 0 / 11px 11px; }
+html.bdmode :is(.card, .agent, .rwcard, .dlg, .menupanel, .welcome, .chart, .latebar, .pscard, .agtable, .endsum, .popbox:not(.bdpop)), html.bdmode .wrap > :is(details, .tablebox) {
+  --bg: #d9dce1; --panel: #fff; --panel-2: #eceef1; --line: #000; --ink: #000; --muted: #3d4047; --fine: #5b5f68; --good: #0d7a41; --bad: #c4182d; --warn: #8a6400;
+  --corps: #b84e00; --esprit: #0f6aa3; --ame: #7338c4;
+  background: #fff; color: #000; border: 4px solid #000; border-radius: 0; box-shadow: 5px 6px 0 #000;
+}
+/* L'étiquette noire : les couleurs vives y reprennent leur place. */
+html.bdmode :is(.bdg, .pill, .stats, .plst, .dlgbar, .popbox:not(.bdpop) > .popbar, .hudk.k) { --corps: #ff9a4d; --esprit: #62b8ea; --ame: #c39bf5; --good: #6fd39a; --bad: #ff5d6c; --ink: #fff; --muted: #c6cad1; --fine: #a5aab3; --panel-2: #000; }
+html.bdmode .pill { background: #000; border-color: #000; border-radius: 0; font-weight: 600; }
+html.bdmode .pill.off { opacity: .38; } html.bdmode .pill.pick { box-shadow: 0 0 0 3px var(--accent); background: #000; }
+html.bdmode .stats { width: max-content; max-width: 100%; padding: 5px 9px; background: #000; }
+html.bdmode .slotbar i { border: 1.5px solid #000; height: 8px; border-radius: 0; background: #fff; } html.bdmode .slotbar i.on { background: #000; } html.bdmode .slotbar i.add { background: var(--accent); }
+/* Titres : la légende d'une case. */
+html.bdmode .wrap > h2, html.bdmode .dhead h2 { align-self: flex-start; width: max-content; max-width: 100%; padding: 6px 14px 5px; background: var(--accent); color: #000; border: 4px solid #000; box-shadow: 4px 5px 0 #000; }
+html.bdmode .wrap > h2 { margin-bottom: 0; } html.bdmode .dhead { gap: 10px; }
+html.bdmode .logo { color: #fff; }
+/* Le bandeau du haut */
+html.bdmode .top { border-bottom: 4px solid #000; box-shadow: 0 2px 0 #4a4e57; }
+html.bdmode .tab { color: #b9bdc5; } html.bdmode .tab:hover { color: #fff; } html.bdmode .tab.on { background: #fff; color: #000; border-bottom-color: var(--accent); }
+html.bdmode :is(.tlact, .tlr b, .tlrec, .verchip, .menubtn, .plmate .portrait, .plall) { border-radius: 0; } html.bdmode .tlact { background: #000; }
+html.bdmode .plmate .portrait { border: 3px solid #000; box-shadow: 0 0 0 1px #6b6f78; } html.bdmode .plmate.here .portrait { border-color: var(--accent); }
+/* Boutons */
+html.bdmode .btn { background: var(--accent); color: #000; border: 3px solid #000; border-radius: 0; box-shadow: 3px 4px 0 #000; font-weight: 700; }
+html.bdmode .btn.ghost { background: #fff; color: #000; }
+html.bdmode .btn:active:not([disabled]) { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #000; }
+html.bdmode .btn[disabled]:not(.on) { background: #a9adb5; color: #33363c; }
+html.bdmode .btn.ghost.on { background: var(--accent); color: #000; border-color: #000; } html.bdmode .btn.ghost.on small { color: #2b2500; } html.bdmode .seg .btn small { color: #4a4e57; } html.bdmode .seg .btn { height: 46px; } html.bdmode .seg { gap: 8px; }
+html.bdmode .btn.ghost.quiet { background: none; border-color: transparent; box-shadow: none; color: inherit; }
+html.bdmode .btn.modebtn { padding: 3px 9px; border-width: 2px; box-shadow: 2px 2px 0 #000; }
+html.bdmode .iconbtn { background: #000; color: #fff; border: 2px solid #fff; border-radius: 0; } html.bdmode .chev { background: #000; border-radius: 0; } html.bdmode .chev::before { border-color: var(--accent); }
+html.bdmode .fichebtn { color: #000; } html.bdmode .fichebtn:hover { color: #5b5f68; }
+html.bdmode :is(.netname, .netlink, input[type=number], textarea, select) { background: #fff; color: #000; border: 3px solid #000; border-radius: 0; }
+html.bdmode .netname::placeholder { color: #6b6f78; }
+/* Cartes d'agent */
+html.bdmode .agent { padding: 0; gap: 0; overflow: hidden; } html.bdmode .agent .abody { padding: 9px 10px 10px 11px; }
+html.bdmode .agent .apic { align-self: stretch; border-right: 4px solid #000; } html.bdmode .agent .bdg { top: 4px; right: 4px; }
+html.bdmode .agent .portrait.md { width: 92px; height: 100%; min-height: 128px; border-radius: 0; }
+html.bdmode .portrait { border-radius: 0; } html.bdmode :is(.portrait.md, .portrait.lg, .gshot) { background-color: #3a3d44; }
+html.bdmode .agent .name { font-size: 22px; font-weight: 900; }
+html.bdmode .agent:is(.picked, .sel, .here) { background: var(--accent); box-shadow: 5px 6px 0 #000, 0 0 0 3px var(--accent); --muted: #2b2500; --fine: #4a4000; }
+html.bdmode .agent.full { opacity: 1; background: #b4b8bf; } html.bdmode .agent.full :is(.portrait, .stats, .pills, .name) { opacity: .5; }
+html.bdmode .acard.got > .agent { border-color: #000; }
+/* Récompenses */
+html.bdmode .rwcard { padding: 12px 14px; } html.bdmode .rwcard.heal { background: #6fd39a; --good: #000; --muted: #0c3a20; } html.bdmode .rwcard.rare .rwrar { background: #000; color: var(--accent); padding: 3px 7px; }
+html.bdmode .rwcard.sel { background: var(--accent); --muted: #2b2500; --fine: #4a4000; box-shadow: 5px 6px 0 #000, 0 0 0 3px var(--accent); } html.bdmode .rwcard.dim { opacity: 1; background: #b4b8bf; } html.bdmode .rwcard.dim > * { opacity: .55; }
+html.bdmode .rwgap, html.bdmode .rwn b.zero { color: #000; background: var(--accent); padding: 1px 4px; } html.bdmode .rwn { --corps: #b84e00; }
+/* Barres d'équipe */
+html.bdmode .tbtrack { height: 16px; border-radius: 0; border: 2px solid #000; } html.bdmode .tbtrack i { border-radius: 0; }
+html.bdmode .tsec { border-top-color: #000; } html.bdmode .wrap > .dset .tsec { color: #d5d8dd; }
+/* Fiches, notes, menu */
+html.bdmode .dlg { box-shadow: 10px 12px 0 rgba(0, 0, 0, .75); border-width: 5px; } html.bdmode .dlgback { background: rgba(0, 0, 0, .72); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.bdmode .dlgbar, html.bdmode .popbox:not(.bdpop) > .popbar { background: #000; color: #fff; border-bottom: 0; } html.bdmode .dlgbar h3 { color: var(--accent); }
+html.bdmode .dlgbody > .card { box-shadow: none; border: 0; } html.bdmode .dlg .portrait.lg { border: 4px solid #000; } html.bdmode .dlggive { background: var(--accent); border-top: 4px solid #000; }
+html.bdmode .fname { font-weight: 900; } html.bdmode .hist { border: 3px solid #000; border-radius: 0; background: #eceef1; } html.bdmode .notehead .state.ok { background: #000; color: var(--accent); padding: 2px 6px; }
+html.bdmode .menupanel { padding: 0; } html.bdmode .menuitem { border-radius: 0; font-weight: 600; } html.bdmode .menuitem:hover { background: var(--accent); } html.bdmode .menuitem + .menuitem { border-top: 2px solid #000; }
+html.bdmode .welcome { border-left-width: 14px; border-left-color: var(--accent); outline: 4px solid #000; outline-offset: -1px; border: 0; border-left: 14px solid var(--accent); }
+/* Fin de partie */
+html.bdmode .endsum, html.bdmode .agtable, html.bdmode .wrap > .tablebox { padding: 14px 16px; } html.bdmode .endscore .big { background: #000; color: var(--accent); padding: 2px 12px; width: max-content; }
+html.bdmode .agrow { box-shadow: none; } html.bdmode th { color: #3d4047; font-weight: 700; } html.bdmode .agtable .portrait { border: 2px solid #000; }
+html.bdmode .plst { display: inline-flex; background: #000; padding: 2px 6px; } html.bdmode .plmate .plst { display: flex; }
+@media (max-width: 560px) { html.bdmode .agent .portrait.md { width: 84px; } .hudrow > .modebtn, .topright .modebtn { padding: 3px 8px; } }
+html.bdmode .agent .apic, html.bdmode .dlg .apic { background: #23252a; }
+/* Mission et tableau en cases (téléphone, onglet Missions) */
+html.bdmode .mission { --bg: #d9dce1; --panel: #fff; --panel-2: #eceef1; --line: #000; --ink: #000; --muted: #3d4047; --fine: #5b5f68; --good: #0d7a41; --bad: #c4182d; --warn: #8a6400; --corps: #b84e00; --esprit: #0f6aa3; --ame: #7338c4; background: #fff; color: #000; border: 4px solid #000; border-radius: 0; box-shadow: 5px 6px 0 #000; }
+html.bdmode .mission.grande, html.bdmode .mission.ready { border-left: 12px solid var(--accent); outline: 0; }
+html.bdmode .mission.grande > .mhead > .head h3, html.bdmode .mission.bigcard h3, html.bdmode .rfor, html.bdmode .rfor b { color: #000; }
+html.bdmode .mission .kicker { background: #000; color: var(--accent); border-radius: 0; }
+html.bdmode :is(.mxwho, .slot, .mx:not(.bd) .mxc) { border-radius: 0; } html.bdmode .mx:not(.bd) .mxwho { border: 2px solid #000 !important; } html.bdmode .mx:not(.bd) .mxc { border: 2px solid #8b8f97; } html.bdmode .mx:not(.bd) .mxc.best { border-color: #000; }
+html.bdmode .mx:not(.bd) .mxc.on { border-color: #000; } html.bdmode .mx:not(.bd) .mxc.ask, html.bdmode .slot .pct, html.bdmode .state.ok, html.bdmode .agent .name .pct { color: #000; background: var(--accent); padding: 0 3px; }
+html.bdmode .agent.ask { animation: none; box-shadow: 5px 6px 0 #000, 0 0 0 3px var(--accent); }
+@media (max-width: 560px) { .titlebar { flex-wrap: nowrap; } .titlebar .logo { font-size: 24px; gap: 6px; letter-spacing: .04em; } .titlebar .logomark { width: 22px; height: 22px; } .topright { gap: 4px; } }
 </style>
 </head>
 <body>
@@ -2477,6 +2555,10 @@ var OPS = {
     if (G.phase !== 'draft' || G.players.length >= MAX_PLAYERS) return;
     G.players.push({ id: ME, name: nm }); dealCandidates(G, ME); G.ready = {};
   },
+  start0: function (G, a) { // un réglage de départ change : l'équipe se rajuste, et chacun reconfirme
+    if (G.phase !== 'draft' || ME !== G.players[0].id || !START_CHOICES[a.k] || START_CHOICES[a.k].indexOf(a.v) < 0 || G.cfg[a.k] === a.v) return;
+    G.cfg[a.k] = a.v; trimPicks(G); G.ready = {};
+  },
   rounds: function (G, a) { if (G.phase === 'draft' && ME === G.players[0].id && ROUND_CHOICES.indexOf(a.r) >= 0) G.cfg.rounds = a.r; },
   pick: function (G, a) {
     var c = G.candidates.filter(function (x) { return x.id === a.id; })[0];
@@ -2547,6 +2629,13 @@ function exportCsv(G) {
 /* ============ Interface ============ */
 
 var G = null, timer = null, cfg = JSON.parse(JSON.stringify(DEFAULTS)), exportText = '', copyMsg = '';
+/* Les deux réglages de départ que Simon module à chaque partie : la taille de l'équipe et l'aisance de base. Choisis au recrutement, gardés d'une partie à l'autre. */
+var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3] };
+function trimPicks(g) {
+  (g.players || [{ id: ME }]).forEach(function (pl) {
+    (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }).slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; });
+  });
+}
 var ROUND_CHOICES = [1, 2, 3].map(function (n) { return n * DEFAULTS.actLen; }); // un, deux ou trois actes
 var SAVE_KEY = 'cellule-partie', SAVE_VERSION = 9; // 3 : la grande mission en étapes, avec voies et cases cachées
 
@@ -2567,7 +2656,7 @@ function withDefaults(c) {
   var old = !c || c.tuning !== DEFAULTS.tuning;
   for (var k in out) if (c && typeof c[k] === typeof out[k] && (!old || COMFORT.indexOf(k) >= 0)) out[k] = c[k];
   out.tuning = DEFAULTS.tuning;
-  out.rosterSize = DEFAULTS.rosterSize; // une règle du jeu, pas un réglage : une partie ou des réglages gardés d'une version d'avant ne la figent pas
+  for (var ck in START_CHOICES) if (START_CHOICES[ck].indexOf(out[ck]) < 0) out[ck] = DEFAULTS[ck];
   if (ROUND_CHOICES.indexOf(out.rounds) < 0) out.rounds = DEFAULTS.rounds;
   return out;
 }
@@ -2585,7 +2674,7 @@ function loadGame() {
     if (!ELEMENT_BY_ID[g.rewardPick]) g.rewardPick = null;
     g.cfg = withDefaults(g.cfg);
     // Un recrutement gardé d'une version où l'on prenait plus d'agents : on retire les choix en trop.
-    if (g.phase === 'draft' && g.picked) (g.players || [{ id: ME }]).forEach(function (pl) { var mineP = (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }); mineP.slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; }); });
+    if (g.phase === 'draft' && g.picked) trimPicks(g);
     (g.roster || []).forEach(function (a) { if ((a.marks || []).indexOf('temeraire') >= 0) a.injured = false; }); // Téméraire gagné avant la v0.3.71 : il se relève
     (g.missions || []).forEach(function (m) { if (m.big) m.maxAgents = Math.max(m.minAgents, Math.min(g.cfg.bigMax || 6, m.nodes.length)); }); // règle du 28 déc. : 3 à 6, aussi pour une partie déjà commencée
     g.marksClosed = g.marksClosed || {}; g.newMarks = g.newMarks || []; // partie enregistrée avant les marques
@@ -2885,6 +2974,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.85', date: '28 décembre 2026', items: [
+    'Deux modes complets : BD et standard. Chaque écran existe dans les deux.',
+    'Le bouton « Mode alternatif » est sur tous les écrans, et dans les fenêtres à côté de Fermer. Il remplace les deux réglages de révélation du menu.',
+    'Recrutement : on choisit le nombre d’agents au départ (3 à 8) et le bonus de base (0 à +3). Par défaut, 5 agents et +2.'
+  ] },
   { v: '0.3.84', date: '28 décembre 2026', items: [
     'Tous les agents du jeu : toucher un agent montre toutes ses images (portrait, victoire, dix-huit poses), en grand, avec un bouton « À refaire » et une liste à copier.',
     'Nouvelles récompenses : Repos efface la fatigue de toute ton équipe ; Renfort fait entrer une recrue tout de suite, parmi trois.',
@@ -3245,7 +3339,7 @@ function verHtml() {
 function notesHtml() {
   return '<div class="dlgwrap fresh"><div class="dlgback" data-act="notesClose"></div>' +
     '<div class="dlg" role="dialog" aria-modal="true" aria-label="Notes de version" tabindex="-1">' +
-    '<div class="dlgbar"><div class="dlgnav"><h3>Notes de version</h3></div><button class="iconbtn" data-act="notesClose" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+    '<div class="dlgbar"><div class="dlgnav"><h3>Notes de version</h3></div><span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="notesClose" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="dlgbody notes">' + PATCH_NOTES.map(function (n, i) {
       return '<div class="note"><div class="notehead"><b>v' + n.v + '</b>' + (i === 0 ? '<span class="state ok">Actuelle</span>' : '') + '<span class="small">' + esc(n.date) + '</span></div><ul>' +
         n.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
@@ -3272,8 +3366,6 @@ function menuHtml() {
     (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="gallery">Tous les agents du jeu</button>' +
     (missedRecruit(G, ME) ? '<button class="menuitem" role="menuitem" data-act="lateRecruit">Reprendre la recrue refusée</button>' : '') +
     '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' +
-    '<button class="menuitem" role="menuitem" data-act="bdMode">Révélation des grandes missions : ' + (bdOn ? 'BD' : 'ancienne') + '</button>' +
-    '<button class="menuitem" role="menuitem" data-act="bdSubMode">Révélation des préparatifs : ' + (bdSubOn ? 'BD' : 'ancienne') + '</button>' +
     '<button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
   return '<div class="menu"><button class="menubtn' + (menuOpen ? ' on' : '') + '" data-act="menu" aria-label="Menu" aria-expanded="' + (menuOpen ? 'true' : 'false') + '">' + MENU_ICON + '</button>' + panel + '</div>';
 }
@@ -3317,7 +3409,7 @@ function timelineHtml() {
 // L'en-tête est le même sur tous les écrans hors partie : le logo à gauche, la version et le menu à droite.
 var LOGO = '<svg class="logomark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>';
 function brandHtml() {
-  return '<div class="top"><div class="titlebar"><h1 class="logo" aria-label="Cellule">' + LOGO + '<span>Cellule</span></h1><div class="topright"><span class="netchip">' + verHtml() + '</span>' + (G ? menuHtml() : '') + '</div></div></div>';
+  return '<div class="top"><div class="titlebar"><h1 class="logo" aria-label="Cellule">' + LOGO + '<span>Cellule</span></h1><div class="topright">' + modeBtn() + '<span class="netchip">' + verHtml() + '</span>' + (G ? menuHtml() : '') + '</div></div></div>';
 }
 function topHtml(title, withSheet, tab) {
   if (!G || G.phase === 'draft' || G.phase === 'end') return brandHtml();
@@ -3327,7 +3419,7 @@ function topHtml(title, withSheet, tab) {
   var cur = tab || 'main';
   tabs.push({ id: 'sheet', label: 'Effectif', act: 'sheetAll' }); // toujours là : on passe des missions à l'effectif d'une touche
   return '<div class="top hud"><h1 class="sr">' + esc(title) + '</h1>' +
-    '<div class="hudrow">' + timelineHtml() + '<span class="netchip">' + (NET.role === 'solo' ? '' : esc(NET.room) + ' ' + netStatus()) + verHtml() + '</span>' + menuHtml() + '</div>' +
+    '<div class="hudrow">' + timelineHtml() + modeBtn() + '<span class="netchip">' + (NET.role === 'solo' ? '' : esc(NET.room) + ' ' + netStatus()) + verHtml() + '</span>' + menuHtml() + '</div>' +
     // L'effectif d'un coup d'œil, sous la ligne du temps, sur tous les écrans de la partie : qui est libre, parti, fatigué, blessé.
     (G.roster && G.roster.length ? crewHtml() : '') +
     (tabs.length < 2 ? '' : '<div class="tabs" role="tablist">' + tabs.map(function (t) {
@@ -3368,7 +3460,7 @@ function settingsHtml() {
   function num(id, label, v) { return '<label class="f" for="cfg-' + id + '">' + label + '<input type="number" id="cfg-' + id + '" data-cfg="' + id + '" value="' + v + '" min="0" max="12"></label>'; }
   return '<details><summary>Réglages provisoires</summary><div class="body"><div class="fields">' +
     num('tagBonus', 'Bonus de tag', cfg.tagBonus) +
-    num('baseBonus', 'Aisance de base', cfg.baseBonus) + num('fatigueMalus', 'Malus de fatigue', cfg.fatigueMalus) +
+    num('fatigueMalus', 'Malus de fatigue', cfg.fatigueMalus) +
     num('minTarget', 'Cible plancher (2d6)', cfg.minTarget) + num('maxTarget', 'Cible plafond (2d6)', cfg.maxTarget) +
     num('slots', 'Emplacements par agent', cfg.slots) + num('recruitEvery', 'Recrue toutes les X rondes', cfg.recruitEvery) +
     '</div><label class="check" for="cfg-fatigueOn"><input type="checkbox" id="cfg-fatigueOn" data-cfg="fatigueOn"' + (cfg.fatigueOn ? ' checked' : '') + '>Fatigue en jeu</label>' +
@@ -3397,6 +3489,11 @@ function viewDraft() {
   var rounds = ROUND_CHOICES.map(function (r) {
     return '<button class="btn ghost small' + (G.cfg.rounds === r ? ' on' : '') + '" data-act="rounds" data-id="' + r + '"' + (host ? '' : ' disabled') + '><b>' + plural(r / G.cfg.actLen, 'acte', 'actes') + '</b><small>' + r + ' rondes</small></button>';
   }).join('');
+  var startSeg = function (k, sign) {
+    return '<div class="seg nums">' + START_CHOICES[k].map(function (v) {
+      return '<button class="btn ghost small' + (G.cfg[k] === v ? ' on' : '') + '" data-act="start0" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (G.cfg[k] === v) + '"' + (host ? '' : ' disabled') + '><b>' + (sign && v ? '+' : '') + v + '</b></button>';
+    }).join('') + '</div>';
+  };
   var go = multi(G)
     ? (iAmReady ? '<button class="btn ghost" data-act="unready">Prêt. Changer mes choix</button>' : '<button class="btn" data-act="start"' + (n === need ? '' : ' disabled') + '>Prêt (' + n + '/' + need + ')</button>')
     : '<button class="btn" data-act="start"' + (n === need ? '' : ' disabled') + '>Commencer la run (' + n + '/' + need + ')</button>';
@@ -3408,7 +3505,8 @@ function viewDraft() {
     (welcomeSeen ? '' : '<div class="welcome"><p><b>Jeu coop :</b> la cellule gagne ou perd ensemble.</p><p>Chaque acte finit par une grande mission par joueur, jouée à sa dernière ronde. D\'ici là, les agents font des préparatifs qui la dévoilent et la rendent plus facile.</p><p>Chaque agent affiche sa chance de réussir une case : place-le là où son chiffre est le plus haut.</p><button class="btn ghost small" data-act="welcomeOk">Compris</button></div>') +
     (solo ? '' : netHtml()) +
     '<div class="dset">' + (solo ? '<label class="dfield"><span class="tsec first">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
-    '<div class="dfield"><span class="tsec first">Longueur de la run</span><div class="seg">' + rounds + '</div></div></div>' +
+    '<div class="dfield"><span class="tsec first">Longueur de la run</span><div class="seg">' + rounds + '</div></div>' +
+    '<div class="dfield"><span class="tsec first">Agents au départ</span>' + startSeg('rosterSize') + '</div><div class="dfield"><span class="tsec first">Bonus de base à tous les tests</span>' + startSeg('baseBonus', true) + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
     '<div class="row">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
     (solo ? netHtml() : '') +
@@ -4027,9 +4125,9 @@ function missionPager(m) {
 }
 function missionPop(m) {
   // En planche : une seule rangée en haut (se déplacer, ce que ça rapporte, fermer), le tableau, puis lancer. Le cadre a la hauteur de son contenu.
-  if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+  if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml() + helpBarHtml(m) + '</div></div></div>';
-  return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+  return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + launchHtml() + '</div></div></div>';
 }
 function viewMission(m) {
@@ -4252,7 +4350,7 @@ function markWin(id, who, fresh) {
   return '<div class="markwin' + (fresh ? ' new' : '') + '"><span class="mwk">' + STAR + 'Tag légendaire gagné</span><b class="mwn">' + (ACTION_ICON[ic] ? aIcon(ic) : '') + esc(k.nom) + '</b>' +
     (who && who.length ? '<span class="mww">' + esc(who.join(', ')) + '</span>' : '') + '<span class="mwf">' + esc(k.effet(G.cfg)) + '</span></div>';
 }
-function bdOk(r) { return !!(bdOn && r.mission.big && r.plan && r.plan.length && r.plan.every(function (p) { return BD_SCENE[p.label]; })); }
+function bdOk(r) { return !!(wallOn && r.mission.big && r.plan && r.plan.length && r.plan.every(function (p) { return BD_SCENE[p.label]; })); }
 /* Le découpage de la page. Téléphone : une ou deux cases par rangée. Ordinateur : deux ou trois. Les gouttières penchent un coup d'un bord, un coup de l'autre. */
 function bdTall() { return (window.innerWidth || 1000) < 760; }
 function bdLayout(n, tall, sub) { // sub : la bande d'un préparatif, vue en entier, sans caméra
@@ -4395,7 +4493,8 @@ function bdCam(still) {
    le mur (par défaut) et la liste. À l'ouverture d'un acte, en mode mur, le coup est d'abord projeté à l'équipe, une étape à la fois. */
 function prefOn(k) { try { return localStorage.getItem(k) !== '0'; } catch (e) { return true; } }
 function prefSet(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) { /* sans effet */ } }
-var WALL_KEY = 'cellule-mur', BD_KEY = 'cellule-bd', wallOn = prefOn(WALL_KEY), bdOn = prefOn(BD_KEY);
+/* Deux modes complets, un seul choix : la BD (par défaut) ou le mode standard. Il vaut pour tous les écrans, révélation et fin comprises. */
+var WALL_KEY = 'cellule-mur', wallOn = prefOn(WALL_KEY);
 var introOn = false, introAt = 0, introRound = '';
 // La photo de chaque lieu (img/plan). Un lieu ajouté à PLACES sans photo garde sa fiche sans image.
 var BIG_PHOTO = {"Quartier général de la police": "qg", "Dépôt d'armes": "depot-armes", "Tour de communication": "tour-communication", "Convoi de prisonniers": "convoi-prisonniers", "Archives du ministère": "archives-ministere", "Usine d'État": "usine-etat", "Poste de contrôle": "poste-controle", "Imprimerie du régime": "imprimerie-regime", "Banque centrale": "banque-centrale", "Caserne nord": "caserne-nord", "Station de relais": "station-relais", "Port militaire": "port-militaire", "Palais de justice": "palais-justice", "Centrale électrique": "centrale-electrique", "Gare de triage": "gare-triage", "Bureau de la censure": "bureau-censure", "Entrepôt des douanes": "entrepot-douanes", "Résidence du gouverneur": "residence-gouverneur", "Centre de fichage": "centre-fichage", "Prison centrale": "prison-centrale", "Aérodrome militaire": "aerodrome-militaire", "Radio d'État": "radio-etat", "Hôpital militaire": "hopital-militaire", "Académie des officiers": "academie-officiers", "Dépôt de carburant": "depot-carburant", "Central téléphonique": "central-telephonique", "Chantier naval": "chantier-naval", "Pont du fleuve": "pont-fleuve", "Barrage": "barrage", "Raffinerie": "raffinerie", "Silo à grain": "silo-grain", "Arsenal": "arsenal", "Tribunal militaire": "tribunal-militaire", "Camp de travail": "camp-travail", "Laboratoire d'État": "laboratoire-etat", "Hôtel des monnaies": "hotel-monnaies", "Ambassade": "ambassade", "Musée national": "musee-national", "Opéra": "opera", "Stade national": "stade-national", "Université d'État": "universite-etat", "Poste frontière": "poste-frontiere", "Tunnel ferroviaire": "tunnel-ferroviaire", "Observatoire": "observatoire", "Abattoirs": "abattoirs", "Dépôt des tramways": "depot-tramways", "Station de pompage": "station-pompage", "Fonderie": "fonderie", "Parc blindé": "parc-blinde", "Ministère de l'Intérieur": "ministere-interieur", "Garnison sud": "garnison-sud", "Mine de charbon": "mine-charbon"};
@@ -4405,9 +4504,13 @@ function wallOk(m) { return !!(m && m.big && m.nodes.length && m.nodes.every(fun
 function scenePic(nd) { return 'img/bd/' + BD_SCENE[nd.label] + '.webp'; }
 /* Le bouton est toujours au même endroit, dans les deux modes. */
 function modeBar(m) {
-  if (!wallOk(m)) return '';
-  return '<div class="modebar">' + (wallOn ? '<button class="btn ghost small" data-act="introOpen">' + PLAY_ICON + 'Projection</button>' : '') +
-    '<button class="btn ghost small" data-act="wallMode" aria-pressed="' + !wallOn + '">' + SWAP_ICON + 'Mode alternatif</button></div>';
+  if (!wallOk(m) || !wallOn) return '';
+  return '<div class="modebar"><button class="btn ghost small" data-act="introOpen">' + PLAY_ICON + 'Projection</button></div>';
+}
+/* Le même bouton, à la même place, sur tous les écrans ; en icône dans les fenêtres, à côté de Fermer. */
+function modeBtn(icon) {
+  return icon ? '<button class="iconbtn modeico" data-act="wallMode" aria-label="Mode alternatif"' + tip('Mode alternatif') + '>' + SWAP_ICON + '</button>'
+    : '<button class="btn ghost small modebtn" data-act="wallMode">' + SWAP_ICON + '<span>Mode alternatif</span></button>';
 }
 function planView(m) { return modeBar(m) + (wallOn && wallOk(m) ? wallHtml(m) : '<div class="missions">' + planHtml(m) + '</div>'); }
 /* Les voies d'une étape. Une fois la voie prise, l'autre s'éteint. */
@@ -4527,8 +4630,7 @@ function introClick(act, id) {
 /* ---- La bande d'un préparatif ----
    La même BD, en plus court : une bande par sous-mission, tout visible d'un coup, sans caméra. Le décor est la photo du lieu, cadrée autrement à chaque case.
    Comme Simon le veut ici, la phrase du récit et l'étiquette (Réussite, De justesse, Raté) restent. */
-var BDSUB_KEY = 'cellule-bd-prep', bdSubOn = prefOn(BDSUB_KEY);
-function subOk(r) { return !!(bdSubOn && !r.mission.big && r.plan && r.plan.length && BIG_PHOTO[r.mission.place]); }
+function subOk(r) { return !!(wallOn && !r.mission.big && r.plan && r.plan.length && BIG_PHOTO[r.mission.place]); }
 /* Le tampon final de la mission : en travers de la case titre, aussi large qu'elle le permet. */
 function bdStamp(ok, fresh, tb) {
   return '<div class="bdstamp ' + (ok ? 'ok' : 'ko') + (fresh ? ' new' : '') + '" style="font-size:' + Math.round(Math.min(190, tb.h * .3, tb.w * .86 / 4.5)) + 'px">' + (ok ? 'Réussie' : 'Échouée') + '</div>';
@@ -4840,7 +4942,7 @@ function dlgHtml() {
     '<button class="iconbtn" data-act="dlgNext" aria-label="Agent suivant">' + CHEV_RIGHT + '</button>' : '';
   return '<div class="dlgwrap' + (dlgFresh ? ' fresh' : '') + '"><div class="dlgback" data-act="dlgClose"></div>' +
     '<div class="dlg" role="dialog" aria-modal="true" aria-label="Fiche de ' + esc(a.name) + '" tabindex="-1">' +
-    '<div class="dlgbar"><div class="dlgnav">' + nav + '</div><button class="iconbtn" data-act="dlgClose" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
+    '<div class="dlgbar"><div class="dlgnav">' + nav + '</div><span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="dlgClose" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="dlgbody">' + sheetCard(a, true, mine) + journalHtml(a) + '</div>' + give + '</div></div>';
 }
 
@@ -4890,12 +4992,14 @@ function playerStatsHtml(list) {
 }
 /* La dernière case : le lieu du coup, l'équipe qui y était, et le verdict. */
 function endPanel() {
+  if (!wallOn) return '<div class="endcall' + (G.won === true ? '' : ' lose') + '"><b>' + (G.won === true ? 'Victoire' : 'Défaite') + '</b><span>' + endLine() + '</span></div>';
   var last = G.log.filter(function (t) { return t.big || BIG_PHOTO[t.missionTitle]; }).pop() || G.log[G.log.length - 1], seen = {}, crew = [];
   if (last) G.log.forEach(function (t) { if (t.mission === last.mission && !seen[t.agentId]) { seen[t.agentId] = true; var a = agentById(G, t.agentId); if (a && a.n) crew.push(a); } });
   crew = crew.slice(0, 5); var ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
   return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><div class="epcrew" style="--n:' + Math.max(1, crew.length) + '">' + crew.map(function (a, i) { return '<span><img alt="' + esc(a.name) + '" src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i], outcome: 'fail' }) : hdSrc(a)) + '"></span>'; }).join('') + '</div>' +
-    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b></div><div class="epnote"><span>' + (win ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div></div>';
+    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b></div><div class="epnote"><span>' + endLine() + '</span></div></div>';
 }
+function endLine() { return G.won === true ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.'; }
 function viewEnd() {
   var s = summary(G), rs = roundStats(G), hurt = rs.reduce(function (n, x) { return n + x.hurt; }, 0);
   var fact = function (k, v) { return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
@@ -4928,7 +5032,7 @@ function viewEnd() {
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
-      (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
+      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
     playerStatsHtml(agentStats(G)) +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
@@ -4954,7 +5058,7 @@ function drawEndCharts(rs) {
     return;
   }
   endCharts.forEach(function (c) { try { c.destroy(); } catch (e) { /* déjà parti */ } }); endCharts = [];
-  var css = getComputedStyle(document.documentElement), v = function (n) { return css.getPropertyValue(n).trim(); };
+  var css = getComputedStyle(document.getElementById('ch-missions')), v = function (n) { return css.getPropertyValue(n).trim(); };
   var ink = v('--ink'), muted = v('--muted'), line = v('--line');
   var labels = rs.map(function (x) { return (x.day ? '★ ' : '') + x.round; });
   var series = function (label, key, color, dash) {
@@ -5101,6 +5205,7 @@ function render() {
   else if (G.phase === 'recruit') html = viewRecruit();
   else html = viewEnd();
   if (!dlg && typeof G.sheet === 'string') G.sheet = false; // l'agent n'existe plus
+  document.documentElement.classList.toggle('bdmode', wallOn);
   var root = document.documentElement, was = root.classList.contains('dlgopen'), film = !dlg && !notesOpen && introShown(), lock = dlg || film || (popOn() && !G.sheet && !galOpen);
   if (lock && !was) { root.style.paddingRight = Math.max(0, window.innerWidth - root.clientWidth) + 'px'; root.classList.add('dlgopen'); }
   if (!lock && was) { root.classList.remove('dlgopen'); root.style.paddingRight = ''; }
@@ -5611,8 +5716,6 @@ function netClick(act) {
   if (act === 'gallery') { galOpen = true; galPick = 0; galZoom = -1; galSaid = false; menuOpen = false; render(); toTop(); return true; }
   if (act === 'galClose') { galOpen = false; render(); toTop(); return true; }
   if (act === 'caster') { casterOn = !casterOn; try { localStorage.setItem(CASTER_KEY, casterOn ? '1' : '0'); } catch (e) { /* sans effet */ } if (!casterOn) { var ch = document.getElementById('caster'); if (ch) ch.innerHTML = ''; } render(); if (casterOn) say('On est en ondes!', 2); return true; }
-  if (act === 'bdMode') { bdOn = !bdOn; prefSet(BD_KEY, bdOn); render(); return true; }
-  if (act === 'bdSubMode') { bdSubOn = !bdSubOn; prefSet(BDSUB_KEY, bdSubOn); render(); return true; }
   if (act === 'wallMode') { wallOn = !wallOn; prefSet(WALL_KEY, wallOn); render(); return true; }
   if (act.indexOf('intro') === 0) { if (G && (G.phase === 'plan' || G.peek)) introClick(act, arguments[1]); return true; }
   if (act === 'peekNote') { notify('Les agents se placent quand la prochaine ronde commence.'); return true; }
@@ -5778,6 +5881,7 @@ function onClick(e) {
   G.notice = null;
   if (act === 'restart') { newParty(); }
   else if (act === 'newGame') { if (G.confirm === 'new') { menuOpen = false; newParty(); } else G.confirm = 'new'; }
+  else if (act === 'start0') { var sk = el.getAttribute('data-k'), sv = parseInt(id, 10); if (NET.role !== 'guest') cfg[sk] = sv; op('start0', { k: sk, v: sv }); }
   else if (act === 'rounds') { var r = parseInt(id, 10); if (NET.role !== 'guest') cfg.rounds = r; op('rounds', { r: r }); }
   else if (act === 'unready') { op('unready'); }
   else if (act === 'bigOpen') { G.fromBigs = false; G.bigView = id; G.open = null; G.sel = null; toTop(); }
