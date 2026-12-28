@@ -2804,6 +2804,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.80', date: '28 décembre 2026', items: [
+    'Bilan : « Secours » est écrit avant le savoir-faire.' ] },
   { v: '0.3.79', date: '28 décembre 2026', items: [
     'BD : chaque personnage réagit. Une pose par savoir-faire et par résultat, soit 18 par personnage et 1386 en tout. Les secours utilisent les mêmes.',
     'BD : plus aucun des tags que l’agent avait déjà, seulement ce que la mission change. Le résultat passe par-dessus tout, sans cacher les chiffres, et la phrase laisse sa place quand un tag est gagné.',
@@ -4673,7 +4675,7 @@ function viewEnd() {
   var agents = agList.map(function (x) {
     var n = x.tests.length;
     var rows = x.tests.map(function (t) {
-      return '<tr><td>' + t.round + '</td><td>' + esc(t.missionTitle) + '</td><td>' + aName(t.action) + (t.fallback ? ' <span class="fbtag">Secours</span>' : '') + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
+      return '<tr><td>' + t.round + '</td><td>' + esc(t.missionTitle) + '</td><td>' + (t.fallback ? '<span class="fbtag">Secours</span>' : '') + aName(t.action) + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
         '<td class="o-' + t.outcome + '"><b>' + t.roll + '</b></td><td class="o-' + t.outcome + '">' + OUT_SHORT[t.outcome] + (t.hurts ? ', blessé' : '') + '</td></tr>';
     }).join('');
     return '<details class="agrow"><summary>' + portrait(x.a) + '<span class="agname">' + esc(x.a.name) + '</span>' +
