@@ -58,6 +58,7 @@ p { margin: 0; }
 .hud .hudrow { align-items: flex-start; }
 .hud .hudrow > .netchip, .hud .hudrow > .menu { height: 22px; display: flex; align-items: center; }
 /* À plusieurs */
+.latebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 9px 12px; border: 1px solid var(--accent); border-radius: 6px; font-weight: 600; }
 .namefield { display: flex; align-items: center; gap: 10px; font-size: var(--fs-3); color: var(--muted); } .namefield span { white-space: nowrap; } .namefield .netname { flex: 1 1 120px; width: 120px; font-size: 16px; } .menupanel .namefield { padding: 6px 10px 8px; }
 .net { display: flex; flex-direction: column; gap: 10px; }
 .netname, .netlink { flex: 1 1 160px; min-width: 0; height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; }
@@ -2268,12 +2269,26 @@ function endRound(G) {
   else nextRound(G);
 }
 
+/* Une recrue refusée (souvent d'une touche de trop) se reprend tant que la prochaine recrue n'est pas passée.
+   Les candidats refusés sont gardés : on retrouve les mêmes, refuser ne sert donc pas à en tirer d'autres. */
+function lastRecruitRound(G) { for (var r = G.round - 1; r > 0; r--) if (isRecruitRound(G, r)) return r; return 0; }
+function missedRecruit(G, pid) {
+  var L = lastRecruitRound(G); if (!L || (G.phase !== 'plan' && G.phase !== 'reward')) return false;
+  return !G.roster.some(function (a) { return a.owner === pid && (a.log || []).some(function (e) { return e.t === 'join' && e.r > L; }); });
+}
+function lateRecruit(G) {
+  if (!missedRecruit(G, ME)) return;
+  var L = lastRecruitRound(G), was = G.passed && G.passed[ME], list = was && was.r === L ? was.list : null;
+  if (!list) { list = [0, 1, 2].map(function () { var a = makeAgent(G); a.owner = ME; return a; }); (G.passed = G.passed || {})[ME] = { r: L, list: list }; }
+  G.backTo = G.phase; G.recruits = {}; G.recruits[ME] = list; G.draftSort = ''; G.draftFilter = []; G.phase = 'recruit';
+}
 function recruitAgent(G, id) {
   var list = recruitsOf(G);
   if (!list) return;
   if (id) { var a = list.filter(function (x) { return x.id === id; })[0]; if (a) { G.roster.push(a); jot(a, { t: 'join' }); } }
+  if (!id) (G.passed = G.passed || {})[ME] = { r: lastRecruitRound(G), list: list, no: true };
   G.recruits[ME] = null;
-  if (playersOf(G).every(function (p) { return !recruitsOf(G, p.id); })) { G.recruits = null; if (hasRewards(G)) G.phase = 'reward'; else nextRound(G); }
+  if (playersOf(G).every(function (p) { return !recruitsOf(G, p.id); })) { G.recruits = null; if (G.backTo) { G.phase = G.backTo; G.backTo = null; } else if (hasRewards(G)) G.phase = 'reward'; else nextRound(G); }
 }
 
 function nextRound(G) {
@@ -2316,6 +2331,7 @@ var OPS = {
   give: function (G, a) { if (G.phase === 'reward') giveReward(G, a.el, a.aid); },
   skipReward: function (G) { if (G.phase === 'reward' && rewardsOf(G).length) nextReward(G); },
   remove: function (G, a) { removeElement(G, a.aid, a.el); },
+  lateRecruit: function (G) { lateRecruit(G); },
   recruit: function (G, a) { if (G.phase === 'recruit') recruitAgent(G, a.id); }
 };
 var LOCAL_OPS = { help: 1, pick: 1, assign: 1, unassign: 1, route: 1, remove: 1, unready: 1 }; // sans dé : un invité les applique aussi sur sa copie
@@ -2395,7 +2411,7 @@ function loadGame() {
     var g = data.G;
     // Une mise à jour peut avoir retiré des éléments : on laisse tomber ceux qui n'existent plus.
     function clean(list) { (list || []).forEach(function (a) { a.elements = (a.elements || []).filter(function (id) { return ELEMENT_BY_ID[id]; }); }); }
-    clean(g.roster); clean(g.candidates); clean(allRecruits(g));
+    clean(g.roster); clean(g.candidates); clean(allRecruits(g)); Object.keys(g.passed || {}).forEach(function (k) { clean(g.passed[k].list); });
     Object.keys(g.rewards || {}).forEach(function (pid) { g.rewards[pid].forEach(function (r) { r.offer = r.offer.filter(function (id) { return ELEMENT_BY_ID[id]; }); }); });
     if (!ELEMENT_BY_ID[g.rewardPick]) g.rewardPick = null;
     g.cfg = withDefaults(g.cfg);
@@ -2678,6 +2694,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.66', date: '28 décembre 2026', items: [
+    'Une recrue refusée par erreur se reprend : bouton « Choisir une recrue » en haut de l’écran, ou « Reprendre la recrue refusée » dans le menu. Valable jusqu’à la recrue suivante, et dans les parties déjà commencées.',
+    'À l’écran de recrue, « Personne » demande maintenant une confirmation.' ] },
   { v: '0.3.65', date: '28 décembre 2026', items: [
     'Correctif : un préparatif réussi affiche le numéro actuel de son étape. Après une étape retirée, il gardait l’ancien.' ] },
   { v: '0.3.64', date: '28 décembre 2026', items: [
@@ -2977,6 +2996,7 @@ function nameField(id) {
 function menuHtml() {
   var panel = menuOpen ? '<div class="menupanel" role="menu">' + nameField('menuname') + '<button class="menuitem' + (G.confirm === 'new' ? ' danger' : '') + '" role="menuitem" data-act="newGame">' +
     (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="gallery">Tous les agents du jeu</button>' +
+    (missedRecruit(G, ME) ? '<button class="menuitem" role="menuitem" data-act="lateRecruit">Reprendre la recrue refusée</button>' : '') +
     '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' +
     '<button class="menuitem" role="menuitem" data-act="bdMode">Révélation des grandes missions : ' + (bdOn ? 'BD' : 'ancienne') + '</button>' +
     '<button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
@@ -3037,7 +3057,13 @@ function topHtml(title, withSheet, tab) {
     (G.roster && G.roster.length ? crewHtml() : '') +
     (tabs.length < 2 ? '' : '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<button class="tab' + (t.id === cur ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === cur) + '" data-act="' + t.act + '">' + esc(t.label) + '</button>';
-    }).join('') + '</div>') + '</div>';
+    }).join('') + '</div>') + '</div>' + lateHtml();
+}
+/* Pas de recrue prise : on le dit une fois, bien en vue. Un refus confirmé ne laisse que l'entrée du menu. */
+function lateHtml() {
+  var was = G.passed && G.passed[ME];
+  if (!missedRecruit(G, ME) || (was && was.no && was.r === lastRecruitRound(G))) return '';
+  return '<div class="latebar"><span>Tu n\'as pas pris ta recrue.</span><button class="btn small" data-act="lateRecruit">Choisir une recrue</button></div>';
 }
 
 
@@ -3970,7 +3996,7 @@ function bdCam(still) {
 function prefOn(k) { try { return localStorage.getItem(k) !== '0'; } catch (e) { return true; } }
 function prefSet(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) { /* sans effet */ } }
 var WALL_KEY = 'cellule-mur', BD_KEY = 'cellule-bd', wallOn = prefOn(WALL_KEY), bdOn = prefOn(BD_KEY);
-var introOn = false, introAt = 0;
+var introOn = false, introAt = 0, introRound = '';
 // La photo de chaque lieu (img/plan). Un lieu ajouté à PLACES sans photo garde sa fiche sans image.
 var BIG_PHOTO = {"Quartier général de la police": "qg", "Dépôt d'armes": "depot-armes", "Tour de communication": "tour-communication", "Convoi de prisonniers": "convoi-prisonniers", "Archives du ministère": "archives-ministere", "Usine d'État": "usine-etat", "Poste de contrôle": "poste-controle", "Imprimerie du régime": "imprimerie-regime", "Banque centrale": "banque-centrale", "Caserne nord": "caserne-nord", "Station de relais": "station-relais", "Port militaire": "port-militaire", "Palais de justice": "palais-justice", "Centrale électrique": "centrale-electrique", "Gare de triage": "gare-triage", "Bureau de la censure": "bureau-censure", "Entrepôt des douanes": "entrepot-douanes", "Résidence du gouverneur": "residence-gouverneur", "Centre de fichage": "centre-fichage", "Prison centrale": "prison-centrale", "Aérodrome militaire": "aerodrome-militaire", "Radio d'État": "radio-etat", "Hôpital militaire": "hopital-militaire", "Académie des officiers": "academie-officiers", "Dépôt de carburant": "depot-carburant", "Central téléphonique": "central-telephonique", "Chantier naval": "chantier-naval", "Pont du fleuve": "pont-fleuve", "Barrage": "barrage", "Raffinerie": "raffinerie", "Silo à grain": "silo-grain", "Arsenal": "arsenal", "Tribunal militaire": "tribunal-militaire", "Camp de travail": "camp-travail", "Laboratoire d'État": "laboratoire-etat", "Hôtel des monnaies": "hotel-monnaies", "Ambassade": "ambassade", "Musée national": "musee-national", "Opéra": "opera", "Stade national": "stade-national", "Université d'État": "universite-etat", "Poste frontière": "poste-frontiere", "Tunnel ferroviaire": "tunnel-ferroviaire", "Observatoire": "observatoire", "Abattoirs": "abattoirs", "Dépôt des tramways": "depot-tramways", "Station de pompage": "station-pompage", "Fonderie": "fonderie", "Parc blindé": "parc-blinde", "Ministère de l'Intérieur": "ministere-interieur", "Garnison sud": "garnison-sud", "Mine de charbon": "mine-charbon"};
 var SWAP_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4195,7 +4221,7 @@ function viewRecruit() {
   if (!recruitsOf(G)) return '<div class="wrap">' + topHtml('Nouvelle recrue', true) + waitHtml() + '</div>';
   return '<div class="wrap">' + topHtml('Nouvelle recrue', true) +
     pickerHtml(recruitsOf(G), { act: 'recruit', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: 'Une recrue rejoint la cellule. Choisis-en une.' }) +
-    '<div class="row"><button class="btn ghost" data-act="recruit" data-id="">Personne</button></div></div>';
+    '<div class="row"><button class="btn ghost" data-act="recruit" data-id="">' + (G.confirm === 'noRecruit' ? 'Confirmer : aucune recrue' : 'Personne') + '</button></div></div>';
 }
 
 /* G.sheet vaut true pour tout l'effectif, ou l'identifiant d'un agent pour sa seule fiche. */
@@ -4445,7 +4471,8 @@ function syncView() {
   // Exception : la première ronde d'un acte (donc le début de la partie) s'ouvre sur la grande mission et son plan. On découvre le coup avant ses préparatifs.
   else { var big = bigOf(G), actStart = (G.round - 1) % G.cfg.actLen === 0, first1 = big && bigsOf(G).length < 2 && !actStart ? prepOrder(big).flat[0] : null; if (first1 && !soloBig()) openMission(first1.id); else { G.open = null; G.sel = null; } }
   // Un acte s'ouvre sur la projection du coup, une seule fois. En mode alternatif, on garde l'ouverture d'avant.
-  introOn = G.phase === 'plan' && (G.round - 1) % G.cfg.actLen === 0 && !G.retrying; introAt = 0;
+  introOn = G.phase === 'plan' && (G.round - 1) % G.cfg.actLen === 0 && !G.retrying && introRound !== G.seed + ':' + G.round; introAt = 0;
+  if (introOn) introRound = G.seed + ':' + G.round;
   if (G.phase === 'resolve' && !G.reveal) startReveal(); else if (G.phase !== 'resolve') stopReveal();
   toTop();
 }
@@ -5066,7 +5093,7 @@ function celebrate(card, elementId, done) {
   if (row) { var box = document.createElement('span'); box.className = 'tagnew'; box.innerHTML = e.fx.map(fxPill).join(''); row.appendChild(box); }
   setTimeout(function () { celebrating = false; done(); }, 1250);
 }
-var CONFIRM_ACTS = ['remove', 'newGame', 'pass', 'launch', 'agent', 'skipReward', 'cell', 'rowpick', 'moveYes'];
+var CONFIRM_ACTS = ['recruit', 'remove', 'newGame', 'pass', 'launch', 'agent', 'skipReward', 'cell', 'rowpick', 'moveYes'];
 function onClick(e) {
   if (swallowClick) { swallowClick = false; return; }
   if (celebrating) return; // le gain est en train de se montrer
@@ -5194,7 +5221,10 @@ function onClick(e) {
   else if (act === 'afterResolve') { stopReveal(); op('cont'); }
   else if (act === 'pickElement') { G.rewardPick = G.rewardPick === id ? null : id; if (G.rewardPick) afterRender = function () { var el = document.getElementById('pickgrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
   else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); G.rewardPick = null; } else G.confirm = 'skipReward'; }
+  else if (act === 'lateRecruit') { op('lateRecruit'); }
   else if (act === 'recruit') {
+    if (!id && G.confirm !== 'noRecruit') { G.confirm = 'noRecruit'; render(); return; } // refuser une recrue se confirme
+    G.confirm = null;
     var rc = id && el.closest ? el.closest('.acard') : null;
     if (rc) { popCard(rc, 'gainfx', '', function () { op('recruit', { id: id }); render(); }); return; }
     op('recruit', { id: id });
