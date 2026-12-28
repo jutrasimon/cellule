@@ -1494,7 +1494,7 @@ var DEFAULTS = {
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
   speed: 1,          // vitesse de la résolution, de 1 à 10
   jokerNeed: 3,      // secours réussis pour devenir le Joker
-  duoNeed: 5,        // missions réussies ensemble pour devenir le Duo
+  duoCases: 10,      // cases jouées ensemble pour devenir le Duo
   virtuoseNeed: 5,   // tests réussis dans une action pour en devenir le Virtuose
   ancienCases: 6,    // longueur de la grande mission qui fait des Anciens
   loupCases: 3,      // longueur minimale d'une mission réussie seul pour le Loup solitaire
@@ -1752,6 +1752,12 @@ function linkPairHtml(x, m) {
   var ids = m ? agentsIn(G, m) : null, ina = !ids || ids.indexOf(x.a.id) >= 0, inb = !ids || ids.indexOf(x.b.id) >= 0, on = ina && inb;
   return '<span class="lkpair' + (on ? ' on' : '') + '"' + tip(tipLines(x.a.name + ' et ' + x.b.name, x.nom, '+1 à chacun quand ils sont sur la même mission')) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt">' + esc(x.nom) + ' <b>+1</b></span></span>';
 }
+/* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
+function duoNear(a) {
+  if (G.marksClosed && G.marksClosed.duo) return ''; var best = null;
+  for (var k in G.duoN || {}) { var p = k.split('|'), i = p.indexOf(a.id), o = i >= 0 && agentById(G, p[1 - i]); if (o && G.duoN[k] && (!best || G.duoN[k] > best.n)) best = { o: o, n: G.duoN[k] }; }
+  return best ? '<div class="frow"><div class="ftag">' + markPill('duo') + '</div><div class="ffx">En vue avec <b>' + esc(best.o.name) + '</b> : ' + Math.min(best.n, G.cfg.duoCases || 10) + ' cases jouées ensemble sur ' + (G.cfg.duoCases || 10) + '.</div></div>' : '';
+}
 function linkRow(m) { var l = teamLinks(); return l.length ? '<div class="lkrow">' + l.map(function (x) { return linkPairHtml(x, m); }).join('') + '</div>' : ''; }
 /* La mission a réussi avec des gens liés : le lien, et la phrase du commentateur sur eux quand il y en a une. */
 function linkWin(r) {
@@ -1796,7 +1802,7 @@ var MARKS = [
   return { id: 'virtuose:' + a.id, nom: 'Virtuose : ' + a.label, stat: a.stat, cond: function (c) { return c.virtuoseNeed + ' tests réussis en ' + a.label; }, effet: function () { return 'En ' + a.label + ', une réussite de justesse ne le fatigue plus'; } };
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
-  { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoNeed || 5) + ' missions réussies ensemble'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
+  { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoCases || 10) + ' cases jouées ensemble, dans les mêmes missions'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
   { id: 'complet', nom: 'Suréquipé', cond: function (c) { return 'Premier agent dont les ' + c.slots + ' emplacements sont pris'; }, effet: function () { return 'Deux emplacements de plus'; } },
   { id: 'temeraire', nom: 'Téméraire', cond: function () { return 'Blessé pour la deuxième fois'; }, effet: function () { return 'Se relève tout de suite, et ne peut plus être blessé, même en ratant un secours'; } },
   { id: 'sangfroid', nom: 'Sang-froid', cond: function (c) { return (c.sangNeed || 5) + ' réussites de justesse'; }, effet: function () { return 'Une réussite de justesse ne le fatigue plus, dans toutes les actions'; } },
@@ -1818,7 +1824,7 @@ var LINKS = [
   { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
   { who: ['Fouine', 'Lena Marsh'], nom: 'Détectives' },
   { who: ['Agnès Roy', 'Doc Linh'], nom: 'Médecins' },
-  { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' }
+  { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Leur fils, probablement' }
 ];
 function linkBetween(x, y) { for (var i = 0; i < LINKS.length; i++) if (x !== y && LINKS[i].who.indexOf(x) >= 0 && LINKS[i].who.indexOf(y) >= 0) return LINKS[i]; return null; }
 /* Les personnes liées à un personnage, dans tout le bassin. */
@@ -2471,18 +2477,21 @@ function launch(G) {
     }
     for (var j = 0; j < m.nodes.length; j++) { sent[G.assign[key(m.id, j)]] = true; supportersOf(G, key(m.id, j)).forEach(function (a) { sent[a.id] = true; }); } // soutenir, c'est travailler : pas de repos
     var res = { mission: m, steps: steps, success: ok, plan: planned };
+    // Le Duo (Simon, 28 déc.) : chaque case jouée par l'un ou l'autre pendant qu'ils sont dans la même mission compte, réussie ou non, mission gagnée ou non. Un secours est la même case. À 10, la paire devient le Duo (unique, comme les autres marques).
+    G.duoN = G.duoN || {};
+    crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
+      var pk = [x, y].sort().join('|'); G.duoN[pk] = (G.duoN[pk] || 0) + steps.filter(function (st) { return !st.rec.fallback && (st.rec.agentId === x || st.rec.agentId === y); }).length;
+    }); });
+    var pairs = []; crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) { pairs.push([x, y, G.duoN[[x, y].sort().join('|')]]); }); });
+    pairs.sort(function (a, b) { return b[2] - a[2]; }).forEach(function (p) { // un trio qui y arrive d'un coup : la paire qui a joué le plus passe d'abord
+      if (p[2] >= (G.cfg.duoCases || 10) && !duoPend[p[0]] && !duoPend[p[1]]) { duoPend[p[0]] = p[1]; duoPend[p[1]] = p[0]; earn('duo', p[0], res); earn('duo', p[1], res); }
+    });
     if (ok) {
       G.score += pointsOf(m); G.counts.success++;
       if (m.prep) res.effect = applyPrep(G, m);
       // Baptême du feu (Simon, 27 déc.) : tous les agents d'une grande mission réussie le reçoivent. Plusieurs grandes missions réussies au même lancement : toutes leurs équipes.
       // Une grande mission retentée vient plus tard : si la marque a déjà été donnée, elle est fermée (marksClosed), comme toute marque de légende.
       if (m.big) crew.forEach(function (aid) { earn('ancien', aid, res); });
-      // Les paires qui réussissent ensemble : à la cinquième, la paire devient le Duo (unique, comme les autres marques).
-      G.pairs = G.pairs || {};
-      crew.forEach(function (x, xi) { crew.slice(xi + 1).forEach(function (y) {
-        var pk = [x, y].sort().join('|'); G.pairs[pk] = (G.pairs[pk] || 0) + 1;
-        if (G.pairs[pk] >= (G.cfg.duoNeed || 5) && !duoPend[x] && !duoPend[y]) { duoPend[x] = y; duoPend[y] = x; earn('duo', x, res); earn('duo', y, res); }
-      }); });
       if (crew.length === 1 && m.nodes.length >= G.cfg.loupCases) earn('loup', crew[0], res);
     } else {
       // Ratée : elle reste sur la table et se retente de zéro. Un préparatif, à une ronde suivante s'il n'expire pas.
@@ -3104,6 +3113,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.90', date: '28 décembre 2026', items: [
+    'Duo : il se gagne maintenant à 10 cases jouées ensemble, dans les mêmes missions, réussies ou non. Avant : 5 missions réussies, impossible en un acte.',
+    'La fiche d’un agent dit avec qui son Duo s’en vient, et où il en est.',
+    'Hobbs est lié à Stan et au Vieux Lazlo comme leur fils, probablement.'
+  ] },
   { v: '0.3.89', date: '28 décembre 2026', items: [
     'Liens entre personnages : deux agents liés gagnent +1 chacun quand ils sont sur la même mission. Dix liens pour commencer, tirés de ce qui a été dit en jouant ; la liste reste à compléter.',
     'Un lien se voit sur la carte de l’agent, à l’attribution, pendant la révélation et dans la fiche.',
@@ -5034,7 +5048,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linkMates(a).map(function (p) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + portrait({ n: p.n }) + esc(p.name) + '</span></div><div class="ffx">' + esc(linkBetween(a.name, p.name).nom) + '. +1 à chacun sur la même mission.</div></div>'; }).join('') + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linkMates(a).map(function (p) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + portrait({ n: p.n }) + esc(p.name) + '</span></div><div class="ffx">' + esc(linkBetween(a.name, p.name).nom) + '. +1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
