@@ -1410,9 +1410,20 @@ html.bdmode .mission.grande, html.bdmode .mission.ready { border-left: 12px soli
 html.bdmode .mission.grande > .mhead > .head h3, html.bdmode .mission.bigcard h3, html.bdmode .rfor, html.bdmode .rfor b { color: #000; }
 html.bdmode .mission .kicker { background: #000; color: var(--accent); border-radius: 0; }
 html.bdmode :is(.mxwho, .slot, .mx:not(.bd) .mxc) { border-radius: 0; } html.bdmode .mx:not(.bd) .mxwho { border: 2px solid #000 !important; } html.bdmode .mx:not(.bd) .mxc { border: 2px solid #8b8f97; } html.bdmode .mx:not(.bd) .mxc.best { border-color: #000; }
-html.bdmode .mx:not(.bd) .mxc.on { border-color: #000; } html.bdmode .mx:not(.bd) .mxc.ask, html.bdmode .slot .pct, html.bdmode .state.ok, html.bdmode .agent .name .pct { color: #000; background: var(--accent); padding: 0 3px; }
+html.bdmode .mx:not(.bd) .mxc.on { border-color: #000; } html.bdmode .mx:not(.bd) .mxc.ask, html.bdmode .mission .slot .pct, html.bdmode .state.ok, html.bdmode .agent .name .pct { color: #000; background: var(--accent); padding: 0 3px; }
 html.bdmode .agent.ask { animation: none; box-shadow: 5px 6px 0 #000, 0 0 0 3px var(--accent); }
 @media (max-width: 560px) { .titlebar { flex-wrap: nowrap; } .titlebar .logo { font-size: 24px; gap: 6px; letter-spacing: .04em; } .titlebar .logomark { width: 22px; height: 22px; } .topright { gap: 4px; } }
+/* ---- Points bonus ---- */
+.ptstep { display: inline-grid; grid-template-columns: 38px 34px 38px; align-items: stretch; height: 34px; }
+.ptstep button { padding: 0; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: 700 18px/1 var(--mono); cursor: pointer; } .ptstep button:disabled { opacity: .3; cursor: default; }
+.ptstep button:first-child { border-radius: 6px 0 0 6px; } .ptstep button:last-child { border-radius: 0 6px 6px 0; }
+.ptstep b { display: grid; place-items: center; border: solid var(--line); border-width: 1px 0; font: 700 14px/1 var(--mono); color: var(--fine); } .ptstep.has b { background: var(--accent); color: #000; }
+.ptlist { max-width: 640px; margin-top: 12px; border-top: 1px solid var(--line); } .ptrow { display: grid; grid-template-columns: 14px 18px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 42px; border-bottom: 1px solid var(--line); }
+.ptrow > i { font: 500 11px/1 var(--mono); color: var(--fine); } .ptrow > b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ptrow.off > b { font-weight: 400; color: var(--fine); } .ptrow .ai { margin: 0; width: 16px; height: 16px; } .ptq { text-align: center; color: var(--fine); font-weight: 700; } .ptpc { font: 700 14px/1 var(--mono); white-space: nowrap; }
+.ptleft { display: inline-flex; margin-left: 10px; align-items: center; gap: 7px; font-size: 13.5px; } .ptleft > b { font: 900 26px/1 var(--display); } .ptdots { display: inline-flex; gap: 4px; } .ptdots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; } .ptdots i.on { background: var(--accent); }
+.mx.bd.haspt { --hh: calc(var(--ph) + var(--wh) + 106px); } .mx.bd.haspt .bxs { grid-template-rows: var(--ph) var(--wh) 66px 34px; }
+.bxs .ptstep { grid-row: 4; display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 2px solid #000; height: 34px; } .bxs .ptstep button { border: 0; border-radius: 0; background: #000; color: #fff; } .bxs .ptstep button:disabled { opacity: 1; background: #d9dce1; color: #8b8f97; } .bxs .ptstep b { border: 0; color: #59636d; } .bxs .ptstep.has b { color: #000; }
+html.bdmode .ptstep { border: 2px solid #000; height: 38px; } html.bdmode .ptstep button { border: 0; border-radius: 0; background: #000; color: #fff; } html.bdmode .ptstep button:disabled { opacity: 1; background: #d9dce1; color: #8b8f97; } html.bdmode .ptstep b { border: 0; } html.bdmode .bxs .ptstep { border-width: 2px 0 0; height: 34px; }
 </style>
 </head>
 <body>
@@ -1445,6 +1456,7 @@ var DEFAULTS = {
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
   tuning: 13,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
+  points: 0,         // points bonus que chaque joueur pose sur les cases, à chaque ronde (0 : règle éteinte)
   baseBonus: 2,      // aisance de base ajoutée à toutes les cibles
   vetBonus: 1,       // bonus du Vétéran
   fallbackBonus: 2,  // bonus du Débrouillard sur un secours
@@ -1754,6 +1766,18 @@ function fatiguePoints(a) { return a.fatigue === true ? 1 : (a.fatigue || 0); }
 function fatigueCost(c, b, n) { var t = n * c.fatigueMalus; return b.flags.endurant ? Math.ceil(t / 2) : t; }
 
 /* Le détail d'une cible : d'où vient chaque point. C'est le seul endroit où une cible se calcule. */
+/* Les points bonus. Chaque joueur en a G.cfg.points par lancement, à poser sur n'importe quelle case prise, la sienne ou celle d'un ami. Aucune limite par case, sauf le plafond de 97 %.
+   G.boost[case] = { aid, by: { joueur: n } }. Un point tient à l'agent sur sa case : s'il part, le point revient à son joueur. Il ne joue pas sur le secours. */
+function boostOf(G, k) { var b = G.boost && G.boost[k]; return b && b.aid === G.assign[k] ? b : null; }
+function boostN(G, k) { var b = boostOf(G, k), n = 0; if (b) for (var p in b.by) n += b.by[p]; return n; }
+function pointsLeft(G, pid) { var n = G.cfg.points || 0; for (var k in G.boost || {}) { var b = boostOf(G, k); if (b) n -= b.by[pid] || 0; } return Math.max(0, n); }
+function cleanBoost(G) { for (var k in G.boost || {}) if (!boostOf(G, k)) delete G.boost[k]; }
+/* Le plafond est atteint : un point de plus ne donnerait rien. Case cachée : on compte sur la pire action possible. */
+function boostFull(G, m, i) {
+  var a = agentById(G, G.assign[key(m.id, i)]), nd = m.nodes[i]; if (!a) return true;
+  var t = nd.hidden ? Math.min.apply(null, ACTIONS.map(function (x) { return targetFor(G, a, x, m, false); })) + boostN(G, key(m.id, i)) : breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd).target;
+  return t >= G.cfg.maxTarget;
+}
 function breakdown(G, a, action, m, isFallback, nd) {
   var c = G.cfg, b = build(a), parts = [];
   parts.push({ label: STAT_LABEL[action.stat], v: a.stats[action.stat] + b.stat[action.stat], k: action.stat });
@@ -1770,7 +1794,10 @@ function breakdown(G, a, action, m, isFallback, nd) {
   var raw = parts.reduce(function (n, x) { return n + x.v; }, 0), floor = floorFor(G, a);
   var t = Math.max(floor, Math.min(c.maxTarget, raw));
   if (t !== raw) parts.push({ label: t > raw ? (floor > c.minTarget ? 'plancher du Miraculé' : 'plancher') : 'plafond', v: t - raw });
-  return { parts: parts, raw: raw, target: t, k: action.stat };
+  // Les points s'ajoutent après le plancher : chacun se voit toujours. Le plafond, lui, reste le même.
+  var ni = nd && !isFallback && G.boost ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', bn = bk && G.assign[bk] === a.id ? boostN(G, bk) : 0;
+  if (bn) { var t2 = Math.min(c.maxTarget, t + bn); parts.push({ label: bn > 1 ? 'points' : 'point', v: bn }); if (t2 < t + bn) parts.push({ label: 'plafond', v: t2 - t - bn }); raw += bn; t = t2; }
+  return { parts: parts, raw: raw, target: t, k: action.stat, boost: bn };
 }
 /* Une marque de légende (Baptême du feu, Loup solitaire) compte dans ce chiffre : la case porte une petite étoile. */
 function markBoost(bd) { return !!(bd && bd.parts && bd.parts.some(function (x) { return x.label === 'Baptême du feu' || x.label === 'Loup solitaire' || x.label === 'Duo'; })); }
@@ -2211,7 +2238,7 @@ function assignAgent(G, mid, ni, aid) {
   var why = whyNotAssign(G, m, ni, aid);
   if (why) return why;
   for (var k in G.assign) if (G.assign[k] === aid && k.split(':')[0] !== mid) delete G.assign[k]; // il quitte son autre mission
-  G.assign[key(mid, ni)] = aid;
+  G.assign[key(mid, ni)] = aid; cleanBoost(G);
   if (G.help) delete G.help[key(mid, ni)]; // la case a trouvé quelqu'un
   return '';
 }
@@ -2419,7 +2446,7 @@ function launch(G) {
   // Victoire : au jour J du dernier acte, quand il ne reste plus aucune grande mission à réussir.
   var actNow = actOf(G, G.round);
   if (G.won !== false && actNow === actCount(G) - 1 && G.round >= dayOf(G, actNow) && !bigsOf(G).length) G.won = true;
-  G.assign = {}; G.sel = null; G.open = null; G.notice = null; G.reveal = 0;
+  G.assign = {}; G.boost = {}; G.sel = null; G.open = null; G.notice = null; G.reveal = 0;
   G.phase = 'resolve';
 }
 
@@ -2572,8 +2599,17 @@ var OPS = {
     if (allReady(G)) { G.ready = {}; startRun(G); }
   },
   assign: function (G, a) { if (G.phase !== 'plan') return 'La ronde est déjà partie.'; var w = assignAgent(G, a.mid, a.ni, a.aid); if (!w) delete G.ready[ME]; return w; },
-  unassign: function (G, a) { var k = key(a.mid, a.ni), ag = agentById(G, G.assign[k]); if (G.phase === 'plan' && ag && ownerOf(ag) === ME) { delete G.assign[k]; delete G.ready[ME]; } },
+  unassign: function (G, a) { var k = key(a.mid, a.ni), ag = agentById(G, G.assign[k]); if (G.phase === 'plan' && ag && ownerOf(ag) === ME) { delete G.assign[k]; cleanBoost(G); delete G.ready[ME]; } },
   route: function (G, a) { var m = missionById(G, a.mid); if (!m || !m.nodes[a.i] || heldByOther(m, a.i)) return; /* la voie d'une case tenue par l'agent d'un autre ne se change pas */ if (a.keep) m.nodes[a.i].picked = true; else switchRoute(m, a.i); },
+  boost: function (G, a) { // poser ou reprendre un de ses points
+    var m = missionById(G, a.mid), k = key(a.mid, a.ni); if (G.phase !== 'plan' || !m || !m.nodes[a.ni] || !G.assign[k] || isLocked(G, m)) return;
+    G.boost = G.boost || {}; cleanBoost(G);
+    var b = G.boost[k] || { aid: G.assign[k], by: {} }, n = b.by[ME] || 0;
+    if (a.d > 0 ? !pointsLeft(G, ME) || boostFull(G, m, a.ni) : !n) return;
+    b.by[ME] = n + (a.d > 0 ? 1 : -1); if (!b.by[ME]) delete b.by[ME];
+    if (Object.keys(b.by).length) G.boost[k] = b; else delete G.boost[k];
+    delete G.ready[ME];
+  },
   help: function (G, a) { if (G.phase !== 'plan' || !missionById(G, a.mid)) return; G.help = G.help || {}; var k = key(a.mid, a.ni); if (G.assign[k]) return; if (G.help[k]) delete G.help[k]; else G.help[k] = ME; },
   ready: function (G) { if (G.phase !== 'plan') return; G.ready[ME] = true; if (allReady(G)) launch(G); },
   unready: function (G) { if (G.ready) delete G.ready[ME]; },
@@ -2584,7 +2620,7 @@ var OPS = {
   lateRecruit: function (G) { lateRecruit(G); },
   recruit: function (G, a) { if (G.phase === 'recruit') recruitAgent(G, a.id); }
 };
-var LOCAL_OPS = { help: 1, pick: 1, assign: 1, unassign: 1, route: 1, remove: 1, unready: 1 }; // sans dé : un invité les applique aussi sur sa copie
+var LOCAL_OPS = { help: 1, boost: 1, pick: 1, assign: 1, unassign: 1, route: 1, remove: 1, unready: 1 }; // sans dé : un invité les applique aussi sur sa copie
 function op(name, args) {
   args = args || {};
   if (NET.role === 'guest') { netSend({ op: name, a: args, pid: ME }); return LOCAL_OPS[name] ? OPS[name](G, args) : undefined; }
@@ -2630,7 +2666,7 @@ function exportCsv(G) {
 
 var G = null, timer = null, cfg = JSON.parse(JSON.stringify(DEFAULTS)), exportText = '', copyMsg = '';
 /* Les deux réglages de départ que Simon module à chaque partie : la taille de l'équipe et l'aisance de base. Choisis au recrutement, gardés d'une partie à l'autre. */
-var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3] };
+var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3], points: [0, 1, 2, 3, 4, 5, 6] };
 function trimPicks(g) {
   (g.players || [{ id: ME }]).forEach(function (pl) {
     (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }).slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; });
@@ -2974,6 +3010,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.86', date: '28 décembre 2026', items: [
+    'Points bonus : au recrutement, on choisit combien chaque joueur en reçoit par ronde (0 à 6, 0 par défaut).',
+    'Un point se pose sur n’importe quelle case prise, la tienne ou celle d’un ami : +1 à ce jet. Aucune limite par case, jusqu’à 97 %.',
+    'Si l’agent quitte la case, les points reviennent. Ils ne jouent pas sur le secours.'
+  ] },
   { v: '0.3.85', date: '28 décembre 2026', items: [
     'Deux modes complets : BD et standard. Chaque écran existe dans les deux.',
     'Le bouton « Mode alternatif » est sur tous les écrans, et dans les fenêtres à côté de Fermer. Il remplace les deux réglages de révélation du menu.',
@@ -3440,6 +3481,7 @@ function rulesHtml() {
     '<p>Une partie est faite d\'actes de ' + G.cfg.actLen + ' rondes. Chaque acte annonce sa grande mission dès le début : elle part le jour J, à la dernière ronde de l\'acte. Les autres missions sont ses préparatifs. La grande mission est une suite d\'étapes, et certaines ont deux voies : tu en choisis une. À l\'annonce, presque toutes ses cases sont cachées. Un préparatif réussi la construit : il dévoile une étape, pose un bonus de +' + c.nodeBonus + ' sur une case connue, retire une étape ou baisse la difficulté. Une case restée cachée le jour J se joue à l\'aveugle. Tu ne peux pas tous les faire. Un préparatif laissé de côté ne coûte rien. Chaque acte est plus dur que le précédent : un cran de difficulté et une étape de plus. Ne pas lancer la grande mission le jour J, ou ne plus avoir assez d\'agents valides pour la retenter, met fin à la partie. Réussir celle du dernier acte, c\'est gagner.</p>' +
     '<p>Chaque ronde, des missions arrivent. Une mission est une ligne de cases. La page des missions donne la vue d\'ensemble. Tu touches une mission pour l\'ouvrir. Sous ses cases, un tableau donne la chance de chaque agent sur chaque case : touche une cellule pour y placer l\'agent, retouche-la pour le retirer. Tout se résout ensuite seul.</p>' +
     '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.baseBonus + ' de base, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
+    (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + pct(c.maxTarget) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
@@ -3506,7 +3548,7 @@ function viewDraft() {
     (solo ? '' : netHtml()) +
     '<div class="dset">' + (solo ? '<label class="dfield"><span class="tsec first">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
     '<div class="dfield"><span class="tsec first">Longueur de la run</span><div class="seg">' + rounds + '</div></div>' +
-    '<div class="dfield"><span class="tsec first">Agents au départ</span>' + startSeg('rosterSize') + '</div><div class="dfield"><span class="tsec first">Bonus de base à tous les tests</span>' + startSeg('baseBonus', true) + '</div></div>' +
+    '<div class="dfield"><span class="tsec first">Agents au départ</span>' + startSeg('rosterSize') + '</div><div class="dfield"><span class="tsec first">Bonus de base à tous les tests</span>' + startSeg('baseBonus', true) + '</div><div class="dfield"><span class="tsec first">Points à poser, par joueur et par ronde</span>' + startSeg('points') + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
     '<div class="row">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
     (solo ? netHtml() : '') +
@@ -3552,6 +3594,29 @@ function joinHtml() {
     '<div class="row"><button class="btn ghost small quiet" data-act="netLeave">Jouer seul</button></div></div></div>';
 }
 
+/* Le réglage d'une case : retirer un point, le compte, ajouter un point. Le même partout ; éteint quand il n'y a rien à faire, jamais absent. */
+function ptStep(m, i) {
+  if (!G.cfg.points) return '';
+  var k = key(m.id, i), n = boostN(G, k), b = boostOf(G, k), my = b ? b.by[ME] || 0 : 0, off = readOnly || isLocked(G, m) || G.phase !== 'plan', full = !!G.assign[k] && boostFull(G, m, i);
+  var at = ' data-act="boost" data-mid="' + m.id + '" data-ni="' + i + '" data-d="', who = b && multi(G) ? Object.keys(b.by).map(function (p) { return playerName(G, p) + ' : +' + b.by[p]; }) : [];
+  return '<span class="ptstep' + (n ? ' has' : '') + '"><button' + at + '-1" aria-label="Retirer un point de la case ' + (i + 1) + '"' + (off || !my ? ' disabled' : '') + '>−</button>' +
+    '<b' + tip(tipLines.apply(null, ['Points bonus'].concat(who.length ? who : ['+1 à la cible du jet, jusqu\'à ' + pct(G.cfg.maxTarget)]))) + '>' + (n ? '+' + n : '0') + '</b>' +
+    '<button' + at + '1" aria-label="Ajouter un point à la case ' + (i + 1) + '"' + (off || !G.assign[k] || full || !pointsLeft(G, ME) ? ' disabled' : '') + '>+</button></span>';
+}
+/* Hors de la planche de BD, les colonnes sont trop étroites : une ligne par case, sous le tableau. */
+function ptList(m) {
+  if (!G.cfg.points) return '';
+  return '<div class="ptlist">' + m.nodes.map(function (nd, i) {
+    var a = agentById(G, G.assign[key(m.id, i)]);
+    return '<div class="ptrow' + (a ? '' : ' off') + '"><i>' + (i + 1) + '</i>' + (nd.hidden || (nd.alt && !routePicked(G, m, i)) ? '<span class="ptq">?</span>' : aIcon(nd.action)) + '<b>' + (a ? esc(a.name) : 'Vide') + '</b><span class="ptpc">' + (a ? slotPct(a, m, nd) : '') + '</span>' + ptStep(m, i) + '</div>';
+  }).join('') + '</div>';
+}
+/* Ce qu'il reste à poser : toujours à côté du bouton de lancement. */
+function ptLeftHtml() {
+  if (!G.cfg.points) return '';
+  var n = pointsLeft(G, ME), dots = ''; for (var i = 0; i < G.cfg.points; i++) dots += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+  return '<span class="ptleft"' + tip(tipLines('Points bonus', 'À poser sur les cases prises, les tiennes ou celles d\'un ami', 'Ils reviennent à chaque ronde')) + '><b>' + n + '</b><span>' + (n > 1 ? 'points à poser' : 'point à poser') + '</span><span class="ptdots">' + dots + '</span></span>';
+}
 function slotHtml(m, i) {
   var aid = G.assign[key(m.id, i)], action = ACTION_BY_ID[m.nodes[i].action];
   var selSlot = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id && G.sel.ni === i;
@@ -3559,7 +3624,7 @@ function slotHtml(m, i) {
     var a = agentById(G, aid), nd = m.nodes[i], bd = breakdown(G, a, action, m, false, nd);
     // La case d'un autre joueur ne se modifie pas : la toucher ouvre la fiche de son agent.
     return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" ' + (ownerOf(a) !== ME ? 'data-act="info" data-id="' + a.id + '"' : 'data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"') + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
-      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m)) + ' %' : pct(bd.target)) + '</span></button>';
+      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m, i)) : pct(bd.target)) + '</span></button>';
   }
   var hk = key(m.id, i), asked = G.help && G.help[hk];
   // À plusieurs, une case vide peut appeler à l'aide : tout le monde la voit marquée sur la tuile de la mission.
@@ -3657,8 +3722,9 @@ function missionHtml(m, opts) {
    Toucher un agent n'importe où sur sa ligne, photo ou nom, le place sur la case choisie. Le retoucher l'en retire.
    Une cellule place directement sur sa case, sans avoir à la choisir. La fiche s'ouvre par le petit bouton, comme ailleurs. */
 /* Devant une case cachée, on ne connaît pas l'action : on montre ce que l'agent vaut de sa pire à sa meilleure action sur cette mission. */
-function blindRange(a, m) {
-  var v = ACTIONS.map(function (act) { return Math.round(chance(targetFor(G, a, act, m, false)) * 100); });
+function blindRange(a, m, i) { // i : la case tenue par cet agent, pour compter ses points bonus
+  var n = i >= 0 && G.assign[key(m.id, i)] === a.id ? boostN(G, key(m.id, i)) : 0;
+  var v = ACTIONS.map(function (act) { return Math.round(chance(Math.min(G.cfg.maxTarget, targetFor(G, a, act, m, false) + n)) * 100); });
   return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), avg: v.reduce(function (n, x) { return n + x; }, 0) / v.length };
 }
 function blindText(r) { return r.lo === r.hi ? String(r.lo) : r.lo + '–' + r.hi; }
@@ -3688,7 +3754,7 @@ function assignStep(m, i, shown, sel) {
     return '<button class="bxway' + (on ? ' on' : undec ? ' undec' : ' off') + (peek ? ' peek' : '') + '" ' + (on && shown === nd ? 'data-act="col"' : 'data-act="route"' + (main ? ' data-keep="1"' : '') + ' data-mid="' + m.id + '"') + ' data-id="' + i + '">' + nodeName(x) + '</button>';
   };
   return '<div class="bxs' + (sel ? ' sel' : '') + '"><button class="bxpic" ' + (undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"') + ' data-id="' + i + '" aria-pressed="' + sel + '" aria-label="Case ' + (i + 1) + (nd.label && m.big ? ' : ' + esc(nd.label) : '') + '">' + (m.big ? '<img alt="" src="' + scenePic(nd) + '">' : '') + '<i>' + (i + 1) + '</i>' + (m.big ? '<span>' + esc(nd.label) + '</span>' : '') + '</button>' +
-    '<div class="bxways">' + (nd.alt ? way(nd, true) + way(nd.alt, false) : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + '</div>';
+    '<div class="bxways">' + (nd.alt ? way(nd, true) + way(nd.alt, false) : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + ptStep(m, i) + '</div>';
 }
 /* D'où viennent les chiffres d'une étape : une ligne par agent, du meilleur au moins bon, avec son calcul. Au survol sur ordinateur, ici pour un téléphone aussi. */
 function whyHtml(m, selNi, rows, shown) {
@@ -3731,7 +3797,7 @@ function matrixHtml(m, comic) {
   var rows = mine(G.roster).map(function (a) {
     return { a: a, at: missionOfAgent(G, a.id), cells: m.nodes.map(function (nd0, i) {
       var nd = shown[i], bd = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd);
-      return { bd: bd, open: !!nd0.alt && !routePicked(G, m, i), unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
+      return { bd: bd, open: !!nd0.alt && !routePicked(G, m, i), unk: !!nd.hidden, blind: nd.hidden ? blindRange(a, m, i) : null, why: whyNotAssign(G, m, i, a.id), on: G.assign[key(m.id, i)] === a.id };
     }) };
   });
   // Une case déjà prise se lit sur toute sa colonne : la couleur du joueur qui la tient, et son agent en filigrane dans chaque rangée.
@@ -3804,8 +3870,8 @@ function matrixHtml(m, comic) {
   });
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
-  return oddsHtml(m) + '<div class="mx' + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
-    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + whyHtml(m, selNi, rows, shown);
+  return oddsHtml(m) + '<div class="mx' + (G.cfg.points ? ' haspt' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
+    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (comic ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -3818,7 +3884,8 @@ function d0launchWarn() {
   if (!ready) return true;
   return G.missions.some(function (m) { return !isLocked(G, m) && (!agentsIn(G, m).length || !isReady(G, m)); });
 }
-function launchHtml() {
+function launchHtml() { return launchRow().replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
+function launchRow() {
   var ready = G.missions.filter(function (m) { return isReady(G, m); }).length;
   if (multi(G)) {
     if (G.ready[ME]) return '<div class="row"><button class="btn ghost" data-act="unready">Prêt. Changer mes choix</button>' + playersHtml() + '</div>';
@@ -4532,7 +4599,7 @@ function wallNote(p) {
     (p.fx ? '<div class="wgain">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') + '</button>';
 }
 /* Un préparatif au mur : tout ce qu'il faut pour décider sans l'ouvrir. Le lieu, l'état, ce que ça donne et à quelle étape, puis chaque case : qui y va et sa chance, ou vide. */
-function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p)) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
+function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p, p.nodes.indexOf(nd))) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
 /* Le coupon d'un préparatif : ce qu'il rapporte. C'est l'information la plus importante de la carte, et chaque type a son dessin :
    bonus vert, dévoilement jaune, étape retirée grise et barrée, difficulté noir et or. À gauche le signe, à droite l'étape visée. */
 function prepGain(p, won) { // won : l'effet appliqué, une fois la mission réussie
@@ -5032,7 +5099,7 @@ function viewEnd() {
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
-      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
+      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
     playerStatsHtml(agentStats(G)) +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
@@ -5881,6 +5948,7 @@ function onClick(e) {
   G.notice = null;
   if (act === 'restart') { newParty(); }
   else if (act === 'newGame') { if (G.confirm === 'new') { menuOpen = false; newParty(); } else G.confirm = 'new'; }
+  else if (act === 'boost') op('boost', { mid: el.getAttribute('data-mid'), ni: parseInt(el.getAttribute('data-ni'), 10), d: parseInt(el.getAttribute('data-d'), 10) });
   else if (act === 'start0') { var sk = el.getAttribute('data-k'), sv = parseInt(id, 10); if (NET.role !== 'guest') cfg[sk] = sv; op('start0', { k: sk, v: sv }); }
   else if (act === 'rounds') { var r = parseInt(id, 10); if (NET.role !== 'guest') cfg.rounds = r; op('rounds', { r: r }); }
   else if (act === 'unready') { op('unready'); }
