@@ -247,6 +247,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 /* Portrait : cadré sur le visage dans les cartes, entier dans la fiche */
 .portrait { flex: 0 0 auto; width: 40px; height: 52px; object-fit: cover; object-position: 50% 6%; border-radius: 4px; background: var(--slate, #2a3644); pointer-events: none; }
 .portrait.face { background-repeat: no-repeat; background-size: 210% auto; background-position: 46% 3%; }
+.portrait.md, .portrait.lg, .agsheet > img { background: #2b3743 var(--trame) center / cover no-repeat; }
 .portrait.md { width: 72px; height: 96px; }
 .portrait.lg { width: 132px; height: 176px; object-position: 50% 0; }
 .arole { font-size: var(--fs-4); line-height: 1.25; color: var(--fine); margin-top: -5px; }
@@ -1161,6 +1162,18 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdpop .mxask, .bx .mxask { bottom: 104px; width: min(620px, calc(100vw - 32px)); padding: 14px 16px; border: 5px solid #000; border-radius: 0; background: var(--accent) !important; color: #000; box-shadow: 8px 9px 0 rgba(0, 0, 0, .6); font-size: 17px; }
 .mxask .btn { white-space: nowrap; } .bdpop .mxask .btn, .bx .mxask .btn { min-height: 42px; border: 3px solid #000; border-radius: 0; background: #000; color: var(--accent); font: 900 19px/1 var(--display); text-transform: uppercase; } .bdpop .mxask .btn.ghost, .bx .mxask .btn.ghost { background: #fff; color: #000; }
 .unkact { font-style: italic; opacity: .85; }
+.pno { font: 700 .72em/1 var(--mono); font-style: normal; letter-spacing: -.03em; margin-right: 7px; padding: 0 .32em; vertical-align: .08em; background: #000; color: var(--accent); }
+.mxtags .pills.lots .pl, .bdps .pills.lots .pl { display: none; } .mxtags .pills.lots .pill .ai, .mxtags .pills.lots .pill svg { margin-right: 0; }
+.markpop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(8, 11, 17, .74); cursor: pointer; animation: mpin .2s ease-out; } @keyframes mpin { from { opacity: 0; } } .markpop > div { position: relative; width: min(620px, 92vw); padding-top: 300px; } .markpop img { position: absolute; left: 50%; bottom: 84px; height: 380px; translate: -50% 0; } .markpop .markwin { position: relative; border: 6px solid #000; border-radius: 0; box-shadow: 10px 10px 0 #000; padding: 16px 24px 18px; rotate: -2deg; } .markpop .mwk { font-size: 17px; } .markpop .mwn { font-size: 64px; } .markpop .mww { font-size: 22px; } .markpop .mwf { font-size: 17px; }
+.endpanel { position: relative; height: 540px; overflow: hidden; border: 5px solid #000; isolation: isolate; background: #2c343b; } .epbg { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(1.3); animation: epbg 22s ease-out both; } @keyframes epbg { from { scale: 1.09; translate: -1.2% 0; } } .eptint { position: absolute; inset: 0; mix-blend-mode: multiply; background: #35b56c; } .lose .eptint { background: #c4203a; }
+.epcrew { position: absolute; left: 4%; right: 4%; bottom: -2%; display: flex; height: 66%; animation: epcrew 22s ease-out both; transform-origin: 50% 100%; } @keyframes epcrew { from { scale: .95; } } .epcrew span { position: relative; flex: 1 1 0; min-width: 0; } .epcrew img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; max-width: none; }
+.epsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .epword { position: absolute; left: 24px; top: 26px; } .epnote { position: absolute; left: 22px; bottom: 18px; right: 22px; } .epword b { display: block; rotate: -4deg; transform-origin: 0 100%; font: 400 clamp(70px, 13vw, 168px)/.95 Bangers, Impact, sans-serif; letter-spacing: .02em; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; } .epnote span { display: inline-block; margin-top: 8px; padding: 7px 13px 9px; background: #fff; color: #000; border: 4px solid #000; font-size: 17px; font-weight: 700; }
+.pscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; } .pscard { border: 3px solid #000; background: var(--panel); overflow: hidden; } .pscard header { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--pc); color: #000; } .pscard header i { display: grid; place-items: center; width: 30px; height: 30px; background: #000; color: var(--pc); font: 700 17px/1 var(--mono); font-style: normal; } .pscard header h3 { margin: 0; font: 900 27px/1 var(--display); text-transform: uppercase; color: #000; }
+.psbig { display: flex; align-items: center; gap: 14px; padding: 13px 14px 6px; } .psbig b { font: 900 62px/.9 var(--display); white-space: nowrap; } .psbig span { font-size: 14px; line-height: 1.35; color: var(--muted); } .psfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; padding: 6px 14px 14px; } .psfacts b { display: block; font: 700 21px/1.1 var(--mono); } .psfacts span { font-size: 13px; color: var(--muted); } .psfacts .s-warn { color: var(--warn); } .psfacts .s-bad { color: var(--bad); }
+.psbest { position: relative; display: flex; align-items: flex-end; height: 128px; overflow: hidden; border-top: 3px solid #000; background: color-mix(in srgb, var(--pc) 24%, #0c1018); } .psbest img { position: absolute; right: -12px; bottom: -66px; height: 186px; } .psbest > div { position: relative; padding: 0 14px 12px; } .psbest span { display: block; font-size: 13px; color: #dfe4e8; } .psbest b { display: block; margin: 3px 0 2px; font: 900 27px/1 var(--display); text-transform: uppercase; color: #fff; } .psbest em { font-style: normal; font-size: 14px; color: #dfe4e8; }
+.agsheet { display: flex; align-items: flex-start; gap: 14px; padding: 6px 0 12px 26px; } .agsheet > img { width: 92px; height: 116px; object-fit: cover; object-position: 50% 0; } .agsheet .plst { justify-content: flex-start; gap: 14px; margin: 2px 0 12px; font-size: 24px; line-height: 28px; height: 28px; } .agsheet .pills { flex-wrap: wrap; }
+@media (max-width: 620px) { .endpanel { height: 400px; } .epcrew { height: 50%; bottom: 66px; left: 0; right: 0; } .epword { left: 14px; top: 40px; } .epword b { font-size: 96px; -webkit-text-stroke-width: 12px; } .epnote { left: 0; right: 0; bottom: 0; background: #fff; border-top: 4px solid #000; height: 66px; display: grid; align-items: center; } .epnote span { margin: 0; border: 0; padding: 0 14px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .epbg, .epcrew, .markpop { animation: none; } }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -1221,6 +1234,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdover { pointer-events: none; isolation: isolate; }
 .bdpn img { max-width: none; }
 .bdsc { left: -4%; top: -4%; width: 108%; height: 108%; object-fit: cover; filter: brightness(1.05); }
+.bdsc.near { -webkit-mask-image: linear-gradient(transparent 52%, #000 78%); mask-image: linear-gradient(transparent 52%, #000 78%); transform-origin: 50% 100%; } .bdman { transform-origin: 50% 80%; }
 .bdtint { inset: 0; mix-blend-mode: multiply; background: #7d8d9b; }
 .bdman { object-fit: fill; }
 .bdpn.landed { --rc: #35b56c; } .bdpn.landed.cost { --rc: #f0a81c; } .bdpn.landed.fail { --rc: #c4203a; } .bdpn.landed .bdsc { filter: brightness(1.35); } .bdpn.landed .bdtint { background: var(--rc); }
@@ -1286,7 +1300,9 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 @media (max-width: 759px) { .bdstage { height: min(66vh, 118vw); margin: 0 -6px; width: calc(100% + 12px); } }
 @media (prefers-reduced-motion: no-preference) {
   .bdink.live.ph0 polygon { animation: bdpen .42s ease-in-out; } @keyframes bdpen { from { stroke-dasharray: 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100; stroke-dashoffset: 0; } }
-  .bdpn.live.ph0 .bdman { animation: bdman .46s cubic-bezier(.2, 1.4, .4, 1); } @keyframes bdman { from { transform: translateX(240px) scale(1.2); opacity: 0; } }
+  .bdpn:not(.pend) .bdman { animation: bddrift 14s cubic-bezier(.2, .5, .5, 1) both; } @keyframes bddrift { from { scale: 1; translate: 0 0; } to { scale: 1.07; translate: -1.6% -.8%; } }
+  .bdpn:not(.pend) .bdsc.far { animation: bdfar 14s cubic-bezier(.2, .5, .5, 1) both; } @keyframes bdfar { from { translate: -.8% 0; } to { translate: .8% 0; } } .bdpn:not(.pend) .bdsc.near { animation: bdnear 14s cubic-bezier(.2, .5, .5, 1) both; } @keyframes bdnear { from { translate: -1.4% 0; scale: 1; } to { translate: 2.2% .4%; scale: 1.035; } }
+  .bdpn.live.ph0 .bdman { animation: bdman .46s cubic-bezier(.2, 1.4, .4, 1), bddrift 14s cubic-bezier(.2, .5, .5, 1) both; } @keyframes bdman { from { transform: translateX(240px) scale(1.2); opacity: 0; } }
   .bdT.live.ph0 .bdsc { animation: bdzoomin 1.6s ease-out; } @keyframes bdzoomin { from { transform: scale(1.25); } } .bdover.bdT.live.ph0 .bdtitle { animation: bdslam .36s cubic-bezier(.2, 1.5, .4, 1) .15s both; transform-origin: 0 0; }
   .bdover.live.ph0 .bdms { animation: bdleft .38s cubic-bezier(.2, 1.4, .4, 1); } @keyframes bdleft { from { transform: translateX(-700px); } }
   .bdover.live.ph0 .bdps { animation: bdright .38s cubic-bezier(.2, 1.4, .4, 1) .12s both; } @keyframes bdright { from { transform: translateX(700px); } }
@@ -2679,7 +2695,7 @@ function tagsHtml(a, noState) { // noState : l'état est déjà sur le portrait 
   a.elements.forEach(function (id) { ELEMENT_BY_ID[id].fx.forEach(function (f) { out += fxPill(f); }); });
   marksOf(a).forEach(function (id) { out += markPill(id); });
   if (!noState) out += statePills(a);
-  return '<div class="pills">' + out + '</div>';
+  return '<div class="pills' + (out.split('class="pill').length > 5 ? ' lots' : '') + '">' + out + '</div>'; // lots : là où la place manque, les icônes seules
 }
 /* Une marque s'affiche toujours avec cette pastille. */
 function markPill(id) {
@@ -2698,6 +2714,16 @@ function ownerTag(a) {
   if (!G || !multi(G) || !a.owner || !agentById(G, a.id)) return ''; // un agent seulement offert (équipe de départ, recrue) n'est encore à personne
   return '<i class="owntag" style="--pc:' + playerColor(G, a.owner) + '" title="' + esc(playerName(G, a.owner)) + '" aria-label="À ' + esc(playerName(G, a.owner)) + '">' + esc(playerInitial(G, a.owner)) + '</i>';
 }
+/* La trame derrière les agents : des points de BD qui grossissent vers le bas, une lueur derrière les épaules. Une seule image, dessinée ici, pour tous. */
+(function () {
+  if (typeof document === 'undefined' || !document.documentElement.style.setProperty) return;
+  var o = '', step = 7.5;
+  for (var y = 0, j = 0; y <= 162; y += step * .87, j++) for (var x = j % 2 ? step / 2 : 0; x <= 122; x += step) {
+    var k = Math.max(0, Math.min(1, (y * .8 + x * .45 - 44) / 125)), rad = k * 2.9; if (rad > .5) o += 'M' + (x - rad).toFixed(1) + ' ' + y.toFixed(1) + 'a' + rad.toFixed(1) + ' ' + rad.toFixed(1) + ' 0 1 0 ' + (2 * rad).toFixed(1) + ' 0a' + rad.toFixed(1) + ' ' + rad.toFixed(1) + ' 0 1 0 ' + (-2 * rad).toFixed(1) + ' 0';
+  }
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#465663"/><stop offset="1" stop-color="#2b3743"/></radialGradient></defs><path fill="url(#g)" d="M0 0h120v160H0z"/><path fill="#50616e" fill-opacity=".55" d="' + o + '"/></svg>';
+  document.documentElement.style.setProperty('--trame', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+})();
 function portrait(a, size) {
   if (!a.n) return '';
   var src = 'img/' + (a.n < 10 ? '0' : '') + a.n + '.webp', tag = ownerTag(a);
@@ -2804,6 +2830,14 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.81', date: '28 décembre 2026', items: [
+    'Fin de partie : le verdict est une grande case de BD avec l’équipe du dernier coup. Bilan par joueur : réussite, chance moyenne, justesses, secours, blessures, agent de la partie.',
+    'Fin de partie : toucher un agent montre ses stats et ses tags avec tous ses jets.',
+    'BD : l’agent avance très lentement et le décor glisse derrière lui, sans s’interrompre au changement de pose.',
+    'Commentateurs : une centaine de phrases tirées du test du 28 décembre. Douze personnages de plus ont les leurs, et six duos.',
+    'Portraits : une trame de BD discrète derrière les agents, pour les détacher du fond.',
+    'Préparatifs : chacun a son numéro (1.4, 2.3) pour se les nommer à voix haute.',
+    'Tag légendaire gagné à la récompense : il s’annonce en plein écran. Un agent avec plus de quatre tags les montre tous, en icônes.' ] },
   { v: '0.3.80', date: '28 décembre 2026', items: [
     'Bilan : « Secours » est écrit avant le savoir-faire.' ] },
   { v: '0.3.79', date: '28 décembre 2026', items: [
@@ -3470,7 +3504,7 @@ function assignHtml(m) {
 function assignTitle(m) {
   var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.big ? m.title : m.place], big = m.big ? null : bigFor(G, m), short = staffed(G, m) === m.nodes.length && agentsIn(G, m).length < lo;
   return '<div class="mxlh bxt">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (m.big ? '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span>' : '') +
-    '<div class="cbt"><span class="wk">' + STAR + (m.big ? (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') : big ? 'Pour ' + esc(big.title) : 'Préparatif') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span>' + stateHtml(m) + '</span></div></div>';
+    '<div class="cbt"><span class="wk">' + STAR + (m.big ? (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') : big ? 'Pour ' + esc(big.title) : 'Préparatif') + '</span><b>' + (m.big ? '' : prepNo(m)) + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span>' + stateHtml(m) + '</span></div></div>';
 }
 /* Une étape en tête de colonne. L'image choisit la colonne, chaque voie se touche pour la prendre, la case du bas est celle de l'agent. */
 function assignStep(m, i, shown, sel) {
@@ -3727,7 +3761,7 @@ function prepCard(p) {
   if (prepFull) {
     var lo = minOf(p), hi = maxOf(p);
     return '<' + tag + ' class="mission tile plcard lite' + (p.fx && p.fx.type === 'reveal' ? ' unveils' : '') + (ready ? ' ready' : '') + (readOnly ? ' still' : '') + '"' + (readOnly ? '' : ' data-act="open" data-id="' + p.id + '"') + '>' +
-      '<div class="head"><h3>' + esc(p.title) + '</h3>' + state + '</div>' +
+      '<div class="head"><h3>' + prepNo(p) + esc(p.title) + '</h3>' + state + '</div>' +
       (p.fx ? '<div class="litefx k-' + p.fx.type + '">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') +
       '<div class="litemeta"><div class="squares">' + squares + '</div><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span>' +
       '<span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></div></' + tag + '>';
@@ -3815,6 +3849,11 @@ function prepOrder(m) {
     flat = flat.concat(at[nd.sid]);
   });
   return { at: at, general: general, flat: flat };
+}
+/* Le numéro d'un préparatif : « 1.4 », le quatrième de la première grande mission. Seul le deuxième chiffre s'il n'y en a qu'une. */
+function prepNo(p) {
+  var bs = bigsOf(G), b = bigFor(G, p), k = prepOrder(b).flat.indexOf(p) + 1; if (!k) return '';
+  return '<i class="pno">' + (bs.length > 1 ? (bs.indexOf(b) + 1) + '.' : '') + k + '</i>';
 }
 /* Un préparatif réussi reste dans le plan, à sa place : on voit ce qui a été fait. Il est éteint, coché, et ne s'ouvre pas. */
 function doneCard(h, now) { // now : le numéro actuel de son étape, qui change quand un préparatif en retire une autre
@@ -4140,14 +4179,24 @@ function bdFrame(q, inner, over, cls, white, pg) {
 var POSES = true, poseSeen = {};
 function hdSrc(a) { return 'img/hd/' + (a.n < 10 ? '0' : '') + a.n + '.webp'; }
 function poseSrc(a, rec) { return 'img/pose/' + (a.n < 10 ? '0' : '') + a.n + '-' + rec.action + '-' + rec.outcome + '.webp'; }
-function poseImg(a, rec, b, fb, cx) {
+function poseImg(a, rec, b, fb, cx, mv) {
   var h = b.h * (fb ? 1.16 : 1.04), w = h * 4 / 3; if (!fb && b.w < 700) cx = .66;
-  return '<img class="bdman pose" decoding="sync" alt="" src="' + poseSrc(a, rec) + '" style="left:' + Math.round(b.w * cx - w / 2) + 'px;top:' + Math.round(b.h - h + b.h * .03) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px">';
+  return '<img class="bdman pose" decoding="sync" alt="" src="' + poseSrc(a, rec) + '" style="' + mv + 'left:' + Math.round(b.w * cx - w / 2) + 'px;top:' + Math.round(b.h - h + b.h * .03) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px">';
 }
 /* Les poses de la ronde se chargent dès le lancement : aucune n'arrive en retard sur son dé. */
 function posePreload() {
   if (!POSES || typeof Image === 'undefined' || !G || !G.results) return;
   G.results.forEach(function (r) { r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (!a || !a.n) return; var u = poseSrc(a, st.rec); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].onerror = function () { if (POSES) { POSES = false; render(); } }; /* pas de poses à cette adresse : on garde les portraits */ poseSeen[u].src = u; } }); });
+}
+/* Le mouvement d'une case : l'agent avance très lentement, le décor glisse derrière lui, plus lent au loin que devant. Il ne repart pas quand l'écran est redessiné
+   ni quand la pose change : le temps écoulé est gardé par test. Une case passée reste figée où elle en était. */
+var bdClock = {};
+function bdTime(k, live, past) {
+  var id = G.seed + ':' + G.round + ':' + (G.tries || 0) + ':' + k, c = bdClock[id], now = Date.now();
+  if (live) { if (!c) c = bdClock[id] = { t0: now }; return 'animation-delay:-' + (now - c.t0) + 'ms;'; }
+  if (!past) return '';
+  if (!c) c = bdClock[id] = { t0: now - 5000 }; if (!c.e) c.e = now - c.t0;
+  return 'animation-delay:-' + c.e + 'ms;animation-play-state:paused;';
 }
 function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale : la phrase du récit, en petit sous le résultat
   var b = bdBox(q), a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, was = asLeft(a), act = ACTION_BY_ID[rec.action], fb = !!rec.fallback, col = agentHex(a);
@@ -4156,8 +4205,9 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var cls = (pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait')) + (fb ? ' fb' : '') + (live ? ' live ph' + phase : '') + (skipped ? ' skipped' : '');
   // le cadre
   var ih = b.h * (fb ? 1.5 : (pg.tall ? 1.36 : 1.26)), iw = ih * .75, cx = b.w > 1200 ? .72 : (small ? .69 : .71), top = b.h * (fb ? .04 : .13);
-  var inner = '<img class="bdsc" decoding="sync" alt="" src="' + (pg.scene || 'img/bd/' + BD_SCENE[label] + '.webp') + '"' + (pg.scene ? ' style="object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%"' : '') + '><i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
-    (a.n ? (landed && POSES ? poseImg(a, rec, b, fb, cx) : '<img class="bdman" decoding="sync" alt="" src="' + hdSrc(a) + '" style="left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">') : '') + (live && landed ? '<i class="bdflash"></i>' : '');
+  var mv = pend ? '' : bdTime(pg.k, live, true), sc = ' decoding="sync" alt="" src="' + (pg.scene || 'img/bd/' + BD_SCENE[label] + '.webp') + '" style="' + mv + (pg.scene ? 'object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%' : '') + '">';
+  var inner = '<img class="bdsc far"' + sc + (pend ? '' : '<img class="bdsc near"' + sc) + '<i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
+    (a.n ? (landed && POSES ? poseImg(a, rec, b, fb, cx, mv) : '<img class="bdman" decoding="sync" alt="" src="' + hdSrc(a) + '" style="' + (live && !phase ? '' : mv) + 'left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">') : '') + (live && landed ? '<i class="bdflash"></i>' : '');
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
   var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i></div>' +
     (phase >= 1 ? '<div class="bddw"><div class="bddie"><b' + (landed ? '' : ' class="rollnum"') + '>' + rec.roll + '</b></div>' + '</div>' : '');
@@ -4192,9 +4242,9 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
   for (var i = 0; i < n; i++) {
     var main = null, fb = null, mi = 0, fi = 0, mt = '', ft = '', q = pg.p[i], pl = r.plan[i];
     r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; ft = taleOf(r, k); } else { main = st.rec; mi = first + k; mt = taleOf(r, k); } });
-    pg.cut = !!(fb && fi <= pos); if (main && mi <= pos) { panels += bdShot(main, pl.label, mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) cam = bdBox(q); }
+    pg.cut = !!(fb && fi <= pos); pg.k = mi; if (main && mi <= pos) { panels += bdShot(main, pl.label, mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) cam = bdBox(q); }
     else panels += bdShot(pl, pl.label, -1, false, q, pg, i, n, over);
-    if (fb && fi <= pos) { var iq = bdInset(q, tall); insets += bdShot(fb, pl.label, fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) { cam = bdBox(iq); cam.y -= 84; cam.h += 84; } }
+    if (fb && fi <= pos) { var iq = bdInset(q, tall); pg.k = fi; insets += bdShot(fb, pl.label, fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) { cam = bdBox(iq); cam.y -= 84; cam.h += 84; } }
   }
   var z = over && bdZoom && bdZoom.ri === ri ? bdZoom.i : -1; if (z >= 0 && pg.p[z]) cam = bdBox(pg.p[z]);
   var t = String(r.mission.title), words = t.split(/\s+/), longest = words.reduce(function (m, w) { return Math.max(m, w.length); }, 1);
@@ -4282,7 +4332,7 @@ function wallPrep(p) {
     return '<span class="wslot"' + tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) + '>' + sqOne(nd, '') + portrait(who) + '<b>' + esc(who.name) + '</b><span class="pc">' + slotPct(who, p, nd).replace(' %', '%') + '</span></span>';
   }).join('');
   return '<button class="wprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '"><span class="wpph">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (p.place ? '<span class="place">' + esc(p.place) + '</span>' : '') + stateHtml(p) + '</span>' +
-    '<span class="wpb"><span class="wpt">' + esc(p.title) + (look ? '' : '<span class="wgo">' + CHEV_RIGHT + '</span>') + '</span>' +
+    '<span class="wpb"><span class="wpt"><span>' + prepNo(p) + esc(p.title) + '</span>' + (look ? '' : '<span class="wgo">' + CHEV_RIGHT + '</span>') + '</span>' +
     prepGain(p) + '<span class="wslots">' + slots + '</span>' +
     '<span class="wpm"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span></button>';
 }
@@ -4295,7 +4345,7 @@ function comicPrep(p) {
     var k = key(p.id, i), who = G.assign[k] ? agentById(G, G.assign[k]) : null, asked = !who && G.help && G.help[k];
     return '<span class="cslot' + (who ? (multi(G) ? ' own' : '') : ' void') + (asked ? ' want' : '') + '"' + (who ? tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) : asked ? tip(tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked))) : '') + '>' + sqOne(nd, '') + (who ? portrait(who) + '<span class="pc">' + slotPct(who, p, nd).replace(' %', '%') + '</span>' : '') + '</span>';
   }).join('');
-  return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + '<span class="cph"><b>' + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
+  return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + '<span class="cph"><b>' + prepNo(p) + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
     '<span class="cpf"><span class="cslots">' + slots + '</span><span class="cpm"><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span></span></span></button>';
 }
 function comicHtml() {
@@ -4372,9 +4422,9 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   r.plan.forEach(function (pl, i) {
     var main = null, fb = null, mi = 0, fi = 0, mt = '', ft = '', q = pg.p[i];
     r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; ft = taleOf(r, k); } else { main = st.rec; mi = first + k; mt = taleOf(r, k); } });
-    pg.cut = !!(fb && fi <= pos); if (main && mi <= pos) { panels += bdShot(main, '', mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) spot = bdBox(q); }
+    pg.cut = !!(fb && fi <= pos); pg.k = mi; if (main && mi <= pos) { panels += bdShot(main, '', mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) spot = bdBox(q); }
     else panels += bdShot(pl, '', -1, false, q, pg, i, n, over);
-    if (fb && fi <= pos) { var iq = bdInset(q, tall, true); insets += bdShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) spot = bdBox(iq); }
+    if (fb && fi <= pos) { var iq = bdInset(q, tall, true); pg.k = fi; insets += bdShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) spot = bdBox(iq); }
   });
   var t = String(r.mission.title), tb = bdBox(pg.T), room = tb.w - 92, longest = t.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1), fs = Math.min(tall ? 74 : 96, Math.floor(room / (longest * .47)));
   var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">Préparatif</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdpl">' + esc(r.mission.place) + '</span>' + (forBig && forBig.title ? '<span class="bdfor">Pour ' + STAR + esc(forBig.title) + '</span>' : '') + '<span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
@@ -4662,12 +4712,34 @@ function agentStats(G) {
 }
 var OUT_SHORT = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
 function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
+/* Le bilan de chaque joueur : ses agents mis ensemble, et son meilleur. « Chance » est la moyenne visée : au-dessus, il a eu de la chance ; en dessous, non. */
+function playerStatsHtml(list) {
+  if (!multi(G)) return '';
+  return '<h2>Par joueur</h2><div class="pscards">' + playersOf(G).map(function (p) {
+    var l = list.filter(function (x) { return x.a.owner === p.id; }), t = { n: 0, good: 0, cost: 0, fb: 0, hurt: 0, want: 0 }, ms = {}, marks = 0;
+    l.forEach(function (x) { t.n += x.tests.length; t.good += x.good; t.cost += x.cost; t.fb += x.fb; t.hurt += x.hurt; marks += marksOf(x.a).length; x.tests.forEach(function (y) { t.want += chance(y.target); }); Object.keys(x.missions).forEach(function (m) { ms[m] = true; }); });
+    var best = l.filter(function (x) { return x.tests.length >= 3 && x.good * 2 >= x.tests.length; }).sort(function (x, y) { return y.good / y.tests.length - x.good / x.tests.length || y.tests.length - x.tests.length; })[0];
+    var f = function (k, v, c) { return '<div><b' + (c ? ' class="' + c + '"' : '') + '>' + v + '</b><span>' + k + '</span></div>'; };
+    return '<section class="pscard" style="--pc:' + playerColor(G, p.id) + '"><header><i>' + esc(playerInitial(G, p.id)) + '</i><h3>' + esc(playerName(G, p.id)) + '</h3></header>' +
+      '<div class="psbig"><b>' + (pctOf(t.good, t.n) || '–') + '</b><span>de jets réussis<br>chance moyenne : ' + (pctOf(t.want, t.n) || '–') + '</span></div>' +
+      '<div class="psfacts">' + f('Jets', t.n) + f('Missions', Object.keys(ms).length) + f('De justesse', t.cost, 's-warn') + f('Secours', t.fb) + f('Blessures', t.hurt, t.hurt ? 's-bad' : '') + f('Légendes', marks) + '</div>' +
+      (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + (POSES ? poseSrc(best.a, { action: best.a.sf || 'discours', outcome: 'success' }) : hdSrc(best.a)) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + best.good + ' sur ' + best.tests.length + '</em></div></div>' : '') + '</section>';
+  }).join('') + '</div>';
+}
+/* La dernière case : le lieu du coup, l'équipe qui y était, et le verdict. */
+function endPanel() {
+  var last = G.log.filter(function (t) { return t.big || BIG_PHOTO[t.missionTitle]; }).pop() || G.log[G.log.length - 1], seen = {}, crew = [];
+  if (last) G.log.forEach(function (t) { if (t.mission === last.mission && !seen[t.agentId]) { seen[t.agentId] = true; var a = agentById(G, t.agentId); if (a && a.n) crew.push(a); } });
+  crew = crew.slice(0, 5); var ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
+  return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><div class="epcrew" style="--n:' + Math.max(1, crew.length) + '">' + crew.map(function (a, i) { return '<span><img alt="' + esc(a.name) + '" src="' + (POSES ? poseSrc(a, { action: acts[i], outcome: win ? 'success' : 'fail' }) : hdSrc(a)) + '"></span>'; }).join('') + '</div>' +
+    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b></div><div class="epnote"><span>' + (win ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div></div>';
+}
 function viewEnd() {
   var s = summary(G), rs = roundStats(G), hurt = rs.reduce(function (n, x) { return n + x.hurt; }, 0);
   var fact = function (k, v) { return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
   // Un agent : une ligne qui s'ouvre sur tous ses tests.
   // Le tableau par agent se trie par ses en-têtes : un toucher trie, un second inverse.
-  var AGCOLS = [['name', 'Agent'], ['tests', 'Tests'], ['good', 'Réussis'], ['missions', 'Missions'], ['cost', 'De justesse'], ['fb', 'Secours'], ['hurt', 'Blessures']];
+  var AGCOLS = [['name', 'Agent'], ['tests', 'Jets'], ['good', 'Réussis'], ['missions', 'Missions'], ['cost', 'De justesse'], ['fb', 'Secours'], ['hurt', 'Blessures']];
   var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'tests' ? x.tests.length : k === 'good' ? (x.tests.length ? x.good / x.tests.length : -1) : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
   var agList = agentStats(G);
   if (endSort.k) agList.sort(function (p, q) { var a = agVal(p, endSort.k), b = agVal(q, endSort.k); var c = typeof a === 'string' ? a.localeCompare(b, 'fr') : a - b; return endSort.dir * c; });
@@ -4681,6 +4753,7 @@ function viewEnd() {
     return '<details class="agrow"><summary>' + portrait(x.a) + '<span class="agname">' + esc(x.a.name) + '</span>' +
       '<span class="agnum"><b>' + n + '</b></span><span class="agnum"><b>' + pctOf(x.good, n) + '</b></span><span class="agnum">' + Object.keys(x.missions).length + '</span>' +
       '<span class="agnum">' + x.cost + '</span><span class="agnum">' + x.fb + '</span><span class="agnum">' + x.hurt + '</span></summary>' +
+      '<div class="agsheet">' + (x.a.n ? '<img alt="" src="' + hdSrc(x.a) + '">' : '') + '<div>' + miniStats(x.a) + tagsHtml(x.a, true) + '</div></div>' +
       (n ? '<div class="tablebox"><table><tr><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
   }).join('');
   var actions = Object.keys(s.byAction).map(function (k) {
@@ -4688,18 +4761,18 @@ function viewEnd() {
     return '<tr><td>' + aName(k) + '</td><td>' + x.tests + '</td><td>' + pctOf(x.ok, x.tests) + '</td><td>' + pctOf(x.cost, x.tests) + '</td><td>' + pctOf(x.withTag, x.tests) + '</td></tr>';
   }).join('');
   var box = exportText ? '<textarea id="export-box" readonly>' + esc(exportText) + '</textarea>' : '';
-  var end = G.won === true ? '<div class="endcall win"><b>Victoire</b><span>Le coup final a réussi.</span></div>'
-    : '<div class="endcall lose"><b>Défaite</b><span>' + (G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.') + '</span></div>';
+  var end = endPanel();
   if (rs.length > 1) afterRender = function () { drawEndCharts(rs); };
-  return '<div class="wrap">' + topHtml('Fin de la run') + '<div class="dhead"><h2>Fin de la run</h2></div>' + end +
+  return '<div class="wrap">' + topHtml('Fin de la run') + end +
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
       fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
+    playerStatsHtml(agentStats(G)) +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
-    '<h2>Par agent</h2><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
+    '<h2>Par agent</h2><p class="small">Touche un agent pour voir sa fiche et tous ses jets. « Jets » compte chaque lancer, « Missions » chaque mission jouée.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
@@ -4796,6 +4869,16 @@ function notify(text) {
   host.innerHTML = '<div class="toast"><span>' + esc(text) + '</span><button class="toastx" data-toast="close" aria-label="Fermer">×</button></div>';
   clearTimeout(toastTimer); toastTimer = setTimeout(dropToast, TOAST_MS);
 }
+/* Une marque gagnée hors d'une mission (Suréquipé, à la récompense) s'annonce en plein écran, comme en mission. Chaque joueur la voit. */
+var markSeen = null;
+function markPop() {
+  if (typeof document === 'undefined' || !G || !G.roster) return;
+  var id = G.seed + '', all = {}; G.roster.forEach(function (a) { marksOf(a).forEach(function (k) { all[a.id + ':' + k] = a; }); });
+  var old = markSeen; markSeen = { id: id, all: all }; if (!old || old.id !== id || G.phase === 'resolve' || G.phase === 'end') return;
+  var k = Object.keys(all).filter(function (x) { return !old.all[x] && x.split(':')[1] === 'complet'; })[0]; if (!k) return;
+  var a = all[k], h = document.createElement('div'); h.className = 'markpop'; h.innerHTML = '<div>' + (a.n ? '<img alt="" src="' + (POSES ? poseSrc(a, { action: 'discours', outcome: 'success' }) : hdSrc(a)) + '">' : '') + markWin('complet', [a.name], true) + '</div>';
+  document.body.appendChild(h); var out = function () { if (h.parentNode) h.parentNode.removeChild(h); }; h.addEventListener('click', out); setTimeout(out, 4200);
+}
 function dropToast(dir) {
   var host = document.getElementById('toasts'), t = host && host.firstChild;
   clearTimeout(toastTimer);
@@ -4869,7 +4952,7 @@ function render() {
   if (out !== lastHtml) { document.getElementById('app').innerHTML = out; lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
-  bdCam();
+  bdCam(); markPop();
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
   var pb2 = document.getElementById('popbody'); if (pb2 && pbScroll && mxOpen === (G && G.open)) pb2.scrollTop = pbScroll;
@@ -4892,89 +4975,100 @@ var CASTER_KEY = 'cellule-commentateur';
 var casterOn = (function () { try { return localStorage.getItem(CASTER_KEY) !== '0'; } catch (e) { return true; } })();
 var casterSaid = {}, casterScope = '', casterAssign = null, casterAt = 0, casterPri = 0, casterTimer = null;
 var CAST = {
-  easy: ['Easy peasy.', '{A}, les mains dans les poches.', 'Flac. C\'est fait.', 'Aucun stress, {A}.', '{A} fait son travail.', 'Du travail de pro, {A}.', 'Tranquille.', 'No stress, {A}.', 'Au calme.', 'Facile, {A}.', 'Un jeu d\'enfant.', 'Plac! Easy peasy.', 'Sans problème.', 'Bien propre, {A}.'],
-  good: ['Yes! {A} passe!', '{A} livre la marchandise.', 'Pas donné, mais {A} l\'a eu.', 'Bien joué, {A}!', 'Ça, c\'est du travail.', 'Paf paf paf, {A}!', 'Oh yes! OK, OK, OK!', 'Nice. Bien fait, {A}.', 'Ah oui, bam bam!', 'Plac, plac, plac, plac!', 'C\'est bon, c\'est bon, c\'est bon!', '{A} fait le travail.', 'Boom! {A}!'],
-  hero: ['Quoi?! {A} à {P}! Personne y croyait!', 'Oh là là, {A}! Ça, c\'est un héros!', '{P}, man. {A} s\'en fout des chiffres.', 'Prenons le gamble, qu\'y disaient. {A} l\'a pris!', 'À {P}! {A} l\'a eu!', 'Waouh, waouh, waouh, {A}!', 'Oh my God, {A}!', '{A} pète des gueules comme jamais!', 'Legendary, {A}! À {P}!'],
+  easy: ['Easy peasy.', '{A}, les mains dans les poches.', 'Flac. C\'est fait.', 'Aucun stress, {A}.', '{A} fait son travail.', 'Du travail de pro, {A}.', 'Tranquille.', 'No stress, {A}.', 'Au calme.', 'Facile, {A}.', 'Un jeu d\'enfant.', 'Plac! Easy peasy.', 'Sans problème.', 'Bien propre, {A}.', '{A}, avec aisance.'],
+  good: ['Yes! {A} passe!', '{A} livre la marchandise.', 'Pas donné, mais {A} l\'a eu.', 'Bien joué, {A}!', 'Ça, c\'est du travail.', 'Paf paf paf, {A}!', 'Oh yes! OK, OK, OK!', 'Nice. Bien fait, {A}.', 'Ah oui, bam bam!', 'Plac, plac, plac, plac!', 'C\'est bon, c\'est bon, c\'est bon!', '{A} fait le travail.', 'Boom! {A}!', 'All right, all right. {A}!', '{A} fait sa job.', 'Yeah baby, yeah, yeah!'],
+  hero: ['Quoi?! {A} à {P}! Personne y croyait!', 'Oh là là, {A}! Ça, c\'est un héros!', '{P}, man. {A} s\'en fout des chiffres.', 'Prenons le gamble, qu\'y disaient. {A} l\'a pris!', 'À {P}! {A} l\'a eu!', 'Waouh, waouh, waouh, {A}!', 'Oh my God, {A}!', '{A} pète des gueules comme jamais!', 'Legendary, {A}! À {P}!', 'Quel héros! {A} à {P}!', '{P}! {A} est venu le chercher, man!'],
   snake: ['Double un! Les dés sont avec nous ce soir!', 'Oh, double un! Magnifique!', 'Double un! Flac flac flac!'],
-  edge: ['Oh, de justesse! De justesse!', 'Au millimètre, {A}. Ça passe, mais ça fatigue.', 'Ouf. Ça passe, mais ça laisse des traces.', 'De justesse, c\'est ce qu\'il fallait!', 'De justesse, mais {A} l\'a eu!', 'La fatigue rentre, mais {A} l\'a fait.', 'Sur le fil du rasoir. Ça coûte cher.', 'Ouf, ouf, ouf. OK, OK, OK.', 'Pile la cible! Ça passe en serrant les dents.'],
+  edge: ['Oh, de justesse! De justesse!', 'Au millimètre, {A}. Ça passe, mais ça fatigue.', 'Ouf. Ça passe, mais ça laisse des traces.', 'De justesse, c\'est ce qu\'il fallait!', 'De justesse, mais {A} l\'a eu!', 'La fatigue rentre, mais {A} l\'a fait.', 'Sur le fil du rasoir. Ça coûte cher.', 'Ouf, ouf, ouf. OK, OK, OK.', 'Pile la cible! Ça passe en serrant les dents.', 'Oh, {A}, de justesse! Magnifique.'],
   miss: ['Oh non, {A}! Faut un secours.', 'Raté. Allez, {A}, rattrape-toi!', 'Shit. Le {X} passe pas.', 'Ah non! On s\'en va au secours.', 'Oh non, {A}!', 'Shit, shit, shit!', 'Ah non, pourquoi, {A}?', 'Oh là là là là!', 'C\'est pas vrai. Come on, {A}!', 'Ça, c\'est pas nice.', 'Je le savais! J\'avais dit : {X}!'],
-  upset: ['Une formalité sur papier. Le papier avait tort.', 'Quoi? À {P}? Voyons donc, {A}!', 'Non, non, non! {A}, c\'était dans la poche!', '{P}, et pourtant!', 'Raté sur un {P}! Un {P}!', '{A} a raté sur sa force!', 'Un {P}, ça se transforme vite en merde.'],
+  upset: ['Une formalité sur papier. Le papier avait tort.', 'Quoi? À {P}? Voyons donc, {A}!', 'Non, non, non! {A}, c\'était dans la poche!', '{P}, et pourtant!', 'Raté sur un {P}! Un {P}!', '{A} a raté sur sa force!', 'Un {P}, ça se transforme vite en merde.', '{A} est parti tellement confiant, à {P}. Dommage.', 'Raté à {P}. C\'est triste, ça. C\'est vraiment triste.'],
   boxcars: ['Double six. Rien n\'aurait pu aller plus mal.', 'Double six! Oh non, oh non!', 'Double six. La nuit tourne au vinaigre.'],
   saved: ['{A} rattrape le coup!', 'Le secours passe! {A}, t\'es là pour ça!', 'Ouf! {A} sauve la mise.', 'Il restait du gaz dans le réservoir, {A}!', 'Rattrapé! {A} est là pour l\'équipe.', 'Oh, la pression! Mais {A} rattrape.'],
   savedAgain: ['Encore {A}! Tout est sur {A}!', '{A} rattrape encore. Quelle machine!', 'Encore un secours, encore {A}. Ça tient!', '{A} a tout tenu, man!'],
-  fall: ['Oh non, {A}! À terre!', 'Ah non! {A} s\'effondre. Ça fait mal.', 'Ça fait mal, oh là là. {A} est hors jeu.', 'Oh non... {A} tombe. Personne s\'attendait à ça.', 'Oh non, {A} s\'effondre! Qu\'est-ce qui se passe?', '{A} est hors jeu. Ça, c\'est grave.', 'C\'est dramatique. {A} reste derrière.', 'Merde. {A}, hors jeu. Ça va faire mal, ça.'],
-  fallTwo: ['Deux blessés. C\'est grave, c\'est grave.', 'Oh non, encore un blessé! C\'est très grave.', 'Encore à terre! C\'est vraiment dramatique.', 'Oh là là, l\'équipe est défoncée.', 'Aïe, aïe, aïe. On a un team saccagé.'],
-  fallLast: ['Si près du but! {A} s\'effondre sur la ligne d\'arrivée!', 'À la dernière étape! Oh non, {A}!', 'Oh non. Oh non. Si près du but!'],
-  team: ['C\'est le gros team. Allez!', 'Gros team, gros travail. Go!', 'C\'est des spécialistes. Allez, allez!', 'Ça, c\'est un gros team.', 'Oh, ça, c\'est un beau team, là!', 'C\'est un team de choix, là.', 'Tout le team est au rendez-vous.', 'Allez, allez, allez!'],
-  duo: ['{A} et {B}. On connaît leur dynamique.', '{A} et {B}, quelle belle équipe!', '{A} avec {B}. Ça devrait rouler.', '{A} et {B}, ça, c\'est une belle team.', '{A} et {B}. C\'est un bon duo, là.', '{A}, {B}, allez claquer ça!'],
+  fall: ['Oh non, {A}! À terre!', 'Ah non! {A} s\'effondre. Ça fait mal.', 'Ça fait mal, oh là là. {A} est hors jeu.', 'Oh non... {A} tombe. Personne s\'attendait à ça.', 'Oh non, {A} s\'effondre! Qu\'est-ce qui se passe?', '{A} est hors jeu. Ça, c\'est grave.', 'C\'est dramatique. {A} reste derrière.', 'Merde. {A}, hors jeu. Ça va faire mal, ça.', '{A} à terre. C\'est terrible.', 'C\'est dramatique. {A} avait un gros match, là.'],
+  fallTwo: ['Deux blessés. C\'est grave, c\'est grave.', 'Oh non, encore un blessé! C\'est très grave.', 'Encore à terre! C\'est vraiment dramatique.', 'Oh là là, l\'équipe est défoncée.', 'Aïe, aïe, aïe. On a un team saccagé.', 'Deux blessés importants. Ça va être tough.'],
+  fallLast: ['Si près du but! {A} s\'effondre sur la ligne d\'arrivée!', 'À la dernière étape! Oh non, {A}!', 'Oh non. Oh non. Si près du but!', 'C\'était si près du but, {A}.'],
+  team: ['C\'est le gros team. Allez!', 'Gros team, gros travail. Go!', 'C\'est des spécialistes. Allez, allez!', 'Ça, c\'est un gros team.', 'Oh, ça, c\'est un beau team, là!', 'C\'est un team de choix, là.', 'Tout le team est au rendez-vous.', 'Allez, allez, allez!', 'Grosse équipe. Grosse équipe!'],
+  duo: ['{A} et {B}. On connaît leur dynamique.', '{A} et {B}, quelle belle équipe!', '{A} avec {B}. Ça devrait rouler.', '{A} et {B}, ça, c\'est une belle team.', '{A} et {B}. C\'est un bon duo, là.', '{A}, {B}, allez claquer ça!', 'En plus, {A} et {B}, c\'est un bon duo.'],
   solo: ['{A} y va solo. Les mains dans les poches.', '{A}, en solo. Aucun stress.', 'Solo, {A}? C\'est risqué. J\'aime ça.', 'Ready for solo, {A}.', 'Allez, {A}. Grosse pression.', '{A}, c\'est toi pour cette mission. On te fait confiance.', 'C\'est ton moment, {A}! C\'est ton moment!'],
-  bigGo: ['C\'est le jour J. Tout le monde respire.', 'La grande mission. C\'est maintenant ou jamais.', 'C\'est sérieux, là. C\'est sérieux.', 'Oh man, ça stresse. La grosse mission.', 'Grosse pression. Allez, allez.', 'Ça va être tough, ça va être tough. Allez!', 'Open fire!', 'Bonne chance, les gars.'],
-  won: ['Mission réussie! Flac flac flac!', 'C\'est fait. Easy peasy.', 'Réussi comme des pros.', 'Yes! Une de plus.', 'Tout réussi, bien propre.', 'Parfait, ça.', 'Ils font le travail. Magnifique.', 'Nice, nice. Parfait, bien fait.', 'Ils l\'ont faite, ils l\'ont faite!'],
+  bigGo: ['C\'est le jour J. Tout le monde respire.', 'La grande mission. C\'est maintenant ou jamais.', 'C\'est sérieux, là. C\'est sérieux.', 'Oh man, ça stresse. La grosse mission.', 'Grosse pression. Allez, allez.', 'Ça va être tough, ça va être tough. Allez!', 'Open fire!', 'Bonne chance, les gars.', 'Il va y avoir des moments importants, là. On va voir qui assure.', 'Allez, c\'est parti. Réussissez, réussissez!'],
+  won: ['Mission réussie! Flac flac flac!', 'C\'est fait. Easy peasy.', 'Réussi comme des pros.', 'Yes! Une de plus.', 'Tout réussi, bien propre.', 'Parfait, ça.', 'Ils font le travail. Magnifique.', 'Nice, nice. Parfait, bien fait.', 'Ils l\'ont faite, ils l\'ont faite!', 'Tout le monde a réussi. Personne a raté!'],
   lost: ['Mission ratée. Ça fait mal.', 'Ah non. On l\'a échappée.', 'Raté. On la retentera.', 'Raté. Merde, merde.', 'Oh là là, je suis pas bien.', 'C\'est moche, man. C\'est moche.'],
-  bigWon: ['ON LES DÉTRUIT! La grande mission est à nous!', 'Ils l\'ont fait! Ils l\'ont fait!', 'Wow. La grande mission tombe. Quelle équipe!', 'Waouh! Ils ont fait le travail! Magnifique!'],
+  bigWon: ['ON LES DÉTRUIT! La grande mission est à nous!', 'Ils l\'ont fait! Ils l\'ont fait!', 'Wow. La grande mission tombe. Quelle équipe!', 'Waouh! Ils ont fait le travail! Magnifique!', 'On l\'a bien eue, la grande mission!'],
   bigLost: ['Oh non... La grande mission tombe.', 'Ah non. Le jour J nous échappe.', 'Le team s\'effondre. C\'est dramatique.', 'Notre team s\'est désagrégé.', 'Oh là là, quelle catastrophe!'],
-  mark: ['{A}, {M}! Une légende est née.', 'Oh! {A} entre dans la légende : {M}!', '{M}! C\'est {A}, ça!', '{M}! Ça, c\'est puissant. C\'est puissant, {A}!', '{A} va chercher {M}!', 'Check ça! {A} va chercher un tag légendaire : {M}!'],
+  mark: ['{A}, {M}! Une légende est née.', 'Oh! {A} entre dans la légende : {M}!', '{M}! C\'est {A}, ça!', '{M}! Ça, c\'est puissant. C\'est puissant, {A}!', '{A} va chercher {M}!', 'Check ça! {A} va chercher un tag légendaire : {M}!', '{A} est allé se chercher ça, man : {M}!', '{A} avait besoin de se prouver. {M}!'],
   placeHigh: ['{P}, c\'est easy.', 'Ça, c\'est solide.', '{A} à {P}. Bon choix.', '{A} à {P}. Ben oui, ben oui.', '{P}. Au calme.', '{A} à {P}. OK, nice.'],
-  placeMid: ['{A} à {P}. Ça se tente.', 'On prend. {P}.', '{P}. Correct, correct.', '{P}. Ça peut valoir la peine.', '{A} à {P}. C\'est un peu risqué, un peu risqué.', '{P}. On répartit le risque.'],
-  placeLow: ['{P}... ça vaut-tu la peine?', 'Prenons le gamble!', '{A} à {P}? C\'est des gros risques.', '{A} à {P}? C\'est une mission suicide.', '{P}... J\'ai mal, j\'ai peur.', '{A} se sacrifie pour le team.', '{P}. C\'est très, très risqué, là.', 'C\'est là qu\'on va savoir si {A} peut gérer.', '{P}. I feel lucky.'],
-  placeTired: ['Fatigue sur {A}. On croise les doigts.', 'Fatigue sur {A}. Risqué, risqué.', '{A} pourrait se reposer, là.', 'Fatigue sur {A}. Gros risque que ça chie.', '{A} est à bout, mais faut que le monde travaille.', '{A} a besoin d\'un tour de repos.'],
+  placeMid: ['{A} à {P}. Ça se tente.', 'On prend. {P}.', '{P}. Correct, correct.', '{P}. Ça peut valoir la peine.', '{A} à {P}. C\'est un peu risqué, un peu risqué.', '{P}. On répartit le risque.', '{A} va se le tenter, à {P}.'],
+  placeLow: ['{P}... ça vaut-tu la peine?', 'Prenons le gamble!', '{A} à {P}? C\'est des gros risques.', '{A} à {P}? C\'est une mission suicide.', '{P}... J\'ai mal, j\'ai peur.', '{A} se sacrifie pour le team.', '{P}. C\'est très, très risqué, là.', 'C\'est là qu\'on va savoir si {A} peut gérer.', '{P}. I feel lucky.', '{A} se sacrifie à {P}. Personne va se rappeler de ça.', '{P}. C\'est pas fameux.'],
+  placeTired: ['Fatigue sur {A}. On croise les doigts.', 'Fatigue sur {A}. Risqué, risqué.', '{A} pourrait se reposer, là.', 'Fatigue sur {A}. Gros risque que ça chie.', '{A} est à bout, mais faut que le monde travaille.', '{A} a besoin d\'un tour de repos.', '{A} peut pas se reposer, man.', '{A} peut pas s\'empêcher d\'aller en mission.'],
   placeMany: ['Encore {A}? Tout est sur {A}!', '{A}, troisième case. La fatigue va frapper.', 'Tous nos œufs sur {A}. C\'est risqué.', 'Encore {A}? Faut répartir le risque.'],
   reward: ['Grosse update! Choisis bien.', 'Récompense! À qui on donne ça?', 'Des bonus! On buff qui?', 'C\'est un gros choix, là.', 'Oh oui. Ça, je veux ça, c\'est sûr.'],
-  recruit: ['Nouvelle recrue! Qui on va chercher?', 'Du sang neuf. Qu\'est-ce qu\'on a de besoin?', 'Qui on pogne?', 'Ça nous prend des spécialistes.', 'Ah, du monde qu\'on voit pas souvent.'],
-  dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Le jour J. On place les 97, les 92.', 'Là, ça va être tough.', 'Là, je stresse.', 'C\'est l\'heure, là.'],
-  win: ['Victoire! On les a éclatés!', 'C\'est fini! On les détruit!', 'Waouh, waouh, waouh! C\'est bien cool, ça!'],
+  recruit: ['Nouvelle recrue! Qui on va chercher?', 'Du sang neuf. Qu\'est-ce qu\'on a de besoin?', 'Qui on pogne?', 'Ça nous prend des spécialistes.', 'Ah, du monde qu\'on voit pas souvent.', 'C\'est quoi qui nous manque, là?'],
+  dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Le jour J. On place les 97, les 92.', 'Là, ça va être tough.', 'Là, je stresse.', 'C\'est l\'heure, là.', 'On a besoin de tous les 97 qu\'on peut trouver.', 'On est dans la shit. Mais peut-être pas tant.'],
+  win: ['Victoire! On les a éclatés!', 'C\'est fini! On les détruit!', 'Waouh, waouh, waouh! C\'est bien cool, ça!', 'Yes, yes, yes! Le coup final a réussi!'],
   lose: ['Défaite. Ça fait mal. On les aura la prochaine fois.', 'C\'est fini. La cellule est tombée.', 'Je pense que c\'est la fin.', 'Notre team s\'est désagrégé. C\'est dead, là.'],
   // Les moments qui racontent une histoire : la recrue, le retour, la légende, la série noire.
-  star: ['{A}, c\'est trop fort. Trop fort!', '{A}! Quelle brute!', '{A}, c\'est mon top perso.'],
+  star: ['{A}, c\'est trop fort. Trop fort!', '{A}! Quelle brute!', '{A}, c\'est mon top perso.', '{A}, c\'est tellement pro, man.'],
   missTired: ['Raté. Ça, c\'est la fatigue.', '{A} rate à cause de la fatigue. Oh non.'],
   missAgain: ['{A} chie encore ça dans la pelle!', '{A} me rend nerveux, man. Nerveux comme tout.', 'Encore {A}? Qu\'est-ce qui se passe?'],
   fallMany: ['Le team s\'effondre!', 'Oh là là, quelle catastrophe!', 'Tout le monde crève!', 'C\'est catastrophique. C\'est la fin.'],
   fallStar: ['Oh non, {A}! C\'était notre top perso! C\'est grave comme tout.', '{A} était au sommet! Qu\'est-ce qui se passe?'],
   newGo: ['{A}, c\'est ta chance de te faire voir.', '{A} vient de rejoindre l\'équipe et veut faire ses preuves.', '{A} is the new kid in town.'],
-  newOk: ['{A} vient de rejoindre l\'équipe, et ça claque!', '{A} fait ses preuves!', '{A} vient d\'arriver dans le team, mais quelle puissance!'],
+  newOk: ['{A} vient de rejoindre l\'équipe, et ça claque!', '{A} fait ses preuves!', '{A} vient d\'arriver dans le team, mais quelle puissance!', '{A}, tout seul comme un grand! Le nouveau venu!'],
   backGo: ['{A} vient se reprendre.', '{A} doit se faire pardonner.', '{A}, de retour sur le terrain.'],
   backOk: ['C\'était une anomalie tantôt. {A} est de retour!', '{A} gravit les échelons, finalement!'],
-  lastChance: ['C\'est le team de la dernière chance.', 'On est là. On est au mieux qu\'on peut. Allez!'],
+  lastChance: ['C\'est le team de la dernière chance.', 'On est là. On est au mieux qu\'on peut. Allez!', 'On sait pas trop comment, mais on y va.'],
   dayRetry: ['Le team de la dernière chance. Ça va être tough.', 'Ça nous prend du monde frais.'],
   standUp: ['{A} se relève tout de suite! Mais la mission tombe.', 'Rien ne couche {A}! La mission, par contre...']
 };
 /* Des phrases pour un personnage précis, dans un moment précis : tirées des deux parties du 26 décembre, ou de ce qu'on sait de lui. Ici on connaît la personne, donc « il » et « elle » sont permis. */
 var CAST_WHO = {
   'Gouttière': { ok: ['Gouttière, elle est trop forte. Elle est trop forte!', 'Facile avec Gouttière.', 'Personne l\'a vue entrer. Classique Gouttière.'], clutch: ['Gouttière sur le fil. Comme d\'habitude.'], miss: ['Ah non, Gouttière! Elle peut pas chier ça!'], fall: ['Oh non, Gouttière! Elle était parfaite pendant si longtemps!', 'Gouttière est hors jeu. Ça, c\'est grave.'], go: ['Allez, Gouttière! C\'est ma top team.'], high: ['Gouttière? Ben oui. C\'est mon top perso.'] },
-  'Piston': { ok: ['Paf paf paf! Piston, easy peasy.', 'Piston pète des gueules comme jamais!', 'Un bras d\'acier, zéro stress.'], clutch: ['Piston tient tout! Il se bat comme un fou!'], miss: ['Oh, Piston! Qu\'est-ce qui s\'est passé?'], fall: ['Ah non, pourquoi Piston?', 'Même l\'acier plie. Piston est à terre.'], go: ['Allez, Piston! Un gars d\'expérience.'], high: ['Vas-y, Piston, vas-y.'] },
-  'Nobel': { ok: ['Nobel, tranquille.', 'Nobel! Quelle est cette brute!', 'Nobel est venu faire le travail.'], miss: ['Deux prix, zéro bonne réponse. Voyons, Nobel!'], fall: ['Oh non, Nobel! C\'était le dude le plus héroïque!'], high: ['Nobel? No shit, right?'], go: ['Allez, Nobel. Un peu de patience, pour une fois.'] },
-  'Imani Okoro': { ok: ['Bam! Imani Okoro!', 'Imani Okoro, bien fait. Bien puissante.'], clutch: ['De justesse, Imani Okoro! Elle s\'est mise devant.'], miss: ['Oh non, Imani. Là, elle commence à chier.'], fall: ['Imani Okoro à terre! Qui va garder la garde du corps?'], go: ['Allez, Imani, tu es là pour un combo.'], high: ['Imani Okoro à {P}. Elle est buffée, elle.'] },
+  'Piston': { ok: ['Paf paf paf! Piston, easy peasy.', 'Piston pète des gueules comme jamais!', 'Un bras d\'acier, zéro stress.'], clutch: ['Piston tient tout! Il se bat comme un fou!'], miss: ['Oh, Piston! Qu\'est-ce qui s\'est passé?'], fall: ['Ah non, pourquoi Piston?', 'Même l\'acier plie. Piston est à terre.'], go: ['Allez, Piston! Un gars d\'expérience.'], high: ['Piston à {P}. Le plus grand combattant de l\'histoire, je pense.', 'Vas-y, Piston, vas-y.'] },
+  'Nobel': { ok: ['Nobel se claque ça tout seul, comme un grand.', 'Nobel, c\'est tellement un gars pro, man.', 'Il est trop fort, ce gars-là. Il est trop fort.', 'Nobel, tranquille.', 'Nobel! Quelle est cette brute!', 'Nobel est venu faire le travail.'], miss: ['Deux prix, zéro bonne réponse. Voyons, Nobel!'], fall: ['Oh non, Nobel! C\'était le dude le plus héroïque!'], high: ['Nobel? No shit, right?'], go: ['Toujours dans des endroits nobles, Nobel.', 'Allez, Nobel. Un peu de patience, pour une fois.'] },
+  'Imani Okoro': { ok: ['Paf paf paf! Oh yes, Imani Okoro!', 'Bam! Imani Okoro!', 'Imani Okoro, bien fait. Bien puissante.'], clutch: ['De justesse, Imani Okoro! Elle s\'est mise devant.'], miss: ['Oh non, Imani. Là, elle commence à chier.'], fall: ['Oh non, Imani! Elle qui était si puissante!', 'Imani Okoro à terre! Qui va garder la garde du corps?'], go: ['Imani, you\'re all alone. You can do it.', 'Allez, Imani, tu es là pour un combo.'], high: ['Imani Okoro à {P}. Elle est buffée, elle.'] },
   'Sénatrice Demir': { ok: ['Oh yes! Elle est tellement buffée, Demir.', 'La sénatrice, man. Au calme.'], clutch: ['Oh! Demir! De justesse, elle l\'a eu!'], miss: ['C\'est la sénatrice qui rate, là. Elle va demander un recomptage.'], fall: ['Demir reste derrière. Elle devra se faire réélire.'], go: ['Allez, Demir! C\'est elle, le fer de lance de cette mission.'], low: ['La sénatrice à {P}. Elle est là pour l\'équipe.'] },
   'Tyler Voss': { ok: ['Tyler Voss! Le tech bro livre!', 'Il voulait un frisson, Tyler Voss. Le voilà.'], clutch: ['Quoi?! Tyler Voss l\'a eu!'], miss: ['Tyler Voss, man. Un gars à {P}.', 'Le tech bro pivote. Vers l\'échec.'], fall: ['Ah, Tyler Voss, man. Il va disrupter l\'infirmerie.'], go: ['Tyler Voss vient se reprendre.', 'C\'est toi le dude pour cette mission, Tyler Voss. On te fait confiance.'], low: ['Il tente quand même, Tyler Voss. Il veut faire ses preuves.'] },
   'Chrome': { ok: ['Oh, Chrome! Il fait la grosse mission!', 'Chrome roule. Tasse-toi.'], miss: ['Je le savais. Chrome, il me rend nerveux.'], fall: ['Dommage pour Chrome. La dernière porte, il reste derrière.', 'Oh non, Chrome! Ouf, ouf, ouf.'], place: ['Chrome. Je sais pas pourquoi, je lui fais moins confiance.'], go: ['Oh, Chrome. Lui, il me rend nerveux.'] },
-  'Stan': { ok: ['Stan the man! Il a câblé tout ça.', 'Stan a encore du réseau!'], clutch: ['Oh, Stan! Ça a tenu à un fil!'], miss: ['Stan, il me rend nerveux, man. Nerveux comme tout.', 'Pas de tonalité, Stan.'], fall: ['Stan est débranché. Oh non.'], go: ['Allez, Stan! C\'est ta chance de te faire voir.'], low: ['Stan à {P}. Là, je stresse.'] },
+  'Stan': { ok: ['Stan continue de pirater, man, avec aisance.', 'Stan, the big dude!', 'Stan the man! Il a câblé tout ça.', 'Stan a encore du réseau!'], clutch: ['Oh, Stan! Ça a tenu à un fil!'], miss: ['Stan, il me rend nerveux, man. Nerveux comme tout.', 'Pas de tonalité, Stan.'], fall: ['Stan est débranché. Oh non.'], go: ['Le vieux Stan. C\'est lui, le vétéran.', 'Allez, Stan! C\'est ta chance de te faire voir.'], low: ['Stan à {P}. Là, je stresse.'] },
   'Colombe': { ok: ['Allez, Colombe! Ah ah!', 'Colombe parle, tout le monde baisse son arme.'], miss: ['Encore Colombe? Elle vient de chier ça dans la pelle.', 'Colombe raccroche. C\'est raté.'], fall: ['Ah, Colombe. Ma pauvre Colombe.'], go: ['Colombe veut faire ses preuves.'], low: ['Colombe à {P}. Elle doit faire ses preuves.'] },
   'Frelon': { ok: ['Bzzz! Frelon, tranquille.', 'Frelon voit tout d\'en haut.'], clutch: ['Grosse pression sur Frelon... et ça passe!'], miss: ['Frelon perd le signal!'], fall: ['Frelon s\'écrase! Oh non!'], go: ['Oh, c\'est risqué de l\'envoyer seule. Allez, Frelon, grosse pression.'] },
-  'Prototype': { ok: ['Prototype fait son travail. Magnifique.', 'Mise à jour réussie, Prototype.'], clutch: ['Prototype à {P}, la fête!'], miss: ['Prototype a planté. On redémarre.'], fall: ['Prototype à terre, man. Ça, c\'est grave.', 'Erreur fatale. Prototype est hors ligne.'], go: ['Prototype est de retour sur le terrain.'] },
-  'Don Calò': { ok: ['Don Calò! Il gravit les échelons, finalement.', 'Une faveur se rend toujours. Merci, Don Calò.'], clutch: ['Oh! Don Calò! Il s\'est fatigué, mais il l\'a fait!'], miss: ['Don Calò va s\'en souvenir, de celle-là.'], fall: ['Don Calò est à terre. Quelqu\'un va payer pour ça.'], go: ['Don Calò. Il est rendu plus tranquille, on dirait.'] },
+  'Prototype': { ok: ['Prototype fait son travail. Magnifique.', 'Mise à jour réussie, Prototype.'], clutch: ['Prototype à {P}, la fête!'], miss: ['Prototype a planté. On redémarre.'], fall: ['Prototype à terre, man. Ça, c\'est grave.', 'Erreur fatale. Prototype est hors ligne.'], go: ['Prototype est de retour sur le terrain.'], high: ['Prototype, c\'est Prototype.'] },
+  'Don Calò': { ok: ['Oh, Don Calò! Il est de retour!', 'Don Calò, le docteur de la négo.', 'Don Calò! Il gravit les échelons, finalement.', 'Une faveur se rend toujours. Merci, Don Calò.'], clutch: ['Il était un peu shaky la dernière fois. Mais là, c\'est Don Calò.', 'Oh! Don Calò! Il s\'est fatigué, mais il l\'a fait!'], miss: ['Don Calò va s\'en souvenir, de celle-là.'], fall: ['Don Calò est à terre. Quelqu\'un va payer pour ça.'], go: ['Don Calò. Il est rendu plus tranquille, on dirait.'] },
   'Lena Marsh': { ok: ['Lena Marsh, parfait. Elle entend tout.', 'Elle avait déjà la réponse, Lena Marsh.'], miss: ['Oh, Lena Marsh. Mal noté, ça.'], fall: ['Lena Marsh ne note plus rien. Oh non.'], go: ['Allez, Lena Marsh. Je l\'aime bien, elle.'] },
   'Terrier': { ok: ['Terrier, man. No stress.', 'Facile, Terrier. Et il n\'est même pas sorti de chez lui.'], miss: ['Terrier veut rentrer chez lui.'], fall: ['Terrier aurait dû rester chez lui. Oh non.'], high: ['Terrier, il a un bon track record.'] },
   'Baronne Voronova': { ok: ['Oh, la Baronne Voronova!', 'Adjugé, vendu! La Baronne.'], miss: ['C\'était un faux. Même la Baronne se trompe.'], fall: ['La Baronne à terre! Ça va coûter cher.'], go: ['La Baronne, pour closer.'] },
   'Bonnet': { ok: ['Oh, Bonnet! Bonnet!', 'Bonnet râle, mais c\'est fait.'], miss: ['Bonnet râle. Pour une fois, il a raison.'], fall: ['Bonnet, notre doyen! Ça fait mal, ça.'], go: ['OK, j\'envoie Bonnet. Il va se plaindre.'] },
   'Major': { ok: ['Major, au rapport. C\'est fait.'], miss: ['Major bat en retraite.'], fall: ['Oh non, Major! C\'est très grave!'], low: ['Major à {P}. C\'est pas magnifique.'] },
   'Facundo': { ok: ['Oh, Facundo! Il est fou, man. Check ça!', 'Facundo leur a revendu leur propre porte.'], clutch: ['Facundo, c\'est ton moment... Oui!'], miss: ['Personne a acheté ça, Facundo.'], fall: ['Le pauvre Facundo, man. Blessé.'], low: ['C\'est là qu\'on va savoir si Facundo peut gérer.'], go: ['C\'est ton moment, Facundo! C\'est ton moment!'] },
-  'La Diva': { ok: ['La Diva! Tellement puissante!', 'Trois octaves, zéro résistance.'], clutch: ['La Diva tient la note! Oh là là!'], miss: ['Fausse note, La Diva.'], fall: ['La Diva s\'effondre! Baissez le rideau.'], go: ['Allez, allez, la Diva des morts!'], high: ['La Diva à {P}. Elle va faire ça comme une institution.'] },
+  'La Diva': { ok: ['La Diva est trop forte.', 'La Diva. Vraiment, vraiment performante.', 'La Diva! Tellement puissante!', 'Trois octaves, zéro résistance.'], clutch: ['La Diva tient la note! Oh là là!'], miss: ['Fausse note, La Diva.'], fall: ['La Diva s\'effondre! Baissez le rideau.'], go: ['Allez, allez, la Diva des morts!'], high: ['La Diva à {P}. No stress.'], tired: ['La Diva peut pas se reposer, man.', 'La Diva est fatiguée au max. Elle s\'en fout complètement.'] },
   'Fouine': { ok: ['La Fouine, parfait.', 'Juste une dernière petite question... et c\'est réglé.'], clutch: ['La Fouine! Oh oui, la Fouine!'], miss: ['La Fouine a perdu la piste.'], fall: ['La Fouine à terre. Affaire non classée.'], go: ['Allez, la Fouine, une double!'] },
   'Bélier': { ok: ['Bélier, easy. Paf!', 'Bélier est entré par le mur. Encore.'], miss: ['Le mur a gagné, Bélier.'], fall: ['Bélier à terre! Il a choisi le mauvais mur.'], go: ['Allez, Bélier, tu peux rien rater.'], tired: ['Bélier est fatigué, mais faut que le monde travaille.'] },
   'Apnée': { ok: ['Apnée, sans une bulle.'], clutch: ['Oh, Apnée, de justesse! Elle a retenu son souffle, nous aussi.'], miss: ['Apnée boit la tasse.'], fall: ['Apnée ne remonte pas. Oh non.'], low: ['Apnée à {P}. C\'est un peu risqué, un peu risqué.'] },
-  'Agnès Roy': { ok: ['Agnès Roy, c\'est réussi. Les morts lui ont tout dit.'], miss: ['Même les morts se taisent, Agnès.'], fall: ['Agnès Roy sur la table. De l\'autre bord.'] },
-  'Gambit': { ok: ['Gambit avait dix coups d\'avance.'], miss: ['Oh non, Gambit!', 'Dix coups d\'avance, et il rate le premier.'], fall: ['Gambit est blessé. Je suis trop triste.', 'Échec et mat, Gambit.'] },
+  'Agnès Roy': { ok: ['Agnès Roy, easy peasy.', 'Agnès, encore. Elle fait tellement bien ça.', 'Agnès Roy, c\'est réussi. Les morts lui ont tout dit.'], miss: ['Même les morts se taisent, Agnès.'], fall: ['Agnès Roy sur la table. De l\'autre bord.'], go: ['Agnès en solo. Aucun stress.'] },
+  'Gambit': { ok: ['Gambit avait dix coups d\'avance.'], miss: ['Oh non, Gambit!', 'Dix coups d\'avance, et il rate le premier.'], fall: ['Gambit est blessé. Je suis trop triste.', 'Échec et mat, Gambit.'], go: ['Gambit, je l\'aime beaucoup.'] },
   'Sifu Wen': { ok: ['Allez, Sifu Wen. Plac!', 'Sifu Wen n\'avait rien à prouver. Il l\'a prouvé.'], clutch: ['À {P}, Sifu Wen! Wow!'], miss: ['Le maître a glissé.'], fall: ['Sifu Wen à genoux. Du jamais vu.'] },
   'Hibou': { ok: ['Oh, Hibou! Hibou qui apparaît!'], miss: ['Oh non, Hibou. Il a raté son hack.'], fall: ['Oh non, Hibou! Hibou!'], go: ['Hibou est sorti de sa cage. C\'est parti.'] },
   'Maggie': { ok: ['Maggie a gagné. Encore. Une grève de moins.'], miss: ['Oh shit, Maggie. Les négociations sont rompues.'], fall: ['Maggie est à terre! Grève générale!'] },
   'Mendoza': { ok: ['Mendoza! Droite, gauche, c\'est réglé.'], miss: ['Mendoza frappe dans le vide.'], fall: ['Mendoza est au tapis! Huit, neuf...'] },
   'Sir Edmund': { ok: ['Sir Edmund! Quel gars cool!'], clutch: ['Oh, Edmund! Legendary!'], miss: ['Très peu diplomatique, Sir Edmund.'], fall: ['Sir Edmund s\'effondre. Avec élégance.'], high: ['Edmund peut s\'en charger.'] },
   'Nia Carter': { ok: ['Nia Carter! Tout le quartier est debout!'], miss: ['Personne a suivi, Nia.'], fall: ['Oh non, Nia Carter sur la dernière!'] },
-  'Vieux Lazlo': { ok: ['Vieux Lazlo. Un petit clic, et c\'est ouvert.'], miss: ['Vieux Lazlo a forcé. C\'était ça, l\'erreur.'], fall: ['Vieux Lazlo est tombé. Il en a vu d\'autres, mais quand même.'] },
+  'Vieux Lazlo': { ok: ['Le vieux Lazlo! On l\'a pas vu, on l\'a pas vu!', 'Le vieux Lazlo, il fait encore des bons tricks.', 'Vieux Lazlo. Un petit clic, et c\'est ouvert.'], miss: ['Vieux Lazlo a forcé. C\'était ça, l\'erreur.'], fall: ['Vieux Lazlo est tombé. Il en a vu d\'autres, mais quand même.'], clutch: ['Le vieux Lazlo! Il est trop performant!'], go: ['Le vieux Lazlo. Allez, on compte sur toi.'], low: ['Le vieux Lazlo à {P}. Il se sacrifie pour l\'équipe, man.'], tired: ['Le vieux Lazlo se fatigue un petit peu, là.'] },
   'Fjord': { ok: ['Fjord, lui, il est hot.'], miss: ['Oh, Fjord. Le secouriste a besoin de secours.'], fall: ['Qui va chercher Fjord? C\'est toujours lui qui va chercher les autres!'] },
-  'Milo': { ok: ['Milo est passé. Vérifiez vos poches.'], miss: ['Milo s\'est fait prendre la main dans la poche.'], fall: ['Milo à terre! Il a encore votre montre.'] }
+  'Milo': { ok: ['Milo est passé. Vérifiez vos poches.'], miss: ['Milo s\'est fait prendre la main dans la poche.'], fall: ['Milo à terre! Il a encore votre montre.'] },
+  'Hobbs': { ok: ['Hobbs! Blam! Dans son laboratoire.', 'Hobbs l\'a fait entre deux tontes de gazon.'], miss: ['Hobbs était parti tellement confiant. Dommage.'], fall: ['Oh non, Hobbs! Qui va finir la pelouse?'], go: ['Allez, Hobbs. Allez.'] },
+  'Monsieur Paul': { ok: ['Monsieur Paul! Vous l\'aviez oublié, lui.', 'L\'agent dormant s\'est réveillé.'], clutch: ['Monsieur Paul, à {P}! On va s\'en souvenir, cette fois!'], miss: ['Ah, Monsieur Paul. Non.', 'C\'était près du but, Monsieur Paul.'], fall: ['Monsieur Paul, Monsieur Paul... Hors jeu.'], go: ['Monsieur Paul veut faire ses preuves.', 'Monsieur Paul. L\'homme dont personne ne se souvient.'], low: ['Est-ce qu\'on tente un {P}, Monsieur Paul?'] },
+  'Shirin Tavakoli': { ok: ['Oh oui, Tavakoli!', 'Shirin Tavakoli, oui bébé!', 'Au crayon, Tavakoli. Au crayon.'], miss: ['Tavakoli cherche son efface.'], fall: ['Oh non, Tavakoli! Le code l\'a cassée.'], go: ['Allez, Tavakoli! Allez!'] },
+  'Zéro': { ok: ['Zéro. Ah, facile!'], miss: ['Zéro sur un.'], fall: ['Oh non. Zero is dead.', 'Zéro à terre! On n\'a même pas vu sa face.'], go: ['Zéro, il peut jump in.'] },
+  'Condor': { ok: ['Oh, Condor! Bien joué, bien joué.', 'Let\'s go, Condor! Il est là!'], clutch: ['Condor l\'a posé. N\'importe où, mais il l\'a posé.'], miss: ['Ah non! Fumble assuré avec Condor!'], fall: ['Condor est tombé du ciel. Oh non.'], go: ['Allez, Condor. I believe in you.', 'Pour le team, Condor. You can do it.'], low: ['Condor à {P}. Do you still believe?'], high: ['Condor à {P}. Il a vraiment sa réputation à refaire.'] },
+  'Doc Linh': { ok: ['Bravo, Doc. Parfait.'], miss: ['Oh oh. Doc, Doc, Doc, Doc.'], fall: ['La Doc est blessée! Qui recoud la Doc?'], go: ['La Doc s\'en va là. Très bien.'] },
+  'Ortega': { ok: ['Ortega. Personne l\'a remarqué.'], clutch: ['Oh, Ortega! De justesse!'], miss: ['Le plancher était mouillé, Ortega.'], fall: ['Ortega à terre. Sur un plancher propre, au moins.'] },
+  'David Awashish': { ok: ['David Awashish is in the place!', 'Awashish. Je l\'aime bien, ce gars-là.'], clutch: ['Awashish! À {P}, il va se le chercher!'], miss: ['Oh non, Awashish! La serrure a gagné.'], fall: ['Awashish est à terre. Oh non.'], go: ['Allez, Awashish!'] },
+  'Rhino': { ok: ['Oh, Rhino! Rhino! Ah, bam! Magnifique.', 'Est-ce qu\'il est puissant, Rhino? Ben oui.'], miss: ['Ça chie, là, Rhino. Il va s\'excuser.'], fall: ['Oh non, Rhino! Ouh, plac!'], go: ['Ça va être une négo à la Rhino.'] },
+  'Edith Varga': { ok: ['Edith Varga. C\'est un faux, mais c\'est un vrai beau.'], go: ['Edith Varga. C\'est la sœur d\'Agnès. C\'est connu.'], fall: ['Edith Varga à terre. Et ça, c\'est pas un faux.'] },
+  'Zoltan': { ok: ['Zoltan! On regardait sa main gauche!'], miss: ['Le tour a raté, Zoltan.'], go: ['Zoltan, on l\'a jamais vu en action, lui.'], fall: ['Zoltan est coupé en deux. Pour de vrai, cette fois.'] }
 };
-var CAST_PAIR = { 'Piston|Prototype': ['Ça, c\'est le team de cyborgs!', 'Piston et Prototype. Deux cyborgs, une mission.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh : le team de détectives!'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams!'], 'Hibou|Terrier': ['Hibou et Terrier dehors en même temps? Ça, ça se peut pas.'], 'Don Calò|Sir Edmund': ['Don Calò et Sir Edmund. L\'un demande, l\'autre insiste.'] };
+var CAST_PAIR = { 'Hobbs|La Diva': ['Hobbs et La Diva. On dit qu\'ils ont une relation secrète.'], 'Hobbs|Vieux Lazlo': ['Oh, les vieux gars, man! Hobbs et le vieux Lazlo.'], 'Stan|Vieux Lazlo': ['Stan et le vieux Lazlo. Je pense que c\'est des frères.'], 'Ortega|Zéro': ['Zéro et Ortega. C\'est peut-être le même gars, en fait.'], 'Agnès Roy|Edith Varga': ['Agnès et Edith Varga. Les deux sœurs, c\'est connu.'], 'Hobbs|Stan': ['Stan, Hobbs. Le team de vieux de la vieille.'], 'Piston|Prototype': ['Ça, c\'est le team de cyborgs!', 'Piston et Prototype. Deux cyborgs, une mission.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh : le team de détectives!'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams!'], 'Hibou|Terrier': ['Hibou et Terrier dehors en même temps? Ça, ça se peut pas.'], 'Don Calò|Sir Edmund': ['Don Calò et Sir Edmund. L\'un demande, l\'autre insiste.'] };
 /* Une grande mission qui tombe à une étape précise. */
 var CAST_STEP = { 'Vider les coffres': ['On n\'a pas vidé les coffres, les gars!'], 'Lever le drapeau': ['Le drapeau est resté en bas. Si près du but!'], 'Endormir les chiens': ['C\'est les chiens qui ont gagné.'], 'Disparaître avant l\'aube': ['Le soleil s\'est levé avant nous.'] };
 var CAST_GROUP = { easy: 'ok', good: 'ok', star: 'ok', newOk: 'ok', backOk: 'ok', snake: 'ok', hero: 'clutch', edge: 'clutch', saved: 'clutch', savedAgain: 'clutch', miss: 'miss', upset: 'miss', missTired: 'miss', missAgain: 'miss', boxcars: 'miss',
