@@ -1091,6 +1091,29 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .wsw { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 4px; font-size: 12px; line-height: 1.35; color: #97a3b8; } .wsw .wchip { min-height: 0; padding: 0; background: none; } .wsw .ai { width: 12px; height: 12px; margin-right: 3px; } .wsw .nbonus { height: 16px; padding: 0 4px; font-size: 11px; margin-left: 4px; } .wsw .portrait { width: 26px; height: 32px; }
 .wok { position: relative; z-index: 2; display: flex; gap: 5px; margin-top: 5px; font-size: 12px; line-height: 1.25; color: #8fd9b0; } .wok i { font-style: normal; font-weight: 700; } .wallside .wok { margin: 0; padding: 5px 9px 6px; background: #17191ce6; font-size: 12.5px; }
 .wst.flip, .wst.pop { box-shadow: 0 0 0 2px var(--accent); }
+/* La planche : la vue d'ensemble en BD. */
+.comic { align-self: center; width: min(1480px, calc(100vw - 48px)); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; color: #000; }
+.cpage { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #fff; box-shadow: 5px 7px 0 rgba(0, 0, 0, .55); }
+.cbig { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; min-height: 116px; padding: 0 14px 0 0; border: 3px solid #000; background: #2c343b; overflow: hidden; text-align: left; font: inherit; color: #000; cursor: pointer; }
+.cbig > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; } .cbig:hover, .cprep:hover { outline: 3px solid var(--accent); outline-offset: 0; }
+.cbt { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0 14px 9px 10px; background: #fff; border-top: 3px solid #000; border-right: 3px solid #000; } .cbt .wk { margin: -14px 0 6px; font-size: 13px; } .cbt > b { font: 900 29px/1 var(--display); text-transform: uppercase; }
+.cbf { display: flex; align-items: center; gap: 14px; margin-top: 7px; font-size: 14px; font-weight: 700; } .cbig .wday { position: relative; align-self: center; flex: none; padding: 9px 14px 11px; font-size: 14px; } .cbig .wday b { font-size: 22px; margin-top: 5px; }
+.csteps { display: flex; gap: 5px; } .cst { position: relative; flex: 1 1 0; min-width: 0; height: 52px; border: 2px solid #000; background: #2c343b; overflow: hidden; } .cst img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.cst i { position: absolute; left: 0; top: 0; min-width: 18px; padding: 2px 4px 3px; background: var(--accent); font: 700 12px/1 var(--mono); text-align: center; } .csq { position: absolute; right: 0; bottom: 0; display: flex; } .csq .sq { width: 22px; height: 22px; border: 0; border-radius: 0; background: #0c1018; } .csq .sq .ai { width: 14px; height: 14px; } .csq .sq.unk { --c: #c9d2da; } .csq .sq.plus { box-shadow: inset 0 0 0 2px var(--good); }
+.cst.flip, .cst.pop { box-shadow: 0 0 0 2px var(--accent); }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.cprep { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; border: 3px solid #000; background: #fff; text-align: left; font: inherit; color: #000; cursor: pointer; } .cprep.look { cursor: default; } .cprep.look:hover { outline: 0; }
+.cprep:last-child:nth-child(odd) { grid-column: 1 / -1; } /* pas de trou au bout de la planche */ .cprep.ready { box-shadow: 0 0 0 4px var(--accent); } .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
+.cph { position: relative; display: flex; align-items: flex-start; justify-content: space-between; height: 44px; } .cph > b { align-self: flex-end; min-width: 0; padding: 5px 10px 3px 7px; background: #fff; font: 900 18px/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cph .state { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; line-height: 13px; background: #000; color: #fff; font-size: 11px; font-weight: 700; } .cph .state.ok, .cph .state.want { color: var(--accent); } .cph .state.bad { color: #ff8d98; }
+.cprep .wgain { margin: 0; display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 7px; font-size: 13px; line-height: 1.2; }
+.cpf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 6px 7px; } .cslots { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
+.cslot { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: 36px 15px; flex: 1 1 0; min-width: 0; max-width: 58px; background: #e6e9ec; } .cslot .sq { width: 20px; height: 36px; border: 0; border-radius: 0; background: #0c1018; } .cslot .sq .ai { width: 14px; height: 14px; } .cslot .sq.unk { --c: #c9d2da; } .cslot .portrait { position: static; width: 100%; height: 36px; border-radius: 0; } .cslot .owntag { left: 0; right: auto; top: auto; bottom: 0; width: 15px; height: 15px; margin: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9.5px; } /* la pastille du joueur est sous l'agent, jamais sur son visage */ .cslot .owntag ~ *, .cslot.own .pc { padding-left: 14px; }
+.cslot .pc { grid-column: 1 / -1; font: 700 11.5px/15px var(--mono); text-align: center; white-space: nowrap; } .cslot.void { background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; } .cslot.void .sq { height: 51px; grid-row: 1 / 3; } .cslot.want { background: var(--accent); box-shadow: inset 0 0 0 2px #000; }
+.cpm { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; font-weight: 700; color: #2c343b; } .cpm .bad { color: #a3101f; }
+.cdone { display: flex; flex-wrap: wrap; gap: 2px 14px; } .cdone .wok { margin: 0; color: #17573a; font-size: 13px; font-weight: 600; }
+@media (max-width: 1000px) { .comic { width: calc(100vw - 32px); } }
+@media (max-width: 600px) { .comic { width: calc(100vw - 12px); } .cst { height: 60px; } .csq { flex-direction: column; } .cbt > b { font-size: 24px; } .cbig .wday { padding: 8px 10px 9px; } .cbig .wday b { font-size: 18px; } }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -2725,6 +2748,8 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.72', date: '28 décembre 2026', items: [
+    'Vue d’ensemble à plusieurs : elle devient une planche de BD. Toutes les grandes missions, leurs étapes et tous leurs préparatifs sur un seul écran, avec qui est placé et sa chance. « Mode alternatif » ramène l’ancienne liste.' ] },
   { v: '0.3.71', date: '28 décembre 2026', items: [
     'Téméraire : l’agent qui l’obtient se relève tout de suite, au lieu de rester blessé jusqu’à la fin de l’acte. La mission tombe quand même. Un Téméraire déjà blessé dans une partie en cours est remis sur pied.',
     'Commentateur : 33 personnages ont leurs propres phrases, selon le moment (réussite, justesse, raté, blessure, départ, placement). Certains duos aussi.',
@@ -3507,7 +3532,7 @@ function bigColsHtml() {
 }
 function viewBigs() {
   // Sous chaque grande mission, ses préparatifs du moment : la tuile habituelle, avec qui est déjà placé. On en touche un pour l'ouvrir.
-  return '<div class="wrap">' + topHtml('Missions', true) + '<div class="missions bigs">' + bigColsHtml() + '</div>' + launchHtml() + rulesHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + bigsView() + launchHtml() + rulesHtml() + '</div>';
 }
 /* Pivoter : revenir à la vue d'ensemble, ou passer à l'autre grande mission. Même barre que dans une mission ouverte. */
 function bigNavHtml() {
@@ -3693,7 +3718,7 @@ function viewPeek() {
   var big = bigOf(G); readOnly = true;
   // À plusieurs grandes missions, la consultation a aussi sa vue d'ensemble : le bouton « Vue d'ensemble » y ramène, comme pendant la planification.
   var over = bigsOf(G).length > 1 && !G.bigView;
-  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + (over ? '<div class="missions bigs">' + bigColsHtml() + '</div>' : bigNavHtml() + (big ? planView(big) : '<div class="missions"><p class="lead">Aucune mission sur la table.</p></div>')) + '</div>';
+  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + (over ? bigsView() : bigNavHtml() + (big ? planView(big) : '<div class="missions"><p class="lead">Aucune mission sur la table.</p></div>')) + '</div>';
   readOnly = false;
   return html;
 }
@@ -4100,19 +4125,51 @@ function wallNote(p) {
     (p.fx ? '<div class="wgain">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') + '</button>';
 }
 /* Un préparatif au mur : tout ce qu'il faut pour décider sans l'ouvrir. Le lieu, l'état, ce que ça donne et à quelle étape, puis chaque case : qui y va et sa chance, ou vide. */
+function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p)) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
+function prepGain(p) {
+  var big = bigFor(G, p), no = p.fx && p.fx.sid && big ? stepNo(big, p.fx.sid) : 0, was = prepFull;
+  prepFull = true; var gain = p.fx ? fxShort(p.fx, big) : ''; prepFull = was;
+  return gain ? '<span class="wgain"><span class="wgno">' + (no || STAR) + '</span><span>' + (no ? gain.replace(/,? ?(l')?étape \d+ · /, ' : ').replace(/\s+:/, ' :') : gain + ', toute la mission') + '</span></span>' : '';
+}
 function wallPrep(p) {
-  var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), big = bigFor(G, p), no = p.fx && p.fx.sid && big ? stepNo(big, p.fx.sid) : 0, ph = BIG_PHOTO[p.place];
+  var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
   var slots = p.nodes.map(function (nd, i) {
     var k = key(p.id, i), who = G.assign[k] ? agentById(G, G.assign[k]) : null, act = ACTION_BY_ID[nd.action], asked = G.help && G.help[k];
     if (!who) return '<span class="wslot void' + (asked ? ' want' : '') + '">' + sqOne(nd, '') + '<span>' + (asked ? 'Cherche un agent' : (nd.hidden ? 'Inconnue' : esc(act.label))) + '</span></span>';
-    return '<span class="wslot"' + tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) + '>' + sqOne(nd, '') + portrait(who) + '<b>' + esc(who.name) + '</b><span class="pc">' + (nd.hidden ? blindText(blindRange(who, p)) + ' %' : pct(breakdown(G, who, act, p, false, nd).target)) + '</span></span>';
+    return '<span class="wslot"' + tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) + '>' + sqOne(nd, '') + portrait(who) + '<b>' + esc(who.name) + '</b><span class="pc">' + slotPct(who, p, nd) + '</span></span>';
   }).join('');
-  var was = prepFull; prepFull = true; var gain = p.fx ? fxShort(p.fx, big) : ''; prepFull = was;
   return '<button class="wprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '"><span class="wpph">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (p.place ? '<span class="place">' + esc(p.place) + '</span>' : '') + stateHtml(p) + '</span>' +
     '<span class="wpb"><span class="wpt">' + esc(p.title) + (look ? '' : '<span class="wgo">' + CHEV_RIGHT + '</span>') + '</span>' +
-    (gain ? '<span class="wgain"><span class="wgno">' + (no || STAR) + '</span><span>' + (no ? gain.replace(/,? ?(l')?étape \d+ · /, ' : ').replace(/\s+:/, ' :') : gain + ', toute la mission') + '</span></span>' : '') + '<span class="wslots">' + slots + '</span>' +
+    prepGain(p) + '<span class="wslots">' + slots + '</span>' +
     '<span class="wpm"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span></button>';
 }
+/* ---- La planche : toutes les grandes missions et tous leurs préparatifs d'un seul coup d'œil, en cases de BD ----
+   C'est la vue d'ensemble du mode mur. Une grande case par coup, sa bande d'étapes, puis une petite case par préparatif. Toucher un préparatif l'ouvre par-dessus. */
+function comicOn() { return wallOn && bigsOf(G).every(wallOk); }
+function comicPrep(p) {
+  var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
+  var slots = p.nodes.map(function (nd, i) {
+    var k = key(p.id, i), who = G.assign[k] ? agentById(G, G.assign[k]) : null, asked = !who && G.help && G.help[k];
+    return '<span class="cslot' + (who ? (multi(G) ? ' own' : '') : ' void') + (asked ? ' want' : '') + '"' + (who ? tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) : asked ? tip(tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked))) : '') + '>' + sqOne(nd, '') + (who ? portrait(who) + '<span class="pc">' + slotPct(who, p, nd).replace(' %', '%') + '</span>' : '') + '</span>';
+  }).join('');
+  return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + '<span class="cph"><b>' + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
+    '<span class="cpf"><span class="cslots">' + slots + '</span><span class="cpm"><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span></span></span></button>';
+}
+function comicHtml() {
+  return '<div class="comic">' + bigsOf(G).map(function (m) {
+    var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.title], fresh = planFresh(m);
+    var won = (G.history || []).filter(function (h) { return !h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id; });
+    var steps = m.nodes.map(function (nd, i) {
+      var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
+      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><img alt="" src="' + scenePic(nd) + '"><i>' + (i + 1) + '</i><span class="csq">' + sqOne(nd, '') + (nd.alt ? sqOne(nd.alt, '') : '') + '</span></span>';
+    }).join('');
+    return '<section class="cpage"><button class="cbig" data-act="bigOpen" data-id="' + m.id + '" aria-label="Ouvrir ' + esc(m.title) + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
+      '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span>' +
+      '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span></button><div class="csteps">' + steps + '</div>' +
+      '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + (won.length ? '<div class="cdone">' + won.map(wallDone).join('') + '</div>' : '') + '</section>';
+  }).join('') + '</div>';
+}
+function bigsView() { return modeBar(bigsOf(G)[0]) + (comicOn() ? comicHtml() : '<div class="missions bigs">' + bigColsHtml() + '</div>'); }
 function wallDone(h) { return '<span class="wok"' + tip(tipLines(h.title, 'Réussie à la ronde ' + h.round, h.fx || '')) + '><i>✓</i><span>' + esc(h.title) + '</span></span>'; }
 function wallHtml(m) {
   var ord = prepOrder(m), done = doneByStep(m, wallDone), fresh = planFresh(m), n = m.nodes.length;
