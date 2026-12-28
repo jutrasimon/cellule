@@ -1069,9 +1069,9 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .wpph { position: relative; display: block; height: 78px; background: #59636d; overflow: hidden; } .wpph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wpph .place { position: absolute; left: 0; bottom: 0; padding: 3px 8px 4px; background: #000; color: #dfe4e8; font-size: 12px; font-style: italic; line-height: 1.2; } .wpph .state { position: absolute; right: 0; top: 0; padding: 5px 8px; background: #000; color: #fff; font-size: 11.5px; font-weight: 700; } .wpph .state.ok, .wpph .state.want { color: var(--accent); } .wpph .state.bad { color: #ff8d98; }
 .wpb { display: flex; flex-direction: column; gap: 8px; padding: 9px 10px 11px; } .wpt { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font: 900 23px/1.04 var(--display); text-transform: uppercase; } .wpt .wgo { margin: 0; }
-.wprep .wgain { margin: 0; display: flex; align-items: flex-start; gap: 7px; font-size: 13.5px; line-height: 1.25; } .wgno { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #000; font: 700 12px/1 var(--mono); } .wgno svg { width: 11px; height: 11px; }
+.wgno { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #000; font: 700 12px/1 var(--mono); } .wgno svg { width: 11px; height: 11px; }
 .wslots { display: grid; gap: 4px; } .wslot { display: grid; grid-template-columns: 26px 30px minmax(0, 1fr) auto; align-items: center; gap: 7px; min-height: 34px; padding-right: 7px; background: #e6e9ec; font-size: 13.5px; line-height: 1.15; } .wslot .sq { width: 26px; height: 34px; border: 0; border-radius: 0; background: #0c1018; } .wslot .sq .ai { width: 16px; height: 16px; } .wslot .sq.unk { --c: #c9d2da; }
-.wslot .portrait { display: block; width: 30px; height: 34px; border-radius: 0; } .wslot b { font-weight: 700; } .wslot .pc { font: 700 13px/1 var(--mono); }
+.wslot .portrait { display: block; width: 30px; height: 34px; border-radius: 0; } .wslot b { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wslot .pc { font: 700 13px/1 var(--mono); }
 .wslot.void { grid-template-columns: 26px minmax(0, 1fr); background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; color: #59636d; } .wslot.want { box-shadow: inset 0 0 0 2px #000; background: var(--accent); color: #000; font-weight: 700; }
 .wpm { display: flex; align-items: center; justify-content: space-between; color: #2c343b; font-size: 13.5px; font-weight: 600; } .wpm .bad { color: #a3101f; }
 .wpaper { background: #fff; padding: 6px 6px 10px; box-shadow: 5px 7px 0 rgba(0, 0, 0, .55); transform: rotate(var(--r, 0deg)); transition: transform .12s ease, box-shadow .12s ease; }
@@ -1106,7 +1106,6 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .cprep:last-child:nth-child(odd) { grid-column: 1 / -1; } /* pas de trou au bout de la planche */ .cprep.ready { box-shadow: 0 0 0 4px var(--accent); } .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
 .cph { position: relative; display: flex; align-items: flex-start; justify-content: space-between; height: 44px; } .cph > b { align-self: flex-end; min-width: 0; padding: 5px 10px 3px 7px; background: #fff; font: 900 18px/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cph .state { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; line-height: 13px; background: #000; color: #fff; font-size: 11px; font-weight: 700; } .cph .state.ok, .cph .state.want { color: var(--accent); } .cph .state.bad { color: #ff8d98; }
-.cprep .wgain { margin: 0; display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 7px; font-size: 13px; line-height: 1.2; }
 .cpf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 6px 7px; } .cslots { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
 .cslot { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: 36px 15px; flex: 1 1 0; min-width: 0; max-width: 58px; background: #e6e9ec; } .cslot .sq { width: 20px; height: 36px; border: 0; border-radius: 0; background: #0c1018; } .cslot .sq .ai { width: 14px; height: 14px; } .cslot .sq.unk { --c: #c9d2da; } .cslot .portrait { position: static; width: 100%; height: 36px; border-radius: 0; } .cslot .owntag { left: 0; right: auto; top: auto; bottom: 0; width: 15px; height: 15px; margin: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9.5px; } /* la pastille du joueur est sous l'agent, jamais sur son visage */ .cslot .owntag ~ *, .cslot.own .pc { padding-left: 14px; }
 .cslot .pc { grid-column: 1 / -1; font: 700 11.5px/15px var(--mono); text-align: center; white-space: nowrap; } .cslot.void { background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; } .cslot.void .sq { height: 51px; grid-row: 1 / 3; } .cslot.want { background: var(--accent); box-shadow: inset 0 0 0 2px #000; }
@@ -1114,6 +1113,39 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .cdone { display: flex; flex-wrap: wrap; gap: 2px 14px; } .cdone .wok { margin: 0; color: #17573a; font-size: 13px; font-weight: 600; }
 @media (max-width: 1000px) { .comic { width: calc(100vw - 32px); } }
 @media (max-width: 600px) { .comic { width: calc(100vw - 12px); } .cst { height: 60px; } .csq { flex-direction: column; } .cbt > b { font-size: 24px; } .cbig .wday { padding: 8px 10px 9px; } .cbig .wday b { font-size: 18px; } }
+/* L'attribution en planche. Hauteurs fixes partout : placer un agent ne déplace rien. */
+.mxheld { display: flex; justify-content: center; height: 30px; } .mxheld .portrait { width: 26px !important; height: 30px !important; border-radius: 3px; } .mxheld .owntag { min-width: 11px; height: 11px; padding: 0 2px; border-radius: 3px; font-size: 8px; line-height: 11px; right: 0; bottom: 0; }
+.mx:not(.bd) { --hh: 63px; } .mx.forks:not(.bd) { --hh: 88px; } .mxc.taken:not(.col) { opacity: .5; }
+@media (min-width: 900px) { .mx:not(.bd) { --hh: 73px; } .mx.forks:not(.bd) { --hh: 99px; } }
+.bx { padding: 10px; background: #fff; color: #000; box-shadow: 5px 7px 0 rgba(0, 0, 0, .55); }
+.bxfx { margin-bottom: 8px; } .bxfx .mods { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; color: #17573a; font-size: 13.5px; font-weight: 600; } .bxfx .mods .s-corps, .bxfx .mods .s-esprit, .bxfx .mods .s-ame { color: inherit; } .bxfx .retryk { margin: 4px 0 0; color: #a3101f; font-weight: 600; } .bxfx .coupon { display: inline-grid; min-width: 262px; }
+.mx.bd { --ph: 32px; --wh: 30px; --hh: calc(var(--ph) + var(--wh) + 72px); --rh: 70px; max-width: none; gap: 8px; } .mx.bd.pics { --ph: 104px; } .mx.bd.forks { --wh: 60px; }
+.mx.bd .mxleft { flex: 0 0 262px; max-width: 262px; gap: 6px; } .mx.bd .mxgrid { width: 100%; min-width: calc(var(--n) * 109px); gap: 6px; } .mx.bd .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 220px)); gap: 6px; } .mx.bd.pics .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .mx.bd .mxcells.mxhead { align-items: stretch; }
+.bx .mxrwrap { flex: 1 1 auto; } .bx .mxrwrap::before { background: linear-gradient(90deg, #fff, transparent); } .bx .mxrwrap::after { background: linear-gradient(270deg, #fff, transparent); }
+.bxt { position: relative; display: flex; align-items: flex-end; border: 3px solid #000; background: #59636d; overflow: hidden; } .bxt > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .bxt .wday { position: absolute; right: 9px; top: 9px; padding: 7px 11px 9px; font-size: 12.5px; } .bxt .wday b { margin-top: 4px; font-size: 19px; }
+.bxt .cbt { max-width: 100%; padding: 0 10px 8px; border-left: 0; } .bxt .cbt .wk { max-width: 226px; font-size: 12px; } .bxt .cbt > b { font-size: 23px; } .bxt .cbf { font-size: 13px; gap: 11px; } .bxt .cbf .bad { color: #a3101f; } .bxt .state { color: #2c343b; font-size: 12px; font-weight: 700; } .bxt .state.ok { padding: 2px 6px 3px; background: #000; color: var(--accent); } .bxt .state.bad { color: #a3101f; }
+.bxs { display: grid; grid-template-rows: var(--ph) var(--wh) 66px; min-width: 0; border: 3px solid #000; background: #fff; } .bxs.sel { box-shadow: 0 0 0 4px var(--accent); }
+.bxpic { position: relative; display: block; min-width: 0; padding: 0; border: 0; background: #2c343b; overflow: hidden; cursor: pointer; font: inherit; color: #000; text-align: left; } .bxpic img { display: block; width: 100%; height: 100%; object-fit: cover; } .bxpic:hover { filter: brightness(1.15); }
+.bxpic i { position: absolute; left: 0; top: 0; min-width: 24px; padding: 5px 6px; background: var(--accent); font: 700 15px/1 var(--mono); text-align: center; } .bxpic span { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 6px 3px; background: #fff; font: 800 14.5px/1.02 var(--display); text-transform: uppercase; text-wrap: balance; } .mx.bd:not(.pics) .bxpic i { font-size: 17px; padding: 8px 8px 7px; }
+.bxways { display: grid; background: #0c1018; } .bxway { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 30px; padding: 0 5px; border: 0; background: #0c1018; color: #c9d2da; font: 600 13px/1.1 var(--body, inherit); font-family: inherit; white-space: nowrap; } button.bxway { cursor: pointer; } .bxway + .bxway { border-top: 1px dashed #59636d; } .bxway.off > * { opacity: .42; } .bxway.off:hover > * { opacity: 1; } .bxway.undec:hover { background: #2c343b; } .bxway.on { box-shadow: inset 4px 0 0 var(--accent); } .bxway.peek > * { opacity: 1; } .bxway.peek { outline: 2px dashed var(--accent); outline-offset: -3px; } .bxway .ai { width: 14px; height: 14px; } .bxway .nbonus { margin: 0; padding: 0 5px; height: 18px; line-height: 18px; font-size: 12px; }
+.bxs .slotwrap { display: flex; min-width: 0; } .bxs .slot { position: relative; flex: 1 1 auto; width: 100%; min-width: 0; height: 66px; padding: 4px; gap: 6px; border: 0; border-radius: 0; background: #fff; color: #000; box-shadow: none; } .bxs .slot .hint { color: #59636d; font-size: 13px; } .bxs .slot.sel { background: var(--accent); } .bxs .slot.sel .hint, .bxs .slot.want .hint { color: #000; font-weight: 700; } .bxs .slot.want { box-shadow: inset 0 0 0 3px var(--accent); }
+.bxs .slot.filled { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: 26px 1fr; gap: 0 6px; background: #e6e9ec; text-align: left; } .bxs .slot .portrait { grid-row: 1 / 3; position: static; width: 44px; height: 58px; border-radius: 0; } .bxs .slot .pct { grid-column: 2; grid-row: 1; align-self: end; color: #000; font-size: 18px; letter-spacing: -.04em; } .bxs .slot .who { grid-column: 2; grid-row: 2; align-self: start; padding-right: 2px; margin-top: 3px; color: #000; font-size: 12px; line-height: 1.1; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bxs .slot .owntag { right: 0; bottom: auto; top: 0; min-width: 15px; height: 15px; border-radius: 0; font-size: 10px; line-height: 15px; box-shadow: none; }
+.mx.bd .mxwho { background: #0c1018 !important; border: 3px solid #000 !important; border-radius: 0; padding: 0 8px 0 0; } .mx.bd .mxwho:hover { outline: 3px solid var(--accent); } .mx.bd .mxid { flex-direction: row; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: space-between; gap: 3px 8px; } .mx.bd .mxid .mxname { flex: 1 1 0; min-width: 0; color: #fff; font-size: 16px; } .mx.bd .mxtags { flex: 0 0 100%; }
+.mx.bd .mxc { width: 100%; height: 100%; border: 2px solid #aab3bb; border-radius: 0; background: #fff; color: #59636d; font-size: 18px; } .mx.bd .mxc small { font-size: 12px; } .mx.bd .mxc:not([disabled]):hover { border-color: #000; color: #000; } .mx.bd .mxc.col { background: #fdf0c4; } .mx.bd .mxc.best { border: 3px solid #000; color: #000; } .mx.bd .mxc.on { background: var(--accent); border: 3px solid #000; color: #000; } .mx.bd .mxc.na { border: 2px dashed #c9d2da; } .mx.bd .mxc.ask { border-color: #000; background: var(--accent); color: #000; }
+.mx.bd .mxstar { color: #000; } .mx.bd .mxstar svg { width: 11px; height: 11px; } .popbody > .bx { box-shadow: none; }
+.norec { display: grid; gap: 10px; min-height: 84px; align-content: start; } .norec p { margin: 0; } .btn.danger { background: var(--bad); border-color: var(--bad); color: #000; }
+.coupon { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 54px; border: 3px solid #000; background: var(--gb); color: var(--gt); text-align: left; }
+.gsign { display: grid; place-items: center; background: var(--sb); color: var(--sc); border-right: 3px solid #000; font: 900 33px/1 var(--display); letter-spacing: -.01em; } .gtxt { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 5px 8px 6px 9px; } .gtxt small { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; font-size: 12px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.gmain { font: 800 17px/1.02 var(--display); text-transform: uppercase; text-wrap: balance; } .gtxt small .s-corps, .gtxt small .s-esprit, .gtxt small .s-ame { padding: 1px 5px 2px; background: #0c1018; } .gtxt small .ai { width: 12px; height: 12px; margin-right: 3px; }
+.g-bonus { --gb: #58d68d; --gt: #04170c; --sb: #0f5132; --sc: #fff; } .g-reveal { --gb: var(--accent); --gt: #000; --sb: #000; --sc: var(--accent); } .g-diff { --gb: #0c1018; --gt: var(--accent); --sb: var(--accent); --sc: #000; } .g-diff small { color: #fff; }
+.g-case { --gb: #dfe4e8; --gt: #000; --sb: repeating-linear-gradient(-45deg, #000 0 7px, #59636d 7px 12px); --sc: #fff; } .g-case .gsign { font-family: var(--body, inherit); font-size: 27px; text-shadow: 0 0 4px #000, 0 0 4px #000; } .g-case s { text-decoration-thickness: 2.5px; }
+.gpips { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; vertical-align: 1px; } .gpips i { font-style: normal; } .gpips > i:not(.pip) { margin: 0 3px; font-size: 19px; line-height: 12px; } .gpips .pip { width: 9px; height: 9px; border-color: var(--accent); } .gpips .pip.on { background: var(--accent); }
+.cprep .coupon { min-height: 44px; border-width: 3px 0; grid-template-columns: 44px minmax(0, 1fr); } .cprep .gsign { font-size: 29px; } .cprep .gmain { font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cprep .gtxt { gap: 1px; padding: 3px 7px 4px 9px; }
+.wprep .coupon { margin: 0 -10px; border-width: 3px 0; min-height: 62px; } .wprep .coupon .gtxt { padding-right: 6px; }
+/* Les cases d'une carte : une seule grille serrée, une colonne d'icônes noire, un filet entre les rangées. */
+.wprep .wslots { gap: 0; border: 2px solid #000; } .wprep .wslot { min-height: 32px; background: #fff; } .wprep .wslot + .wslot { border-top: 1px solid #c9d2da; } .wprep .wslot .sq { height: 100%; min-height: 32px; } .wprep .wslot .portrait { height: 32px; } .wprep .wslot:not(.void) { background: #e6e9ec; }
+.wprep .wslot.void { box-shadow: none; color: #59636d; } .wprep .wslot.want { background: var(--accent); color: #000; }
 /* La note compacte, dans la projection. */
 .wnote { display: block; width: 100%; padding: 8px 10px 9px; text-align: left; font: inherit; color: #000; background: #dfe4e8; border: 3px solid #000; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
 .wnote { cursor: pointer; transition: transform .12s ease, background .12s ease; } .wnote:hover { background: #fff; transform: translate(-2px, -3px); } .wnote:active { transform: translate(2px, 2px); } .wnote.look { cursor: default; } .wnote.look:hover { background: #dfe4e8; transform: none; }
@@ -1164,12 +1196,12 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 }
 /* ---- La planche de BD (grandes missions) ---- */
 .bdcard { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 8px; }
-.bdstage { position: relative; width: 100%; height: min(74vh, 56.25vw, 760px); overflow: hidden; border-radius: 8px; background: #0c1018; }
-.bdpage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #f3f4f5; }
+.bdstage { position: relative; width: 100%; height: min(74vh, 56.25vw, 760px); overflow: hidden; border-radius: 8px; background: #fff; }
+.bdpage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; }
 .bdpn, .bdover, .bdink, .bdhit, .bdpn > *, .bdover > * { position: absolute; }
 .bdink { left: 0; top: 0; pointer-events: none; overflow: visible; }
-.bdink polygon { fill: none; stroke: #000; stroke-width: 15; stroke-linejoin: round; stroke-dasharray: 100; }
-.bdink .bdwhite { stroke: #f3f4f5; stroke-width: 44; stroke-dasharray: none; }
+.bdink polygon { fill: none; stroke: #000; stroke-width: 15; stroke-linejoin: miter; }
+.bdink .bdwhite { stroke: #fff; stroke-width: 44; }
 .bdpn { overflow: hidden; background: #4a5866; }
 .bdover { pointer-events: none; isolation: isolate; }
 .bdpn img { max-width: none; }
@@ -1210,7 +1242,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdover .pill { display: inline-flex; align-items: center; height: 40px; font-size: 24px; padding: 0 11px 0 9px; border-width: 2px; border-radius: 7px; background: #141b23; border-color: currentColor; box-shadow: 0 0 0 3px #000; } .bdover .pill .ai, .bdover .pill.mark svg { width: 23px; height: 23px; margin-right: 7px; vertical-align: 0; }
 .bdover .pill.own { color: #000; } .bdover .pill.own.t-corps { background: var(--corps); border-color: var(--corps); } .bdover .pill.own.t-esprit { background: var(--esprit); border-color: var(--esprit); } .bdover .pill.own.t-ame { background: var(--ame); border-color: var(--ame); }
 .bdover .fgain { gap: 10px; } .bdover .fplus, .bdover .fspare { font-size: 24px; background: #000; padding: 7px 10px; border-radius: 7px; } .bdover .pill.st-injured { background: #ff4d5e; border-color: #ff4d5e; color: #000; }
-.bdono { translate: -50% -50%; rotate: -9deg; font-family: Bangers, Impact, sans-serif; line-height: 1; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; white-space: nowrap; letter-spacing: .02em; z-index: 2; } .landed.fail .bdono { color: #ff4d5e; rotate: 9deg; }
+.bdres { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 6; }
+.bdout { display: block; rotate: -5deg; transform-origin: 0 50%; font: 400 100px/1 Bangers, Impact, sans-serif; -webkit-text-stroke: 16px #000; paint-order: stroke fill; white-space: nowrap; letter-spacing: .02em; } .fb .bdout { rotate: -2deg; margin-top: 6px; -webkit-text-stroke-width: 12px; } .landed.success .bdout { color: var(--good); } .landed.cost .bdout { color: var(--warn); } .landed.fail .bdout { color: #ff4d5e; }
 .pend .bdti, .pend .bdact, .pend .bdnm { border-width: 3px; } .pend .bdti { color: #4a545d; font-size: 30px; } .pend .bdnm { font-size: 28px; color: #4a545d; } .pend .bdact { font-size: 24px; margin-top: -3px; } .pend .bdjo { font-size: 19px; }
 .bdskip { left: 0; right: 0; top: 46%; text-align: center; font: 900 74px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; color: #0c1018; rotate: -4deg; }
 .bdhit { background: none; border: 0; padding: 0; cursor: zoom-in; z-index: 1; } .bdback { position: absolute; left: 10px; top: 10px; z-index: 3; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: #0c1018e6; color: var(--ink); font: 600 13px/1 "IBM Plex Sans", sans-serif; cursor: pointer; }
@@ -1223,8 +1256,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 /* La bande d'un préparatif : tout est vu de plus loin, donc les petits textes sont plus gros. */
 .bdstage.bdstrip { height: auto; } .bdcard.soon { opacity: .42; } .bdspot { position: absolute; pointer-events: none; }
 .bdpl { display: block; margin: -4px 0 10px; font: italic 400 26px/1.2 "IBM Plex Sans", sans-serif; text-transform: none; color: #c9d2da; } .bdfor { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; } .bdfor svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
-.bddw { flex: none; display: flex; flex-direction: column; align-items: center; } .bdword { position: relative; z-index: 5; margin-top: -8px; padding: 5px 12px 7px; background: #000; font: 800 30px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .landed.success .bdword { color: var(--good); } .landed.cost .bdword { color: var(--warn); } .landed.fail .bdword { color: #ff4d5e; }
-.bdtale { z-index: 6; padding: 9px 14px 11px; background: #fff; color: #000; border: 4px solid #000; font: italic 400 30px/1.22 "IBM Plex Sans", sans-serif; } .bdtale b { font-style: normal; font-weight: 700; } .fb .bdtale, .tall .bdtale { font-size: 25px; } .tall .fb .bdtale { font-size: 23px; padding: 7px 11px 8px; }
+.bddw { flex: none; display: flex; flex-direction: column; align-items: center; }
+.bdtale { z-index: 6; padding: 9px 14px 11px; background: #fff; color: #000; border: 4px solid #000; font: italic 400 30px/1.22 "IBM Plex Sans", sans-serif; } .bdtale b { font-style: normal; font-weight: 700; } .tall .bdtale { font-size: 25px; } .fb .bdtale { font-size: 20px; line-height: 1.18; padding: 5px 9px 7px; border-width: 3px; }
 .bdsub .fb .bddie { width: 166px; height: 112px; } .bdsub .fb .bddie b { font-size: 84px; } .bdsub .fb .bdfat { flex-direction: column; align-items: flex-end; gap: 6px; } .bdsub .fb .fgain { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .bdsub:not(.tall) .bdti { font-size: 34px; } .bdsub:not(.tall) .bdact { font-size: 36px; } .bdsub:not(.tall) .bdact .ai { width: 32px; height: 32px; } .bdsub:not(.tall) .bdjo { font-size: 27px; } .bdsub:not(.tall) .bdnm { font-size: 42px; } .bdsub:not(.tall) .bdover .pill { height: 46px; font-size: 28px; } .bdsub:not(.tall) .bdgoal i { font-size: 38px; }
 .bdsub .bdstamp { right: 56px; bottom: 44px; border-width: 8px; font-size: 60px; } .bdsub.tall .bdstamp { right: 44px; bottom: 34px; font-size: 56px; }
@@ -1232,7 +1265,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .fgain.up .pill.st-fatigue { background: var(--bad); border-color: var(--bad); color: #000; }
 @media (max-width: 759px) { .bdstage { height: min(66vh, 118vw); margin: 0 -6px; width: calc(100% + 12px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .bdink.live.ph0 polygon { animation: bdpen .42s ease-in-out; } @keyframes bdpen { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .bdink.live.ph0 polygon { animation: bdpen .42s ease-in-out; } @keyframes bdpen { from { stroke-dasharray: 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100; stroke-dashoffset: 0; } }
   .bdpn.live.ph0 .bdman { animation: bdman .46s cubic-bezier(.2, 1.4, .4, 1); } @keyframes bdman { from { transform: translateX(240px) scale(1.2); opacity: 0; } }
   .bdT.live.ph0 .bdsc { animation: bdzoomin 1.6s ease-out; } @keyframes bdzoomin { from { transform: scale(1.25); } } .bdover.bdT.live.ph0 .bdtitle { animation: bdslam .36s cubic-bezier(.2, 1.5, .4, 1) .15s both; transform-origin: 0 0; }
   .bdover.live.ph0 .bdms { animation: bdleft .38s cubic-bezier(.2, 1.4, .4, 1); } @keyframes bdleft { from { transform: translateX(-700px); } }
@@ -1240,7 +1273,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
   .bdover.live.ph0 .bdgoal { animation: bdpop .3s cubic-bezier(.2, 1.6, .4, 1) .3s both; } @keyframes bdpop { from { transform: scale(0); } }
   .bdover.live.ph1 .bddie { animation: bdpop .28s cubic-bezier(.2, 1.6, .4, 1); }
   .bdover.live.ph2 .bddie b { animation: bdslam .26s cubic-bezier(.2, 1.6, .4, 1); } @keyframes bdslam { from { transform: scale(2); } }
-  .bdover.live.ph2 .bdono { animation: bdono .32s cubic-bezier(.2, 0, .2, 1); } @keyframes bdono { from { transform: scale(4); opacity: 0; } 60% { transform: scale(.86); opacity: 1; } }
+  .bdover.live.ph2 .bdout { animation: bdono .32s cubic-bezier(.2, 0, .2, 1); } @keyframes bdono { from { transform: scale(4); opacity: 0; } 60% { transform: scale(.86); opacity: 1; } }
   .bdpn.live.ph2, .bdover.live.ph2 { animation: bdshake .38s linear; } @keyframes bdshake { 0% { transform: translate(-16px, 9px); } 25% { transform: translate(13px, -8px); } 50% { transform: translate(-8px, 5px); } 75% { transform: translate(5px, -3px); } }
   .bdpn.live.ph2 .bdray { animation: bdray .42s ease-out; } @keyframes bdray { from { transform: scale(1.5); } }
   .bdflash { inset: 0; background: #fff; opacity: 0; animation: bdflash .22s linear; } @keyframes bdflash { from { opacity: 1; } }
@@ -2748,6 +2781,14 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.73', date: '28 décembre 2026', items: [
+    'Attribution en planche de BD (grand écran) : chaque étape est une case en tête de sa colonne, avec sa scène, sa voie et l’agent placé. Tout est au même endroit, le fil de droite disparaît. Les préparatifs aussi.',
+    'Attribution : une case déjà prise, par toi ou par un autre joueur, montre son agent en tête de colonne, et ses chances pâlissent. En mode alternatif et sur téléphone aussi.',
+    'BD : Réussite, De justesse ou Raté s’écrit en grand à la place des onomatopées, avec la phrase du moment en petit dessous. Dans les grandes missions aussi.',
+    'Préparatifs : ce qu’ils rapportent est un coupon, avec un dessin par type. Vert pour un bonus, jaune pour une étape dévoilée, gris barré pour une étape retirée, noir et or pour la difficulté. Les cases de la carte forment une seule grille.',
+    'BD : le coin en haut à gauche des cases est fermé, et la page est blanche dès le début.',
+    'À plusieurs : un invité connecté sur un autre relais que l’hôte restait bloqué sur « En attente de l’hôte ». Il le retrouve maintenant tout seul.',
+    'Recrue : « Personne » devient « Ne recruter personne », et la confirmation dit ce qui arrive.' ] },
   { v: '0.3.72', date: '28 décembre 2026', items: [
     'Vue d’ensemble à plusieurs : elle devient une planche de BD. Toutes les grandes missions, leurs étapes et tous leurs préparatifs sur un seul écran, avec qui est placé et sa chance. « Mode alternatif » ramène l’ancienne liste.' ] },
   { v: '0.3.71', date: '28 décembre 2026', items: [
@@ -3299,8 +3340,9 @@ function sqHtml(nd, on) { return nd.alt ? '<span class="sqfork">' + sqOne(nd, on
 function kickerHtml(m) {
   if (!m.big) return '';
   var n = actCount(G);
-  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + (G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative, avec une équipe de relève : un agent qui l\'a ratée n\'y retourne pas</div>' : '');
+  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + retryLine();
 }
+function retryLine() { return G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative, avec une équipe de relève : un agent qui l\'a ratée n\'y retourne pas</div>' : ''; }
 /* L'effet d'un préparatif, écrit pour l'écran : le nom d'une action garde son icône et sa couleur. */
 function fxWhat(fx, m) {
   var big = bigFor(G, m);
@@ -3369,7 +3411,33 @@ function blindRange(a, m) {
 function blindText(r) { return r.lo === r.hi ? String(r.lo) : r.lo + '–' + r.hi; }
 function cellKey(aid, mid, ni) { return 'move:' + aid + ':' + mid + ':' + ni; }
 function heldByOther(m, i) { var h = agentById(G, G.assign[key(m.id, i)]); return !!h && ownerOf(h) !== ME; }
-function matrixHtml(m) {
+/* ---- L'attribution en planche de BD (mode mur, grand écran) ----
+   Le fil de droite et le tableau de gauche ne font plus qu'un : chaque étape est une case en tête de sa colonne, avec sa scène, sa voie et l'agent qui la tient.
+   Sur un écran étroit, ou en mode alternatif, l'ancien écran reste, avec le portrait de l'agent placé en tête de colonne. */
+function assignComic(m) { return wallOn && window.innerWidth >= 900 && (!m.big || wallOk(m)); }
+function assignHtml(m) {
+  var big = soloBig() === m;
+  if (!assignComic(m)) return '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: big ? actSummaryHtml(m.act) : '', mx: true }) + '</div>' + matrixHtml(m) + '</div>';
+  var top = m.big ? fxHtmlOf(m) + retryLine() : prepGain(m);
+  return '<div class="bx">' + (top ? '<div class="bxfx">' + top + '</div>' : '') + matrixHtml(m, true) + '</div>' + (big ? actSummaryHtml(m.act) : '');
+}
+/* La case titre, dans le coin du tableau : la photo du lieu, puis tout ce qui concerne la mission. */
+function assignTitle(m) {
+  var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.big ? m.title : m.place], big = m.big ? null : bigFor(G, m), short = staffed(G, m) === m.nodes.length && agentsIn(G, m).length < lo;
+  return '<div class="mxlh bxt">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (m.big ? '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span>' : '') +
+    '<div class="cbt"><span class="wk">' + STAR + (m.big ? (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') : big ? 'Pour ' + esc(big.title) : 'Préparatif') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span>' + stateHtml(m) + '</span></div></div>';
+}
+/* Une étape en tête de colonne. L'image choisit la colonne, chaque voie se touche pour la prendre, la case du bas est celle de l'agent. */
+function assignStep(m, i, shown, sel) {
+  var nd = m.nodes[i], undec = !!nd.alt && !routePicked(G, m, i);
+  var way = function (x, main) {
+    var on = !undec && main, peek = shown !== nd && x === shown;
+    return '<button class="bxway' + (on ? ' on' : undec ? ' undec' : ' off') + (peek ? ' peek' : '') + '" ' + (on && shown === nd ? 'data-act="col"' : 'data-act="route"' + (main ? ' data-keep="1"' : '') + ' data-mid="' + m.id + '"') + ' data-id="' + i + '">' + nodeName(x) + '</button>';
+  };
+  return '<div class="bxs' + (sel ? ' sel' : '') + '"><button class="bxpic" ' + (undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"') + ' data-id="' + i + '" aria-pressed="' + sel + '" aria-label="Case ' + (i + 1) + (nd.label && m.big ? ' : ' + esc(nd.label) : '') + '">' + (m.big ? '<img alt="" src="' + scenePic(nd) + '">' : '') + '<i>' + (i + 1) + '</i>' + (m.big ? '<span>' + esc(nd.label) + '</span>' : '') + '</button>' +
+    '<div class="bxways">' + (nd.alt ? way(nd, true) + way(nd.alt, false) : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + '</div>';
+}
+function matrixHtml(m, comic) {
   var n = m.nodes.length, selNi = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
   // Une étape à deux voies tenue par l'agent d'un autre joueur : on ne change pas sa voie. On peut seulement regarder l'autre voie, pour soi (G.viewAlt).
   var shown = m.nodes.map(function (nd, i) { return nd.alt && G.viewAlt && G.viewAlt[key(m.id, i)] && heldByOther(m, i) ? nd.alt : nd; });
@@ -3402,6 +3470,9 @@ function matrixHtml(m) {
   var best = m.nodes.map(function (nd0, i) { var nd = shown[i]; return nd.hidden || (nd0.alt && !routePicked(G, m, i)) ? null : Math.max.apply(null, rows.map(function (r) { return r.cells[i].why && !r.cells[i].on ? -99 : r.cells[i].bd.raw; })); });
   var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
   var headCells = m.nodes.map(function (nd0, i) {
+    if (comic) return assignStep(m, i, shown[i], selNi === i);
+    // Qui tient déjà la case, à soi ou à un autre : son portrait en tête de colonne. La rangée est toujours là, vide ou non.
+    var hw = G.assign[key(m.id, i)] ? agentById(G, G.assign[key(m.id, i)]) : null, held = '<span class="mxheld"' + (hw ? tip(tipLines(hw.name, multi(G) ? (ownerOf(hw) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(hw))) : '')) : '') + '>' + (hw ? portrait(hw) : '') + '</span>';
     var nd = shown[i], peeked = nd !== nd0; if (nd0.alt) nd = { action: nd.action, hidden: nd.hidden, alt: peeked ? nd0 : nd0.alt };
     var act = ACTION_BY_ID[nd.action];
     // Une étape à deux voies : sous l'en-tête de la colonne, l'autre voie, à toucher pour la prendre. Même geste que sur le fil.
@@ -3409,8 +3480,8 @@ function matrixHtml(m) {
       tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
     var undec = !!nd.alt && !routePicked(G, m, i), peekCls = peeked ? ' peeked' : '', hact = undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"';
     if (undec) alt = alt.replace('class="mxalt', 'class="mxalt undec');
-    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + '</div>';
-    return '<div class="mxhc"><button class="mxh q-' + act.stat + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + '</div>';
+    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + held + '</div>';
+    return '<div class="mxhc"><button class="mxh q-' + act.stat + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + held + '</div>';
   }).join('');
   var left = [], right = [], asks = '';
   rows.forEach(function (r) {
@@ -3423,7 +3494,7 @@ function matrixHtml(m) {
         '<span class="mxaskbtns"><button class="btn small" data-act="moveYes">Déplacer</button><button class="btn ghost small" data-act="moveNo">Annuler</button></span></div>';
       // Étape à deux voies, aucune choisie : pas de chance à montrer, elle dépend de la voie. La cellule le dit et ne place personne.
       if (c.open) return '<button class="mxc na' + (selNi === i ? ' col' : '') + '" disabled' + tip(tipLines('Deux voies possibles', 'Choisis d\'abord une voie, en haut de la colonne')) + '><small>N/A</small></button>';
-      var cls = 'mxc' + (c.on ? ' on' : '') + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
+      var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       return '<button class="' + cls + '" data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
         tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : Math.round(chance(c.bd.target) * 100)) + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + '</button>';
     }).join('');
@@ -3436,7 +3507,7 @@ function matrixHtml(m) {
   });
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
-  return '<div class="mx' + (forks ? ' forks' : '') + '" style="--n:' + n + '"><div class="mxleft"><div class="mxlh"></div>' + left.join('') + '</div>' +
+  return '<div class="mx' + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
     '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks;
 }
 
@@ -3745,16 +3816,16 @@ function missionPager(m) {
 }
 function missionPop(m) {
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></div>' +
-    '<div class="popbody" id="popbody"><div class="mxview"><div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>' + helpBarHtml(m) + '</div><div class="popfoot">' + launchHtml() + '</div></div></div>';
+    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + launchHtml() + '</div></div></div>';
 }
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
   var pager = missionPager(m);
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
   var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>' + (G.fromBigs ? 'Vue d\'ensemble' : 'Retour au plan') + '</span></button>' + pager + '</div>';
-  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: actSummaryHtml(m.act), mx: true }) + '</div>' + matrixHtml(m) + '</div>' + helpBarHtml(m) + launchHtml() + rulesHtml() + '</div>';
+  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + modeBar(m) + assignHtml(m) + helpBarHtml(m) + launchHtml() + rulesHtml() + '</div>';
   // On peut lancer la ronde d'ici : pas besoin de revenir au plan quand tout est prêt.
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '<div class="mxview"><div class="missions">' + missionHtml(m, { mx: true }) + '</div>' + matrixHtml(m) + '</div>' + helpBarHtml(m) + launchHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '' + assignHtml(m) + helpBarHtml(m) + launchHtml() + '</div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
@@ -3940,7 +4011,6 @@ function speedHtml() {
    Les mesures sont en unités de page ; la caméra met la page à l'échelle. */
 var BD_SCENE = {}; PLANS.forEach(function (pl) { pl.steps.forEach(function (s, i) { BD_SCENE[s] = pl.id + '-' + i; }); });
 /* Les bruits : par savoir-faire quand ça passe, quand ça rate ; un seul pour « de justesse ». */
-var BD_ONO = { combat: ['VLAN !', 'BONNG !'], discretion: ['FSSHT !', 'CRAC !'], piratage: ['BZZZT !', 'ZZZAP !'], analyse: ['CLIC !', 'OUPS !'], discours: ['HOURRA !', 'HOUUU !'], negociation: ['TOPE LÀ !', 'PAS QUESTION !'], cost: 'OUF !', hurt: 'KRAK !' };
 var STAT_HEX = { corps: '#ff9a4d', esprit: '#62b8ea', ame: '#c39bf5' };
 var DUO_HEX = { 'corps+esprit': '#60cc7a', 'ame+corps': '#f25870', 'ame+esprit': '#6870f6' };
 /* La couleur vive d'un agent : celle de son portrait, donc de ses stats de départ. Une seule règle, la même que pour les images. */
@@ -3993,7 +4063,7 @@ function bdLayout(n, tall, sub) { // sub : la bande d'un préparatif, vue en ent
   return out;
 }
 function bdBox(q) { var X = q.map(function (p) { return p[0]; }), Y = q.map(function (p) { return p[1]; }), x = Math.min.apply(0, X), y = Math.min.apply(0, Y); return { x: x, y: y, w: Math.max.apply(0, X) - x, h: Math.max.apply(0, Y) - y }; }
-function bdInset(q, tall, sub) { var b = bdBox(q), w = Math.min(tall ? 580 : 640, b.w - 90), h = sub ? (tall ? 384 : 412) : (tall ? 336 : 390), r = Math.min(q[1][0], q[2][0]) + 4, d = b.y + b.h - 2; return [[r - w, d - h + 14], [r - 8, d - h - 12], [r, d - 16], [r - w - 12, d]]; }
+function bdInset(q, tall, sub) { var b = bdBox(q), w = Math.min(tall ? 580 : 640, b.w - 90), h = sub ? (tall ? 384 : 412) : (tall ? 336 : 390), r = Math.min(q[1][0], q[2][0]) + 4, d = b.y + b.h - 2; return [[r - w, d - h + 14], [r - 8, d - h - 12], [r, d + 2], [r - w - 12, d]]; }
 /* Une case : le cadre découpé (décor, teinte, rayons, portrait), son trait, puis les textes par-dessus. */
 function bdFrame(q, inner, over, cls, white, pg) {
   var b = bdBox(q), px = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px';
@@ -4013,7 +4083,7 @@ function bdTags(a, act, max) {
   return own + rest.slice(0, extra > 0 ? room - 1 : room).join('') + (extra > 0 ? '<span class="pill">+' + (extra + 1) + '</span>' : '');
 }
 /* phase : -1 à venir, 0 annoncé, 1 le dé roule, 2 le résultat. live : c'est le test en cours, il s'anime. */
-function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale : la phrase du récit, dans les bandes de préparatif seulement
+function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale : la phrase du récit, en petit sous le résultat
   var b = bdBox(q), a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, was = asLeft(a), act = ACTION_BY_ID[rec.action], fb = !!rec.fallback, col = agentHex(a);
   var pend = phase < 0, landed = phase >= 2, small = b.w < 700, pad = small ? 20 : 26;
   var L = Math.max(q[0][0], q[3][0]) - b.x + pad, R = b.x + b.w - Math.min(q[1][0], q[2][0]) + pad, Tp = Math.max(0, q[0][1] - b.y) + 22, BL = b.y + b.h - q[3][1] + 22, BR = b.y + b.h - q[2][1] + 22;
@@ -4024,7 +4094,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
     (a.n ? '<img class="bdman" decoding="sync" alt="" src="img/hd/' + (a.n < 10 ? '0' : '') + a.n + '.webp" style="left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">' : '') + (live && landed ? '<i class="bdflash"></i>' : '');
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
   var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i></div>' +
-    (phase >= 1 ? '<div class="bddw"><div class="bddie"><b' + (landed ? '' : ' class="rollnum"') + '>' + rec.roll + '</b></div>' + (pg.sub && landed ? '<b class="bdword">' + OUT_WORD[rec.outcome] + '</b>' : '') + '</div>' : '');
+    (phase >= 1 ? '<div class="bddw"><div class="bddie"><b' + (landed ? '' : ' class="rollnum"') + '>' + rec.roll + '</b></div>' + '</div>' : '');
   var ms = (pg.sub && !fb ? (n > 1 ? '<span class="bdti">Étape ' + (i + 1) + ' sur ' + n + '</span>' : '') : '<span class="bdti">' + (fb ? 'Secours' : '<small>Étape ' + (i + 1) + ' sur ' + n + '</small>' + esc(label)) + '</span>') + '<span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
   // Sur une étape, ce bloc est sur le calque du devant : la case du secours, qui se pose par-dessus, ne cache jamais un chiffre.
   var o = '', at = 'left:' + L + 'px;top:' + Tp + 'px;max-width:' + (b.w - L - R) + 'px';
@@ -4040,11 +4110,11 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + esc(a.name) + '</span>' + tags + '</div>';
   if (landed) {
-    var mk = testMarks(rec), noise = rec.outcome === 'fail' ? (fb ? BD_ONO.hurt : BD_ONO[act.id][1]) : (rec.outcome === 'cost' ? BD_ONO.cost : BD_ONO[act.id][0]);
-    var mid = (b.w - L - R) * .53, fs = Math.round(Math.min(fb ? 92 : (pg.sub ? 128 : 172), mid * 1.02 / (noise.length * .4)));
-    if (mk.length) o += '<div class="bdwin" style="left:' + (L - 8) + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + (BL + (tale ? 128 : 4))) + 'px;width:' + Math.round(mid * 1.08) + 'px;font-size:' + Math.round(Math.min(fb ? 44 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>';
-    if (tale) o += '<div class="bdtale" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + BL) + 'px;max-width:' + Math.round((b.w - L - R) * (fb ? .56 : .5)) + 'px">' + tale + '</div>';
-    if (!mk.length && !(fb && tale)) o += '<div class="bdono" style="left:' + Math.round(L + mid * .52) + 'px;top:' + (fb ? 44 : (pg.sub ? (tale ? 60 : 66) : 70)) + '%;font-size:' + fs + 'px">' + noise + '</div>';
+    var mk = testMarks(rec), word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
+    var fs = Math.round(Math.min(fb ? (mk.length ? 50 : stack ? 60 : 92) : (pg.sub ? 112 : (stack ? 118 : 150)), mid / (word.length * .4)));
+    o += '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 62) : 'bottom:' + BL) + 'px;width:' + wide + 'px"><b class="bdout" style="font-size:' + fs + 'px">' + word + '</b>' +
+      (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
+      (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
   }
   if (skipped) o += '<div class="bdskip">Pas jouée</div>';
   return bdFrame(q, inner, o, cls, fb, pg);
@@ -4054,11 +4124,11 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
   var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall), over = vi <= pos, live = pos >= ti && !over, onTitle = pos === ti, cam = onTitle ? bdBox(pg.T) : null; pg.tall = tall; pg.front = '';
   var panels = '', insets = '';
   for (var i = 0; i < n; i++) {
-    var main = null, fb = null, mi = 0, fi = 0, q = pg.p[i], pl = r.plan[i];
-    r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; } else { main = st.rec; mi = first + k; } });
-    if (main && mi <= pos) { panels += bdShot(main, pl.label, mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n); if (mi === pos) cam = bdBox(q); }
+    var main = null, fb = null, mi = 0, fi = 0, mt = '', ft = '', q = pg.p[i], pl = r.plan[i];
+    r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; ft = taleOf(r, k); } else { main = st.rec; mi = first + k; mt = taleOf(r, k); } });
+    if (main && mi <= pos) { panels += bdShot(main, pl.label, mi < pos ? 2 : (G.rphase || 0), mi === pos, q, pg, i, n, false, fb && fi <= pos ? '' : mt); if (mi === pos) cam = bdBox(q); }
     else panels += bdShot(pl, pl.label, -1, false, q, pg, i, n, over);
-    if (fb && fi <= pos) { var iq = bdInset(q, tall); insets += bdShot(fb, pl.label, fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n); if (fi === pos) cam = bdBox(iq); }
+    if (fb && fi <= pos) { var iq = bdInset(q, tall); insets += bdShot(fb, pl.label, fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) cam = bdBox(iq); }
   }
   var z = over && bdZoom && bdZoom.ri === ri ? bdZoom.i : -1; if (z >= 0 && pg.p[z]) cam = bdBox(pg.p[z]);
   var t = String(r.mission.title), words = t.split(/\s+/), longest = words.reduce(function (m, w) { return Math.max(m, w.length); }, 1);
@@ -4126,17 +4196,23 @@ function wallNote(p) {
 }
 /* Un préparatif au mur : tout ce qu'il faut pour décider sans l'ouvrir. Le lieu, l'état, ce que ça donne et à quelle étape, puis chaque case : qui y va et sa chance, ou vide. */
 function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p)) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
+/* Le coupon d'un préparatif : ce qu'il rapporte. C'est l'information la plus importante de la carte, et chaque type a son dessin :
+   bonus vert, dévoilement jaune, étape retirée grise et barrée, difficulté noir et or. À gauche le signe, à droite l'étape visée. */
 function prepGain(p) {
-  var big = bigFor(G, p), no = p.fx && p.fx.sid && big ? stepNo(big, p.fx.sid) : 0, was = prepFull;
-  prepFull = true; var gain = p.fx ? fxShort(p.fx, big) : ''; prepFull = was;
-  return gain ? '<span class="wgain"><span class="wgno">' + (no || STAR) + '</span><span>' + (no ? gain.replace(/,? ?(l')?étape \d+ · /, ' : ').replace(/\s+:/, ' :') : gain + ', toute la mission') + '</span></span>' : '';
+  var fx = p.fx, big = bigFor(G, p); if (!fx) return '';
+  var no = fx.sid && big ? stepNo(big, fx.sid) : 0, nd = no ? big.nodes[no - 1] : null, name = nd && nd.label ? esc(nd.label) : '';
+  var out = function (k, sign, over, main) { return '<span class="coupon g-' + k + '"><b class="gsign">' + sign + '</b><span class="gtxt"><small>' + over + '</small><span class="gmain">' + main + '</span></span></span>'; };
+  if (fx.type === 'bonus') return out('bonus', '+' + fx.v, '<span>Étape ' + no + '</span>' + (nd && nd.alt ? aName(fx.action) : ''), name);
+  if (fx.type === 'reveal') return out('reveal', '?', 'Dévoile l\'étape ' + no, name);
+  if (fx.type === 'case') return out('case', '✕', 'Retire l\'étape ' + no, '<s>' + name + '</s>');
+  return out('diff', '−1', 'Toute la mission', 'Difficulté' + (big ? ' <span class="gpips">' + pips(big.diff) + '<i>›</i>' + pips(Math.max(0, big.diff - 1)) + '</span>' : ''));
 }
 function wallPrep(p) {
   var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
   var slots = p.nodes.map(function (nd, i) {
     var k = key(p.id, i), who = G.assign[k] ? agentById(G, G.assign[k]) : null, act = ACTION_BY_ID[nd.action], asked = G.help && G.help[k];
     if (!who) return '<span class="wslot void' + (asked ? ' want' : '') + '">' + sqOne(nd, '') + '<span>' + (asked ? 'Cherche un agent' : (nd.hidden ? 'Inconnue' : esc(act.label))) + '</span></span>';
-    return '<span class="wslot"' + tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) + '>' + sqOne(nd, '') + portrait(who) + '<b>' + esc(who.name) + '</b><span class="pc">' + slotPct(who, p, nd) + '</span></span>';
+    return '<span class="wslot"' + tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) + '>' + sqOne(nd, '') + portrait(who) + '<b>' + esc(who.name) + '</b><span class="pc">' + slotPct(who, p, nd).replace(' %', '%') + '</span></span>';
   }).join('');
   return '<button class="wprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '"><span class="wpph">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (p.place ? '<span class="place">' + esc(p.place) + '</span>' : '') + stateHtml(p) + '</span>' +
     '<span class="wpb"><span class="wpt">' + esc(p.title) + (look ? '' : '<span class="wgo">' + CHEV_RIGHT + '</span>') + '</span>' +
@@ -4380,7 +4456,8 @@ function viewRecruit() {
   if (!recruitsOf(G)) return '<div class="wrap">' + topHtml('Nouvelle recrue', true) + waitHtml() + '</div>';
   return '<div class="wrap">' + topHtml('Nouvelle recrue', true) +
     pickerHtml(recruitsOf(G), { act: 'recruit', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: 'Une recrue rejoint la cellule. Choisis-en une.' }) +
-    '<div class="row"><button class="btn ghost" data-act="recruit" data-id="">' + (G.confirm === 'noRecruit' ? 'Confirmer : aucune recrue' : 'Personne') + '</button></div></div>';
+    '<div class="norec">' + (G.confirm === 'noRecruit' ? '<p><b>Continuer sans recrue ?</b> Ton équipe reste à ' + plural(mine(G.roster).length, 'agent', 'agents') + '.</p><div class="row"><button class="btn danger" data-act="recruit" data-id="">Oui, ne recruter personne</button><button class="btn ghost" data-act="moveNo">Non, je choisis une recrue</button></div>'
+      : '<p>Touche une carte pour recruter cet agent.</p><div class="row"><button class="btn ghost small quiet" data-act="recruit" data-id="">Ne recruter personne</button></div>') + '</div></div>';
 }
 
 /* G.sheet vaut true pour tout l'effectif, ou l'identifiant d'un agent pour sa seule fiche. */
@@ -5043,6 +5120,7 @@ function netConnect() {
     document.head.appendChild(sc);
     return;
   }
+  if (!huntTimer) huntTimer = setInterval(netHunt, 2000);
   var urls = netBrokers(), at = NET.bi || 0, c;
   try { c = window.mqtt.connect(urls[at % urls.length], { clientId: 'cel-' + ME + '-' + rid(4), clean: true, reconnectPeriod: 3000, connectTimeout: 8000, keepalive: 20,
       will: { topic: netTopic('here/' + ME), payload: JSON.stringify({ pid: ME, off: 1 }), qos: 0, retain: false } }); }
@@ -5050,7 +5128,7 @@ function netConnect() {
   NET.client = c; NET.ever = false;
   c.on('connect', function () {
     if (NET.client !== c) return;
-    NET.on = true; NET.ever = true; NET.err = '';
+    NET.on = true; NET.ever = true; NET.err = ''; NET.since = Date.now(); NET.got = false;
     c.subscribe(netTopic('here/+'), { qos: 0 }, function () { netHere(); }); netPulse();
     if (NET.role === 'guest') c.subscribe(netTopic('rv'), { qos: 0 });
     c.subscribe(netTopic(NET.role === 'host' ? 'op' : 'state'), { qos: 1 }, function () {
@@ -5070,7 +5148,7 @@ function netConnect() {
     if (NET.client !== c) return;
     NET.on = false;
     // Ce relais ne répond pas : on essaie le suivant.
-    if (!NET.ever) { try { c.end(true); } catch (e) { /* déjà fermé */ } NET.client = null; NET.bi = at + 1; if (NET.bi < urls.length * 3) setTimeout(netConnect, 600); else NET.err = 'Hors ligne'; }
+    if (!NET.ever) { try { c.end(true); } catch (e) { /* déjà fermé */ } NET.client = null; NET.bi = at + 1; if (NET.got || NET.t || NET.bi < urls.length * 3) setTimeout(netConnect, 600); else NET.err = 'Hors ligne'; }
     render();
   });
   c.on('error', function () { /* la fermeture qui suit s'en occupe */ });
@@ -5091,6 +5169,17 @@ function netSeen(m) {
   NET.seen[m.pid] = m.off ? 0 : Date.now();
   if (was !== netOnline(m.pid) && G && !celebrating) render();
 }
+/* L'invité et l'hôte peuvent être tombés sur deux relais différents : l'invité est « en ligne », mais personne ne lui parle (vu le 28 déc., en pleine partie).
+   Sans partie reçue après 6 secondes, ou sans nouvelle de l'hôte depuis 40, l'invité passe au relais suivant, jusqu'à le retrouver. */
+function netHunt() {
+  if (NET.role !== 'guest' || !NET.client || !NET.on || netBrokers().length < 2) return;
+  var now = Date.now(), up = now - (NET.since || now), seen = NET.seen && NET.seen[NET.hostId] || 0;
+  if (!(up > 6000 && !NET.got) && !(up > 40000 && now - seen > 40000)) return;
+  var old = NET.client; NET.client = null; NET.on = false; NET.bi = (NET.bi || 0) + 1; NET.err = 'Je cherche l\'hôte…';
+  try { old.end(true); } catch (e) { /* déjà fermé */ }
+  netConnect(); render();
+}
+var huntTimer = null;
 var hereTimer = null, hereShown = '';
 function netPulse() {
   if (hereTimer) return;
@@ -5154,7 +5243,7 @@ function netOp(m) {
 function netState(m) {
   if (!m || !m.G || (NET.t && m.t < NET.t)) return;
   if (celebrating) { setTimeout(function () { netState(m); }, 300); return; }
-  NET.t = m.t; NET.hostVer = m.ver || '';
+  NET.t = m.t; NET.hostVer = m.ver || ''; NET.got = true; NET.hostId = m.host;
   // Deux onglets du même navigateur partagent le même identifiant : l'invité s'en donne un autre.
   if (m.host === ME) { ME = 'p' + rid(6); try { sessionStorage.setItem(PID_KEY, ME); } catch (e) { /* sans effet */ } netSend({ op: 'join', a: { name: NET.name }, pid: ME }); }
   var keep = {}, prevKey = G ? phaseKey(G) : null, g = m.G;
@@ -5498,6 +5587,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('scroll', hideTip, true);
   document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
   window.addEventListener('resize', mxShade);
+  var wideWas = window.innerWidth >= 900; window.addEventListener('resize', function () { var w = window.innerWidth >= 900; if (w !== wideWas) { wideWas = w; if (G && G.open) render(); } }); // la planche d'attribution n'existe qu'en large
   window.addEventListener('resize', function () { if (G && G.phase === 'resolve') { render(); bdCam(true); } });
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
   document.addEventListener('change', onChange);
