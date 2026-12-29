@@ -1981,9 +1981,11 @@ var LINKS = [
   { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' },
   // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
   { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong', 'Facundo', 'Edith Varga', 'Lâmina'] },
-  { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie', 'Simone Clarke', 'Vénus', 'La Diva'] },
-  { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Madame Li', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan'] },
-  { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Prototype', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet'] }
+  { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie', 'Simone Clarke', 'Vénus', 'La Diva', 'Nia Carter'] },
+  { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Madame Li', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan', 'Condor'] },
+  { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Prototype', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet', 'David Awashish'] },
+  { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Doc Linh', 'Finch', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli'] },
+  { crew: true, nom: 'Sur le terrain', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Dix-Tonnes'] }
 ];
 function linksOf(name) { return LINKS.filter(function (x) { return x.who.indexOf(name) >= 0; }); }
 /* Les liens actifs dans un groupe d'agents : un seul par groupe de gens. Des frères dans un trio déjà montré ne reviennent pas une deuxième fois. */
@@ -3321,6 +3323,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.6', date: '29 décembre 2026', items: [
+    'Deux nouvelles crews : la Lab crew et Sur le terrain.',
+    'David Awashish rejoint les Crados de la rue, Condor la Haute et Nia Carter les Féministes.'
+  ] },
   { v: '0.4.5', date: '29 décembre 2026', items: [
     'Crews : le bonus grandit avec l\'ordre des jets. Le premier de la crew n\'a rien, le deuxième a +1, le troisième +2, et ainsi de suite.',
     'Petits liens : +1 à ceux qui jouent après quelqu\'un du même lien. Le premier n\'a rien.',
