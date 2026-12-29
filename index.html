@@ -1985,15 +1985,19 @@ var LINKS = [
   { who: ['Nitro', 'Rin'], nom: 'Pied au plancher' }, // nom de Claude
   { who: ['Niko Pappas', 'Facundo', 'Don Calò'], nom: 'Cousins' },
   { who: ['Colombe', 'Lt. Dixon'], nom: 'Police' }, // nom de Claude
+  { who: ['Révérend Amos', 'Apnée', 'Atlas'], nom: 'Family Tree' },
+  { who: ['Bélier', 'Major', 'Condor'], nom: 'Frères d\'armes' },
+  { who: ['Sifu Wen', 'Madame Li'], nom: 'Vieille flamme' }, // nom de Claude ; Simon : « je sais pas trop pourquoi »
   { who: ['Bà Huong', 'Lâmina'], nom: 'Marché noir' }, // nom de Claude ; Simon cherche une troisième personne
   // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
   { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Odin', 'Niko Pappas', 'Maître Leclair', 'Gambit', 'Facundo', 'Edith Varga', 'Vieux Lazlo', 'Chrome'] },
   { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Colombe', 'Maggie', 'Simone Clarke', 'Vénus', 'La Diva', 'Nia Carter', 'Chrono', 'Lena Marsh'] },
   { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan', 'Condor'] },
   { crew: true, nom: 'Streetwise', who: ['Terrier', 'Vaurien', 'Stan', 'Piston', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet', 'David Awashish'] },
-  { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Finch', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli', 'Prototype', 'Ortega'] },
+  { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli', 'Prototype', 'Ortega'] },
   { crew: true, nom: 'Sur le terrain', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Bélier', 'Imani Okoro', 'Major'] },
-  { crew: true, nom: 'Route de la soie', who: ['Lâmina', 'Sifu Wen', 'Dix-Tonnes', 'Doc Linh', 'Madame Li', 'Hiroko Ōta', 'Col. Aliya', 'Bà Huong', 'Orchidée', 'Rin'] }
+  { crew: true, nom: 'Route de la soie', who: ['Lâmina', 'Sifu Wen', 'Dix-Tonnes', 'Doc Linh', 'Madame Li', 'Hiroko Ōta', 'Col. Aliya', 'Bà Huong', 'Orchidée', 'Rin'] },
+  { crew: true, nom: 'Dangereux', who: ['Zéro', 'Givre', 'Le Chiro', 'Mendoza', 'Miaou', 'Rhino', 'Thiago Moura', 'Finch'] }
 ];
 function linksOf(name) { return LINKS.filter(function (x) { return x.who.indexOf(name) >= 0; }); }
 /* Les liens actifs dans un groupe d'agents : un seul par groupe de gens. Des frères dans un trio déjà montré ne reviennent pas une deuxième fois. */
@@ -3345,6 +3349,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.14', date: '29 décembre 2026', items: [
+    'Nouvelle crew : les Dangereux. Zéro, Givre, Le Chiro, Mendoza, Miaou, Rhino, Thiago Moura et Finch, qui quitte la Lab crew.',
+    'Nouveaux petits liens : Family Tree, Frères d\'armes et Vieille flamme.',
+    'Onglet Liens : une liste de ceux qui partagent à la fois une crew et un petit lien.'
+  ] },
   { v: '0.4.13', date: '29 décembre 2026', items: [
     'Chaque page a son adresse : les agents, les liens, la page d\'un agent, l\'effectif, une fiche, une mission, les nouveautés. On peut la copier, la garder en favori ou recharger sans perdre sa place.',
     'Le bouton Précédent du navigateur marche aussi dans « Tous les agents du jeu ».'
@@ -5546,16 +5555,18 @@ var galTab = 'agents';
 function galTabs() { return '<div class="tabs" role="tablist">' + [['agents', 'Agents'], ['liens', 'Liens']].map(function (t) { return '<button class="tab' + (galTab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (galTab === t[0]) + '" data-act="galTab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
 /* Le tableau des liens : une rangée par crew, une par petit lien, puis ceux qui n'ont pas de crew. */
 function galWho(ps, sub) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span>' + (sub ? '<small>' + esc(sub(p)) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
-function galRow(nom, ps, sub) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
+function galRow(nom, ps, sub, more) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + (more ? esc(more) + ' · ' : '') + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
 function viewLinks() {
   var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by)); };
   var has = function (p, crew) { return linksOf(p.name).some(function (x) { return !!x.crew === crew; }); }, sort2 = function (crew, small) { return POOL.filter(function (p) { return has(p, true) === crew && has(p, false) === small; }).sort(by); };
   var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
   // Le but : une crew et un petit lien au plus par personne. Ceux qui débordent sont ici.
   var many = function (crew) { return function (p) { return linksOf(p.name).filter(function (x) { return !!x.crew === crew; }); }; }, dbl = function (nom, crew) { var f = many(crew); return galRow(nom, POOL.filter(function (p) { return f(p).length > 1; }).sort(by), function (p) { return f(p).map(function (x) { return x.nom; }).join(' et '); }); };
+  // Ceux qui partagent les deux : le même petit lien et la même crew.
+  var both = ''; LINKS.filter(function (x) { return !x.crew; }).forEach(function (x) { LINKS.filter(function (c) { return c.crew; }).forEach(function (c) { var w = x.who.filter(function (n) { return c.who.indexOf(n) >= 0; }); if (w.length > 1) both += galRow(x.nom, poolOf(w).sort(by), null, c.nom); }); });
   return '<p class="lead">' + CREW_RULE + '<br>' + PAIR_RULE + '</p>' + table('À régler', dbl('Dans deux petits liens', false) + dbl('Dans deux crews', true)) +
     table('Crews', LINKS.filter(function (x) { return x.crew; }).map(sorted).join('')) + table('Petits liens', LINKS.filter(function (x) { return !x.crew; }).map(sorted).join('')) +
-    table('Qui a quoi', galRow('Crew seulement', sort2(true, false)) + galRow('Petit lien seulement', sort2(false, true)) + galRow('Aucun lien', sort2(false, false)) + galRow('Les deux', sort2(true, true)));
+    table('Même crew et même petit lien', both || galRow('Les deux', [])) + table('Qui a quoi', galRow('Crew seulement', sort2(true, false)) + galRow('Petit lien seulement', sort2(false, true)) + galRow('Aucun lien', sort2(false, false)) + galRow('Les deux', sort2(true, true)));
 }
 function viewGallery() {
   var list = galAgents(), one = galPick ? list.filter(function (a) { return a.n === galPick; })[0] : null, said = galSaid && exportText ? '<div class="gcopy"><p>' + esc(copyMsg) + '</p><textarea readonly rows="4">' + esc(exportText) + '</textarea></div>' : '';
