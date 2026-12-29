@@ -1987,7 +1987,27 @@ var LINKS = [
   { who: ['Colombe', 'Lt. Dixon'], nom: 'Police' }, // nom de Claude
   { who: ['Révérend Amos', 'Apnée', 'Atlas'], nom: 'Family Tree' },
   { who: ['Bélier', 'Major', 'Condor'], nom: 'Frères d\'armes' },
-  { who: ['Sifu Wen', 'Madame Li'], nom: 'Vieille flamme' }, // nom de Claude ; Simon : « je sais pas trop pourquoi »
+  { who: ['Sénatrice Demir', 'Desmond'], nom: 'Hors micro' },
+  { who: ['Givre', 'Smoking'], nom: 'Divorcés' },
+  { who: ['Gouttière', 'Baronne Voronova'], nom: 'Partners in Crime' },
+  { who: ['Milo', 'Zoltan'], nom: 'Confrérie des magiciens' },
+  { who: ['Nobel', 'Prof. Brandt'], nom: 'Associés de longue date' },
+  { who: ['Sifu Wen', 'Gambit'], nom: 'Échecs par la poste' },
+  { who: ['Imani Okoro', 'Prince Faisal'], nom: 'Garde rapprochée' },
+  { who: ['Maître Leclair', 'Sir Edmund'], nom: 'Client fidèle' },
+  { who: ['Frelon', 'Miaou'], nom: 'Colocs' },
+  { who: ['Chrono', 'Mendoza', 'Thiago Moura'], nom: 'Même gym' },
+  { who: ['Bonnet', 'Vaurien'], nom: 'Même cellule' },
+  // prop: true = proposition de Claude, à valider par Simon. L'onglet Liens le dit.
+  { prop: true, who: ['Orchidée', 'Monsieur Paul'], nom: 'Elle s\'en souvient' },
+  { prop: true, who: ['Maggie', 'Dix-Tonnes', 'Delta'], nom: 'Section locale 77' },
+  { prop: true, who: ['Madame Li', 'Odin', 'Fouine'], nom: 'Poker du jeudi' },
+  { prop: true, who: ['Samira', 'David Awashish', 'Fjord'], nom: 'Personne derrière' },
+  { prop: true, who: ['Hibou', 'Shirin Tavakoli'], nom: 'Canal chiffré' },
+  { prop: true, who: ['Kelvin', 'Virgule'], nom: 'Double vérification' },
+  { prop: true, who: ['Lena Marsh', 'Finch'], nom: 'Archives vivantes' },
+  { prop: true, who: ['Nia Carter', 'Rhino'], nom: 'Service d\'ordre' },
+  { prop: true, who: ['Le Chiro', 'Chrome'], nom: 'Même club' },
   { who: ['Bà Huong', 'Lâmina'], nom: 'Marché noir' }, // nom de Claude ; Simon cherche une troisième personne
   // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
   { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Odin', 'Niko Pappas', 'Maître Leclair', 'Gambit', 'Facundo', 'Edith Varga', 'Vieux Lazlo', 'Chrome'] },
@@ -3349,6 +3369,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.15', date: '29 décembre 2026', items: [
+    'Onze petits liens de plus : Hors micro, Divorcés, Partners in Crime, Confrérie des magiciens, Associés de longue date, Échecs par la poste, Garde rapprochée, Client fidèle, Colocs, Même gym et Même cellule.',
+    'Neuf autres sont des propositions, marquées dans l\'onglet Liens. Chaque agent a maintenant une crew et un petit lien.',
+    'Vieille flamme est retirée : Sifu Wen joue aux échecs avec Gambit.'
+  ] },
   { v: '0.4.14', date: '29 décembre 2026', items: [
     'Nouvelle crew : les Dangereux. Zéro, Givre, Le Chiro, Mendoza, Miaou, Rhino, Thiago Moura et Finch, qui quitte la Lab crew.',
     'Nouveaux petits liens : Family Tree, Frères d\'armes et Vieille flamme.',
@@ -5557,7 +5582,7 @@ function galTabs() { return '<div class="tabs" role="tablist">' + [['agents', 'A
 function galWho(ps, sub) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span>' + (sub ? '<small>' + esc(sub(p)) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
 function galRow(nom, ps, sub, more) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + (more ? esc(more) + ' · ' : '') + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
 function viewLinks() {
-  var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by)); };
+  var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by), null, x.prop ? 'Proposition' : ''); };
   var has = function (p, crew) { return linksOf(p.name).some(function (x) { return !!x.crew === crew; }); }, sort2 = function (crew, small) { return POOL.filter(function (p) { return has(p, true) === crew && has(p, false) === small; }).sort(by); };
   var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
   // Le but : une crew et un petit lien au plus par personne. Ceux qui débordent sont ici.
