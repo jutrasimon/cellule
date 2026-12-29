@@ -1975,20 +1975,24 @@ function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 :
    L'ordre des jets compte (Simon, 29 déc.) : dans une crew, le premier n'a rien, le deuxième +1, le troisième +2, etc. Un petit lien ne touche pas aux chances : ensemble sur une mission, ses agents ne prennent aucune fatigue.
    But de Simon : personne dans deux crews, personne dans deux petits liens (l'onglet Liens montre ceux qui débordent). */
 var LINKS = [
-  { who: ['Stan', 'Vieux Lazlo'], nom: 'Frères' },
   { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
   { who: ['Vénus', 'La Diva', 'Simone Clarke'], nom: 'Sœurs' },
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
-  { who: ['Fouine', 'Zéro'], nom: 'Univers parallèle' },
   { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
   { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' },
+  { who: ['Hiroko Ōta', 'Doc Linh', 'Col. Aliya'], nom: 'Trois générations' },
+  { who: ['Terrier', 'Tyler Voss', 'Bidouille'], nom: 'Pi Kappa Octet' }, // la fraternité ; nom de Claude
+  { who: ['Nitro', 'Rin'], nom: 'Pied au plancher' }, // nom de Claude
+  { who: ['Niko Pappas', 'Facundo', 'Don Calò'], nom: 'Cousins' },
+  { who: ['Colombe', 'Lt. Dixon'], nom: 'Police' }, // nom de Claude
+  { who: ['Bà Huong', 'Lâmina'], nom: 'Marché noir' }, // nom de Claude ; Simon cherche une troisième personne
   // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
-  { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong', 'Facundo', 'Edith Varga', 'Lâmina'] },
+  { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong', 'Facundo', 'Edith Varga'] },
   { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie', 'Simone Clarke', 'Vénus', 'La Diva', 'Nia Carter'] },
   { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Madame Li', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan', 'Condor'] },
-  { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Prototype', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet', 'David Awashish'] },
-  { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Doc Linh', 'Finch', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli'] },
-  { crew: true, nom: 'Sur le terrain', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Dix-Tonnes'] }
+  { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet', 'David Awashish'] },
+  { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Doc Linh', 'Finch', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli', 'Prototype'] },
+  { crew: true, nom: 'Sur le terrain', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Dix-Tonnes', 'Bélier', 'Imani Okoro', 'Major'] }
 ];
 function linksOf(name) { return LINKS.filter(function (x) { return x.who.indexOf(name) >= 0; }); }
 /* Les liens actifs dans un groupe d'agents : un seul par groupe de gens. Des frères dans un trio déjà montré ne reviennent pas une deuxième fois. */
@@ -3340,6 +3344,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.9', date: '29 décembre 2026', items: [
+    'Nouveaux petits liens : Trois générations, Pi Kappa Octet, Pied au plancher, Cousins, Police et Marché noir.',
+    'Univers parallèle et Frères sont retirés. Les Vieux dudes restent.',
+    'Sur le terrain : Bélier, Imani Okoro et Major. Prototype passe à la Lab crew. Lâmina quitte la Pègre.'
+  ] },
   { v: '0.4.8', date: '29 décembre 2026', items: [
     'Petits liens : fini le +1. Ensemble sur une mission, ils se supportent et ne prennent aucune fatigue. Une blessure reste une blessure.',
     'Recrues : quand un agent de la table a un petit lien, l\'autre moitié sort beaucoup plus souvent.'
