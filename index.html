@@ -1571,6 +1571,32 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .cpreps2 { gap: 12px; } .cbig > img { filter: brightness(.72); } .cslot.void, html.bdmode .cslot.void { background: #1b1e23; }
 @media (min-width: 1100px) { .wrap:has(.comic) { max-width: min(1500px, calc(100vw - 56px)); } .wrap:has(.comic) .comic { width: 100%; margin-left: 0; margin-right: 0; left: auto; translate: none; transform: none; } }
 @media (max-width: 600px) { .cst, html.bdmode .cst { flex-direction: column; gap: 0; height: 58px; } .cst .csq { flex-direction: row; } .cst .csq .sq { width: 20px; } }
+/* v0.4.18 */
+.seg .btn.ghost.small.sortbtn:not([class*="s-"]).on { color: var(--accent); }
+.lkfaces .portrait { display: block; } .menuspeed { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 14px; } .msbtns { display: flex; align-items: center; gap: 8px; } .msbtns b { min-width: 20px; text-align: center; font: 700 16px/1 var(--mono); }
+.rvctl { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; } .rvctl .playbtn { width: 46px; height: 46px; padding: 0; }
+.cbig .cbt > .wk { display: flex; } .cbig .cbt > b { display: block; }
+.lkbt { margin: 6px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink); }
+.tip.rich { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; } .tip.rich.touch.on { pointer-events: auto; touch-action: pan-y; }
+.lkcrew { display: inline-flex; align-items: center; gap: 3px; color: var(--fine); } .lkcrew.in { color: var(--accent); } .lkcrew b { min-width: 9px; font: 700 13px/1 var(--mono); }
+.lkfaces .lkmate { display: block; } .lkfaces .lkmate:not(.in) .portrait { filter: grayscale(1) brightness(.6); } .lkfaces .lkmate.in .portrait { box-shadow: 0 0 0 2px var(--accent); } .lkfaces { gap: 6px; }
+.seg.sorts { flex-wrap: wrap; } .pill .lkic, .pill .lkic.crew { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2.5px; color: var(--accent); }
+.mxwho { position: relative; } .mxwho .lkmini { margin-left: auto; gap: 6px; } .mxwho .lkmini .portrait { aspect-ratio: auto !important; } .mxlead.away .lkmini, .mxlead.tried .lkmini { opacity: .45; }
+.mx:not(.bd) .mxlh { display: flex; align-items: center; } .mx:not(.bd) .mxodds { height: auto; margin: 0; flex-wrap: wrap; gap: 2px 8px; }
+.cway { display: inline-flex; align-items: center; } .projbtn { height: 36px; box-sizing: border-box; }
+.cbig .cbt, html.bdmode .cbig .cbt { padding-top: 11px; }
+@media (max-width: 760px) { #caster { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 82px); } .castmic { margin-bottom: 0; } .cast { align-items: center; } }
+@media (max-width: 600px) {
+  .srow { gap: 4px; } .srow .lkmini { gap: 5px; } .srow .lkmini .lkic.crew { width: 19px; height: 19px; } .srow .lkmini .portrait { width: 21px !important; height: 25px !important; }
+  .wrap .comic { width: 100%; margin: 0; left: auto; translate: none; transform: none; }
+  .cbig { display: block; min-height: 0; } .cbig .cbt, html.bdmode .cbig .cbt { display: block; padding: 12px; } .cbig .cbf { min-height: 30px; margin-top: 8px; }
+  .cbig .cday { position: absolute; right: 8px; bottom: 10px; margin: 0; padding: 5px 8px 6px; font-size: 19px; }
+  .csteps .cst, html.bdmode .csteps .cst { height: auto; justify-content: flex-start; gap: 5px; padding: 9px 0 8px; } .csteps .cst + .cst { border-left: 1px solid var(--line) !important; }
+  .cst .csq { flex-direction: column; gap: 1px; } .cst .csq .sq { width: 22px; height: 22px; } .csq em { font-size: 11px; line-height: 12px; }
+  .cbon { font-size: 13px; }
+  .topright { gap: 3px !important; } .topright .verchip { padding-inline: 4px; letter-spacing: -.03em; } .topright .modebtn { padding-inline: 7px !important; } .titlebar { gap: 4px !important; } .titlebar .logo { font-size: 22px !important; }
+}
+.mx:not(.bd) .mxlh { width: 0; min-width: 100%; }
 </style>
 </head>
 <body>
@@ -1599,7 +1625,7 @@ var DEFAULTS = {
   prepRound: 4,      // préparatifs offerts au moins à chaque ronde de préparatifs ; plus s'il en faut pour vider le paquet de l'acte
   maxTable: 13,      // missions sur la table, grande mission comprise
   rosterSize: 5,     // agents draftés au départ (6 jusqu'à la v0.3.25 ; 5 pour durcir le jeu, décision de Simon)
-  draftPool: 12,     // candidats offerts au draft
+  draftTimes: 2,     // candidats offerts au draft : ce nombre de fois la taille de l'équipe (Simon, 29 déc.)
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
   tuning: 13,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
@@ -1894,30 +1920,37 @@ function linkPill(l) { return l ? '<span class="lkpill">' + lkIcon(LINKS[l.k]) +
 function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
 function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
-var CREW_RULE = '<b>Crew</b> : dans une mission, le premier jet n\'a rien, le deuxième a +1, le troisième +2, et ainsi de suite.', PAIR_RULE = '<b>Petit lien</b> : ensemble sur une mission, ils ne prennent aucune fatigue.';
-function linkRule(l) { return [l.some(function (x) { return x && x.crew; }) ? CREW_RULE : '', l.some(function (x) { return x && !x.crew; }) ? PAIR_RULE : ''].filter(Boolean).join('<br>'); }
+var CREW_TXT = 'Dans une même mission, le 2e de la crew à jouer a +1, le 3e a +2, le 4e a +3, etc.', PAIR_TXT = 'Ensemble sur une mission, ils ne prennent aucune fatigue.';
+var CREW_RULE = '<b>Crew</b> : ' + CREW_TXT.charAt(0).toLowerCase() + CREW_TXT.slice(1), PAIR_RULE = '<b>Petit lien</b> : ' + PAIR_TXT.charAt(0).toLowerCase() + PAIR_TXT.slice(1);
+function linkTxt(x) { return x.crew ? CREW_TXT : PAIR_TXT; }
 function lkTipHtml(el) {
-  var me = el.getAttribute('data-me'), team = !G ? [] : G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
+  var me = el.getAttribute('data-me');
   // Ce qui est allumé passe en premier : la personne, ceux de l'équipe, puis les autres ; et le lien où quelqu'un d'autre est déjà là en haut.
-  var inTeam = function (p) { return team.some(function (t) { return t.n === p.n; }); }, rank = function (p) { return p.name === me ? 0 : inTeam(p) ? 1 : 2; };
+  var inTeam = inCell, rank = function (p) { return p.name === me ? 0 : inTeam(p) ? 1 : 2; };
   var lit = function (i) { return LINKS[+i] && poolOf(LINKS[+i].who).some(function (p) { return p.name !== me && inTeam(p); }) ? 0 : 1; };
   return el.getAttribute('data-lk').split(',').sort(function (a, b) { return lit(a) - lit(b); }).map(function (i) {
     var x = LINKS[+i]; if (!x) return '';
     var ps = poolOf(x.who).sort(function (a, b) { return rank(a) - rank(b); });
-    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + lkIcon(x) + '<b>' + esc(x.nom) + '</b><em>' + (x.crew ? '+1 +2 +3…' : 'Pas de fatigue') + '</em></div><div class="lkbf">' + ps.map(function (p) {
+    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + lkIcon(x) + '<b>' + esc(x.nom) + '</b></div><p class="lkbt">' + linkTxt(x) + '</p><div class="lkbf">' + ps.map(function (p) {
       var on = inTeam(p); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
-  }).join('') + '<div class="lkbn">' + linkRule(el.getAttribute('data-lk').split(',').map(function (i) { return LINKS[+i]; })) + ' Encadré : dans ton équipe.</div>';
+  }).join('') + '<div class="lkbn">Encadré en jaune : dans ton équipe.</div>';
 }
-/* Sur une carte : le visage des personnes liées. Gris si elles ne sont pas dans l'équipe, allumé sinon. */
-function linkMini(a) {
+/* L'équipe du moment : les choix pendant le recrutement, l'effectif ensuite. */
+function cellNow() { return !G ? [] : G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster; }
+function inCell(p) { return cellNow().some(function (t) { return t.n === p.n; }); }
+/* Le symbole de la crew, puis les visages du petit lien.
+   Au recrutement : toujours là, avec le nombre qu'on a déjà de cette crew. Jaune dès qu'on a quelqu'un, gris sinon.
+   Une fois dans l'équipe : seulement ce qui peut servir, donc quand l'autre est dans l'équipe aussi. */
+function linkMini(a, solo) {
   var ls = linksOf(a.name); if (!ls.length || !G) return '';
-  var team = G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
-  var is = function (p) { return team.some(function (t) { return t.n === p.n; }); };
-  // Deux visages au plus : d'abord ceux de l'équipe, ensuite les liens personnels. Une crew dont personne n'est dans l'équipe ne montre que la chaîne ; la bulle a tout le monde.
-  var near = function (p) { return ls.some(function (x) { return !x.crew && x.who.indexOf(p.name) >= 0; }); };
-  var l = linkMates(a).filter(function (p) { return is(p) || near(p); }).sort(function (x, y) { return is(y) - is(x) || near(y) - near(x); }), crew = ls.filter(function (x) { return x.crew; })[0], any = crew ? poolOf(crew.who).some(function (p) { return p.name !== a.name && is(p); }) : l.some(is);
-  var faces = l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (is(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
-  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' + lkIcon(crew) + faces + '</span>';
+  var crew = ls.filter(function (x) { return x.crew; })[0], hire = !solo && (G.phase === 'draft' || galOpen || !inCell(a));
+  var n = crew ? poolOf(crew.who).filter(inCell).length : 0, show = hire ? !!crew : n > 1;
+  var l = []; ls.forEach(function (x) { if (!x.crew) poolOf(x.who).forEach(function (p) { if (p.name !== a.name && l.indexOf(p) < 0 && (hire || inCell(p))) l.push(p); }); });
+  l.sort(function (p, q) { return inCell(q) - inCell(p); });
+  if (!show && !l.length) return '';
+  return '<span class="lkmini" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' +
+    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '">' + lkIcon(crew) + (hire && !galOpen ? '<b>' + n + '</b>' : '') + '</span>' : '') +
+    l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>';
 }
 /* Les gens liés sur une mission, dans l'ordre des jets : un visage par jet, et son bonus dessous. */
 function linkChainHtml(g) {
@@ -2193,7 +2226,12 @@ function doneOf(G, pid) {
   return !!(G.ready && G.ready[pid]);
 }
 /* Chaque joueur reçoit ses propres candidats, tirés du même paquet : personne n'a deux fois le même personnage. */
-function dealCandidates(G, pid) { for (var i = 0; i < G.cfg.draftPool; i++) { var a = makeAgent(G); a.owner = pid; G.candidates.push(a); } }
+function dealCandidates(G, pid) {
+  var want = G.cfg.rosterSize * G.cfg.draftTimes, has = G.candidates.filter(function (a) { return a.owner === pid; });
+  for (var i = has.length; i < want; i++) { var a = makeAgent(G); a.owner = pid; G.candidates.push(a); }
+  // Équipe plus petite : les derniers candidats non choisis retournent dans le paquet, prêts à revenir dans le même ordre.
+  has.filter(function (a) { return !G.picked[a.id]; }).slice(want - has.length || has.length).reverse().slice(0, Math.max(0, has.length - want)).forEach(function (a) { G.candidates.splice(G.candidates.indexOf(a), 1); if (G.pool) G.pool.push(a.n); });
+}
 
 function newGame(seed, cfg) {
   var G = {
@@ -2493,7 +2531,7 @@ function allTagKeys() {
     .concat(['stat:corps', 'stat:esprit', 'stat:ame'], Object.keys(FLAGS).map(function (f) { return 'flag:' + f; }), ['state:fatigue', 'state:injured']);
 }
 /* Les tags d'un agent, sous forme de clés : ceux de ses éléments, plus son état. */
-function tagKeysOf(a) { var k = {}, b = build(a).keys; for (var x in b) k[x] = true; if (a.fatigue) k['state:fatigue'] = true; if (a.injured) k['state:injured'] = true; return k; }
+function tagKeysOf(a) { var k = {}, b = build(a).keys; for (var x in b) k[x] = true; if (a.fatigue) k['state:fatigue'] = true; if (a.injured) k['state:injured'] = true; linksOf(a.name).forEach(function (x) { k['lien:' + x.nom + '|' + x.who[0]] = true; }); return k; }
 function tagKeysIn(agents) {
   var seen = {};
   agents.forEach(function (a) { var k = tagKeysOf(a); for (var x in k) seen[x] = true; });
@@ -2508,7 +2546,12 @@ function filterAgents(list, keys) {
 /* Personnages offerts au choix (draft ou recrue) : filtrés, puis triés (stat la plus haute d'abord). */
 function draftList(G, pool) {
   var sort = G.draftSort || '', list = filterAgents(pool || G.candidates, G.draftFilter);
-  if (sort) list.sort(function (x, y) { return effStat(y, sort) - effStat(x, sort) || x.name.localeCompare(y.name); });
+  if (sort === 'crew' || sort === 'lien') {
+    // Regroupés : le groupe le plus nombreux (liste et équipe) d'abord, puis par nom.
+    var all = (pool || G.candidates).concat(cellNow().filter(function (t) { return !(pool || G.candidates).some(function (p) { return p.n === t.n; }); }));
+    var of = function (a) { var x = linksOf(a.name).filter(function (y) { return !!y.crew === (sort === 'crew'); })[0]; return x ? { n: all.filter(function (b) { return x.who.indexOf(b.name) >= 0; }).length, k: x.nom + x.who[0] } : { n: 0, k: '' }; };
+    list.sort(function (x, y) { var p = of(x), q = of(y); return q.n - p.n || p.k.localeCompare(q.k, 'fr') || x.name.localeCompare(y.name, 'fr'); });
+  } else if (sort) list.sort(function (x, y) { return effStat(y, sort) - effStat(x, sort) || x.name.localeCompare(y.name); });
   return list;
 }
 /* Après un placement, la case vide suivante de la même mission devient la case choisie. */
@@ -2943,7 +2986,7 @@ var OPS = {
   },
   start0: function (G, a) { // un réglage de départ change : l'équipe se rajuste, et chacun reconfirme
     if (G.phase !== 'draft' || ME !== G.players[0].id || !START_CHOICES[a.k] || START_CHOICES[a.k].indexOf(a.v) < 0 || G.cfg[a.k] === a.v) return;
-    G.cfg[a.k] = a.v; trimPicks(G); G.ready = {};
+    G.cfg[a.k] = a.v; trimPicks(G); if (a.k === 'rosterSize') G.players.forEach(function (p) { dealCandidates(G, p.id); }); G.ready = {};
   },
   rounds: function (G, a) { if (G.phase === 'draft' && ME === G.players[0].id && ROUND_CHOICES.indexOf(a.r) >= 0) G.cfg.rounds = a.r; },
   pick: function (G, a) {
@@ -3089,6 +3132,7 @@ function loadGame() {
     g.sheet = false; g.confirm = null; g.notice = null; g.sel = null; g.roundStart = Date.now();
     if (g.t0 && !g.t1 && g.seen && Date.now() - g.seen > 600000) g.t0 += Date.now() - g.seen; // plus de dix minutes sans jouer : une pause
     g.rng = makeRng(g);
+    if (g.phase === 'draft' && g.candidates) (g.players || []).forEach(function (p) { dealCandidates(g, p.id); }); // recrutement gardé d'avant la v0.4.18 : deux fois l'équipe
     cfg = withDefaults(data.cfg);
     G = g;
     // Rechargée en pleine résolution, la partie reprend au moment où elle en était, au lieu de sauter à la fin. Le démarrage de la page relance la lecture.
@@ -3134,7 +3178,7 @@ var TIP = {
     return tipLines(STAT_LABEL[k] + ' +1', '+1 en ' + acts);
   },
   flag: function (f) { var p = flagText(f).split(' : '); return tipLines(p[0], p[1].charAt(0).toUpperCase() + p[1].slice(1)); },
-  key: function (key) { var p = key.split(':'); return p[0] === 'skill' ? TIP.skill(p[1]) : (p[0] === 'stat' ? TIP.statTag(p[1]) : (p[0] === 'state' ? (p[1] === 'injured' ? TIP.injured() : TIP.fatigue()) : TIP.flag(p[1]))); },
+  key: function (key) { var p = key.split(':'); if (p[0] === 'lien') { var x = linkByKey(key); return tipLines(x.nom, linkTxt(x)); } return p[0] === 'skill' ? TIP.skill(p[1]) : (p[0] === 'stat' ? TIP.statTag(p[1]) : (p[0] === 'state' ? (p[1] === 'injured' ? TIP.injured() : TIP.fatigue()) : TIP.flag(p[1]))); },
   fx: function (f) { return f.skill ? TIP.skill(f.skill) : (f.stat ? TIP.statTag(f.stat) : TIP.flag(f.flag)); },
   fatigue: function (cost) { return tipLines('Fatigué', '−' + (cost === undefined ? (G ? G.cfg : cfg).fatigueMalus : cost) + ' à tous les tests', 'Chaque point de fatigue s\'ajoute', 'Une ronde à la base retire tout'); },
   injured: function () { return tipLines('Blessé', 'Ne part plus en mission', 'Revient au début du prochain acte'); },
@@ -3178,17 +3222,19 @@ function pillHtml(k, label, opts) {
   opts = opts || {};
   var cls = 'pill' + (k ? ' t-' + k : '') + (opts.cls ? ' ' + opts.cls : '') + (opts.off ? ' off' : '') + (opts.on ? ' pick' : '');
   // opts.count : un nombre d'agents, écrit dans la pastille même, après un trait fin. La pastille reste un seul objet compact.
-  var body = (opts.icon ? aIcon(opts.icon) : '') + '<span class="pl">' + esc(label) + '</span>' + (opts.count != null ? '<span class="pcount">' + agentsN(opts.count) + '</span>' : '');
+  var body = (opts.icon ? aIcon(opts.icon) : opts.svg || '') + '<span class="pl">' + esc(label) + '</span>' + (opts.count != null ? '<span class="pcount">' + agentsN(opts.count) + '</span>' : '');
   if (opts.act) return '<button class="' + cls + '" data-act="' + opts.act + '" data-id="' + esc(opts.id) + '" aria-pressed="' + (opts.on ? 'true' : 'false') + '"' + (opts.disabled ? ' disabled' : '') + tip(opts.tip) + '>' + body + '</button>';
   return '<span class="' + cls + '"' + tip(opts.tip) + '>' + body + '</span>';
 }
 function sPill(k, label, off, tipText) { return pillHtml(k, label, { off: off, tip: tipText }); }
 function plainPill(label, off, tipText) { return pillHtml('', label, { off: off, tip: tipText }); }
+function linkByKey(key) { return LINKS.filter(function (x) { return 'lien:' + x.nom + '|' + x.who[0] === key; })[0] || { nom: '', who: [] }; }
 /* Nom et stat d'un tag à partir de sa clé (skill:combat, stat:corps, flag:endurant). */
 function tagInfo(key) {
   var p = key.split(':');
   if (p[0] === 'skill') return { k: ACTION_BY_ID[p[1]].stat, label: ACTION_BY_ID[p[1]].tag, icon: p[1] };
   if (p[0] === 'stat') return { k: p[1], label: STAT_LETTER[p[1]] + ' +1' };
+  if (p[0] === 'lien') { var x = linkByKey(key); return { k: '', label: x.nom, svg: lkIcon(x) }; }
   if (p[0] === 'state') return { k: '', label: p[1] === 'injured' ? 'Blessé' : 'Fatigué', cls: 'st-' + p[1] };
   return { k: '', label: FLAGS[p[1]].label, icon: p[1] };
 }
@@ -3354,20 +3400,25 @@ function teamHtml(agents, title) {
 function sortFilterHtml(pool) {
   var open = !!G.sortOpen, sort = G.draftSort || '', fl = G.draftFilter || [], shown = draftList(G, pool).length;
   // Le résumé replié ne dit que ce qui est actif : le tri et les filtres, nommés. Rien d'actif, rien d'écrit.
-  var hint = [sort ? 'Trié par ' + sWrap(sort, STAT_LABEL[sort]) : '', fl.map(function (k) { return esc(tagInfo(k).label); }).join(', ')].filter(Boolean).join(' · ');
+  var hint = [sort ? 'Trié par ' + (STAT_LABEL[sort] ? sWrap(sort, STAT_LABEL[sort]) : sort) : '', fl.map(function (k) { return esc(tagInfo(k).label); }).join(', ')].filter(Boolean).join(' · ');
   var head = foldHead('sortToggle', open, 'Trier et filtrer', hint);
   if (!open) return '<div class="card team shut">' + head + '</div>';
   var n = {};
   pool.forEach(function (a) { var ks = tagKeysOf(a); for (var x in ks) n[x] = (n[x] || 0) + 1; });
   // Chaque filtre dit combien d'agents de la liste le portent, avec l'icône d'agent, comme les tags de Ton équipe.
-  var chip = function (key) { var t = tagInfo(key); return pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: fl.indexOf(key) >= 0, tip: TIP.key(key), icon: t.icon, count: n[key] || 0 }); };
+  var chip = function (key) { var t = tagInfo(key); return pillHtml(t.k, t.label, { cls: t.cls, act: 'dfilter', id: key, on: fl.indexOf(key) >= 0, tip: TIP.key(key), icon: t.icon, svg: t.svg, count: n[key] || 0 }); };
   var sorts = ['corps', 'esprit', 'ame'].map(function (k) {
     return '<button class="btn ghost small sortbtn s-' + k + (sort === k ? ' on' : '') + '" data-act="dsort" data-id="' + k + '" aria-pressed="' + (sort === k) + '">' + STAT_LABEL[k] + '</button>';
-  }).join('');
+  }).concat([['crew', 'Crew'], ['lien', 'Petit lien']].map(function (k) { return '<button class="btn ghost small sortbtn' + (sort === k[0] ? ' on' : '') + '" data-act="dsort" data-id="' + k[0] + '" aria-pressed="' + (sort === k[0]) + '">' + k[1] + '</button>'; })).join('');
   var skills = ['corps', 'esprit', 'ame'].map(function (k) { return ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) { return chip('skill:' + a.id); }).join(''); }).join('');
   var others = allTagKeys().filter(function (key) { return key.indexOf('skill:') !== 0 && (n[key] || fl.indexOf(key) >= 0); }).map(chip).join('');
-  return '<div class="card team">' + head + (sort || fl.length ? '<div class="row"><button class="btn ghost small" data-act="dclear">Tout effacer</button></div>' : '') + '<div class="tsec first">Trier, du plus haut au plus bas</div><div class="seg">' + sorts + '</div>' +
+  // Les crews présentes dans la liste ; les petits liens, seulement ceux qu'on peut vraiment former avec la liste et l'équipe.
+  var kOf = function (x) { return 'lien:' + x.nom + '|' + x.who[0]; }, seen = pool.concat(cellNow().filter(function (t) { return !pool.some(function (p) { return p.n === t.n; }); }));
+  var crews = LINKS.filter(function (x) { return x.crew && (n[kOf(x)] || fl.indexOf(kOf(x)) >= 0); }).map(function (x) { return chip(kOf(x)); }).join('');
+  var pairs = LINKS.filter(function (x) { return !x.crew && (fl.indexOf(kOf(x)) >= 0 || n[kOf(x)] && seen.filter(function (a) { return x.who.indexOf(a.name) >= 0; }).length > 1); }).map(function (x) { return chip(kOf(x)); }).join('');
+  return '<div class="card team">' + head + (sort || fl.length ? '<div class="row"><button class="btn ghost small" data-act="dclear">Tout effacer</button></div>' : '') + '<div class="tsec first">Trier par</div><div class="seg sorts">' + sorts + '</div>' +
     '<div class="tsec">Garder seulement ceux qui ont</div><div class="tgrow">' + skills + others + '</div>' +
+    (crews ? '<div class="tsec">Crews</div><div class="tgrow">' + crews + '</div>' : '') + '<div class="tsec">Petits liens possibles</div><div class="tgrow">' + (pairs || '<span class="small">Aucun dans cette liste.</span>') + '</div>' +
     '</div>';
 }
 
@@ -3388,6 +3439,17 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.18', date: '29 décembre 2026', items: [
+    'Recrutement : on choisit parmi deux fois plus d’agents que l’équipe. Cinq agents, dix candidats.',
+    'Trier et filtrer : par crew et par lien.',
+    'Cartes : le symbole de la crew avec le nombre qu’on en a dans l’équipe, puis le visage du petit lien. Jaune quand on a déjà quelqu’un.',
+    'Grille d’une mission : le symbole de la crew et le visage du petit lien, seulement quand l’autre est dans l’équipe.',
+    'Bulle des liens : elle défile au doigt et reste ouverte. Toucher à côté la ferme.',
+    'La règle des crews est réécrite, la même phrase partout.',
+    'Grille d’une mission : « cases à remplir » est retiré. Sur téléphone, la chance de réussir prend la place du vide au-dessus de la liste.',
+    'La vitesse de la révélation est dans le menu. Pendant la révélation, il ne reste que la pause, sur la même ligne que le commentateur.',
+    'Vue d’ensemble sur téléphone : titre, jour J, étapes et boutons réalignés.'
+  ] },
   { v: '0.4.17', date: '29 décembre 2026', items: [
     'Chaque crew a son symbole : sur les cartes, dans les missions, dans les bulles, sur la fiche et dans l’onglet Liens. La chaîne reste pour les petits liens.',
     'Sur une carte, le symbole est jaune quand quelqu’un d’autre de la crew est dans ton équipe.',
@@ -3955,11 +4017,15 @@ function nameField(id) {
   var me = G ? playerName(G, ME) : '';
   return '<label class="namefield" for="' + id + '"><span>Ton nom</span><input class="netname" id="' + id + '" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="' + esc(me || 'Ton nom') + '" value="' + esc(NET.name || '') + '"></label>';
 }
+/* La vitesse de la révélation. On y touche peu : elle vit dans le menu (Simon, 29 déc.). */
+function speedMenu() {
+  return '<div class="menuspeed"><span>Vitesse</span><span class="msbtns"><button class="btn ghost small" data-act="slower"' + (cfg.speed <= 1 ? ' disabled' : '') + ' aria-label="Moins vite">−</button><b>' + cfg.speed + '</b><button class="btn ghost small" data-act="faster"' + (cfg.speed >= 10 ? ' disabled' : '') + ' aria-label="Plus vite">+</button></span></div>';
+}
 function menuHtml() {
   var panel = menuOpen ? '<div class="menupanel" role="menu">' + nameField('menuname') + '<button class="menuitem' + (G.confirm === 'new' ? ' danger' : '') + '" role="menuitem" data-act="newGame">' +
     (G.confirm === 'new' ? 'Confirmer : abandonner cette partie' : 'Nouvelle partie') + '</button><button class="menuitem" role="menuitem" data-act="gallery">Tous les agents du jeu</button>' +
     (missedRecruit(G, ME) ? '<button class="menuitem" role="menuitem" data-act="lateRecruit">Reprendre la recrue refusée</button>' : '') +
-    '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' +
+    '<button class="menuitem" role="menuitem" data-act="caster">Commentateur : ' + (casterOn ? 'oui' : 'non') + '</button>' + speedMenu() +
     '<button class="menuitem" role="menuitem" data-act="notes">Notes de version</button></div>' : '';
   return '<div class="menu"><button class="menubtn' + (menuOpen ? ' on' : '') + '" data-act="menu" aria-label="Menu" aria-expanded="' + (menuOpen ? 'true' : 'false') + '">' + MENU_ICON + '</button>' + panel + '</div>';
 }
@@ -4073,9 +4139,9 @@ function pickerHtml(pool, opts) {
     var extra = opts.card ? opts.card(a) : { noteHtml: slotLine(a) };
     return agentCard(a, { act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
   }).join('');
-  if (!shown.length) cards = '<p class="lead">Personne ne porte ces tags.</p>';
+  if (!shown.length) cards = '<p class="lead">Personne ne correspond à ces filtres.</p>';
   // Le tri et le filtre se font dans la vue d'équipe : ses barres trient, ses pastilles filtrent. Ici, seulement le rappel de ce qui est affiché.
-  var state = filter.length || G.draftSort ? '<div class="row filterline"><span class="small">' + shown.length + ' sur ' + pool.length + ' affichés' + (filter.length > 1 ? ', avec au moins un des tags choisis' : '') + '</span>' +
+  var state = filter.length || G.draftSort ? '<div class="row filterline"><span class="small">' + shown.length + ' sur ' + pool.length + ' affichés' + (filter.length > 1 ? ', avec au moins un des filtres choisis' : '') + '</span>' +
     '<button class="btn ghost small quiet" data-act="dclear">Tout afficher</button></div>' : '';
   return '<div class="folds' + (G.teamOpen || G.sortOpen ? ' open' : '') + '">' + teamHtml(opts.team, opts.teamTitle) + sortFilterHtml(pool) + '</div>' + state + (opts.gridTitle ? '<div class="gridtitle" id="pickgrid">' + opts.gridTitle + '</div>' : '') + '<div class="grid">' + cards + '</div>';
 }
@@ -4372,8 +4438,8 @@ function missionChance(m) {
 }
 /* La même ligne, de la même hauteur, que la mission soit complète ou non : rien ne bouge quand on place quelqu'un. */
 function oddsHtml(m) {
-  var c = missionChance(m), dark = m.nodes.filter(function (nd) { return nd.hidden; }).length, st = staffed(G, m), n = m.nodes.length;
-  if (c === null) return '<div class="mxodds off">' + (st < n ? plural(n - st, 'case à remplir', 'cases à remplir') : dark ? plural(dark, 'étape encore cachée', 'étapes encore cachées') : 'Il manque des agents') + '</div>';
+  var c = missionChance(m);
+  if (c === null) return '<div class="mxodds off"></div>';
   return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><b>' + Math.round(c * 100) + ' %</b><span>de réussir la mission</span></div>';
 }
 function matrixHtml(m, comic) {
@@ -4453,14 +4519,15 @@ function matrixHtml(m, comic) {
     var rc = held ? ' here' : done ? ' tried' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo, le nom, les trois stats et les tags (sur grand écran). Le reste est dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
     left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
-      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + miniStats(a) + '<span class="mxtags">' + tagsHtml(a, true) + '</span></span></button></div>');
+      '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + miniStats(a) + '<span class="mxtags">' + tagsHtml(a, true) + '</span></span>' + linkMini(a, true) + '</button></div>');
     right.push('<div class="mxcells' + rc + '">' + cells + '</div>');
     asks += ask;
   });
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
-  return '<div class="oddrow">' + oddsHtml(m) + linkRow(m) + '</div><div class="mx' + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh"></div>') + left.join('') + '</div>' +
-    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + supBox(m) + (comic ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
+  // En planche, la chance et les liens sont sur une ligne. Sans la planche, la chance va dans le coin vide du tableau, et les liens sous la grille : rien ne bouge sous le doigt.
+  return (comic ? '<div class="oddrow">' + oddsHtml(m) + linkRow(m) + '</div>' : '') + '<div class="mx' + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
+    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (comic ? '' : linkRow(m)) + supBox(m) + (comic ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -4997,10 +5064,7 @@ function marksHtml(r) { return testMarks(r).map(markPill).join(''); }
 function speedHtml() {
   var ticks = ''; for (var i = 1; i <= 10; i++) ticks += '<i' + (i <= cfg.speed ? ' class="on"' : '') + '></i>';
   var live = G.phase === 'resolve' && !!timeline()[G.reveal];
-  return '<div class="row speed rvctl">' + (live ? '<button class="btn ghost small playbtn" data-act="playPause" aria-label="' + (revealPaused ? 'Reprendre' : 'Pause') + '">' + (revealPaused ? '▶' : '❚❚') + '</button>' : '') + '<span class="small">Vitesse</span>' +
-    '<button class="btn ghost small" data-act="slower" aria-label="Plus lent"' + (cfg.speed <= 1 ? ' disabled' : '') + '>−</button>' +
-    '<span class="speedval" role="img" aria-label="Vitesse ' + cfg.speed + ' sur 10"><span class="speedticks">' + ticks + '</span><b>' + cfg.speed + '</b></span>' +
-    '<button class="btn ghost small" data-act="faster" aria-label="Plus vite"' + (cfg.speed >= 10 ? ' disabled' : '') + '>+</button></div>';
+  return live ? '<div class="rvctl"><button class="btn ghost playbtn" data-act="playPause" aria-label="' + (revealPaused ? 'Reprendre' : 'Pause') + '">' + (revealPaused ? '▶' : '❚❚') + '</button></div>' : '';
 }
 
 /* ---- La planche de BD : la révélation d'une grande mission ----
@@ -5263,7 +5327,7 @@ function comicOn() { return wallOn && bigsOf(G).every(wallOk); }
 /* Le même jour J pour toutes les grandes missions : il se dit une seule fois, au bout des onglets. */
 function oneDay() { var l = bigsOf(G); return l.every(function (m) { return m.day === l[0].day; }); }
 function dayTab() { if (dayNow()) return '<span class="cday now"' + tip(TIP.jourJ()) + '>C\'est le jour J</span>'; return comicOn() && oneDay() && !G.open && (bigsOf(G).length > 1 || boardOn()) ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
-function stepSq(nd) { return sqOne(nd, '') + (nd.bonus ? '<b class="cbon">+' + nd.bonus.v + '</b>' : ''); }
+function stepSq(nd) { return '<span class="cway">' + sqOne(nd, '') + (nd.bonus ? '<b class="cbon">+' + nd.bonus.v + '</b>' : '') + '</span>'; }
 function comicPrep(p) {
   var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
   var slots = p.nodes.map(function (nd, i) {
@@ -5549,7 +5613,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + lkIcon(x) + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>' + (x.crew ? '+1, +2, +3… selon son rang dans la mission.' : 'Ensemble sur une mission, aucune fatigue.') + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + lkIcon(x) + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).sort(function (p, q) { return inCell(q) - inCell(p); }).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>' + linkTxt(x) + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
@@ -6614,13 +6678,14 @@ function showTip(el) {
   if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl); }
   clearTimeout(tipHide);
   var lines = el.getAttribute('data-tip').split('\n'), rich = el.hasAttribute('data-lk');
-  tipEl.classList.toggle('rich', rich);
+  tipEl.classList.toggle('rich', rich); tipEl.classList.toggle('touch', rich && !tipAt); tipEl.scrollTop = 0;
   tipEl.innerHTML = rich ? lkTipHtml(el) : '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
   tipEl.style.left = '0px'; tipEl.style.top = '0px'; tipEl.classList.add('on');
   var r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight, vw = document.documentElement.clientWidth;
   var cx = tipAt ? tipAt.x : r.left + r.width / 2, cy = tipAt ? tipAt.y : r.top;
   var x = Math.max(8, Math.min(vw - w - 8, cx - w / 2));
   var y = cy - h - 14; if (y < 8) y = (tipAt ? tipAt.y + 22 : r.bottom + 8); // au-dessus du curseur, sinon en dessous
+  if (rich) y = Math.max(8, Math.min(y, window.innerHeight - h - 8)); // une grande bulle reste entière à l'écran ; plus haute que lui, elle défile
   tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
 }
 function hideTip() { clearTimeout(tipTimer); clearTimeout(tipHide); tipTimer = null; tipFor = null; if (tipEl) tipEl.classList.remove('on'); }
@@ -6635,8 +6700,12 @@ function onTipOver(e) {
   hideTip(); tipFor = el;
   if (el) tipTimer = setTimeout(function () { tipTimer = null; if (el.isConnected && tipFor === el) showTip(el); }, el.hasAttribute('data-lk') ? 120 : TIP_WAIT);
 }
+var tipShut = false; // ce toucher ferme une grande bulle : il ne fait rien d'autre
+function tipOpenTouch() { return !!tipEl && tipEl.classList.contains('on') && tipEl.classList.contains('touch'); }
 function onTipDown(e) {
-  hideTip();
+  if (tipOpenTouch() && tipEl.contains(e.target)) return; // on fait défiler la bulle
+  tipShut = tipOpenTouch(); hideTip();
+  if (tipShut) { swallowClick = true; return; }
   if (e.pointerType === 'mouse') return;
   var el = tipTarget(e); if (!el) return;
   tipDown = { x: e.clientX, y: e.clientY }; tipAt = null;
@@ -6650,8 +6719,9 @@ function onTipDown(e) {
 }
 function onTipMove(e) { if (e.pointerType === 'mouse') tipAt = { x: e.clientX, y: e.clientY }; if (tipTimer && tipDown && (Math.abs(e.clientX - tipDown.x) > 10 || Math.abs(e.clientY - tipDown.y) > 10)) { clearTimeout(tipTimer); tipTimer = null; } }
 function onTipUp() {
+  if (tipShut) { tipShut = false; setTimeout(function () { swallowClick = false; }, 60); return; }
   if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; if (tipTap && tipTap.isConnected) { showTip(tipTap); swallowClick = true; } }
-  if (tipEl && tipEl.classList.contains('on')) { tipHide = setTimeout(hideTip, tipEl.classList.contains('rich') ? 9000 : 1800); setTimeout(function () { swallowClick = false; }, 60); }
+  if (tipEl && tipEl.classList.contains('on')) { if (!tipOpenTouch()) tipHide = setTimeout(hideTip, 1800); setTimeout(function () { swallowClick = false; }, 60); }
 }
 
 /* Les actions qui se font en deux touches. Une seule liste : en oublier une ici casserait sa confirmation. */
@@ -6688,6 +6758,7 @@ var CONFIRM_ACTS = ['recruit', 'remove', 'newGame', 'pass', 'launch', 'agent', '
 function onClick(e) {
   if (swallowClick) { swallowClick = false; return; }
   if (celebrating) return; // le gain est en train de se montrer
+  if (tipOpenTouch() && tipEl.contains(e.target)) return;
   hideTip();
   var el = e.target.closest('[data-act]');
   if (supPick && G && !e.target.closest('.supbox, .supbtn')) { supPick = ''; if (!el || el.classList.contains('popback')) { render(); return; } }
@@ -6849,7 +6920,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointermove', onTipMove);
   document.addEventListener('pointerup', onTipUp);
   document.addEventListener('pointercancel', onTipUp);
-  document.addEventListener('scroll', hideTip, true);
+  document.addEventListener('scroll', function (e) { if (!tipEl || e.target !== tipEl) hideTip(); }, true);
   document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
   window.addEventListener('resize', mxShade); window.addEventListener('resize', supPlace); document.addEventListener('scroll', slamPlace, true); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
   var wideWas = window.innerWidth >= 900; window.addEventListener('resize', function () { var w = window.innerWidth >= 900; if (w !== wideWas) { wideWas = w; if (G && G.open) render(); } }); // la planche d'attribution n'existe qu'en large
