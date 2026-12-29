@@ -1817,13 +1817,12 @@ function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 :
 var LINKS = [
   { who: ['Stan', 'Vieux Lazlo'], nom: 'Frères' },
   { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
-  { who: ['Bonnet', 'Smoking'], nom: 'Amis de longue date' },
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
   { who: ['Fouine', 'Zéro'], nom: 'Univers parallèle' },
   { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
   { who: ['Fouine', 'Lena Marsh'], nom: 'Détectives' },
   { who: ['Agnès Roy', 'Doc Linh'], nom: 'Médecins' },
-  { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' }
+  { who: ['Hobbs', 'Stan', 'Vieux Lazlo', 'Bà Huong'], nom: 'Vieux dudes' }
 ];
 function linkBetween(x, y) { for (var i = 0; i < LINKS.length; i++) if (x !== y && LINKS[i].who.indexOf(x) >= 0 && LINKS[i].who.indexOf(y) >= 0) return LINKS[i]; return null; }
 /* Les personnes liées à un personnage, dans tout le bassin. */
@@ -3112,6 +3111,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.93', date: '28 décembre 2026', items: [
+    'Bà Huong rejoint les Vieux dudes.',
+    'Bonnet et Smoking n’ont plus de lien.'
+  ] },
   { v: '0.3.92', date: '28 décembre 2026', items: [
     'Les Vieux dudes sont de retour comme groupe : Hobbs, Stan et Vieux Lazlo.'
   ] },
