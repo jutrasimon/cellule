@@ -1634,6 +1634,20 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .mxhc .supbtn { width: 100%; min-width: 0; height: 32px; margin-top: 4px; padding: 0 2px; gap: 3px; } .mxhc .supbtn span:not(.portrait) { display: none; } .mxhc .supbtn .portrait { width: 20px !important; height: 24px !important; margin: 0; } .mxhc .supbtn b { font-size: 12px; }
 @media (max-width: 760px) { .popbox:not(.bdpop) .popbar .pager { visibility: hidden; } .pagfoot { align-items: center; gap: 0; } .pagfoot .iconbtn { width: 44px; } .pagfoot .pagerpos { display: grid; justify-items: center; min-width: 42px; line-height: 1.1; } .pagfoot .pagerpos b { font-size: 20px; }
   .popbox .mission .head { min-height: 27px; align-items: center; } .popfoot .btn.go b { font-size: min(22px, 6vw); } .popfoot .btn.go.sure b { font-size: min(19px, 5.1vw); } .popfoot .btn.go, html.bdmode .popfoot .btn.go { padding-inline: 12px; } }
+/* v0.4.22 */
+.mbend { padding: 11px 14px 13px; border: 3px solid #000; font: 900 30px/1 var(--display); text-transform: uppercase; color: #000; } .mbend.ok { background: #62e39c; } .mbend.ko { background: #ff5d6c; }
+.mb .bdgain { margin: -15px 0 0; padding: 0; } .mb .bdgain > b, .mb .bdgain > span:last-child:not(.coupon) { display: none; } .mb .bdgain .coupon { flex: 1 1 100%; }
+.ststrip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; margin-top: 10px; } .stt { display: grid; grid-template-rows: 16px 20px 40px; gap: 4px; justify-items: center; min-width: 0; padding: 5px 2px 4px; background: #0d0f12; border: 2px solid #000; border-radius: 0; color: var(--ink); cursor: pointer; } .stt.on { background: #2d3138; border-color: #fff; }
+.stn { font: 700 13px/16px var(--mono); color: var(--fine); } .stt.on .stn { color: #fff; } .stn em { margin-left: 3px; color: #fff; font-style: normal; } .sti { display: flex; align-items: center; gap: 3px; } .sti i { display: flex; } .sti .ai { width: 17px; height: 17px; margin: 0; } .stq { color: var(--fine); font: 700 16px/1 var(--mono); }
+.stp { width: 34px; height: 40px; background: #1b1e23; } .stp .portrait { display: block; width: 34px !important; height: 40px !important; margin: 0; border: 0 !important; border-radius: 0; }
+.stbox { margin: -2px 0 12px; border: 2px solid #000; background: #0d0f12; } .stbox .bxs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none !important; } .stbox .bxs > * { min-width: 0; } .stbox .bxpic { grid-column: 1 / -1; height: 74px; } .stbox.prep .bxpic { display: none; } .stbox .bxways { grid-column: 1 / -1; } .stbox .supbtn { width: 100%; height: auto; min-height: 44px; border: 0; border-radius: 0; }
+.mx.step { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; --cell: 46px; } .mx.step .mxlh, .mx.step .mxhead { display: none !important; } .mx.step .mxcells { grid-template-columns: auto; } .mx.step .mxright { overflow: visible; padding: 0; } .mx.step .mxrwrap::before, .mx.step .mxrwrap::after { display: none; } .mx.step .mxcells > .mxc { width: 74px; } .mx.step .mx2 { flex-direction: row; gap: 4px; } .mx.step .mx2 .mxc.way { width: 66px; flex: none; font-size: 16px; gap: 5px; } .mx.step .mx2 .way i svg { width: 14px; height: 14px; }
+.mx.step .mxdone { padding: 0 8px; } .mx.step .mxdone > span { display: none; }
+.mx.step .mxid { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; } .mx.step .mxname { flex: 0 0 100%; } .mx.step .mxtags { display: none; } .mx.step .mxid { justify-content: flex-start; } .mx.step .mxid .plst { margin: 0; }
+.stbox .bxs { grid-template-rows: auto auto 62px !important; } .stbox .bxs, html.bdmode .stbox .bxs { border: 0; box-shadow: none; } .stbox .bxs .slot { height: 62px; } .stbox .bxs .supbtn { grid-row: 3; grid-column: 2; border-top: 0; border-left: 2px solid #000; } .stbox .bxs .ptstep { grid-row: 4; grid-column: 1 / -1; }
+.stview .cbig .state { position: absolute; right: 8px; top: 8px; margin: 0; padding: 4px 8px 5px; font-size: 12px; } .stview .cbig .state:not(.miss) { background: #0c1018; } .stbox .bxways { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .stbox .bxway { min-height: 40px; } .stbox .bxway + .bxway { border-top: 0; border-left: 2px solid #000; } .mx.step .mxc .rng { font-size: 14px; }
+@media (max-width: 760px) { .wrap:has(.stview) .footrow { position: sticky; bottom: 0; z-index: 30; margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, #1c1f24 30%); } }
+.stview { display: block; } .stview .hist { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -3476,6 +3490,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.22', date: '29 décembre 2026', items: [
+    'Sur téléphone, une mission de quatre étapes ou plus se remplit une étape à la fois. En haut, toutes les étapes et qui les tient ; dessous, l’étape choisie, puis les agents et leur chance. Plus de tableau qui défile de côté.',
+    'Sur téléphone, la grande mission garde son image et son titre pendant qu’on place l’équipe.',
+    'Révélation sur téléphone : le verdict est une bande pleine largeur qui ferme la mission, avec ce qu’elle rapporte dessous. Le tampon ne flotte plus dans le vide.',
+    'Résumé des préparatifs : « réussis » et « échoués », au masculin.'
+  ] },
   { v: '0.4.21', date: '29 décembre 2026', items: [
     'Les images ne clignotent plus : à chaque geste, le jeu ne change que ce qui a changé, au lieu de redessiner toute la page.',
     'Sur téléphone, le soutien est sous l’en-tête de chaque colonne, comme sur ordinateur. La liste sous la grille disparaît.',
@@ -4441,6 +4461,7 @@ function heldByOther(m, i) { var h = agentById(G, G.assign[key(m.id, i)]); retur
 function assignComic(m) { return wallOn && window.innerWidth >= 900 && (!m.big || wallOk(m)); }
 function assignHtml(m) {
   var big = soloBig() === m;
+  if (big && wallOn && bdTall()) return '<div class="mxview stview">' + bigHead(m, stateHtml(m)) + retryLine() + matrixHtml(m) + actSummaryHtml(m.act) + '</div>';
   if (!assignComic(m)) return '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: big ? actSummaryHtml(m.act) : '', mx: true }) + '</div>' + matrixHtml(m) + '</div>';
   var top = m.big ? fxHtmlOf(m) + retryLine() : prepGain(m);
   return '<div class="bx">' + (top ? '<div class="bxfx">' + top + '</div>' : '') + matrixHtml(m, true) + '</div>' + (big ? actSummaryHtml(m.act) : '');
@@ -4497,8 +4518,24 @@ function oddsHtml(m) {
   if (c === null) return '<div class="mxodds off"></div>';
   return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><b>' + Math.round(c * 100) + ' %</b><span>de réussir la mission</span></div>';
 }
+/* Sur téléphone, plus de trois colonnes ne tiennent pas : on remplit une étape à la fois. Même calcul, mêmes gestes que le tableau, une seule colonne montrée.
+   stepAt : l'étape regardée, gardée quand tout est rempli et que plus rien n'est choisi. */
+var stepAt = { mid: '', ni: 0 };
+function stepMode(m) { return !!m && bdTall() && m.nodes.length > 3; }
+function stepNow(m) {
+  var i = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : stepAt.mid === m.id && stepAt.ni < m.nodes.length ? stepAt.ni : -1;
+  if (i < 0) for (i = 0; i < m.nodes.length - 1 && G.assign[key(m.id, i)]; i++);
+  if (i === m.nodes.length - 1 && !G.sel && stepAt.mid !== m.id && G.assign[key(m.id, i)]) i = 0;
+  stepAt = { mid: m.id, ni: i }; return i;
+}
+function stepStrip(m, cur) {
+  return '<div class="ststrip" style="--n:' + m.nodes.length + '">' + m.nodes.map(function (nd, i) {
+    var a = agentById(G, G.assign[key(m.id, i)]), und = nd.alt && !routePicked(G, m, i), ic = function (x) { return x.hidden ? '<b class="stq">?</b>' : '<i class="s-' + ACTION_BY_ID[x.action].stat + '">' + aIcon(x.action) + '</i>'; };
+    return '<button class="stt' + (i === cur ? ' on' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="Étape ' + (i + 1) + (a ? ' : ' + esc(a.name) : ' : vide') + '"><span class="stn">' + (i + 1) + (nd.bonus ? '<em>+' + nd.bonus.v + '</em>' : '') + '</span><span class="sti">' + ic(nd) + (und ? ic(nd.alt) : '') + '</span><span class="stp">' + (a ? portrait(a) : '') + '</span></button>';
+  }).join('') + '</div>';
+}
 function matrixHtml(m, comic) {
-  var n = m.nodes.length, selNi = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
+  var step = !comic && stepMode(m), n = m.nodes.length, selNi = step ? stepNow(m) : G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
   // Une étape à deux voies tenue par l'agent d'un autre joueur : on ne change pas sa voie. On peut seulement regarder l'autre voie, pour soi (G.viewAlt).
   var shown = m.nodes.map(function (nd, i) { return nd.alt && G.viewAlt && G.viewAlt[key(m.id, i)] && heldByOther(m, i) ? nd.alt : nd; });
   var rows = mine(G.roster).map(function (a) {
@@ -4535,6 +4572,7 @@ function matrixHtml(m, comic) {
   var best = m.nodes.map(function (nd0, i) { var nd = shown[i]; return nd.hidden || (nd0.alt && !routePicked(G, m, i)) ? null : Math.max.apply(null, rows.map(function (r) { return (r.cells[i].why && !r.cells[i].on) || r.a.injured || (r.at && r.at !== m.id) ? -99 : r.cells[i].bd.raw; })); });
   var forks = m.nodes.some(function (nd) { return nd.alt; }); // une rangée « ou » sous les en-têtes, de même hauteur partout, seulement s'il y a une fourche
   var headCells = m.nodes.map(function (nd0, i) {
+    if (step) return '';
     if (comic) return assignStep(m, i, shown[i], selNi === i);
     // Qui tient déjà la case, à soi ou à un autre : son portrait en tête de colonne. La rangée est toujours là, vide ou non.
     var hw = G.assign[key(m.id, i)] ? agentById(G, G.assign[key(m.id, i)]) : null, held = '<span class="mxheld"' + (hw ? tip(tipLines(hw.name, multi(G) ? (ownerOf(hw) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(hw))) : '')) : '') + '>' + (hw ? portrait(hw) : '') + '</span>';
@@ -4554,6 +4592,7 @@ function matrixHtml(m, comic) {
     if (r.at && r.at !== m.id) status = 'Ailleurs · ' + esc(missionById(G, r.at).title);
     else if (held > 1) status = held + ' cases';
     var cells = r.cells.map(function (c, i) {
+      if (step && i !== selNi) return '';
       var wait = G.confirm === cellKey(a.id, m.id, i);
       if (wait) ask = '<div class="mxask"><span><b>' + esc(a.name) + '</b> est sur <b>' + esc(missionById(G, r.at).title) + '</b>. Le déplacer sur la case ' + (i + 1) + ' ?</span>' +
         '<span class="mxaskbtns"><button class="btn small" data-act="moveYes">Déplacer</button><button class="btn ghost small" data-act="moveNo">Annuler</button></span></div>';
@@ -4581,8 +4620,8 @@ function matrixHtml(m, comic) {
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
   // En planche, la chance et les liens sont sur une ligne. Sans la planche, la chance va dans le coin vide du tableau, et les liens sous la grille : rien ne bouge sous le doigt.
-  return (comic ? '<div class="oddrow">' + oddsHtml(m) + linkRow(m) + '</div>' : '') + '<div class="mx' + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
-    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (comic ? '' : linkRow(m)) + supBox(m) + (comic ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
+  return (comic ? '<div class="oddrow">' + oddsHtml(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
+    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -4824,13 +4863,13 @@ function crewHtml() {
     '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
 }
 /* Le résumé de l'acte à date : trois comptes toujours visibles, et la liste des missions terminées quand on l'ouvre. */
-var OUT_LABEL = { ok: 'Réussie', ko: 'Échouée', exp: 'Non tentée' };
+var OUT_LABEL = { ok: 'Réussi', ko: 'Échoué', exp: 'Non tenté' };
 function actSummaryHtml(act) {
   var list = (G.history || []).filter(function (h) { return h.act === act && !h.big; }), n = { ok: 0, ko: 0, exp: 0 };
   list.forEach(function (h) { n[h.out]++; });
   if (!list.length) return '';
   var counts = ['ok', 'ko'].map(function (k) {
-    return '<span class="hcount h-' + k + (n[k] ? '' : ' zero') + '"><b>' + n[k] + '</b>' + (k === 'ok' ? plural2(n[k], 'réussie', 'réussies') : (k === 'ko' ? plural2(n[k], 'échouée', 'échouées') : plural2(n[k], 'expirée', 'expirées'))) + '</span>';
+    return '<span class="hcount h-' + k + (n[k] ? '' : ' zero') + '"><b>' + n[k] + '</b>' + (k === 'ok' ? plural2(n[k], 'réussi', 'réussis') : (k === 'ko' ? plural2(n[k], 'échoué', 'échoués') : plural2(n[k], 'expiré', 'expirés'))) + '</span>';
   }).join('');
   var rows = list.map(function (h) {
     // Sous chaque préparatif : qui a joué quelle case, et comment ça a tourné.
@@ -5393,6 +5432,13 @@ function comicPrep(p) {
   return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + '<span class="cph"><b>' + prepNo(p) + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
     '<span class="cpf"><span class="cslots">' + slots + '</span><span class="cpm"><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span></span></span></button>';
 }
+/* L'en-tête d'une grande mission : la même case à la vue d'ensemble et, sur téléphone, au-dessus du placement. */
+function bigHead(m, state) {
+  var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.title];
+  return '<div class="cbig">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
+      '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span>' + (state || '') + '</span></span>' +
+      ('<span class="cday' + (oneDay() ? ' dbl' : '') + '"' + tip(TIP.jourJ()) + '>Jour J' + (m.day > G.round ? ' <b>' + dayText(m) + '</b>' : '') + '</span>') + '</div>';
+}
 function comicHtml() {
   return '<div class="comic">' + bigsOf(G).map(function (m) {
     var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.title], fresh = planFresh(m);
@@ -5401,9 +5447,7 @@ function comicHtml() {
       var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
       return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i><span class="csq">' + stepSq(nd) + (nd.alt ? '<em>ou</em>' + stepSq(nd.alt) : '') + '</span></span>';
     }).join('');
-    return '<section class="cpage"><div class="cbig">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
-      '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span>' +
-      ('<span class="cday' + (oneDay() ? ' dbl' : '') + '"' + tip(TIP.jourJ()) + '>Jour J' + (m.day > G.round ? ' <b>' + dayText(m) + '</b>' : '') + '</span>') + '</div><div class="csteps"><span class="csl">Étapes</span>' + steps + '</div>' +
+    return '<section class="cpage">' + bigHead(m) + '<div class="csteps"><span class="csl">Étapes</span>' + steps + '</div>' +
       '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + '</section>';
   }).join('') + '</div>';
 }
@@ -5502,7 +5546,7 @@ function mbHtml(r, ri, first, vi, pos, after, ti, forBig) {
   var vm = over && r.success ? verdictMarks(r) : [];
   return '<div class="bdcard mb' + (pos < start ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="mbs"><header class="mbtop"' + (onTitle ? ' id="livestep"' : '') + '>' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
     '<span class="mbk">' + (big ? STAR + 'Grande mission' : 'Préparatif' + (forBig && forBig.title ? ' pour ' + STAR + esc(forBig.title) : '')) + '</span><h3>' + esc(t) + '</h3><span class="mbs2">' + (big ? '' : '<i>' + esc(r.mission.place) + '</i>') + '<span class="pips"' + tip(TIP.difficulte()) + '>' + pips(r.mission.diff) + '</span></span></header>' + out + (vi === pos ? bdSlam(r.success) : '') + '</div>' +
-    (over ? '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 300, h: 1000 }) + '</div>' + (big ? linkWin(r) : '') : '') + (big && vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
+    (over ? '<div class="mbend ' + (r.success ? 'ok' : 'ko') + (vi === pos ? ' new" id="livestep' : '') + '">' + (big ? 'Grande mission ' : 'Mission ') + (r.success ? 'réussie' : 'échouée') + '</div>' + (big ? linkWin(r) : '') : '') + (big && vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
 }
 function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   if (bdTall()) return mbHtml(r, ri, first, vi, pos, after, -1, forBig);
@@ -6989,7 +7033,7 @@ function onClick(e) {
   }
   else if (act === 'help') { op('help', { mid: el.getAttribute('data-mid'), ni: parseInt(el.getAttribute('data-ni'), 10) }); }
   else if (act === 'route') { var rm = missionById(G, el.getAttribute('data-mid') || G.open), rn = parseInt(id, 10); if (rm && heldByOther(rm, rn)) { G.viewAlt = G.viewAlt || {}; var vk = key(rm.id, rn); if (G.viewAlt[vk]) delete G.viewAlt[vk]; else G.viewAlt[vk] = true; /* juste pour voir : la mission ne change pas */ } else if (rm) { op('route', { mid: rm.id, i: rn, keep: !!el.getAttribute('data-keep') }); G.confirm = null; G.sel = isLocked(G, rm) ? null : { type: 'slot', mid: rm.id, ni: rn }; } }
-  else if (act === 'col') { var cn = parseInt(id, 10), on = G.sel && G.sel.type === 'slot' && G.sel.mid === G.open && G.sel.ni === cn; G.sel = on ? null : { type: 'slot', mid: G.open, ni: cn }; }
+  else if (act === 'col') { var cn = parseInt(id, 10), on = G.sel && G.sel.type === 'slot' && G.sel.mid === G.open && G.sel.ni === cn && !stepMode(missionById(G, G.open)); G.sel = on ? null : { type: 'slot', mid: G.open, ni: cn }; }
   else if (act === 'cell' || act === 'rowpick') {
     // Placer un agent sur une case : par sa cellule, ou par sa ligne quand une case est choisie.
     // S'il y est déjà, il la quitte. S'il vient d'une autre mission, une deuxième touche confirme.
