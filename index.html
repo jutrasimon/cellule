@@ -1629,6 +1629,11 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
   .popbox:not(.bdpop) .popfoot { display: flex; align-items: center; gap: 12px; } .pagfoot { display: flex; gap: 6px; flex: none; } .pagfoot .iconbtn { width: 48px; height: 52px; }
   .popfoot > .acts { flex: 1 1 0; min-width: 0; margin: 0; } .popfoot .btn.go b { font-size: 24px; white-space: nowrap; } .popfoot .btn.go, html.bdmode .popfoot .btn.go { min-height: 54px; padding: 7px 14px 8px; } .popfoot .gorow { padding: 0; } .popbox:not(.bdpop) .popfoot:has(.pagfoot) { min-height: 76px; }
 }
+/* v0.4.21 */
+.mx.hassup:not(.bd) { --hh: 99px; } .mx.hassup.forks:not(.bd) { --hh: 124px; } @media (min-width: 900px) { .mx.hassup:not(.bd) { --hh: 111px; } .mx.hassup.forks:not(.bd) { --hh: 137px; } }
+.mxhc .supbtn { width: 100%; min-width: 0; height: 32px; margin-top: 4px; padding: 0 2px; gap: 3px; } .mxhc .supbtn span:not(.portrait) { display: none; } .mxhc .supbtn .portrait { width: 20px !important; height: 24px !important; margin: 0; } .mxhc .supbtn b { font-size: 12px; }
+@media (max-width: 760px) { .popbox:not(.bdpop) .popbar .pager { visibility: hidden; } .pagfoot { align-items: center; gap: 0; } .pagfoot .iconbtn { width: 44px; } .pagfoot .pagerpos { display: grid; justify-items: center; min-width: 42px; line-height: 1.1; } .pagfoot .pagerpos b { font-size: 20px; }
+  .popbox .mission .head { min-height: 27px; align-items: center; } .popfoot .btn.go b { font-size: min(22px, 6vw); } .popfoot .btn.go.sure b { font-size: min(19px, 5.1vw); } .popfoot .btn.go, html.bdmode .popfoot .btn.go { padding-inline: 12px; } }
 </style>
 </head>
 <body>
@@ -3354,7 +3359,7 @@ function portrait(a, size) {
   // Une grande image réduite d'un coup par le navigateur se dentelle : on lui donne une version proche de la taille affichée, selon l'écran (1x, 2x, 3x).
   var set = size === 'lg' ? '' : ' srcset="img/m/' + f + ' 1x, ' + src + ' 2x"', bg = 'url(img/m/' + f + ');background-image:image-set(url(img/m/' + f + ') 1x, url(' + src + ') 2x)';
   // petite carte : on zoome sur le visage ; ailleurs, le personnage entier
-  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt="" loading="lazy" draggable="false">' + (tag ? tag + '</span>' : '')
+  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt=""' + (galOpen ? ' loading="lazy"' : ' decoding="sync"') + ' draggable="false">' + (tag ? tag + '</span>' : '')
     : '<span class="portrait face" style="background-image:' + bg + '">' + tag + '</span>';
 }
 function agentCard(a, opts) {
@@ -3364,7 +3369,7 @@ function agentCard(a, opts) {
   var note = opts.noteHtml ? '<div class="small">' + opts.noteHtml + '</div>' : (opts.note ? '<div class="small">' + esc(opts.note) + '</div>' : '');
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
-  return '<div class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
+  return '<div data-k="c' + a.id + '" class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
     '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + (opts.rich ? '<div class="srow">' + statsHtml(a) + linkMini(a) + '</div>' : statsHtml(a)) + tagsHtml(a) + note + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
@@ -3471,6 +3476,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.21', date: '29 décembre 2026', items: [
+    'Les images ne clignotent plus : à chaque geste, le jeu ne change que ce qui a changé, au lieu de redessiner toute la page.',
+    'Sur téléphone, le soutien est sous l’en-tête de chaque colonne, comme sur ordinateur. La liste sous la grille disparaît.',
+    'Sur téléphone, « 4 sur 7 » est en bas, entre les flèches.',
+    'Sur téléphone, « Lancer quand même » tient dans son bouton.'
+  ] },
   { v: '0.4.20', date: '29 décembre 2026', items: [
     'Sur téléphone, le commentateur ne parle plus que pendant la révélation. Il ne cache plus « Lancer la ronde ».',
     'Sur téléphone, les flèches pour changer de mission sont en bas à gauche.',
@@ -3939,7 +3950,7 @@ var PATCH_NOTES = [
     'Plus d\'onglet Effectif : le bouton Tout, au bout de la rangée de portraits, l\'ouvre. La barre d\'onglets disparaît quand il n\'y en a qu\'un.',
     'Mêmes signes sur un portrait partout (rangée du haut et tableau des chances) : z fatigué, + blessé, numéro de sa mission s\'il est placé. Plus de contour coloré.',
     'Fatigué s\'écrit z −2. Les bonus de stat s\'écrivent par leur lettre (E +1). Traits et marques ont chacun une icône ; dans le tableau, sur téléphone, seule l\'icône reste.',
-    'Un seul bouton pour finir la ronde : jaune quand tout ce qui est commencé est prêt et qu\'aucune mission n\'est vide ; sinon discret, et il demande « 2 missions sans agent. Lancer quand même ? ». Personne de placé : il passe la ronde.',
+    'Un seul bouton pour finir la ronde : jaune quand tout ce qui est commencé est prêt et qu\'aucune mission n\'est vide ; sinon discret, et il demande « 2 missions sans agent. Lancer quand même ». Personne de placé : il passe la ronde.',
     'Tableau : la carte d\'un agent a toujours la même taille ; au-delà de 4 cases, les colonnes défilent de côté. Plus de bouton i : toucher la carte ouvre la fiche. Plus de libellé « Chance par case ».',
     'Sous les missions, la phrase « Aucune mission complète » est enlevée.',
     'La grande mission perd son double contour blanc : un trait jaune à gauche suffit.' ] },
@@ -4299,10 +4310,10 @@ function supBox(m) {
 }
 /* Hors de la planche de BD, les colonnes sont trop étroites : une ligne par case, sous le tableau. */
 function ptList(m) {
-  if (!G.cfg.points && !G.cfg.support) return '';
+  if (!G.cfg.points) return '';
   return '<div class="ptlist">' + m.nodes.map(function (nd, i) {
     var a = agentById(G, G.assign[key(m.id, i)]);
-    return '<div class="ptrow' + (a ? '' : ' off') + '"><i>' + (i + 1) + '</i>' + (nd.hidden || (nd.alt && !routePicked(G, m, i)) ? '<span class="ptq">?</span>' : aIcon(nd.action)) + '<b>' + (a ? esc(a.name) : 'Vide') + '</b><span class="ptpc">' + (a ? slotPct(a, m, nd) : '') + '</span>' + ptStep(m, i) + supBtn(m, i) + '</div>';
+    return '<div class="ptrow' + (a ? '' : ' off') + '"><i>' + (i + 1) + '</i>' + (nd.hidden || (nd.alt && !routePicked(G, m, i)) ? '<span class="ptq">?</span>' : aIcon(nd.action)) + '<b>' + (a ? esc(a.name) : 'Vide') + '</b><span class="ptpc">' + (a ? slotPct(a, m, nd) : '') + '</span>' + ptStep(m, i) + '</div>';
   }).join('') + '</div>';
 }
 /* Ce qu'il reste à poser : toujours à côté du bouton de lancement. */
@@ -4534,8 +4545,8 @@ function matrixHtml(m, comic) {
       tip(nd.alt.hidden ? 'Autre voie : ' + TIP.cachee() : 'Autre voie : ' + TIP.action(nd.alt.action)) + '>' + (nd.alt.hidden ? '<b>?</b>' : aIcon(nd.alt.action)) + '</button>' : (forks ? '<span class="mxalt none" aria-hidden="true"></span>' : '');
     var undec = !!nd.alt && !routePicked(G, m, i), peekCls = peeked ? ' peeked' : '', hact = undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"';
     if (undec) alt = alt.replace('class="mxalt', 'class="mxalt undec');
-    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + held + '</div>';
-    return '<div class="mxhc"><button class="mxh q-' + act.stat + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + held + '</div>';
+    if (nd.hidden) return '<div class="mxhc"><button class="mxh unk' + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend') : TIP.cachee()) + '><i>' + (i + 1) + '</i><b>?</b></button>' + alt + held + supBtn(m, i) + '</div>';
+    return '<div class="mxhc"><button class="mxh q-' + act.stat + peekCls + (undec ? ' undec' : '') + (selNi === i ? ' sel' : '') + '" ' + hact + ' data-id="' + i + '" aria-pressed="' + (selNi === i) + '"' + tip(undec ? tipLines('Deux voies', 'Touche celle que la cellule prend', act.label) : TIP.action(act.id)) + '><i>' + (i + 1) + '</i>' + aIcon(act.id) + '</button>' + alt + held + supBtn(m, i) + '</div>';
   }).join('');
   var left = [], right = [], asks = '';
   rows.forEach(function (r) {
@@ -4562,9 +4573,9 @@ function matrixHtml(m, comic) {
     if (done) cells = '<span class="mxdone"' + tip('Une mission ratée se retente avec une autre équipe') + '><b>Déjà joué</b><span>Une autre équipe doit y aller</span></span>';
     var rc = held ? ' here' : done ? ' tried' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo, le nom, les trois stats et les tags (sur grand écran). Le reste est dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
-    left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
+    left.push('<div data-k="l' + a.id + '" class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
       '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + miniStats(a) + '<span class="mxtags">' + tagsHtml(a, true) + '</span></span>' + linkMini(a, true) + '</button></div>');
-    right.push('<div class="mxcells' + rc + '">' + cells + '</div>');
+    right.push('<div data-k="r' + a.id + '" class="mxcells' + rc + '">' + cells + '</div>');
     asks += ask;
   });
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
@@ -4602,7 +4613,7 @@ function launchRow() {
   var empty = open.filter(function (m) { return !agentsIn(G, m).length; }).length, partial = open.filter(function (m) { return agentsIn(G, m).length && !isReady(G, m); }).length;
   if (!ready) return '<div class="row acts"><button class="btn ghost" data-act="launch">' + (G.confirm === 'launch' ? 'Confirmer : personne ne part, tout le monde se repose' : 'Passer la ronde') + '</button></div>';
   var warn = [empty ? plural(empty, 'mission sans agent', 'missions sans agent') : '', partial ? plural(partial, 'mission incomplète', 'missions incomplètes') : ''].filter(Boolean).join(', ');
-  return '<div class="row gorow acts">' + (G.confirm === 'launch' ? goBtn('launch', 'Lancer quand même ?', warn, '') : goBtn('launch', 'Lancer la ronde', plural(ready, 'mission complète', 'missions complètes'), warn ? '' : 'hot')) + '</div>';
+  return '<div class="row gorow acts">' + (G.confirm === 'launch' ? goBtn('launch', 'Lancer quand même', warn, 'sure') : goBtn('launch', 'Lancer la ronde', plural(ready, 'mission complète', 'missions complètes'), warn ? '' : 'hot')) + '</div>';
 }
 
 /* L'écran des missions a deux niveaux.
@@ -4917,7 +4928,7 @@ function missionPop(m) {
   if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml() + helpBarHtml(m) + '</div></div></div>';
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button><button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml() + '</div></div></div>';
+    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button>' + missionPager(m).replace(/^.*?(<span class="pagerpos">.*?<\/span>).*$/, '$1') + '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml() + '</div></div></div>';
 }
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
@@ -5474,7 +5485,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue −' + fatigueCost(G.cfg, build(a), fNow) + '</span>' : '') +
     (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
-  return '<section class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '<small>/' + n + '</small></b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
+  return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '<small>/' + n + '</small></b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
     '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + '</div>' +
     '<footer class="mbr">' + (pend ? '' : '<b class="mbg s-' + act.stat + '"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><i>≤ ' + rec.target + '</i></b><span class="mbpc">' + pct(rec.target) + '</span>' + (phase >= 1 ? '<span class="mbd">' + diceHtml(rec, !landed) + '</span>' : '') + (landed ? '<em>=</em><b class="mbt">' + rec.roll + '</b>' : '')) + '</footer>' +
@@ -6145,7 +6156,58 @@ function onPopState(e) {
   var c = was && galOpen && !galPick && document.querySelector('[data-act="galPick"][data-id="gal' + was + '"]');
   if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); else toTop();
 }
-var lastHtml = null;
+var lastHtml = null, lastView = '';
+/* L'écran est toujours décrit au complet, mais on ne touche dans la page qu'à ce qui diffère : une image déjà là reste là, elle ne se recharge pas.
+   data-k : la clé d'un élément qui peut changer de place (une carte, une rangée, une case de la révélation). */
+function morphKey(n) { return n.nodeType === 1 ? n.getAttribute('data-k') : null; }
+function morphSame(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || morphKey(a) !== morphKey(b)) return false;
+  if (a.nodeName !== 'IMG') return true;
+  var x = a.getAttribute('src') || '', y = b.getAttribute('src') || '';
+  return x === y || (x.indexOf('img/pose/') === 0 && y.indexOf('img/pose/') === 0 && x.split('-')[0] === y.split('-')[0]); // la pose d'un même agent change sur place, elle est déjà chargée
+}
+function morphAttrs(a, b) {
+  var i, l = b.attributes, n, v;
+  for (i = 0; i < l.length; i++) {
+    n = l[i].name; v = l[i].value; if (a.getAttribute(n) === v) continue;
+    if (n === 'style') {
+      // Une animation déjà partie garde son départ : le décalage ne sert qu'à un élément neuf.
+      var d = /animation-delay:-[\d.]+ms;/, was = d.exec(a.getAttribute('style') || ''); v = v.replace(d, was ? was[0] : ''); if (a.getAttribute('style') === v) continue;
+    }
+    a.setAttribute(n, v);
+    if (n === 'value' && 'value' in a && a !== document.activeElement) a.value = v;
+    if (n === 'checked') a.checked = true;
+  }
+  l = a.attributes;
+  for (i = l.length - 1; i >= 0; i--) { n = l[i].name; if (!b.hasAttribute(n) && !(n === 'open' && a.nodeName === 'DETAILS')) { a.removeAttribute(n); if (n === 'checked') a.checked = false; } }
+}
+function morphKids(a, b) {
+  var cur = a.firstChild, nw = b.firstChild, next, k, f;
+  while (nw) {
+    next = nw.nextSibling; k = morphKey(nw);
+    if (k !== null && cur && morphKey(cur) !== k) { for (f = cur.nextSibling; f && morphKey(f) !== k; f = f.nextSibling); if (f) { a.insertBefore(f, cur); cur = f; } else { a.insertBefore(nw, cur); nw = next; continue; } }
+    if (!cur) a.appendChild(nw);
+    else if (morphSame(cur, nw)) {
+      if (cur.nodeType === 1) { morphAttrs(cur, nw); morphKids(cur, nw); } else if (cur.nodeValue !== nw.nodeValue) cur.nodeValue = nw.nodeValue;
+      cur = cur.nextSibling;
+    } else { f = cur.nextSibling; a.replaceChild(nw, cur); cur = f; }
+    nw = next;
+  }
+  while (cur) { f = cur.nextSibling; a.removeChild(cur); cur = f; }
+}
+/* Une fenêtre qui s'ouvre met l'écran dans un cadre « under » : on emballe ou on déballe ce qui est déjà là, au lieu de le refaire. */
+function morphUnder(a, b) {
+  var isU = function (n) { return !!n && n.nodeType === 1 && n.classList.contains('under'); }, x = a.firstElementChild, y = b.firstElementChild;
+  if (isU(y) && x && !isU(x)) { var w = document.createElement('div'); w.className = 'under'; a.insertBefore(w, a.firstChild); while (w.nextSibling) w.appendChild(w.nextSibling); }
+  else if (isU(x) && y && !isU(y)) { while (a.lastChild !== x) a.removeChild(a.lastChild); while (x.firstChild) a.insertBefore(x.firstChild, x); a.removeChild(x); }
+  x = a.firstElementChild; y = b.firstElementChild; if (isU(x) && isU(y)) morphUnder(x, y);
+}
+function paint(out) {
+  var app = document.getElementById('app'), view = [galOpen, galPick, galTab, G.phase, G.round, !!G.peek, G.sheet === true].join('|');
+  if (lastHtml === null || view !== lastView || !app.firstChild) app.innerHTML = out;
+  else { var t = document.createElement('template'); t.innerHTML = out; morphUnder(app, t.content); morphKids(app, t.content); }
+  lastView = view;
+}
 function render() {
   if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { lastHtml = null; document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
@@ -6174,13 +6236,13 @@ function render() {
   // tout redessiner faisait clignoter la page et rejouait ses animations, comme un rechargement.
   var out = notesOpen ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + notesHtml() : (dlg ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + dlgHtml() : (film ? '<div class="under" inert aria-hidden="true">' + html + '</div>' + introHtml() : html));
   var fo = document.activeElement, fid = fo && NAME_IDS.indexOf(fo.id) >= 0 ? fo.id : '', fpos = fid ? fo.selectionStart : 0; // on écrit son nom : l'écran se redessine sans voler le curseur
-  if (out !== lastHtml) { document.getElementById('app').innerHTML = out; lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
+  if (out !== lastHtml) { paint(out); lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
   bdCam(); markPop();
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
-  var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
-  var pb2 = document.getElementById('popbody'); if (pb2 && pbScroll && mxOpen === (G && G.open)) pb2.scrollTop = pbScroll;
+  var mxr2 = document.getElementById('mxright'); if (mxr2) mxr2.scrollLeft = mxOpen === (G && G.open) ? mxScroll : 0; // même mission : on reste où on était
+  var pb2 = document.getElementById('popbody'); if (pb2) pb2.scrollTop = mxOpen === (G && G.open) ? pbScroll : 0;
   var flw2 = document.querySelector('.mxview > .missions'); if (flw2 && flScroll && mxOpen === (G && G.open)) flw2.scrollTop = flScroll;
   mxShade(); supPlace(); slamPlace();
   if (NET.role !== 'guest') saveGame();
