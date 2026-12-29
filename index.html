@@ -3323,6 +3323,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.7', date: '29 décembre 2026', items: [
+    'Onglet Liens : « Qui a quoi » range chaque agent. Une crew sans petit lien, un petit lien sans crew, aucun des deux, ou les deux.'
+  ] },
   { v: '0.4.6', date: '29 décembre 2026', items: [
     'Deux nouvelles crews : la Lab crew et Sur le terrain.',
     'David Awashish rejoint les Crados de la rue, Condor la Haute et Nia Carter les Féministes.'
@@ -5501,13 +5504,13 @@ function galWho(ps, sub) { return '<div class="lgw">' + ps.map(function (p) { va
 function galRow(nom, ps, sub) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
 function viewLinks() {
   var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by)); };
-  var out = POOL.filter(function (p) { return !linksOf(p.name).some(function (x) { return x.crew; }); }).sort(by), some = out.filter(function (p) { return linksOf(p.name).length; }), none = out.filter(function (p) { return !linksOf(p.name).length; });
+  var has = function (p, crew) { return linksOf(p.name).some(function (x) { return !!x.crew === crew; }); }, sort2 = function (crew, small) { return POOL.filter(function (p) { return has(p, true) === crew && has(p, false) === small; }).sort(by); };
   var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
   // Le but : une crew et un petit lien au plus par personne. Ceux qui débordent sont ici.
   var many = function (crew) { return function (p) { return linksOf(p.name).filter(function (x) { return !!x.crew === crew; }); }; }, dbl = function (nom, crew) { var f = many(crew); return galRow(nom, POOL.filter(function (p) { return f(p).length > 1; }).sort(by), function (p) { return f(p).map(function (x) { return x.nom; }).join(' et '); }); };
   return '<p class="lead">' + CREW_RULE + '<br>' + PAIR_RULE + '</p>' + table('À régler', dbl('Dans deux petits liens', false) + dbl('Dans deux crews', true)) +
     table('Crews', LINKS.filter(function (x) { return x.crew; }).map(sorted).join('')) + table('Petits liens', LINKS.filter(function (x) { return !x.crew; }).map(sorted).join('')) +
-    table('Sans crew', galRow('Ont un petit lien', some) + galRow('Aucun lien', none));
+    table('Qui a quoi', galRow('Crew seulement', sort2(true, false)) + galRow('Petit lien seulement', sort2(false, true)) + galRow('Aucun lien', sort2(false, false)) + galRow('Les deux', sort2(true, true)));
 }
 function viewGallery() {
   var list = galAgents(), one = galPick ? list.filter(function (a) { return a.n === galPick; })[0] : null, said = galSaid && exportText ? '<div class="gcopy"><p>' + esc(copyMsg) + '</p><textarea readonly rows="4">' + esc(exportText) + '</textarea></div>' : '';
