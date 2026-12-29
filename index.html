@@ -1448,6 +1448,23 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .lkmini em { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1 var(--body); } .lkpair > span:not(.lkline) { flex: none; }
 .lkmini { top: 56px; bottom: auto; } .oddrow { margin-bottom: 12px; }
 @media (max-width: 560px) { .lkpair { font-size: 12px; } .lkpair .lkline { width: 26px; } }
+.lkmini { pointer-events: auto; cursor: help; padding: 6px 0 6px 6px; margin: -6px 0; } .lkmini .portrait { pointer-events: none; }
+.tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
+.lkbig + .lkbig { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); } .lkbh { display: flex; align-items: center; gap: 8px; color: var(--accent); } .lkbh .lkic { width: 20px; height: 20px; } .lkbh b { font: 800 22px/1.05 var(--display) !important; text-transform: uppercase; } .lkbh em { margin-left: auto; padding: 2px 8px; background: var(--accent); color: #000; font: 800 20px/1.1 var(--mono); }
+.lkbf { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; } .lkbp { width: 104px; } .lkbp img { display: block; width: 104px; height: 128px; object-fit: cover; object-position: 50% 0; border: 2px solid #000; background: #353a42; filter: grayscale(.85) brightness(.75); } .lkbp.in img { filter: none; border-color: var(--accent); } .tip.rich .lkbp span { margin-top: 5px; font-weight: 600; font-size: 14px; line-height: 1.15; } .lkbn { margin-top: 12px; font-size: 14px; color: var(--muted); } .lkbn b { color: var(--accent); }
+@media (max-width: 560px) { .lkbp, .lkbp img { width: 92px; } .lkbp img { height: 112px; } } html.bdmode .tip.rich { border: 3px solid var(--accent); border-radius: 0; }
+.tbars { gap: 14px; } .tbar { grid-template-columns: 64px minmax(0, 1fr) 84px; gap: 5px 12px; } .tbl { font-size: 18px; }
+.tbseg { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; height: 26px; } .tbseg i { position: relative; border-radius: 3px; background: linear-gradient(90deg, currentColor var(--f), #262a31 var(--f)); box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .2), inset 0 2px 0 rgba(255, 255, 255, .16); }
+.tbseg i.hi::after { content: ''; position: absolute; left: 50%; bottom: -9px; translate: -50% 0; border: 6px solid transparent; border-top: 0; border-bottom: 8px solid currentColor; } .hikey { display: inline-block; margin-right: 6px; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--c); } .tbnums { margin-top: 5px; }
+.tbavg { font: 800 30px/1 var(--display); text-align: right; white-space: nowrap; } .tbavg small { margin-left: 5px; font: 400 12px/1 var(--body); color: var(--fine); }
+html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbseg i { border: 2px solid #000; border-radius: 0; transform: skewX(-14deg); box-shadow: 2px 2px 0 #000; background: radial-gradient(circle, rgba(0, 0, 0, .22) 1.1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(90deg, currentColor var(--f), #2a2e36 var(--f)); } html.bdmode .tbseg i.hi::after { bottom: -12px; transform: skewX(14deg); }
+@media (max-width: 560px) { .tbar { grid-template-columns: 54px minmax(0, 1fr) 40px; gap: 5px 8px; } .tbl { font-size: 15px; } .tbavg { font-size: 23px; } .tbavg small { display: none; } .tbseg { gap: 2px; height: 22px; } html.bdmode .tbseg { gap: 1px; height: 24px; padding: 0 3px; } }
+/* La planche à plusieurs, au calme : une seule photo par grande mission, le reste en aplat */
+.cst, html.bdmode .cst { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; background: var(--panel); } .cst i, html.bdmode .cst i { position: static; min-width: 0; padding: 0; background: none; color: var(--fine); font-size: 13px; font-style: normal; } .cst .csq { position: static; gap: 2px; } .cst .csq .sq { width: 24px; height: 26px; background: none; } .cst .csq .sq .ai { width: 17px; height: 17px; } .cst .csq .sq.unk { --c: #5d6470; }
+.cph { height: auto; min-height: 38px; align-items: center; } .cph > b, html.bdmode .cph > b { align-self: center; padding: 9px 10px 7px 11px; background: none; font-size: 19px; } .cph .state { position: static; flex: none; background: none; margin-right: 6px; } html.bdmode .cph .pno, .cph .pno { background: none; color: var(--fine); padding: 0; margin-right: 8px; }
+.cpreps2 { gap: 12px; } .cbig > img { filter: brightness(.72); } .cslot.void, html.bdmode .cslot.void { background: #1b1e23; }
+@media (min-width: 1100px) { .wrap:has(.comic) { max-width: min(1500px, calc(100vw - 56px)); } .wrap:has(.comic) .comic { width: 100%; margin-left: 0; margin-right: 0; left: auto; translate: none; transform: none; } }
+@media (max-width: 600px) { .cst, html.bdmode .cst { flex-direction: column; gap: 0; height: 58px; } .cst .csq { flex-direction: row; } .cst .csq .sq { width: 20px; } }
 </style>
 </head>
 <body>
@@ -1740,17 +1757,30 @@ var LINK_ICON = '<svg class="lkic" viewBox="0 0 20 20" fill="none" stroke="curre
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
 function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Avec ' + l.name + ', +1')) + '>' + LINK_ICON + '+1</span>' : ''; }
 function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + portrait({ n: l.n }) + '+1 ' + esc(l.nom) + '</span>' : ''; }
+/* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
+function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
+function lkTipHtml(el) {
+  var me = el.getAttribute('data-me'), team = !G ? [] : G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
+  return el.getAttribute('data-lk').split(',').map(function (i) {
+    var x = LINKS[+i]; if (!x) return '';
+    var ps = x.who.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean).sort(function (a, b) { return (b.name === me) - (a.name === me); });
+    return '<div class="lkbig"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>+1</em></div><div class="lkbf">' + ps.map(function (p) {
+      var on = team.some(function (t) { return t.n === p.n; }); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
+  }).join('') + '<div class="lkbn"><b>+1 à chacun</b> quand ils sont sur la même mission. Encadré : dans ton équipe.</div>';
+}
 /* Sur une carte : le visage des personnes liées. Gris si elles ne sont pas dans l'équipe, allumé sinon. */
 function linkMini(a) {
   var l = linkMates(a); if (!l.length || !G) return '';
   var team = G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster, any = false;
-  var faces = l.map(function (p) { var on = team.some(function (t) { return t.n === p.n; }); any = any || on; return '<span class="lkmate' + (on ? ' in' : '') + '" title="' + esc(p.name + ' : ' + linkBetween(a.name, p.name).nom) + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
-  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Lié à ' + esc(l.map(function (p) { return p.name; }).join(', ')) + '">' + LINK_ICON + faces + (l.length === 1 ? '<em>' + esc(l[0].name) + '</em>' : '') + '</span>';
+  var is = function (p) { return team.some(function (t) { return t.n === p.n; }); };
+  l.sort(function (x, y) { return is(y) - is(x); }); // ceux de l'équipe d'abord
+  var faces = l.slice(0, 3).map(function (p) { var on = is(p); any = any || on; return '<span class="lkmate' + (on ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
+  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Lié à ' + esc(l.map(function (p) { return p.name; }).join(', ')) + '"' + lkTip(LINKS.filter(function (x) { return x.who.indexOf(a.name) >= 0; }), a.name) + '>' + LINK_ICON + faces + (l.length > 3 ? '…' : '') + '</span>';
 }
 /* Deux visages reliés par un trait. Plein et jaune : les deux sont sur la mission. Pointillé : le lien attend. */
 function linkPairHtml(x, m) {
   var ids = m ? agentsIn(G, m) : null, ina = !ids || ids.indexOf(x.a.id) >= 0, inb = !ids || ids.indexOf(x.b.id) >= 0, on = ina && inb;
-  return '<span class="lkpair' + (on ? ' on' : '') + '"' + tip(tipLines(x.a.name + ' et ' + x.b.name, x.nom, '+1 à chacun quand ils sont sur la même mission')) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt">' + esc(x.nom) + ' <b>+1</b></span></span>';
+  return '<span class="lkpair' + (on ? ' on' : '') + '"' + lkTip([linkBetween(x.a.name, x.b.name) || LINKS[0]], x.a.name) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt">' + esc(x.nom) + ' <b>+1</b></span></span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
 function duoNear(a) {
@@ -2999,10 +3029,12 @@ function ownerTag(a) {
 })();
 function portrait(a, size) {
   if (!a.n) return '';
-  var src = 'img/' + (a.n < 10 ? '0' : '') + a.n + '.webp', tag = ownerTag(a);
+  var f = (a.n < 10 ? '0' : '') + a.n + '.webp', src = 'img/' + f, tag = ownerTag(a);
+  // Une grande image réduite d'un coup par le navigateur se dentelle : on lui donne une version proche de la taille affichée, selon l'écran (1x, 2x, 3x).
+  var set = size === 'lg' ? '' : ' srcset="img/m/' + f + ' 1x, ' + src + ' 2x"', bg = 'url(img/m/' + f + ');background-image:image-set(url(img/m/' + f + ') 1x, url(' + src + ') 2x)';
   // petite carte : on zoome sur le visage ; ailleurs, le personnage entier
-  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '" alt="" loading="lazy" draggable="false">' + (tag ? tag + '</span>' : '')
-    : '<span class="portrait face" style="background-image:url(' + src + ')">' + tag + '</span>';
+  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt="" loading="lazy" draggable="false">' + (tag ? tag + '</span>' : '')
+    : '<span class="portrait face" style="background-image:' + bg + '">' + tag + '</span>';
 }
 function agentCard(a, opts) {
   opts = opts || {};
@@ -3063,8 +3095,9 @@ function teamHtml(agents, title) {
   if (!open) return '<div class="card team shut">' + head + '</div>';
   var bars = nums.map(function (x) {
     return '<div class="tbar s-' + x.k + '"><span class="tbl">' + STAT_LABEL[x.k] + '</span>' +
-      '<span class="tbtrack"><i class="tbfill" style="width:' + Math.min(100, x.avg * 10) + '%"></i></span>' +
-      '<span class="tbnums">' + (x.n ? '<span>plus haut<b>' + x.hi + '</b></span><span>total<b>' + x.sum + '</b></span><span>moy.<b>' + x.avg.toFixed(1).replace('.', ',') + '</b></span>' : '<span>–</span>') + '</span></div>';
+      '<span class="tbseg" role="img" aria-label="Moyenne ' + x.avg.toFixed(1).replace('.', ',') + ' sur 10">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<i style="--f:' + Math.round(100 * Math.max(0, Math.min(1, x.avg - i))) + '%"' + (x.n && x.hi === i + 1 || i === 9 && x.hi > 10 ? ' class="hi"' : '') + '></i>'; }).join('') + '</span>' +
+      '<span class="tbavg">' + (x.n ? x.avg.toFixed(1).replace('.', ',') + '<small>moy.</small>' : '–') + '</span>' +
+      '<span class="tbnums">' + (x.n ? '<span><i class="hikey"></i>plus haut<b>' + x.hi + '</b></span><span>total<b>' + x.sum + '</b></span>' : '') + '</span></div>';
   }).join('');
   var have = {};
   agents.forEach(function (a) { var ks = tagKeysOf(a); for (var x in ks) have[x] = (have[x] || 0) + 1; });
@@ -3112,6 +3145,13 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.95', date: '28 décembre 2026', items: [
+    'Liens : plus de nom sur les cartes. On passe la souris, ou on touche, et une grande bulle montre tous les persos du lien et le bonus.',
+    'Portraits : plus de contours dentelés quand ils sont petits.',
+    'Stats de l’équipe : les barres ont dix cases, une par point. Le petit triangle montre la plus haute stat de l’équipe.',
+    'Plan à plusieurs : seules les grandes missions gardent leur photo. Les étapes et les préparatifs sont en aplat.',
+    'Images réparées : fumées coupées droit, morceaux qui flottaient, bras coupés. Thiago Moura et le Vieux Lazlo sont refaits en piratage et en analyse.'
+  ] },
   { v: '0.3.94', date: '28 décembre 2026', items: [
     'Nouveau groupe, la Pègre : Don Calò, Virgule et Bà Huong.',
     'Correction : Bà Huong n’est pas dans les Vieux dudes.'
@@ -4790,7 +4830,7 @@ function comicPrep(p) {
     var k = key(p.id, i), who = G.assign[k] ? agentById(G, G.assign[k]) : null, asked = !who && G.help && G.help[k];
     return '<span class="cslot' + (who ? (multi(G) ? ' own' : '') : ' void') + (asked ? ' want' : '') + '"' + (who ? tip(tipLines(who.name, multi(G) ? (ownerOf(who) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(who))) : '', who.fatigue ? 'Fatigué' : '')) : asked ? tip(tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked))) : '') + '>' + sqOne(nd, '') + (who ? portrait(who) + '<span class="pc">' + slotPct(who, p, nd).replace(' %', '%') + '</span>' : '') + '</span>';
   }).join('');
-  return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + '<span class="cph"><b>' + prepNo(p) + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
+  return '<button class="cprep' + (isReady(G, p) ? ' ready' : '') + (look ? ' look' : '') + '" data-act="' + (look ? 'peekNote' : 'open') + '" data-id="' + p.id + '">' + '<span class="cph"><b>' + prepNo(p) + esc(p.title) + '</b>' + stateHtml(p) + '</span>' + prepGain(p) +
     '<span class="cpf"><span class="cslots">' + slots + '</span><span class="cpm"><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(p.diff) + '</span></span></span></button>';
 }
 function comicHtml() {
@@ -4799,7 +4839,7 @@ function comicHtml() {
     var won = (G.history || []).filter(function (h) { return !h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id; });
     var steps = m.nodes.map(function (nd, i) {
       var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><img alt="" src="' + scenePic(nd) + '"><i>' + (i + 1) + '</i><span class="csq">' + sqOne(nd, '') + (nd.alt ? sqOne(nd.alt, '') : '') + '</span></span>';
+      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i><span class="csq">' + sqOne(nd, '') + (nd.alt ? sqOne(nd.alt, '') : '') + '</span></span>';
     }).join('');
     return '<section class="cpage"><button class="cbig" data-act="bigOpen" data-id="' + m.id + '" aria-label="Ouvrir ' + esc(m.title) + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
       '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span>' +
@@ -6017,13 +6057,14 @@ function dropAgent(aid, mid, ni) {
   G.sel = nx >= 0 ? { type: 'slot', mid: mid, ni: nx } : null;
 }
 
-var tipEl = null, tipTimer = null, tipHide = null, tipDown = null;
+var tipTap = null, tipEl = null, tipTimer = null, tipHide = null, tipDown = null;
 var tipAt = null; // où est le curseur : la bulle s'ouvre juste au-dessus
 function showTip(el) {
   if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl); }
   clearTimeout(tipHide);
-  var lines = el.getAttribute('data-tip').split('\n');
-  tipEl.innerHTML = '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
+  var lines = el.getAttribute('data-tip').split('\n'), rich = el.hasAttribute('data-lk');
+  tipEl.classList.toggle('rich', rich);
+  tipEl.innerHTML = rich ? lkTipHtml(el) : '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
   tipEl.style.left = '0px'; tipEl.style.top = '0px'; tipEl.classList.add('on');
   var r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight, vw = document.documentElement.clientWidth;
   var cx = tipAt ? tipAt.x : r.left + r.width / 2, cy = tipAt ? tipAt.y : r.top;
@@ -6041,7 +6082,7 @@ function onTipOver(e) {
   var el = tipTarget(e);
   if (el === tipFor) return;
   hideTip(); tipFor = el;
-  if (el) tipTimer = setTimeout(function () { tipTimer = null; if (el.isConnected && tipFor === el) showTip(el); }, TIP_WAIT);
+  if (el) tipTimer = setTimeout(function () { tipTimer = null; if (el.isConnected && tipFor === el) showTip(el); }, el.hasAttribute('data-lk') ? 120 : TIP_WAIT);
 }
 function onTipDown(e) {
   hideTip();
@@ -6054,11 +6095,12 @@ function onTipDown(e) {
     showTip(el);
     swallowClick = true; // le toucher qui a servi à lire ne déclenche rien
   }, 450);
+  tipTap = el.hasAttribute('data-lk') ? el : null; // un lien s'ouvre d'un simple toucher, au lever du doigt
 }
 function onTipMove(e) { if (e.pointerType === 'mouse') tipAt = { x: e.clientX, y: e.clientY }; if (tipTimer && tipDown && (Math.abs(e.clientX - tipDown.x) > 10 || Math.abs(e.clientY - tipDown.y) > 10)) { clearTimeout(tipTimer); tipTimer = null; } }
 function onTipUp() {
-  if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
-  if (tipEl && tipEl.classList.contains('on')) { tipHide = setTimeout(hideTip, 1800); setTimeout(function () { swallowClick = false; }, 60); }
+  if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; if (tipTap && tipTap.isConnected) { showTip(tipTap); swallowClick = true; } }
+  if (tipEl && tipEl.classList.contains('on')) { tipHide = setTimeout(hideTip, tipEl.classList.contains('rich') ? 9000 : 1800); setTimeout(function () { swallowClick = false; }, 60); }
 }
 
 /* Les actions qui se font en deux touches. Une seule liste : en oublier une ici casserait sa confirmation. */
