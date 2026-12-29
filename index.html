@@ -1467,6 +1467,10 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .lkmini { pointer-events: auto; cursor: help; } .lkmini .portrait { pointer-events: none; }
 .tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
 .lkbig.many .lkbp, .lkbig.many .lkbp img { width: 66px; } .lkbig.many .lkbp img { height: 80px; } .tip.rich .lkbig.many .lkbp span { font-size: 12px; } .lkbig.many .lkbf { gap: 8px; }
+.lkrun { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); cursor: help; } .lkrun > .lkic { width: 18px; height: 18px; margin-right: 2px; } .lkone { display: flex; flex-direction: column; width: 34px; background: #000; border: 2px solid #000; } .lkone .portrait { display: block; flex: none; width: 100% !important; height: 34px !important; margin: 0; border: 0 !important; border-radius: 0; } .lkone b { font: 800 15px/18px var(--display); text-align: center; color: var(--fine); } .lkone.up { border-color: var(--accent); } .lkone.up b { background: var(--accent); color: #000; }
+.lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } .brief .bdwin .mwf { display: none; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk .lkic { display: none; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
+.lgp small { display: block; margin-top: 2px; color: var(--muted); font: 400 12px/1.2 var(--body); } .lgnone { color: var(--muted); }
+.bxway.on { background: var(--c, #e9ecf1); color: #000; font-weight: 700; box-shadow: none; } .bxway.on :is(span, svg, .ai) { color: #000 !important; } .bxway.on.s-corps { --c: var(--corps); } .bxway.on.s-esprit { --c: var(--esprit); } .bxway.on.s-ame { --c: var(--ame); } .bxway em { margin-left: 4px; padding: 2px 5px; background: #000; color: #fff; font: 700 10.5px/1 var(--body); text-transform: uppercase; letter-spacing: .03em; }
 .lkfaces { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; cursor: help; } .lkfaces .portrait { flex: none; width: 28px !important; height: 34px !important; margin: 0; border-radius: 2px; }
 .bdz { display: inline-flex; align-items: baseline; gap: 8px; padding: 5px 16px 7px 14px; background: #000; color: #ff4d5e; font: 900 34px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); } .bdz b { font-size: 42px; line-height: .8; } .bdz.up { background: #ff4d5e; color: #000; }
 .lgh { color: var(--ink) !important; margin: 30px 0 8px; font: 800 26px/1 var(--display); text-transform: uppercase; } .lgt { table-layout: fixed; width: 100%; border-collapse: collapse; } .lgt tr { border-top: 2px solid var(--line); } .lgt th { width: 216px; padding: 14px 16px 14px 0; text-align: left; vertical-align: top; } .lgt th b { display: block; font: 800 22px/1.05 var(--display); text-transform: uppercase; color: var(--accent); } .lgt th span { display: block; margin-top: 5px; color: var(--muted); font: 500 14px/1.2 var(--body); } .lgt td { padding: 14px 0; }
@@ -1649,7 +1653,8 @@ var STAT_LETTER = { corps: 'C', esprit: 'E', ame: 'Â' };
 var FLAGS = {
   endurant: { label: 'Endurant', desc: 'Malus de fatigue réduit de moitié' },
   debrouillard: { label: 'Débrouillard', desc: 'Bonus sur les tests de secours' },
-  veteran: { label: 'Vétéran', desc: 'Bonus à tous les tests' }
+  veteran: { label: 'Vétéran', desc: 'Bonus à tous les tests' },
+  brasdroit: { label: 'Bras droit', desc: 'Donne +1 de plus quand il soutient' }
 };
 
 /* Tout est un tag, sauf les trois stats. Un tag, on l'a ou on ne l'a pas.
@@ -1667,6 +1672,7 @@ var ELEMENTS = [
   { id: 's_ame', name: 'Force de conviction', cost: 2, w: 4, fx: [{ stat: 'ame' }] },
   { id: 'x_endurant', name: 'Second souffle', cost: 1, w: 5, fx: [{ flag: 'endurant' }] },
   { id: 'x_debrouille', name: 'Plan B', cost: 1, w: 5, fx: [{ flag: 'debrouillard' }] },
+  { id: 'x_brasdroit', name: 'Bras droit', cost: 1, w: 5, fx: [{ flag: 'brasdroit' }] },
   { id: 'x_veteran', name: 'Cicatrices', cost: 2, w: 2, fx: [{ flag: 'veteran' }] },
   { id: 'd_commando', name: 'Formation commando', cost: 2, w: 2, fx: [{ skill: 'combat' }, { skill: 'discretion' }] },
   { id: 'd_intrusion', name: "Stage d'intrusion", cost: 2, w: 2, fx: [{ skill: 'discretion' }, { skill: 'piratage' }] },
@@ -1865,18 +1871,21 @@ function supCards(r) {
   }).join('');
 }
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
-function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Avec ' + l.name + ', +1')) + '>' + LINK_ICON + '+1</span>' : ''; }
-function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + portrait({ n: l.n }) + '+1</span>' : ''; }
+function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Joue après ' + l.who.map(function (p) { return p.name; }).join(', ') + ' : +' + l.v)) + '>' + LINK_ICON + '+' + l.v + '</span>' : ''; }
+function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + linkFaces(l) + '+' + l.v + '</span>' : ''; }
+function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
 function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
+var CREW_RULE = '<b>Crew</b> : dans une mission, le premier jet n\'a rien, le deuxième a +1, le troisième +2, et ainsi de suite.', PAIR_RULE = '<b>Petit lien</b> : +1 à celui qui joue après l\'autre.';
+function linkRule(l) { return [l.some(function (x) { return x && x.crew; }) ? CREW_RULE : '', l.some(function (x) { return x && !x.crew; }) ? PAIR_RULE : ''].filter(Boolean).join('<br>'); }
 function lkTipHtml(el) {
   var me = el.getAttribute('data-me'), team = !G ? [] : G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
   return el.getAttribute('data-lk').split(',').map(function (i) {
     var x = LINKS[+i]; if (!x) return '';
     var ps = x.who.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean).sort(function (a, b) { return (b.name === me) - (a.name === me); });
-    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>+1</em></div><div class="lkbf">' + ps.map(function (p) {
+    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>' + (x.crew ? '+1 +2 +3…' : '+1') + '</em></div><div class="lkbf">' + ps.map(function (p) {
       var on = team.some(function (t) { return t.n === p.n; }); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
-  }).join('') + '<div class="lkbn"><b>+1 à chacun</b> quand ils sont sur la même mission. Encadré : dans ton équipe.</div>';
+  }).join('') + '<div class="lkbn">' + linkRule(el.getAttribute('data-lk').split(',').map(function (i) { return LINKS[+i]; })) + ' Encadré : dans ton équipe.</div>';
 }
 /* Sur une carte : le visage des personnes liées. Gris si elles ne sont pas dans l'équipe, allumé sinon. */
 function linkMini(a) {
@@ -1889,9 +1898,9 @@ function linkMini(a) {
   var faces = l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (is(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
   return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' + LINK_ICON + faces + '</span>';
 }
-/* Les gens liés sur une mission : leurs visages reliés par un trait, puis le bonus. */
+/* Les gens liés sur une mission, dans l'ordre des jets : un visage par jet, et son bonus dessous. */
 function linkChainHtml(g) {
-  return '<span class="lkpair on"' + lkTip([g.x], g.l[0].name) + '>' + g.l.map(function (a) { return '<span class="here">' + portrait({ n: a.n }) + '</span>'; }).join('<span class="lkline"><span>' + LINK_ICON + '</span></span>') + '<span class="lkt"><b>+1</b></span></span>';
+  return '<span class="lkrun"' + lkTip([g.x], g.l[0].a.name) + '>' + LINK_ICON + g.l.map(function (e) { return '<span class="lkone' + (e.v ? ' up' : '') + '">' + portrait({ n: e.a.n }) + '<b>' + (e.v ? '+' + e.v : '0') + '</b></span>'; }).join('') + '</span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
 function duoNear(a) {
@@ -1904,13 +1913,13 @@ function angeNear(a) {
   var n = a.tally && a.tally.sup || 0, need = G.cfg.supNeed || 5;
   return !n || (G.marksClosed && G.marksClosed.ange) || hasMark(a, 'ange') ? '' : '<div class="frow"><div class="ftag">' + markPill('ange') + '</div><div class="ffx">En vue : ' + plural(Math.min(n, need), 'soutien donné', 'soutiens donnés') + ' sur ' + need + '.</div></div>';
 }
-function linkRow(m) { var l = activeLinks(agentsIn(G, m).map(function (id) { return agentById(G, id); }).filter(Boolean)); return l.length ? '<div class="lkrow">' + l.map(linkChainHtml).join('') + '</div>' : ''; }
+function linkRow(m) { var l = linkRuns(m.nodes.map(function (nd, i) { return agentById(G, G.assign[key(m.id, i)]); }).filter(Boolean)); return l.length ? '<div class="lkrow">' + l.map(linkChainHtml).join('') + '</div>' : ''; }
 /* La mission a réussi avec des gens liés : le lien, et la phrase du commentateur sur eux quand il y en a une. */
 function linkWin(r) {
   if (!r.success) return ''; var on = [];
-  r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (a && linkPart(st.rec.bd) && on.indexOf(a) < 0) on.push(a); });
-  var out = activeLinks(on).map(function (g) {
-    var say = ''; g.l.forEach(function (a) { g.l.forEach(function (b) { var c = CAST_PAIR[a.name + '|' + b.name]; if (c && !say) say = c[0]; }); });
+  r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (a && !st.rec.fallback) on.push(a); });
+  var out = linkRuns(on).map(function (g) {
+    var say = ''; g.l.forEach(function (a) { g.l.forEach(function (b) { var c = CAST_PAIR[a.a.name + '|' + b.a.name]; if (c && !say) say = c[0]; }); });
     return '<div class="lkwin">' + linkChainHtml(g) + (say ? '<i>«\u00a0' + esc(say) + '\u00a0»</i>' : '') + '</div>';
   }).join(''); return out;
 }
@@ -1949,7 +1958,7 @@ var MARKS = [
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoCases || 10) + ' cases jouées ensemble, dans les mêmes missions'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
-  { id: 'ange', nom: 'Ange gardien', cond: function (c) { return (c.supNeed || 5) + ' soutiens donnés à des tests joués'; }, effet: function () { return 'Quand il soutient, il donne +2 au lieu de +1'; } },
+  { id: 'ange', nom: 'Ange gardien', cond: function (c) { return (c.supNeed || 5) + ' soutiens donnés à des tests joués'; }, effet: function () { return 'Quand il soutient, il donne +1 de plus'; } },
   { id: 'complet', nom: 'Suréquipé', cond: function (c) { return 'Premier agent dont les ' + c.slots + ' emplacements sont pris'; }, effet: function () { return 'Deux emplacements de plus'; } },
   { id: 'temeraire', nom: 'Téméraire', cond: function () { return 'Blessé pour la deuxième fois'; }, effet: function () { return 'Se relève tout de suite, et ne peut plus être blessé, même en ratant un secours'; } },
   { id: 'sangfroid', nom: 'Sang-froid', cond: function (c) { return (c.sangNeed || 5) + ' réussites de justesse'; }, effet: function () { return 'Une réussite de justesse ne le fatigue plus, dans toutes les actions'; } },
@@ -1960,7 +1969,8 @@ function marksOf(a) { return (a.marks || []).filter(function (id) { return MARK_
 function hasMark(a, id) { return marksOf(a).indexOf(id) >= 0; }
 function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 : 0); }
 /* Les liens entre personnages. C'EST LA LISTE À COMPLÉTER : une ligne par lien, avec les noms exacts du bassin (deux personnes ou un groupe) et le nom du lien, celui que le joueur lit.
-   Effet : +1 à chacun dès que deux personnes liées sont sur la même mission. Jamais plus de +1, même avec plusieurs liens. */
+   L'ordre des jets compte (Simon, 29 déc.) : dans une crew, le premier n'a rien, le deuxième +1, le troisième +2, etc. Dans un petit lien, +1 à celui qui joue après un autre.
+   But de Simon : personne dans deux crews, personne dans deux petits liens (l'onglet Liens montre ceux qui débordent). Une crew et un petit lien ne s'additionnent pas : le meilleur des deux compte. */
 var LINKS = [
   { who: ['Stan', 'Vieux Lazlo'], nom: 'Frères' },
   { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
@@ -1970,8 +1980,8 @@ var LINKS = [
   { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
   { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' },
   // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
-  { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong'] },
-  { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie'] },
+  { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong', 'Facundo', 'Edith Varga', 'Lâmina'] },
+  { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie', 'Simone Clarke', 'Vénus', 'La Diva'] },
   { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Madame Li', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan'] },
   { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Prototype', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet'] }
 ];
@@ -1986,9 +1996,25 @@ function linkBetween(x, y) { for (var i = 0; i < LINKS.length; i++) if (x !== y 
 function poolOf(names) { return names.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean); }
 /* Les personnes liées à un personnage, dans tout le bassin. */
 function linkMates(a) { return POOL.filter(function (p) { return linkBetween(a.name, p.name); }); }
-/* Celui qui donne le +1 à cet agent sur cette mission, s'il y en a un. */
-function linkHelp(G, a, m) {
-  var ids = agentsIn(G, m); for (var i = 0; i < ids.length; i++) { var o = agentById(G, ids[i]), l = o && linkBetween(a.name, o.name); if (l) return { id: o.id, n: o.n, name: o.name, nom: l.nom }; } return null;
+/* Ce que vaut un lien pour celui qui joue après ces gens-là : une crew grandit, un petit lien s'arrête à +1. */
+function linkGain(x, before) { return x.crew ? before : Math.min(1, before); }
+/* Le bonus de lien de cet agent sur la case ni : les autres personnes du lien qui jouent avant lui dans la mission. Une personne sur deux cases ne compte qu'une fois. */
+function linkHelp(G, a, m, ni) {
+  if (!(ni > 0)) return null; var prev = [], best = null;
+  for (var j = 0; j < ni; j++) { var o = agentById(G, G.assign[key(m.id, j)]); if (o && o.id !== a.id && prev.indexOf(o) < 0) prev.push(o); }
+  linksOf(a.name).forEach(function (x) {
+    var l = prev.filter(function (o) { return x.who.indexOf(o.name) >= 0; }), v = linkGain(x, l.length);
+    if (v && (!best || v > best.v)) best = { v: v, nom: x.nom, k: LINKS.indexOf(x), who: l.map(function (o) { return { id: o.id, n: o.n, name: o.name }; }), id: l[l.length - 1].id, n: l[l.length - 1].n, name: l[l.length - 1].name };
+  });
+  return best;
+}
+/* Les liens d'une suite de jets, dans l'ordre : pour chaque lien, un visage par jet et le bonus qu'il reçoit. */
+function linkRuns(seq) {
+  var seen = []; seq.forEach(function (a) { if (seen.indexOf(a) < 0) seen.push(a); });
+  return activeLinks(seen).map(function (g) {
+    var before = []; return { x: g.x, l: seq.filter(function (a) { return g.l.indexOf(a) >= 0; }).map(function (a) {
+      var v = linkGain(g.x, before.filter(function (o) { return o !== a; }).length); if (before.indexOf(a) < 0) before.push(a); return { a: a, v: v }; }) };
+  });
 }
 /* Le Duo : deux agents qui ont réussi assez de missions ensemble. Chacun a +1 quand l'autre est sur la même mission. */
 function duoHelps(G, a, m) { return hasMark(a, 'duo') && !!a.duo && agentsIn(G, m).indexOf(a.duo) >= 0; }
@@ -2007,7 +2033,7 @@ function fatigueCost(c, b, n) { var t = n * c.fatigueMalus; return b.flags.endur
 function natCapOf(c) { return Math.min(c.maxTarget, c.natCap || c.maxTarget); }
 function boostOf(G, k) { var b = G.boost && G.boost[k]; return b && b.aid === G.assign[k] ? b : null; }
 function boostN(G, k) { var b = boostOf(G, k), n = 0; if (b) for (var p in b.by) n += b.by[p]; return n; }
-function supVal(a) { return hasMark(a, 'ange') ? 2 : 1; }
+function supVal(a) { return 1 + (hasMark(a, 'ange') ? 1 : 0) + (build(a).flags.brasdroit ? 1 : 0); }
 function supSum(G, k) { return supportersOf(G, k).reduce(function (n, a) { return n + supVal(a); }, 0); }
 function extraN(G, k) { return boostN(G, k) + supSum(G, k); }
 function pointsLeft(G, pid) { var n = G.cfg.points || 0; for (var k in G.boost || {}) { var b = boostOf(G, k); if (b) n -= b.by[pid] || 0; } return Math.max(0, n); }
@@ -2024,10 +2050,11 @@ function cleanBoost(G) {
 /* Le plafond est atteint : un point de plus ne donnerait rien. Case cachée : on compte sur la pire action possible. */
 function boostFull(G, m, i) {
   var a = agentById(G, G.assign[key(m.id, i)]), nd = m.nodes[i]; if (!a) return true;
-  var t = nd.hidden ? Math.min.apply(null, ACTIONS.map(function (x) { return targetFor(G, a, x, m, false); })) + extraN(G, key(m.id, i)) : breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd).target;
+  var t = nd.hidden ? Math.min.apply(null, ACTIONS.map(function (x) { return targetFor(G, a, x, m, false, i); })) + extraN(G, key(m.id, i)) : breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd).target;
   return t >= G.cfg.maxTarget;
 }
-function breakdown(G, a, action, m, isFallback, nd) {
+function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de la case, quand on ne donne pas la case elle-même
+  if (at === undefined && nd && m.nodes) m.nodes.forEach(function (x, i) { if (x === nd || x.alt === nd) at = i; });
   var c = G.cfg, b = build(a), parts = [];
   parts.push({ label: STAT_LABEL[action.stat], v: a.stats[action.stat] + b.stat[action.stat], k: action.stat });
   if (c.baseBonus) parts.push({ label: 'base', v: c.baseBonus });
@@ -2039,7 +2066,7 @@ function breakdown(G, a, action, m, isFallback, nd) {
   if (ancienHelps(a, m)) parts.push({ label: 'Baptême du feu', v: 1 });
   if (loupHelps(a, m)) parts.push({ label: 'Loup solitaire', v: 1 });
   if (duoHelps(G, a, m)) parts.push({ label: 'Duo', v: 1 });
-  var lk = linkHelp(G, a, m); if (lk) parts.push({ label: lk.nom, v: 1, lien: lk });
+  var lk = linkHelp(G, a, m, at); if (lk) parts.push({ label: lk.nom, v: lk.v, lien: lk });
   if (nd && nd.bonus) parts.push({ label: nd.bonus.name, v: nd.bonus.v }); // un préparatif réussi a préparé cette case
   var raw = parts.reduce(function (n, x) { return n + x.v; }, 0), floor = floorFor(G, a);
   var t = Math.max(floor, Math.min(natCapOf(c), raw)); // le talent s'arrête au plafond naturel ; seuls les points bonus vont plus haut
@@ -2054,7 +2081,7 @@ function breakdown(G, a, action, m, isFallback, nd) {
 /* Une marque de légende (Baptême du feu, Loup solitaire) compte dans ce chiffre : la case porte une petite étoile. */
 function markBoost(bd) { return !!(bd && bd.parts && bd.parts.some(function (x) { return x.label === 'Baptême du feu' || x.label === 'Loup solitaire' || x.label === 'Duo'; })); }
 function rawTarget(G, a, action, m, isFallback, nd) { return breakdown(G, a, action, m, isFallback, nd).raw; }
-function targetFor(G, a, action, m, isFallback) { return breakdown(G, a, action, m, isFallback).target; }
+function targetFor(G, a, action, m, isFallback, at) { return breakdown(G, a, action, m, isFallback, null, at).target; }
 function breakdownText(bd) {
   return bd.parts.map(function (x, i) {
     return i === 0 ? x.label + ' ' + x.v : (x.v >= 0 ? '+' : '−') + Math.abs(x.v) + ' ' + x.label;
@@ -2716,7 +2743,7 @@ function launch(G) {
 }
 
 function offerElements(G, pid) {
-  var pool = ELEMENTS.slice(), out = [];
+  var pool = ELEMENTS.filter(function (e) { return G.cfg.support || e.id !== 'x_brasdroit'; }), out = [];
   if (pid && G.roster.some(function (a) { return a.owner === pid && a.injured; })) pool.push(HEAL);
   // Repos : seulement s'il y a de quoi effacer, au moins trois points de fatigue dans l'équipe.
   if (pid && G.cfg.fatigueOn && G.roster.reduce(function (n, a) { return n + (a.owner === pid && !a.injured ? fatiguePoints(a) : 0); }, 0) >= 3) pool.push(REST);
@@ -3023,6 +3050,7 @@ function flagText(flag) {
   var c = G ? G.cfg : cfg;
   if (flag === 'endurant') return 'Endurant : malus de fatigue réduit de moitié';
   if (flag === 'debrouillard') return 'Débrouillard : +' + c.fallbackBonus + ' sur les tests de secours';
+  if (flag === 'brasdroit') return 'Bras droit : quand il soutient, il donne +1 de plus';
   return 'Vétéran : +' + c.vetBonus + ' à tous les tests';
 }
 /* Une bulle s'écrit en lignes : le terme d'abord, puis une idée par ligne. */
@@ -3065,6 +3093,7 @@ var ACTION_ICON = {
 // Clés : endurant, debrouillard, veteran (traits) ; miracule, joker, ancien, loup (marques). Virtuose prend l'icône de son action.
 ACTION_ICON.endurant = '<path d="M10 2.5 16 5v4.6c0 3.7-2.6 6.6-6 7.9-3.4-1.3-6-4.2-6-7.9V5z"/>';
 ACTION_ICON.debrouillard = '<path d="M12.6 3.3a3.6 3.6 0 0 0-4.5 4.5L3 12.9 5.1 15l5.1-5.1a3.6 3.6 0 0 0 4.5-4.5l-2 2-2-2z"/>';
+ACTION_ICON.brasdroit = '<circle cx="7.5" cy="6.5" r="3"/><path d="M2 16.5c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5M15.5 4.5v5M13 7h5"/>';
 ACTION_ICON.veteran = '<path d="M4 6.5 10 3l6 3.5M4 11 10 7.5 16 11M4 15.5 10 12l6 3.5"/>';
 ACTION_ICON.miracule = '<path d="M10 2.5c.6 3.8 1.7 4.9 5.5 5.5-3.8.6-4.9 1.7-5.5 5.5-.6-3.8-1.7-4.9-5.5-5.5 3.8-.6 4.9-1.7 5.5-5.5zM15.5 13.5c.3 1.6.8 2.1 2.3 2.3-1.5.3-2 .8-2.3 2.3-.3-1.5-.8-2-2.3-2.3 1.5-.2 2-.7 2.3-2.3z"/>';
 ACTION_ICON.joker = '<rect x="4.5" y="2.5" width="11" height="15" rx="1.8"/><path d="M10 6.5v5.5a1.8 1.8 0 0 1-3.4.8"/>';
@@ -3292,6 +3321,15 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.5', date: '29 décembre 2026', items: [
+    'Crews : le bonus grandit avec l\'ordre des jets. Le premier de la crew n\'a rien, le deuxième a +1, le troisième +2, et ainsi de suite.',
+    'Petits liens : +1 à ceux qui jouent après quelqu\'un du même lien. Le premier n\'a rien.',
+    'Attribution : la crew se lit dans l\'ordre des cases, un visage par jet, avec son bonus dessous.',
+    'Pègre : Facundo, Edith Varga et Lâmina. Féministes : Simone Clarke, Vénus et La Diva.',
+    'Onglet Liens : « À régler » montre les agents dans deux petits liens ou dans deux crews.',
+    'Nouveau tag en récompense, Bras droit : quand il soutient, il donne +1 de plus.',
+    'Case à deux savoir-faire : celui qui est actif est marqué, et les deux ne changent plus de place.'
+  ] },
   { v: '0.4.4', date: '29 décembre 2026', items: [
     'Quatre crews : la Pègre, les Féministes, la Haute et les Crados de la rue. +1 à chacun quand au moins deux sont sur la même mission.',
     'Les liens Médecins et Détectives sont retirés.',
@@ -4154,7 +4192,7 @@ function missionHtml(m, opts) {
 /* Devant une case cachée, on ne connaît pas l'action : on montre ce que l'agent vaut de sa pire à sa meilleure action sur cette mission. */
 function blindRange(a, m, i) { // i : la case tenue par cet agent, pour compter ses points bonus
   var n = i >= 0 && G.assign[key(m.id, i)] === a.id ? extraN(G, key(m.id, i)) : 0;
-  var v = ACTIONS.map(function (act) { return Math.round(chance(Math.min(G.cfg.maxTarget, targetFor(G, a, act, m, false) + n)) * 100); });
+  var v = ACTIONS.map(function (act) { return Math.round(chance(Math.min(G.cfg.maxTarget, targetFor(G, a, act, m, false, i) + n)) * 100); });
   return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), avg: v.reduce(function (n, x) { return n + x; }, 0) / v.length };
 }
 function blindText(r) { return r.lo === r.hi ? String(r.lo) : r.lo + '–' + r.hi; }
@@ -4181,10 +4219,12 @@ function assignStep(m, i, shown, sel) {
   var nd = m.nodes[i], undec = !!nd.alt && !routePicked(G, m, i);
   var way = function (x, main) {
     var on = !undec && main, peek = shown !== nd && x === shown;
-    return '<button class="bxway' + (on ? ' on' : undec ? ' undec' : ' off') + (peek ? ' peek' : '') + '" ' + (on && shown === nd ? 'data-act="col"' : 'data-act="route"' + (main ? ' data-keep="1"' : '') + ' data-mid="' + m.id + '"') + ' data-id="' + i + '">' + nodeName(x) + '</button>';
+    return '<button class="bxway' + (on && !x.hidden ? ' s-' + ACTION_BY_ID[x.action].stat : '') + (on ? ' on' : undec ? ' undec' : ' off') + (peek ? ' peek' : '') + '" ' + (on && shown === nd ? 'data-act="col"' : 'data-act="route"' + (main ? ' data-keep="1"' : '') + ' data-mid="' + m.id + '"') + ' data-id="' + i + '" aria-pressed="' + on + '">' + nodeName(x) + (on ? '<em>Actif</em>' : peek ? '<em>Aperçu</em>' : '') + '</button>';
   };
+  // Les deux voies gardent toujours la même place : seule la marque « Actif » se déplace.
+  var ways = nd.alt ? [[nd, true], [nd.alt, false]].sort(function (a, b) { return String(a[0].uid).localeCompare(String(b[0].uid), 'fr', { numeric: true }); }).map(function (w) { return way(w[0], w[1]); }).join('') : '';
   return '<div class="bxs' + (sel ? ' sel' : '') + '"><button class="bxpic" ' + (undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"') + ' data-id="' + i + '" aria-pressed="' + sel + '" aria-label="Case ' + (i + 1) + (nd.label && m.big ? ' : ' + esc(nd.label) : '') + '">' + (m.big ? '<img alt="" src="' + scenePic(nd) + '">' : '') + '<i>' + (i + 1) + '</i>' + (m.big ? '<span>' + esc(nd.label) + '</span>' : '') + '</button>' +
-    '<div class="bxways">' + (nd.alt ? way(nd, true) + way(nd.alt, false) : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + ptStep(m, i) + supBtn(m, i) + '</div>';
+    '<div class="bxways">' + (nd.alt ? ways : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + ptStep(m, i) + supBtn(m, i) + '</div>';
 }
 /* D'où viennent les chiffres d'une étape : une ligne par agent, du meilleur au moins bon, avec son calcul. Au survol sur ordinateur, ici pour un téléphone aussi. */
 function whyHtml(m, selNi, rows, shown) {
@@ -4289,7 +4329,7 @@ function matrixHtml(m, comic) {
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && !a.injured && !(r.at && r.at !== m.id) && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '+' + linkPart(c.bd).v + '</i>' : '') + '</button>';
     }).join('');
     // Il a déjà joué cette mission et l'a ratée : une bande à la place de ses chiffres, qui ne servent plus.
     var done = !held && !a.injured && triedIt(G, m, a);
@@ -4979,12 +5019,12 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
     tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue ? TIP.fatigue() : 'Fatigue') + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
-  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + portrait({ n: linkPart(rec.bd).n }) + '+1</span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
+  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
-    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 51 : stack ? 66 : 73) : mk.length ? 52 : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
-    if (stack) var resBox = '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 104) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
+    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 64 : stack ? 69 : 74) : mk.length ? 59 : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
+    if (stack) var resBox = '<div class="bdres' + (col1 && mk.length ? ' brief' : '') + '" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 92) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
       (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
       (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
     // Un tag gagné passe devant tout, même le mot du résultat.
@@ -5392,7 +5432,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>+1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>' + (x.crew ? '+1, +2, +3… selon son rang dans la mission.' : '+1 s\'il joue après l\'autre.') + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
@@ -5451,13 +5491,15 @@ var galSaid = false;
 var galTab = 'agents';
 function galTabs() { return '<div class="tabs" role="tablist">' + [['agents', 'Agents'], ['liens', 'Liens']].map(function (t) { return '<button class="tab' + (galTab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (galTab === t[0]) + '" data-act="galTab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
 /* Le tableau des liens : une rangée par crew, une par petit lien, puis ceux qui n'ont pas de crew. */
-function galWho(ps) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span></button>'; }).join('') + '</div>'; }
-function galRow(nom, ps) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + galWho(ps) + '</td></tr>'; }
+function galWho(ps, sub) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span>' + (sub ? '<small>' + esc(sub(p)) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
+function galRow(nom, ps, sub) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
 function viewLinks() {
   var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by)); };
   var out = POOL.filter(function (p) { return !linksOf(p.name).some(function (x) { return x.crew; }); }).sort(by), some = out.filter(function (p) { return linksOf(p.name).length; }), none = out.filter(function (p) { return !linksOf(p.name).length; });
   var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
-  return '<p class="lead">+1 à chacun quand au moins deux agents d\'un même lien sont sur la même mission.</p>' +
+  // Le but : une crew et un petit lien au plus par personne. Ceux qui débordent sont ici.
+  var many = function (crew) { return function (p) { return linksOf(p.name).filter(function (x) { return !!x.crew === crew; }); }; }, dbl = function (nom, crew) { var f = many(crew); return galRow(nom, POOL.filter(function (p) { return f(p).length > 1; }).sort(by), function (p) { return f(p).map(function (x) { return x.nom; }).join(' et '); }); };
+  return '<p class="lead">' + CREW_RULE + '<br>' + PAIR_RULE + '</p>' + table('À régler', dbl('Dans deux petits liens', false) + dbl('Dans deux crews', true)) +
     table('Crews', LINKS.filter(function (x) { return x.crew; }).map(sorted).join('')) + table('Petits liens', LINKS.filter(function (x) { return !x.crew; }).map(sorted).join('')) +
     table('Sans crew', galRow('Ont un petit lien', some) + galRow('Aucun lien', none));
 }
