@@ -1597,6 +1597,31 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
   .topright { gap: 3px !important; } .topright .verchip { padding-inline: 4px; letter-spacing: -.03em; } .topright .modebtn { padding-inline: 7px !important; } .titlebar { gap: 4px !important; } .titlebar .logo { font-size: 22px !important; }
 }
 .mx:not(.bd) .mxlh { width: 0; min-width: 100%; }
+/* v0.4.19 : la révélation sur téléphone */
+.mb { gap: 12px; } .mbs { position: relative; display: grid; gap: 10px; } .bdcard.mb.soon .mbs { filter: brightness(.45); }
+.mbtop { position: relative; display: grid; gap: 6px; padding: 16px 14px; border: 3px solid #000; background: #0c1018; overflow: hidden; } .mbtop > img { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; opacity: .75; -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%); mask-image: linear-gradient(90deg, transparent, #000 75%); } .mbtop > :not(img) { position: relative; }
+.mbk { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; color: var(--muted); font: 700 15px/1.1 var(--display); text-transform: uppercase; } .mbk svg { width: 13px; height: 13px; color: var(--accent); } .resolving .mbtop h3 { margin: 0; color: var(--accent); font: 900 34px/1 var(--display); text-transform: uppercase; } .mbs2 { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.mbp { border: 3px solid #000; background: #0c1018; } .mbp.fb { margin-top: -10px; border-color: var(--accent); }
+.mbh { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 0 0 12px; font-family: var(--display); text-transform: uppercase; } .mbn { color: #fff; font: 900 22px/1 var(--display); } .mbn small { color: var(--fine); font: 700 15px/1 var(--display); } .mbl { min-width: 0; color: #fff; font: 800 16px/1.05 var(--display); padding: 5px 0; }
+.mba { display: inline-flex; align-items: center; gap: 7px; align-self: stretch; margin-left: auto; padding: 0 12px; background: currentColor; font: 800 17px/1 var(--display); white-space: nowrap; } .mba > * { color: #000; } .mba .ai { width: 19px; height: 19px; margin: 0; color: #000; }
+.mbsos { color: var(--accent); font: 400 27px/1 Bangers, Impact, sans-serif; letter-spacing: .03em; }
+.mbi { position: relative; height: min(62vw, 330px); overflow: hidden; } .mbi > * { position: absolute; } .mbp.fb .mbi { height: min(54vw, 290px); }
+.mbman { left: 62%; bottom: -3%; height: 112%; width: auto; max-width: none; aspect-ratio: 4 / 3; margin-left: calc(min(62vw, 330px) * -.747); } .mbp.fb .mbman { margin-left: calc(min(54vw, 290px) * -.747); } .mbman.port { aspect-ratio: 3 / 4; height: 150%; bottom: auto; top: 6%; margin-left: calc(min(62vw, 330px) * -.56); } .mbp.pend .mbman { filter: grayscale(1) brightness(.5); }
+.mbleft { left: 8px; top: 8px; display: grid; justify-items: start; gap: 5px; max-width: 46%; } .mbc { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px 0 6px; background: #000; color: var(--accent); font: 800 16px/1 var(--display); } .mbc .portrait { width: 22px !important; height: 26px !important; margin: 0; border: 0 !important; border-radius: 0; } .mbc svg { width: 17px; height: 17px; flex: none; } .mbc > span:not(.portrait) { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+.mbtale { padding: 5px 8px 6px; background: #fff; color: #000; border: 2px solid #000; font: italic 400 13px/1.25 var(--body); } .mbtale b { font-style: normal; }
+.mbw { left: 10px; bottom: 12px; rotate: -6deg; transform-origin: 0 100%; font: 400 50px/1 Bangers, Impact, sans-serif; letter-spacing: .02em; white-space: nowrap; -webkit-text-stroke: 8px #000; paint-order: stroke fill; } .mbw.wl { font-size: 40px; } .success .mbw { color: #62e39c; } .cost .mbw { color: #ffd23f; } .fail .mbw { color: #ff5d6c; }
+.mbwho { right: 0; bottom: 0; display: grid; justify-items: end; gap: 4px; cursor: pointer; } .mbname { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; background: #2a2f38; color: #000; font: 900 20px/1 var(--display); text-transform: uppercase; white-space: nowrap; border: 3px solid #000; border-right: 0; border-bottom: 0; } .pend .mbname { color: var(--muted); } .mbo { display: grid; place-items: center; min-width: 18px; height: 18px; border-radius: 4px; color: #000; font: 700 12px/1 var(--body); box-shadow: 0 0 0 2px #000; }
+.mbf { display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 0 12px; background: #ff4d5e; color: #000; font: 900 17px/1 var(--display); text-transform: uppercase; } .mbf.was { background: #000; color: #ff4d5e; } .mbf.ok { background: #000; color: var(--accent); } .mbf .portrait { width: 20px !important; height: 24px !important; margin: 0; border: 0 !important; border-radius: 0; } .mbf svg { width: 15px; height: 15px; }
+.mbr { display: grid; grid-template-columns: 74px 62px minmax(0, 1fr) 20px 58px; align-items: center; height: 50px; } .mbg { display: grid; place-items: center; align-self: stretch; background: currentColor; font: 900 29px/1 var(--display); } .mbg { color: var(--k); } .mbg.s-corps { --k: var(--corps); } .mbg.s-esprit { --k: var(--esprit); } .mbg.s-ame { --k: var(--ame); }
+.mbg i { color: #000; font-style: normal; } .mbpc { padding-left: 12px; color: #fff; font: 700 16px/1 var(--mono); white-space: nowrap; } .mbd { justify-self: end; } .mbd .d2 svg { width: 32px; height: 32px; } .mbd .d2 { min-width: 70px; } .mbr em { text-align: center; color: var(--fine); font: 800 24px/1 var(--display); } .mbt { text-align: center; font: 900 38px/1 var(--display); } .success .mbt { color: #62e39c; } .cost .mbt { color: #ffd23f; } .fail .mbt { color: #ff5d6c; }
+.mbp.skip .mbr { display: none; } .mbp.skip .mbi { height: 130px; } .mbp.skip .mbman { height: 200%; bottom: auto; top: 4%; margin-left: -98px; } .mbskip { left: 12px; bottom: 12px; color: #c9d2da; font: 900 34px/1 var(--display); text-transform: uppercase; } .mbmk { padding: 8px; }
+.mb .bdverd { margin: 0; padding: 14px 0 22px; } .mbf s { font: 800 17px/1 var(--mono); text-transform: none; }
+@media (max-width: 759px) { .resfoot.go { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 41; margin: 0; padding: 0; width: auto; } #app:has(.resfoot.go) ~ #caster, body:has(.resfoot.go) #caster { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .mbp:not(.pend) .mbman { animation: bddrift 14s cubic-bezier(.2, .5, .5, 1) both; } .mbp.live.ph0 .mbman { animation: bdman .46s cubic-bezier(.2, 1.4, .4, 1), bddrift 14s cubic-bezier(.2, .5, .5, 1) both; }
+  .mbp.fb.live.ph0 { animation: mbin .3s cubic-bezier(.2, 1.4, .4, 1); } @keyframes mbin { from { transform: translateY(-26px); opacity: 0; } }
+  .mbp.live.ph2 .mbw { animation: bdono .32s cubic-bezier(.2, 0, .2, 1); } .mbp.live.ph2 .mbt { animation: bdpop .28s cubic-bezier(.2, 1.6, .4, 1) .1s both; }
+}
 </style>
 </head>
 <body>
@@ -3439,6 +3464,13 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.19', date: '29 décembre 2026', items: [
+    'Révélation sur téléphone, refaite. Une case par test, toujours bâtie pareil : l’étape et l’action en haut, le dessin au milieu, le calcul du jet en bas.',
+    'Le secours a sa propre case, juste sous le test raté. Il ne cache plus rien.',
+    'À gauche ce qui aide le jet, à droite l’agent et ce qui lui arrive.',
+    'Le compte des missions réussies et échouées est retiré. Sur téléphone, Continuer est toujours en bas à droite.',
+    'Les grandes missions se lisent de la même façon que les préparatifs.'
+  ] },
   { v: '0.4.18', date: '29 décembre 2026', items: [
     'Recrutement : on choisit parmi deux fois plus d’agents que l’équipe. Cinq agents, dix candidats.',
     'Trier et filtrer : par crew et par lien.',
@@ -5216,6 +5248,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
 }
 var bdZoom = null; // la case regardée de près, une fois la mission finie : un geste à soi, pas partagé
 function bdHtml(r, ri, first, vi, pos, after, ti) {
+  if (bdTall()) return mbHtml(r, ri, first, vi, pos, after, ti, null);
   var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall), over = vi <= pos, live = pos >= ti && !over, onTitle = pos === ti, cam = onTitle ? bdBox(pg.T) : null; pg.tall = tall; pg.front = '';
   var panels = '', insets = '';
   for (var i = 0; i < n; i++) {
@@ -5412,7 +5445,43 @@ function slamPlace() {
 }
 /* Le coup de tampon : énorme, en travers de toute la planche, qui tremble sous le choc. Puis il laisse sa place au tampon rangé dans la case titre. */
 function bdSlam(ok) { return '<div class="bdslam ' + (ok ? 'ok' : 'ko') + '" aria-hidden="true"><i></i><b>' + (ok ? 'Réussie' : 'Échouée') + '</b></div>'; }
+/* ---- La même BD sur téléphone ----
+   Pas une page réduite : de vraies cases, l'une sous l'autre, toutes bâties pareil (Simon, 29 déc. : « améliorer le design CRAP »).
+   Une bande en haut : l'étape et l'action. Le dessin, libre. Une bande en bas : la cible, la chance, les dés, le total, toujours aux mêmes places.
+   Sur le dessin, à gauche ce qui aide le jet et le résultat ; à droite l'agent et ce qui lui arrive.
+   Un secours est une case de plus, collée sous le test raté. Même déroulé que la planche (G.reveal, G.rphase). */
+function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
+  var a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, act = ACTION_BY_ID[rec.action], fb = !!rec.fallback;
+  var pend = phase < 0, landed = phase >= 2, state = pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait'), cls = state + (live ? ' live ph' + phase : '');
+  var mv = pend ? '' : bdTime(k, live, true), mk = landed ? testMarks(rec) : [], lk = !pend && linkPart(rec.bd);
+  var man = !a.n ? '' : !pend && POSES ? '<img class="mbman" decoding="sync" alt="" src="' + poseSrc(a, landed ? rec : trying(rec)) + '" style="' + (live && !phase ? '' : mv) + '">' : '<img class="mbman port" decoding="sync" alt="" src="' + hdSrc(a) + '">';
+  var art = '<img class="bdsc" decoding="sync" alt="" src="' + scene + '" style="object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%"><i class="bdtint"></i>' + (landed ? '<i class="bdray" style="--at:62%"></i>' : '') + man + (live && landed ? '<i class="bdflash"></i>' : '');
+  var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + linkFaces(lk) + '<b>+' + lk.v + '</b></span>' : '') + (landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '');
+  var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
+  var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue −' + fatigueCost(G.cfg, build(a), fNow) + '</span>' : '') +
+    (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
+  var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
+  return '<section class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '<small>/' + n + '</small></b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
+    '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
+    '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + '</div>' +
+    '<footer class="mbr">' + (pend ? '' : '<b class="mbg s-' + act.stat + '"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><i>≤ ' + rec.target + '</i></b><span class="mbpc">' + pct(rec.target) + '</span>' + (phase >= 1 ? '<span class="mbd">' + diceHtml(rec, !landed) + '</span>' : '') + (landed ? '<em>=</em><b class="mbt">' + rec.roll + '</b>' : '')) + '</footer>' +
+    (mk.length ? '<div class="mbmk">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') + '</section>';
+}
+function mbHtml(r, ri, first, vi, pos, after, ti, forBig) {
+  var big = r.mission.big, n = r.plan.length, over = vi <= pos, start = big ? ti : first, live = pos >= start && !over, onTitle = big && pos === ti, t = String(r.mission.title), ph = BIG_PHOTO[big ? t : r.mission.place], out = '';
+  r.plan.forEach(function (pl, i) {
+    var main = null, fb = null, mi = 0, fi = 0, mt = '', ft = '', scene = big ? 'img/bd/' + BD_SCENE[pl.label] + '.webp' : 'img/plan/' + ph + '.webp', label = big ? pl.label : '';
+    r.steps.forEach(function (st, k) { if (st.rec.node !== i + 1) return; if (st.rec.fallback) { fb = st.rec; fi = first + k; ft = taleOf(r, k); } else { main = st.rec; mi = first + k; mt = taleOf(r, k); } });
+    out += main && mi <= pos ? mbShot(main, label, mi < pos ? 2 : (G.rphase || 0), mi === pos, i, n, mi, scene, false, mt) : mbShot(pl, label, -1, false, i, n, mi, scene, over, '');
+    if (fb && fi <= pos) out += mbShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, i, n, fi, scene, false, ft);
+  });
+  var vm = over && r.success ? verdictMarks(r) : [];
+  return '<div class="bdcard mb' + (pos < start ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="mbs"><header class="mbtop"' + (onTitle ? ' id="livestep"' : '') + '>' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
+    '<span class="mbk">' + (big ? STAR + 'Grande mission' : 'Préparatif' + (forBig && forBig.title ? ' pour ' + STAR + esc(forBig.title) : '')) + '</span><h3>' + esc(t) + '</h3><span class="mbs2">' + (big ? '' : '<i>' + esc(r.mission.place) + '</i>') + '<span class="pips"' + tip(TIP.difficulte()) + '>' + pips(r.mission.diff) + '</span></span></header>' + out + (vi === pos ? bdSlam(r.success) : '') + '</div>' +
+    (over ? '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 300, h: 1000 }) + '</div>' + (big ? linkWin(r) : '') : '') + (big && vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
+}
 function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
+  if (bdTall()) return mbHtml(r, ri, first, vi, pos, after, -1, forBig);
   var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall, true), over = vi <= pos, live = pos >= first && !over, panels = '', insets = '', spot = null;
   pg.tall = tall; pg.sub = true; pg.front = ''; var low = tall; /* planche plus haute que l'écran : le sceau vient à la fin */ pg.scene = 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp';
   r.plan.forEach(function (pl, i) {
@@ -5480,14 +5549,7 @@ function viewResolve() {
   var gone = G.expiredNow || [];
   if (!G.results.length) head = '<p class="lead">Personne n\'est parti. Toute la cellule a récupéré.</p>';
   if ((G.results.length || gone.length) && idx <= pos) {
-    // Le total de la ronde : ce qui est gagné, moins ce que coûtent les missions ratées et expirées.
-    var won = G.results.filter(function (r) { return r.success; }), bad = G.results.filter(function (r) { return !r.success; });
-    var parts = [];
-    if (won.length) parts.push(plural(won.length, 'mission réussie', 'missions réussies'));
-    if (bad.length) parts.push(plural(bad.length, 'échouée', 'échouées'));
-    if (gone.length) parts.push(plural(gone.length, 'expirée', 'expirées'));
-    head += '<div class="headline' + (idx === pos ? ' new' : '') + (bad.length || gone.length ? ' neg' : '') + '"><div class="k2">' + parts.join(', ') + '</div></div>' +
-      gone.map(function (x) { return '<div class="gone"><span><b>' + esc(x.title) + '</b> : le jour J est passé. La cellule est défaite.</span></div>'; }).join('');
+    head += gone.map(function (x) { return '<div class="gone"><span><b>' + esc(x.title) + '</b> : le jour J est passé. La cellule est défaite.</span></div>'; }).join('');
   }
   // L'acte est bouclé : on le dit en grand, avec ce qui vient. Personne ne doit se demander si la partie est finie.
   var bigRes = G.results.filter(function (r) { return r.mission.big; });
@@ -5511,7 +5573,7 @@ function viewResolve() {
     ? '<button class="btn ghost" data-act="revealAll">Tout afficher</button>'
     : (multi(G) && G.ready[ME] ? playersHtml() : goBtn('afterResolve', 'Continuer', '', ''));
   // La vitesse est en haut, à une place fixe : un réglage ne doit pas se sauver sous le doigt pendant que la page défile.
-  return '<div class="wrap resolving">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + '<div class="missions">' + cards + '</div>' + head + legend + '<div class="row resfoot acts">' + btn + '</div></div>';
+  return '<div class="wrap resolving">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + '<div class="missions">' + cards + '</div>' + head + legend + '<div class="row resfoot acts' + (done && !(multi(G) && G.ready[ME]) ? ' go' : '') + '">' + btn + '</div></div>';
 }
 
 /* ---- Récompense ----
