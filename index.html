@@ -601,6 +601,9 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 13px; text-align: left; }
 .mxlead.away .mxname, .mxlead.away .mxtags { opacity: .45; }
 .mxcells.away .mxc { opacity: .35; } /* placé ailleurs ou blessé : toute la ligne s'éteint, chiffres compris */
+html.bdmode .bxfx .retryk { color: #ff8a94; }
+.mxlead.tried .portrait { filter: grayscale(1) brightness(.7); } .mxlead.tried :is(.mxname, .mxtags, .plst, .ministats) { opacity: .45; }
+.mxdone { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 18px; border: 2px solid #000; color: var(--muted); background: repeating-linear-gradient(-45deg, #14161a 0 12px, #20242a 12px 24px); font-size: 14px; } .mxdone b { padding: 4px 9px 6px; background: #0c1018; color: #fff; font: 900 21px/1 var(--display); text-transform: uppercase; white-space: nowrap; rotate: -2deg; } @media (max-width: 760px) { .mxdone { padding: 0 8px; } .mxdone b { font-size: 17px; } .mxdone span { display: none; } }
 .apic.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
 .mxrow.here .mxname { color: var(--ink); }
 .mxh { height: 30px; } .mxh i { position: absolute; top: 0; left: 2px; font-size: 9px; } .mxh { position: relative; }
@@ -3203,6 +3206,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.98', date: '28 décembre 2026', items: [
+    'Grande mission retentée : ceux qui l\'ont déjà jouée sont regroupés en bas, en gris, avec « Déjà joué » en travers de leur rangée.'
+  ] },
   { v: '0.3.97', date: '28 décembre 2026', items: [
     'Révélation : on voit qui soutient, avec son portrait, son nom et son +1, sur la case de l\'agent aidé.',
     'Nouveau tag légendaire, Ange gardien : après 2 soutiens, chaque soutien de cet agent vaut +2 au lieu de +1.',
@@ -4098,7 +4104,7 @@ function matrixHtml(m, comic) {
   rows.forEach(function (r, i) { order[r.a.id] = i; });
   rows.sort(function (x, y) {
     // En bas, dans l'ordre : les fatigués, ceux partis ailleurs, les blessés. On ne touche pas par réflexe un agent qui ne devrait pas partir.
-    var rk = function (r) { return r.a.injured ? 3 : (r.at && r.at !== m.id ? 2 : (r.a.fatigue && r.at !== m.id ? 1 : 0)); }, ax = rk(x), ay = rk(y);
+    var rk = function (r) { return r.a.injured ? 4 : m.tried && m.tried[r.a.id] ? 3 : (r.at && r.at !== m.id ? 2 : (r.a.fatigue && r.at !== m.id ? 1 : 0)); }, ax = rk(x), ay = rk(y);
     if (ax !== ay) return ax - ay;
     // Tout en haut : les agents déjà placés sur cette mission, dans l'ordre de leurs cases. On voit d'un coup qui est là.
     var hx = x.at === m.id ? firstHeld(x) : -1, hy = y.at === m.id ? firstHeld(y) : -1;
@@ -4148,7 +4154,10 @@ function matrixHtml(m, comic) {
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
         tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<b>?</b>' : '<span>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
     }).join('');
-    var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
+    // Il a déjà joué cette mission et l'a ratée : une bande à la place de ses chiffres, qui ne servent plus.
+    var done = !held && !a.injured && m.tried && m.tried[a.id];
+    if (done) cells = '<span class="mxdone"' + tip('Une mission ratée se retente avec une autre équipe') + '><b>Déjà joué</b><span>Une autre équipe doit y aller</span></span>';
+    var rc = held ? ' here' : done ? ' tried' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo, le nom, les trois stats et les tags (sur grand écran). Le reste est dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
     left.push('<div class="mxlead' + rc + '"><button class="mxwho" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"><span class="mxpic">' + agentPic(a) + '</span>' +
       '<span class="mxid"><span class="mxname">' + esc(a.name) + '</span>' + miniStats(a) + '<span class="mxtags">' + tagsHtml(a, true) + '</span></span></button></div>');
