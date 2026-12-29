@@ -1476,6 +1476,30 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 .cbig .cbf { margin-top: 6px; color: var(--muted); }
 .csteps, html.bdmode .csteps { gap: 0; background: var(--panel); border: 2px solid #000; } .csteps .cst, html.bdmode .csteps .cst { border: 0; background: none; box-shadow: none; } .csteps .cst + .cst { border-left: 1px solid var(--line); }
 .cday { align-self: center; margin-left: auto; margin-right: 16px; color: var(--muted); font: 600 14px/1.1 var(--body); white-space: nowrap; } .cday b { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; } .cday + .projbtn { margin-left: 0; } .cbig .cday { position: relative; padding: 5px 9px 6px; background: #0c1018e0; margin-right: 0; } @media (max-width: 600px) { .tabs .cday { display: none; } .tabs .cday + .projbtn { margin-left: auto; } } @media (min-width: 601px) { .cbig .cday.dbl { display: none; } }
+.footrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .footrow .helpbar { margin: 0; min-height: 0; }
+.btn.go, html.bdmode .btn.go, .bdpop .popfoot .btn.go { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; min-height: 72px; min-width: 210px; padding: 11px 28px 12px 22px; overflow: hidden; text-align: left; transition: transform .12s cubic-bezier(.2, 1.6, .4, 1), box-shadow .12s, background .15s; }
+.btn.go b { display: flex; align-items: center; gap: 9px; font: 900 38px/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; } .btn.go b i { font-style: normal; font-size: 30px; } .btn.go small { font: 600 13px/1.1 var(--body); text-transform: none; opacity: .8; }
+.btn.go { border-radius: 10px; box-shadow: 0 5px 0 #8f7312; } html.bdmode .btn.go, .bdpop .popfoot .btn.go { border: 3px solid #000; border-radius: 0; box-shadow: 6px 7px 0 #000; }
+.btn.go.ghost { box-shadow: 0 4px 0 #000; } html.bdmode .btn.go.ghost { box-shadow: 5px 6px 0 #000; } .btn.go:not(.set):hover { transform: translateY(-3px) rotate(-.6deg); } html.bdmode .btn.go:not(.set):hover { box-shadow: 8px 11px 0 #000; } .btn.go:not(.ghost, .set):hover { background: #ffe27a !important; }
+.btn.go:active:not([disabled]), html.bdmode .btn.go:active:not([disabled]) { transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; transition-duration: .03s; }
+.btn.go.set, html.bdmode .btn.go.set, .bdpop .popfoot .btn.go.set { background: #5fd596; color: #04170c; transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; }
+.gorow { padding: 2px 0 10px; gap: 12px 18px; } .btn.go > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn.go.hot::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 26%; background: linear-gradient(90deg, transparent, #fffbe6d9, transparent); transform: skewX(-20deg); animation: goshine 3.2s ease-in-out infinite; } @keyframes goshine { 0%, 62% { left: -40%; } 92%, 100% { left: 125%; } }
+  .btn.go.hot { animation: gobeat 1.6s cubic-bezier(.3, 0, .3, 1) infinite; } .btn.go.hot:hover, .btn.go.hot:active { animation: none; } @keyframes gobeat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.035; } 90% { scale: .995; } }
+  .btn.go.set { animation: goset .34s cubic-bezier(.2, 1.7, .4, 1); } @keyframes goset { 0% { scale: 1.14; rotate: -2deg; background: #fff; } 45% { scale: .96; } 100% { scale: 1; rotate: 0deg; } }
+}
+@media (max-width: 560px) { .btn.go, html.bdmode .btn.go, .bdpop .popfoot .btn.go { min-height: 62px; min-width: 0; padding: 9px 20px 10px 16px; } .btn.go b { font-size: 31px; } }
+.cast { align-items: flex-end; } .castmic { margin-bottom: -12px; } @media (min-width: 761px) { #caster { bottom: 26px; } }
+.oddrow { min-height: 42px; align-items: center; } .oddrow .mxodds { margin: 0; align-items: center; }
+.mxc > b { font: 700 17px/1 var(--mono); color: var(--fine); }
+.csl { flex: none; align-self: center; padding: 0 4px 0 12px; color: var(--muted); font: 700 13px/1 var(--display); text-transform: uppercase; } .csq { align-items: center; } .csq em { padding: 0 2px; color: var(--fine); font: 500 11.5px/1 var(--body); } .cbon { margin-left: 1px; color: #5fd596; font: 800 15px/1 var(--display); } .csteps .csq .sq.plus { border: 0; box-shadow: none; outline: 0; }
+@media (max-width: 600px) { .csl { display: none; } .csq em { font-size: 9px; padding: 0; } .cbon { font-size: 11px; } }
+.cday.now { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; }
+.dcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0 0 14px; } .dcard { display: grid; gap: 9px; padding: 11px 13px 12px; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); text-align: left; font: inherit; cursor: pointer; } .dcard.on { border-color: var(--accent); color: var(--ink); } .dct { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .dct > b { font: 900 25px/1 var(--display); text-transform: uppercase; } .dcs { font: 700 15px/1 var(--mono); white-space: nowrap; } .dcs.ok { color: var(--accent); }
+.dcells { display: flex; gap: 5px; } .dcell { flex: 1 1 0; max-width: 46px; height: 48px; display: grid; place-items: center; background: #0c1018; overflow: hidden; } .dcell i { font: 600 14px/1 var(--mono); color: var(--fine); } .dcell .portrait { position: relative; width: 100%; height: 48px; border: 0; border-radius: 0; margin: 0; }
+html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(--sh); } html.bdmode .dcard.on { border-color: var(--accent); } .mxodds.off { color: var(--ink); font-size: 16px; font-weight: 600; } .mxodds > span { color: var(--muted); }
+.bdsu { color: #fff; } .bdsu > svg { width: 30px; height: 30px; color: var(--accent); flex: none; } .bdsu b { color: var(--accent); } .bdsu > span:not(.portrait) { white-space: nowrap; } .bdlk + .bdlk { margin-top: 4px; } .supill { color: var(--ink); } .supill b, .supx { color: var(--accent); } .supill > svg { color: var(--accent); }
 .cpreps2 { gap: 12px; } .cbig > img { filter: brightness(.72); } .cslot.void, html.bdmode .cslot.void { background: #1b1e23; }
 @media (min-width: 1100px) { .wrap:has(.comic) { max-width: min(1500px, calc(100vw - 56px)); } .wrap:has(.comic) .comic { width: 100%; margin-left: 0; margin-right: 0; left: auto; translate: none; transform: none; } }
 @media (max-width: 600px) { .cst, html.bdmode .cst { flex-direction: column; gap: 0; height: 58px; } .cst .csq { flex-direction: row; } .cst .csq .sq { width: 20px; } }
@@ -1525,6 +1549,7 @@ var DEFAULTS = {
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
   speed: 1,          // vitesse de la résolution, de 1 à 10
   jokerNeed: 3,      // secours réussis pour devenir le Joker
+  supNeed: 2,        // soutiens donnés pour devenir l'Ange gardien
   duoCases: 10,      // cases jouées ensemble pour devenir le Duo
   virtuoseNeed: 5,   // tests réussis dans une action pour en devenir le Virtuose
   ancienCases: 6,    // longueur de la grande mission qui fait des Anciens
@@ -1768,9 +1793,11 @@ function slotBar(used, total, add) {
   return '<span class="slotbar" role="img" aria-label="' + label + '" data-tip="Emplacements\n' + label + '">' + out + '</span>';
 }
 var LINK_ICON = '<svg class="lkic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.2 3.2 0 0 0 4.6 0l3-3a3.25 3.25 0 0 0-4.6-4.6l-1 1M11.6 8.4a3.2 3.2 0 0 0-4.6 0l-3 3A3.25 3.25 0 0 0 8.6 16l1-1"/></svg>';
+/* Qui soutient ce test : le visage, le nom, ce qu'il donne. */
+function supPills(r, cls) { return (r.sup || []).map(function (x) { return '<span class="' + cls + '"' + tip(tipLines('Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '>' + SUP_ICON + portrait({ n: x.n }) + '<span>' + esc(x.name) + '</span><b>+' + x.v + '</b></span>'; }).join(''); }
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
 function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Avec ' + l.name + ', +1')) + '>' + LINK_ICON + '+1</span>' : ''; }
-function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + portrait({ n: l.n }) + '+1 ' + esc(l.nom) + '</span>' : ''; }
+function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + portrait({ n: l.n }) + '+1</span>' : ''; }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
 function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
 function lkTipHtml(el) {
@@ -1794,7 +1821,7 @@ function linkMini(a) {
 /* Deux visages reliés par un trait. Plein et jaune : les deux sont sur la mission. Pointillé : le lien attend. */
 function linkPairHtml(x, m) {
   var ids = m ? agentsIn(G, m) : null, ina = !ids || ids.indexOf(x.a.id) >= 0, inb = !ids || ids.indexOf(x.b.id) >= 0, on = ina && inb;
-  return '<span class="lkpair' + (on ? ' on' : '') + '"' + lkTip([linkBetween(x.a.name, x.b.name) || LINKS[0]], x.a.name) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt">' + esc(x.nom) + ' <b>+1</b></span></span>';
+  return '<span class="lkpair' + (on ? ' on' : '') + '"' + lkTip([linkBetween(x.a.name, x.b.name) || LINKS[0]], x.a.name) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt"><b>+1</b></span></span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
 function duoNear(a) {
@@ -1802,7 +1829,12 @@ function duoNear(a) {
   for (var k in G.duoN || {}) { var p = k.split('|'), i = p.indexOf(a.id), o = i >= 0 && agentById(G, p[1 - i]); if (o && G.duoN[k] && (!best || G.duoN[k] > best.n)) best = { o: o, n: G.duoN[k] }; }
   return best ? '<div class="frow"><div class="ftag">' + markPill('duo') + '</div><div class="ffx">En vue avec <b>' + esc(best.o.name) + '</b> : ' + Math.min(best.n, G.cfg.duoCases || 10) + ' cases jouées ensemble sur ' + (G.cfg.duoCases || 10) + '.</div></div>' : '';
 }
-function linkRow(m) { var l = teamLinks(); return l.length ? '<div class="lkrow">' + l.map(function (x) { return linkPairHtml(x, m); }).join('') + '</div>' : ''; }
+/* Où en est l'agent vers l'Ange gardien. Rien tant qu'il n'a pas soutenu, ni une fois la marque donnée. */
+function angeNear(a) {
+  var n = a.tally && a.tally.sup || 0, need = G.cfg.supNeed || 2;
+  return !n || (G.marksClosed && G.marksClosed.ange) || hasMark(a, 'ange') ? '' : '<div class="frow"><div class="ftag">' + markPill('ange') + '</div><div class="ffx">En vue : ' + plural(Math.min(n, need), 'soutien donné', 'soutiens donnés') + ' sur ' + need + '.</div></div>';
+}
+function linkRow(m) { var on = agentsIn(G, m), l = teamLinks().filter(function (x) { return on.indexOf(x.a.id) >= 0 && on.indexOf(x.b.id) >= 0; }); return l.length ? '<div class="lkrow">' + l.map(function (x) { return linkPairHtml(x, m); }).join('') + '</div>' : ''; }
 /* La mission a réussi avec des gens liés : le lien, et la phrase du commentateur sur eux quand il y en a une. */
 function linkWin(r) {
   if (!r.success) return ''; var seen = {}, out = '';
@@ -1847,6 +1879,7 @@ var MARKS = [
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoCases || 10) + ' cases jouées ensemble, dans les mêmes missions'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
+  { id: 'ange', nom: 'Ange gardien', cond: function (c) { return (c.supNeed || 2) + ' soutiens donnés à des tests joués'; }, effet: function () { return 'Quand il soutient, il donne +2 au lieu de +1'; } },
   { id: 'complet', nom: 'Suréquipé', cond: function (c) { return 'Premier agent dont les ' + c.slots + ' emplacements sont pris'; }, effet: function () { return 'Deux emplacements de plus'; } },
   { id: 'temeraire', nom: 'Téméraire', cond: function () { return 'Blessé pour la deuxième fois'; }, effet: function () { return 'Se relève tout de suite, et ne peut plus être blessé, même en ratant un secours'; } },
   { id: 'sangfroid', nom: 'Sang-froid', cond: function (c) { return (c.sangNeed || 5) + ' réussites de justesse'; }, effet: function () { return 'Une réussite de justesse ne le fatigue plus, dans toutes les actions'; } },
@@ -1895,7 +1928,9 @@ function fatigueCost(c, b, n) { var t = n * c.fatigueMalus; return b.flags.endur
 function natCapOf(c) { return Math.min(c.maxTarget, c.natCap || c.maxTarget); }
 function boostOf(G, k) { var b = G.boost && G.boost[k]; return b && b.aid === G.assign[k] ? b : null; }
 function boostN(G, k) { var b = boostOf(G, k), n = 0; if (b) for (var p in b.by) n += b.by[p]; return n; }
-function extraN(G, k) { return boostN(G, k) + supportersOf(G, k).length; }
+function supVal(a) { return hasMark(a, 'ange') ? 2 : 1; }
+function supSum(G, k) { return supportersOf(G, k).reduce(function (n, a) { return n + supVal(a); }, 0); }
+function extraN(G, k) { return boostN(G, k) + supSum(G, k); }
 function pointsLeft(G, pid) { var n = G.cfg.points || 0; for (var k in G.boost || {}) { var b = boostOf(G, k); if (b) n -= b.by[pid] || 0; } return Math.max(0, n); }
 /* Le soutien. G.support[agent] = case : un agent libre donne +1 au jet de quelqu'un d'autre. Il ne risque rien, mais il ne se repose pas. S'il part en mission, ou si la case se vide, il redevient libre. */
 function supportersOf(G, k) { return G.cfg.support && G.assign[k] ? G.roster.filter(function (a) { return G.support && G.support[a.id] === k && !a.injured && !missionOfAgent(G, a.id); }) : []; }
@@ -1929,7 +1964,7 @@ function breakdown(G, a, action, m, isFallback, nd) {
   var t = Math.max(floor, Math.min(natCapOf(c), raw)); // le talent s'arrête au plafond naturel ; seuls les points bonus vont plus haut
   if (t !== raw) parts.push({ label: t > raw ? (floor > c.minTarget ? 'plancher du Miraculé' : 'plancher') : 'plafond', v: t - raw });
   // Les points s'ajoutent après le plancher : chacun se voit toujours. Le plafond, lui, reste le même.
-  var ni = nd && !isFallback ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', own = bk && G.assign[bk] === a.id, bn = own ? boostN(G, bk) : 0, sn = own ? supportersOf(G, bk).length : 0;
+  var ni = nd && !isFallback ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', own = bk && G.assign[bk] === a.id, bn = own ? boostN(G, bk) : 0, sn = own ? supSum(G, bk) : 0;
   if (bn) parts.push({ label: bn > 1 ? 'points' : 'point', v: bn });
   if (sn) parts.push({ label: 'soutien', v: sn });
   if (bn + sn) { var t2 = Math.min(c.maxTarget, t + bn + sn); if (t2 < t + bn + sn) parts.push({ label: 'plafond', v: t2 - t - bn - sn }); raw += bn + sn; t = t2; }
@@ -2495,6 +2530,14 @@ function launch(G) {
       var agent = agentById(G, G.assign[key(m.id, i)]);
       var rec = rollTest(G, m, i, agent, ACTION_BY_ID[m.nodes[i].action], false);
       rec.nodesHeld = nodesHeld(G, m, agent.id);
+      // Les soutiens de ce test : gardés pour la révélation, et comptés pour l'Ange gardien. Un test jamais joué ne compte pas, comme pour le Duo.
+      var sups = supportersOf(G, key(m.id, i));
+      if (sups.length) rec.sup = sups.map(function (x) { return { id: x.id, n: x.n, name: x.name, v: supVal(x) }; });
+      sups.forEach(function (x) {
+        x.tally = x.tally || { fb: 0, act: {} }; x.tally.sup = (x.tally.sup || 0) + 1;
+        if (x.tally.sup < (G.cfg.supNeed || 2) || G.marksClosed.ange || (earned.ange && earned.ange[x.id])) return;
+        earn('ange', x.id, rec); (rec.ange = rec.ange || []).push(x.name);
+      });
       steps.push({ rec: rec, text: m.nodes[i].text, label: m.nodes[i].label });
       if (rec.outcome !== 'fail') succeeded(agent, rec);
       if (rec.outcome === 'cost') { var sp1 = noCost(agent, rec.action); if (sp1) rec.spared = sp1; else tire(agent, rec); } // épargné : on le dit à l'écran, sinon on croit à un oubli
@@ -2938,6 +2981,7 @@ ACTION_ICON.miracule = '<path d="M10 2.5c.6 3.8 1.7 4.9 5.5 5.5-3.8.6-4.9 1.7-5.
 ACTION_ICON.joker = '<rect x="4.5" y="2.5" width="11" height="15" rx="1.8"/><path d="M10 6.5v5.5a1.8 1.8 0 0 1-3.4.8"/>';
 ACTION_ICON.ancien = '<path d="M10 2.5c.4 2.8 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2-4 .1 1.6.8 2.5 1.6 2.9C9 8.3 9.2 5.4 10 2.5z"/>';
 ACTION_ICON.loup = '<path d="M13.5 3.5a7 7 0 1 0 3 9.8 5.6 5.6 0 0 1-3-9.8z"/>';
+ACTION_ICON.ange = '<ellipse cx="10" cy="3.6" rx="4" ry="1.5"/><circle cx="10" cy="9" r="2.6"/><path d="M5 17.5c.5-3.2 2.4-4.9 5-4.9s4.5 1.7 5 4.9M4.4 7.2C2.6 8.4 2 10.5 2.6 12.8M15.6 7.2c1.8 1.2 2.4 3.3 1.8 5.6"/>'; // une auréole et deux ailes
 ACTION_ICON.duo = '<circle cx="7" cy="7" r="2.6"/><circle cx="13" cy="7" r="2.6"/><path d="M2.5 16c.4-3 2.2-4.6 4.5-4.6s4.1 1.6 4.5 4.6M8.5 16c.4-3 2.2-4.6 4.5-4.6s4.1 1.6 4.5 4.6"/>'; // deux silhouettes côte à côte
 function aIcon(id) { return '<svg class="ai" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ACTION_ICON[id] + '</svg>'; }
 function sName(k) { return sWrap(k, STAT_LABEL[k], TIP.stat(k)); }
@@ -3159,6 +3203,17 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.97', date: '28 décembre 2026', items: [
+    'Révélation : on voit qui soutient, avec son portrait, son nom et son +1, sur la case de l\'agent aidé.',
+    'Nouveau tag légendaire, Ange gardien : après 2 soutiens, chaque soutien de cet agent vaut +2 au lieu de +1.',
+    'Attribution : la ligne du haut dit seulement ce qu\'il reste à faire, puis la chance de toute la mission. Un lien n\'y paraît que s\'il compte, sans son nom.',
+    'Images : trois personnages avaient trois mains (La Diva, Prof. Brandt, Colonel Aliya). Les taches dans une trentaine de dessins sont rebouchées.',
+    'Jour J : on arrive directement sur le tableau d\'attribution. Toutes les grandes missions sont au-dessus, avec les agents déjà placés ; toucher une carte passe à l\'autre.',
+    'Plan à plusieurs : la bande d\'étapes a un titre, « ou » entre deux voies, et le +1 déjà gagné. La liste des préparatifs réussis est retirée.',
+    'Étape inconnue : le même « ? » partout, qu\'elle ait une ou deux voies.',
+    'Le bouton Prêt : gros, il bat quand tout est complet, s\'enfonce et devient vert quand tu es prêt. Le trou au-dessus est parti.',
+    'Commentateur : le micro et sa bulle sont plus bas.'
+  ] },
   { v: '0.3.96', date: '28 décembre 2026', items: [
     'Soutien : le choix de l\'agent s\'ouvre juste sous le bouton et se ferme dès qu\'on a choisi, ou en touchant ailleurs.',
     'Révélation : dans les petites cases, le dé tombe sous la cible au lieu de couvrir le visage.',
@@ -3815,7 +3870,7 @@ function supBtn(m, i) {
   var k = key(m.id, i), l = supportersOf(G, k), free = mine(G.roster).some(function (a) { return canSupport(G, a); });
   var off = readOnly || isLocked(G, m) || G.phase !== 'plan' || !G.assign[k] || (!l.length && (!free || boostFull(G, m, i)));
   return '<button class="supbtn' + (l.length ? ' has' : '') + (supPick === k ? ' open' : '') + '" data-act="supOpen" data-id="' + k + '"' + (off ? ' disabled' : '') + ' aria-label="Soutien de la case ' + (i + 1) + '"' +
-    (supPick === k ? '' : tip(tipLines('Soutien', 'Un agent libre donne +1 à ce jet', 'Il ne risque rien, mais il ne se repose pas'))) + '>' + (l.length ? '<b>+' + l.length + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
+    (supPick === k ? '' : tip(tipLines('Soutien', 'Un agent libre donne +1 à ce jet', 'Il ne risque rien, mais il ne se repose pas'))) + '>' + (l.length ? '<b>+' + supSum(G, k) + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
 }
 /* Le choix de l'agent qui soutient s'ouvre sous son bouton, par-dessus le reste : rien ne bouge dessous.
    Au-dessus seulement quand il ne tient pas en bas. La correction finale vaut pour un parent transformé. */
@@ -3833,7 +3888,7 @@ function supBox(m) {
   if (!supPick || supPick.split(':')[0] !== String(m.id) || !G.assign[supPick] || readOnly) return '';
   var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }), full = boostFull(G, m, ni);
   return '<div class="supbox" role="dialog" aria-label="Choisir un soutien"><div class="suphead"><span><b>Qui soutient ' + esc(who.name) + ' ?</b><small>+1 à son jet. L\'agent ne risque rien, mais il ne se repose pas.</small></span><button class="iconbtn" data-act="supOpen" data-id="' + supPick + '" aria-label="Fermer">' + CLOSE_ICON + '</button></div><div class="suplist">' +
-    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + '<small>' + (on ? 'Soutient : retirer' : other ? 'Soutient ailleurs' : a.fatigue ? 'Fatigué' : 'Libre') + '</small></span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
+    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + (supVal(a) > 1 ? ' <b class="supx">+' + supVal(a) + '</b>' : '') + '<small>' + (on ? 'Soutient : retirer' : other ? 'Soutient ailleurs' : a.fatigue ? 'Fatigué' : 'Libre') + '</small></span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
 }
 /* Hors de la planche de BD, les colonnes sont trop étroites : une ligne par case, sous le tableau. */
 function ptList(m) {
@@ -3856,13 +3911,13 @@ function slotHtml(m, i) {
     var a = agentById(G, aid), nd = m.nodes[i], bd = breakdown(G, a, action, m, false, nd);
     // La case d'un autre joueur ne se modifie pas : la toucher ouvre la fiche de son agent.
     return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" ' + (ownerOf(a) !== ME ? 'data-act="info" data-id="' + a.id + '"' : 'data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"') + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
-      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m, i)) : pct(bd.target)) + '</span>' + linkBadge(linkPart(bd)) + '</button>';
+      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? '?' : pct(bd.target)) + '</span>' + linkBadge(linkPart(bd)) + '</button>';
   }
   var hk = key(m.id, i), asked = G.help && G.help[hk];
   // À plusieurs, une case vide peut appeler à l'aide : tout le monde la voit marquée sur la tuile de la mission.
   var helpBtn = multi(G) && G.phase === 'plan' && !readOnly ? '<button class="helpbtn' + (asked ? ' on' : '') + '" data-act="help" data-mid="' + m.id + '" data-ni="' + i + '" aria-pressed="' + !!asked + '"' +
     tip(asked ? tipLines('Cherche un agent', 'Demandé par ' + playerName(G, asked), 'Touche pour retirer la demande') : tipLines('Demander un agent', 'Les autres joueurs voient que cette case cherche quelqu\'un')) + '>' + HELP_ICON + '</button>' : '';
-  return '<span class="slotwrap"><button class="slot' + (selSlot ? ' sel' : '') + (asked ? ' want' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">' + (asked ? 'Cherche un agent' : (m.nodes[i].alt && !routePicked(G, m, i) ? 'Choisis une voie' : (m.nodes[i].hidden ? 'Vide, à l\'aveugle' : 'Vide'))) + '</span></button></span>';
+  return '<span class="slotwrap"><button class="slot' + (selSlot ? ' sel' : '') + (asked ? ' want' : '') + '" data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"><span class="hint">' + (asked ? 'Cherche un agent' : (m.nodes[i].alt && !routePicked(G, m, i) && !(m.nodes[i].hidden && m.nodes[i].alt.hidden) ? 'Choisis une voie' : 'Vide')) + '</span></button></span>';
 }
 
 /* Les trois faits d'une mission, identiques sur sa tuile et sur sa carte ouverte. */
@@ -3975,7 +4030,7 @@ function assignHtml(m) {
 /* La case titre, dans le coin du tableau : la photo du lieu, puis tout ce qui concerne la mission. */
 function assignTitle(m) {
   var lo = minOf(m), hi = maxOf(m), n = actCount(G), ph = BIG_PHOTO[m.big ? m.title : m.place], big = m.big ? null : bigFor(G, m), short = staffed(G, m) === m.nodes.length && agentsIn(G, m).length < lo;
-  return '<div class="mxlh bxt">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (m.big ? '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span>' : '') +
+  return '<div class="mxlh bxt">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') + (m.big && m.day > G.round ? '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span>' : '') +
     '<div class="cbt"><span class="wk">' + STAR + (m.big ? (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') : big ? 'Pour ' + esc(big.title) : 'Préparatif') + '</span><b>' + (m.big ? '' : prepNo(m)) + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span class="' + (short ? 'bad' : '') + '"' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span>' + stateHtml(m) + '</span></div></div>';
 }
 /* Une étape en tête de colonne. L'image choisit la colonne, chaque voie se touche pour la prendre, la case du bas est celle de l'agent. */
@@ -4019,8 +4074,8 @@ function missionChance(m) {
 /* La même ligne, de la même hauteur, que la mission soit complète ou non : rien ne bouge quand on place quelqu'un. */
 function oddsHtml(m) {
   var c = missionChance(m), dark = m.nodes.filter(function (nd) { return nd.hidden; }).length, st = staffed(G, m), n = m.nodes.length;
-  return '<div class="mxodds' + (c === null ? ' off' : '') + '"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><span>Toute la mission</span><b>' + (c === null ? '–' : Math.round(c * 100) + ' %') + '</b><small>' +
-    (c !== null ? 'secours et fatigue compris' : st < n ? plural(n - st, 'case à remplir', 'cases à remplir') : dark ? plural(dark, 'étape encore cachée', 'étapes encore cachées') : 'il manque des agents') + '</small></div>';
+  if (c === null) return '<div class="mxodds off">' + (st < n ? plural(n - st, 'case à remplir', 'cases à remplir') : dark ? plural(dark, 'étape encore cachée', 'étapes encore cachées') : 'Il manque des agents') + '</div>';
+  return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><b>' + Math.round(c * 100) + ' %</b><span>de réussir la mission</span></div>';
 }
 function matrixHtml(m, comic) {
   var n = m.nodes.length, selNi = G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
@@ -4086,12 +4141,12 @@ function matrixHtml(m, comic) {
       // Deux voies, aucune prise : la case montre les deux chances. Toucher l'une prend cette voie et place l'agent, d'un seul geste.
       if (c.open) return '<span class="mx2' + (selNi === i ? ' col' : '') + '">' + [m.nodes[i], m.nodes[i].alt].map(function (w, wi) {
         var x = breakdown(G, a, ACTION_BY_ID[w.action], m, false, w), ac = ACTION_BY_ID[w.action];
-        return '<button class="mxc way' + (c.why ? ' no' : '') + '" data-act="cell" data-way="' + wi + '" data-id="' + a.id + '" data-ni="' + i + '"' + tip(c.why ? c.why : w.hidden ? 'Voie cachée' : tipLines(a.name + ' : ' + ac.label, breakdownText(x))) + '>' + (w.hidden ? '<b>?</b>' : '<i class="s-' + ac.stat + '">' + aIcon(ac.id) + '</i><span>' + Math.round(chance(x.target) * 100) + '</span>') + '</button>';
+        return '<button class="mxc way' + (c.why ? ' no' : '') + '" data-act="cell" data-way="' + wi + '" data-id="' + a.id + '" data-ni="' + i + '"' + tip(c.why ? c.why : w.hidden ? tipLines(a.name + ' : case cachée', 'De ' + blindRange(a, m, i).lo + ' % à ' + blindRange(a, m, i).hi + ' % selon l\'action') : tipLines(a.name + ' : ' + ac.label, breakdownText(x))) + '>' + (w.hidden ? '<b>?</b>' : '<i class="s-' + ac.stat + '">' + aIcon(ac.id) + '</i><span>' + Math.round(chance(x.target) * 100) + '</span>') + '</button>';
       }).join('') + '</span>';
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small>' + blindText(c.blind) + '</small>' : '<span>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<b>?</b>' : '<span>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
     }).join('');
     var rc = held ? ' here' : (r.at || a.injured ? ' away' : '');
     // La carte : la photo, le nom, les trois stats et les tags (sur grand écran). Le reste est dans la fiche (toucher la carte) ; l'état est sur la photo. Hauteur fixe : rien ne saute.
@@ -4117,11 +4172,13 @@ function d0launchWarn() {
   return G.missions.some(function (m) { return !isLocked(G, m) && (!agentsIn(G, m).length || !isReady(G, m)); });
 }
 function launchHtml() { return launchRow().replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
+/* Le bouton qui lance : le plus gros de l'écran. Un mot, puis ce que ça engage. hot : tout ce qui est commencé est prêt, il appelle. */
+function goBtn(act, word, sub, cls) { return '<button class="btn go' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><b>' + word + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
 function launchRow() {
   var ready = G.missions.filter(function (m) { return isReady(G, m); }).length;
   if (multi(G)) {
-    if (G.ready[ME]) return '<div class="row"><button class="btn ghost" data-act="unready">Prêt. Changer mes choix</button>' + playersHtml() + '</div>';
-    return '<div class="row"><button class="btn" data-act="launch">Prêt (' + plural(ready, 'mission complète', 'missions complètes') + ')</button>' + playersHtml() + '</div>';
+    if (G.ready[ME]) return '<div class="row gorow">' + goBtn('unready', '<i>✓</i>Prêt', 'Toucher pour changer mes choix', 'set') + playersHtml() + '</div>';
+    return '<div class="row gorow">' + goBtn('launch', 'Prêt !', plural(ready, 'mission complète', 'missions complètes'), !ready ? 'ghost' : G.missions.some(function (m) { return agentsIn(G, m).length && !isReady(G, m); }) ? '' : 'hot') + playersHtml() + '</div>';
   }
   // Un seul bouton. Jaune seulement quand tout ce qu'on a commencé est prêt et qu'aucune mission n'est laissée vide.
   // Sinon il reste discret, et le toucher pose la question : laisser des missions de côté est un choix normal, on le confirme une fois.
@@ -4130,9 +4187,7 @@ function launchRow() {
   var empty = open.filter(function (m) { return !agentsIn(G, m).length; }).length, partial = open.filter(function (m) { return agentsIn(G, m).length && !isReady(G, m); }).length;
   if (!ready) return '<div class="row"><button class="btn ghost" data-act="launch">' + (G.confirm === 'launch' ? 'Confirmer : personne ne part, tout le monde se repose' : 'Passer la ronde') + '</button></div>';
   var warn = [empty ? plural(empty, 'mission sans agent', 'missions sans agent') : '', partial ? plural(partial, 'mission incomplète', 'missions incomplètes') : ''].filter(Boolean).join(', ');
-  var label = 'Lancer la ronde (' + plural(ready, 'mission', 'missions') + ')';
-  if (G.confirm === 'launch') label = warn + '. Lancer quand même ?';
-  return '<div class="row"><button class="btn' + (warn ? ' ghost' : '') + '" data-act="launch">' + label + '</button></div>';
+  return '<div class="row gorow">' + (G.confirm === 'launch' ? goBtn('launch', 'Lancer quand même ?', warn, '') : goBtn('launch', 'Lancer la ronde', plural(ready, 'mission complète', 'missions complètes'), warn ? 'ghost' : 'hot')) + '</div>';
 }
 
 /* L'écran des missions a deux niveaux.
@@ -4145,13 +4200,27 @@ function openMission(id) {
   var e = isLocked(G, m) ? -1 : firstEmpty(m);
   G.open = id; G.sel = e >= 0 ? { type: 'slot', mid: id, ni: e } : null; // la première case vide est déjà choisie
 }
+/* Le jour J est arrivé : il ne reste que les grandes missions sur la table. */
+function dayNow() { return G.phase === 'plan' && G.missions.length > 0 && G.missions.every(function (m) { return m.big && !isLocked(G, m); }); }
+/* Toutes les grandes missions du jour J, au-dessus du tableau : on voit où chacune en est, et on touche celle qu'on veut remplir. */
+function dayCards() {
+  var cur = bigOf(G);
+  return '<div class="dcards">' + bigsOf(G).map(function (m) {
+    var on = m === cur, st = staffed(G, m), n = m.nodes.length, c = missionChance(m), full = st === n;
+    var cells = m.nodes.map(function (nd, i) {
+      var who = agentById(G, G.assign[key(m.id, i)]);
+      return '<span class="dcell' + (who ? ' full' : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label, who ? who.name : 'Vide')) + '>' + (who ? portrait(who) : '<i>' + (i + 1) + '</i>') + '</span>';
+    }).join('');
+    return '<button class="dcard' + (on ? ' on' : '') + '" data-act="bigOpen" data-id="' + m.id + '" aria-pressed="' + on + '"><span class="dct"><b>' + esc(m.title) + '</b><span class="dcs' + (full ? ' ok' : '') + '">' + (c !== null ? Math.round(c * 100) + ' %' : st + ' sur ' + n) + '</span></span><span class="dcells">' + cells + '</span></button>';
+  }).join('') + '</div>';
+}
 /* Le jour J, la grande mission est seule sur la table : on est directement sur son écran d'attribution. */
 function soloBig() {
   var b = bigOf(G), n = bigsOf(G).length;
   return b && !isLocked(G, b) && !G.missions.some(function (m) { return !m.big; }) && (n === 1 || G.bigView) ? b : null;
 }
 function viewPlan() {
-  if (bigsOf(G).length > 1 && !G.open && !G.bigView) return viewBigs();
+  if (bigsOf(G).length > 1 && !G.open && !G.bigView) { if (!dayNow()) return viewBigs(); G.bigView = bigsOf(G)[0].id; }
   if (!G.open && soloBig()) openMission(soloBig().id);
   var m = G.open ? missionById(G, G.open) : null;
   // Au mur, un préparatif s'ouvre par-dessus : on place ses agents sans quitter le plan des yeux.
@@ -4205,6 +4274,7 @@ function viewBigs() {
 function bigNavHtml() {
   var bs = bigsOf(G), n = bs.length, pos = bs.indexOf(bigOf(G)) + 1;
   if (n < 2) return '';
+  if (dayNow()) return dayCards();
   return '<div class="mnav"><button class="backbtn" data-act="bigsBack">' + CHEV_LEFT + '<span>Vue d\'ensemble</span></button>' +
     '<div class="pager"><button class="iconbtn" data-act="bigPrev" aria-label="Grande mission précédente">' + CHEV_LEFT + '</button>' +
     '<span class="pagerpos"><b>' + pos + '</b> sur ' + n + '</span>' +
@@ -4301,7 +4371,7 @@ function badgesHtml(a) {
 function agentPic(a, size) {
   var inGame = !!(G && G.roster && agentById(G, a.id)), at = inGame ? missionOfAgent(G, a.id) : null;
   var cls = 'apic' + (a.injured ? ' hurt' : '') + (at ? (G.open === at ? ' here' : ' placed') : inGame && supportOf(G, a.id) ? ' placed' : '');
-  return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) + (supportOf(G, a.id) ? '<span class="supb">+1</span>' : '') : '') + '</span>';
+  return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) + (supportOf(G, a.id) ? '<span class="supb">+' + supVal(a) + '</span>' : '') : '') + '</span>';
 }
 /* Un portrait qu'on peut toucher pour ouvrir la fiche : partout où un agent de la partie est montré hors d'un bouton. */
 function picBtn(who, size) {
@@ -4317,7 +4387,7 @@ function crewHtml() {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
     // Un agent parti porte le numéro de sa mission : on voit qui part avec qui. Ceux de la mission ouverte sont soulignés en jaune.
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
-      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (supportOf(G, a.id) ? 'En soutien : +1 au jet d\'un autre' : a.fatigue ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
+      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (supportOf(G, a.id) ? 'En soutien : +' + supVal(a) + ' au jet d\'un autre' : a.fatigue ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
       // Ses trois stats, en très court sous la photo : Corps, Esprit, Âme, chacune dans sa couleur.
       miniStats(a) + '</button>';
   }).join('') +
@@ -4434,9 +4504,9 @@ function viewMission(m) {
   var pager = missionPager(m);
   // Le retour est toujours là, au même endroit, mission prête ou non : sans lui, on ne sait pas comment sortir d'une mission.
   var nav = '<div class="mnav"><button class="backbtn" data-act="close">' + CHEV_LEFT + '<span>' + (G.fromBigs ? 'Vue d\'ensemble' : 'Retour au plan') + '</span></button>' + pager + '</div>';
-  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + modeBar(m) + assignHtml(m) + helpBarHtml(m) + launchHtml() + rulesHtml() + '</div>';
+  if (soloBig() === m) return '<div class="wrap">' + topHtml('Missions', true) + bigNavHtml() + modeBar(m) + assignHtml(m) + '<div class="footrow">' + launchHtml() + helpBarHtml(m) + '</div>' + rulesHtml() + '</div>';
   // On peut lancer la ronde d'ici : pas besoin de revenir au plan quand tout est prêt.
-  return '<div class="wrap">' + topHtml('Missions', true) + nav + '' + assignHtml(m) + helpBarHtml(m) + launchHtml() + '</div>';
+  return '<div class="wrap">' + topHtml('Missions', true) + nav + '' + assignHtml(m) + '<div class="footrow">' + launchHtml() + helpBarHtml(m) + '</div></div>';
 }
 
 var OUT_WORD = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
@@ -4582,7 +4652,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
     return '<div class="' + cls + '">' + picBtn(who) +
       // Ce que le test a fait à l'agent (fatigue, blessure, marque gagnée) : la rangée de pastilles habituelle, sous son nom. À droite, seulement la cible et le dé.
       '<div class="pmid"><div class="pwho"><b>' + esc(r.agent) + '</b>' + tag + aName(a.id) + (label && !r.fallback ? '<span class="pstep">' + esc(label) + '</span>' : '') + '</div>' +
-      (tired || marksHtml(r) || linkPart(r.bd) ? '<div class="pills">' + linkPill(linkPart(r.bd)) + tired + marksHtml(r) + '</div>' : '') + '</div>' +
+      (tired || marksHtml(r) || linkPart(r.bd) || r.sup ? '<div class="pills">' + supPills(r, 'lkpill supill') + linkPill(linkPart(r.bd)) + tired + marksHtml(r) + '</div>' : '') + '</div>' +
       '<div class="pres">' + need + '<b class="ddie">' + die + '</b></div></div>' + (tale || '');
   }
   var note = landed ? outNote(r) : '';
@@ -4590,7 +4660,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
     '<div class="lwho"><div class="lstep">' + where + '</div><div class="lname">' + esc(r.agent) + '</div>' +
     '<div class="lact">' + tag + aName(a.id) + '</div>' +
     // Ses tags et ses marques, pour comprendre son chiffre (Virtuose, Baptême du feu…).
-    (agentById(G, r.agentId) ? '<div class="lbuild">' + tagsHtml(asLeft(who), true) + linkPill(linkPart(r.bd)) + '</div>' : '') +
+    (agentById(G, r.agentId) ? '<div class="lbuild">' + tagsHtml(asLeft(who), true) + supPills(r, 'lkpill supill') + linkPill(linkPart(r.bd)) + '</div>' : '') +
     // ce que le test a fait à l'agent : sous son nom et son action, comme sur une ligne terminée
     (tired ? '<div class="pills lpills">' + tired + '</div>' : '') +
     '</div>' +
@@ -4630,10 +4700,10 @@ function agentHex(a) {
   return top.length === 1 ? STAT_HEX[top[0]] : (top.length === 2 ? DUO_HEX[top.join('+')] : '#f4d35e');
 }
 /* Une marque de mission (gagnée parce que la mission entière a réussi) ne se montre qu'au verdict : sur un test, elle vendrait la fin. */
-function isMissionMark(id) { return id === 'ancien' || id === 'duo' || id === 'loup'; }
+function isMissionMark(id) { return id === 'ancien' || id === 'duo' || id === 'loup' || id === 'ange'; }
 function testMarks(rec) { return (rec.marks || []).filter(function (id) { return MARK_BY_ID[id] && !isMissionMark(id); }); }
 function verdictMarks(r) {
-  var by = {}; r.steps.forEach(function (st) { (st.rec.marks || []).forEach(function (id) { if (isMissionMark(id)) (by[id] = by[id] || []).push(st.rec.agent); }); });
+  var by = {}; r.steps.forEach(function (st) { (st.rec.marks || []).forEach(function (id) { if (id === 'ange') by[id] = (by[id] || []).concat((st.rec.ange || []).filter(function (w) { return !by[id] || by[id].indexOf(w) < 0; })); else if (isMissionMark(id)) (by[id] = by[id] || []).push(st.rec.agent); }); });
   return Object.keys(by).map(function (id) { return { id: id, who: by[id] }; });
 }
 /* L'agent tel qu'il était en partant : sans les marques gagnées pendant ce lancement, sinon ses tags annoncent la suite. */
@@ -4739,7 +4809,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
     tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueGain(a, rec, landed) : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
-  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + portrait({ n: linkPart(rec.bd).n }) + '+1</span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + esc(a.name) + '</span>' + tags + '</div>';
+  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supPills(rec, 'bdlk bdsu')) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + portrait({ n: linkPart(rec.bd).n }) + '+1</span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + esc(a.name) + '</span>' + tags + '</div>';
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
@@ -4830,7 +4900,7 @@ function wallNote(p) {
     (p.fx ? '<div class="wgain">' + fxShort(p.fx, bigFor(G, p)) + '</div>' : '') + '</button>';
 }
 /* Un préparatif au mur : tout ce qu'il faut pour décider sans l'ouvrir. Le lieu, l'état, ce que ça donne et à quelle étape, puis chaque case : qui y va et sa chance, ou vide. */
-function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p, p.nodes.indexOf(nd))) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
+function slotPct(who, p, nd) { return nd.hidden ? '?' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
 /* Le coupon d'un préparatif : ce qu'il rapporte. C'est l'information la plus importante de la carte, et chaque type a son dessin :
    bonus vert, dévoilement jaune, étape retirée grise et barrée, difficulté noir et or. À gauche le signe, à droite l'étape visée. */
 function prepGain(p, won) { // won : l'effet appliqué, une fois la mission réussie
@@ -4859,7 +4929,8 @@ function wallPrep(p) {
 function comicOn() { return wallOn && bigsOf(G).every(wallOk); }
 /* Le même jour J pour toutes les grandes missions : il se dit une seule fois, au bout des onglets. */
 function oneDay() { var l = bigsOf(G); return l.every(function (m) { return m.day === l[0].day; }); }
-function dayTab() { return comicOn() && oneDay() && !G.open ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
+function dayTab() { if (dayNow()) return '<span class="cday now"' + tip(TIP.jourJ()) + '>C\'est le jour J</span>'; return comicOn() && oneDay() && !G.open ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
+function stepSq(nd) { return sqOne(nd, '') + (nd.bonus ? '<b class="cbon">+' + nd.bonus.v + '</b>' : ''); }
 function comicPrep(p) {
   var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
   var slots = p.nodes.map(function (nd, i) {
@@ -4875,12 +4946,12 @@ function comicHtml() {
     var won = (G.history || []).filter(function (h) { return !h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id; });
     var steps = m.nodes.map(function (nd, i) {
       var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i><span class="csq">' + sqOne(nd, '') + (nd.alt ? sqOne(nd.alt, '') : '') + '</span></span>';
+      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i><span class="csq">' + stepSq(nd) + (nd.alt ? '<em>ou</em>' + stepSq(nd.alt) : '') + '</span></span>';
     }).join('');
     return '<section class="cpage"><button class="cbig" data-act="bigOpen" data-id="' + m.id + '" aria-label="Ouvrir ' + esc(m.title) + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
       '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span>' +
-      ('<span class="cday' + (oneDay() ? ' dbl' : '') + '"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(m) + '</b></span>') + '</button><div class="csteps">' + steps + '</div>' +
-      '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + (won.length ? '<div class="cdone">' + won.map(wallDone).join('') + '</div>' : '') + '</section>';
+      ('<span class="cday' + (oneDay() ? ' dbl' : '') + '"' + tip(TIP.jourJ()) + '>Jour J' + (m.day > G.round ? ' <b>' + dayText(m) + '</b>' : '') + '</span>') + '</button><div class="csteps"><span class="csl">Étapes</span>' + steps + '</div>' +
+      '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + '</section>';
   }).join('') + '</div>';
 }
 function bigsView() { return modeBar(bigsOf(G)[0]) + (comicOn() ? comicHtml() : '<div class="missions bigs">' + bigColsHtml() + '</div>'); }
@@ -4893,7 +4964,7 @@ function wallHtml(m) {
       '<div class="wsw">' + wayChips(m, nd, i) + (who ? picBtn(who) : '') + '</div>' + (done.at[nd.sid] || '') + '</div>';
   }).join('');
   return '<div class="wall"><div class="wallg"><div class="wallside"><div class="wcard"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':-1" aria-label="Voir le plan"></button>' + bigPaper(m) + '</div>' +
-    '<div class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></div>' + done.general + '</div><div class="wpreps" style="--k:' + (ord.flat.length <= 5 ? Math.max(1, ord.flat.length) : Math.ceil(ord.flat.length / 2)) + '">' + ord.flat.map(wallPrep).join('') + '</div><div class="wline" style="--n:' + n + '">' + steps + '</div></div></div>' + actSummaryHtml(m.act);
+    '<div class="wday"' + tip(TIP.jourJ()) + '>Jour J' + (m.day > G.round ? '<b>' + dayText(m) + '</b>' : '') + '</div>' + done.general + '</div><div class="wpreps" style="--k:' + (ord.flat.length <= 5 ? Math.max(1, ord.flat.length) : Math.ceil(ord.flat.length / 2)) + '">' + ord.flat.map(wallPrep).join('') + '</div><div class="wline" style="--n:' + n + '">' + steps + '</div></div></div>' + actSummaryHtml(m.act);
 }
 /* Les diapos : pour chaque grande mission de l'acte, sa couverture puis ses étapes. À plusieurs, les coups se suivent. */
 function introSlides() {
@@ -5139,7 +5210,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linkMates(a).map(function (p) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + portrait({ n: p.n }) + esc(p.name) + '</span></div><div class="ffx">' + esc(linkBetween(a.name, p.name).nom) + '. +1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linkMates(a).map(function (p) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + portrait({ n: p.n }) + esc(p.name) + '</span></div><div class="ffx">' + esc(linkBetween(a.name, p.name).nom) + '. +1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
