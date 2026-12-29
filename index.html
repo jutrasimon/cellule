@@ -1622,6 +1622,13 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
   .mbp.fb.live.ph0 { animation: mbin .3s cubic-bezier(.2, 1.4, .4, 1); } @keyframes mbin { from { transform: translateY(-26px); opacity: 0; } }
   .mbp.live.ph2 .mbw { animation: bdono .32s cubic-bezier(.2, 0, .2, 1); } .mbp.live.ph2 .mbt { animation: bdpop .28s cubic-bezier(.2, 1.6, .4, 1) .1s both; }
 }
+/* v0.4.20 */
+.pagfoot { display: none; } .mbp > .mbtale { display: block; border-width: 3px 0 0; padding: 8px 12px 9px; font-size: 14px; }
+@media (max-width: 760px) {
+  .popbox:not(.bdpop) .popbar .pager .iconbtn { display: none; } .popbox:not(.bdpop) .popbar .pagerpos { text-align: left; }
+  .popbox:not(.bdpop) .popfoot { display: flex; align-items: center; gap: 12px; } .pagfoot { display: flex; gap: 6px; flex: none; } .pagfoot .iconbtn { width: 48px; height: 52px; }
+  .popfoot > .acts { flex: 1 1 0; min-width: 0; margin: 0; } .popfoot .btn.go b { font-size: 24px; white-space: nowrap; } .popfoot .btn.go, html.bdmode .popfoot .btn.go { min-height: 54px; padding: 7px 14px 8px; } .popfoot .gorow { padding: 0; } .popbox:not(.bdpop) .popfoot:has(.pagfoot) { min-height: 76px; }
+}
 </style>
 </head>
 <body>
@@ -3464,6 +3471,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.20', date: '29 décembre 2026', items: [
+    'Sur téléphone, le commentateur ne parle plus que pendant la révélation. Il ne cache plus « Lancer la ronde ».',
+    'Sur téléphone, les flèches pour changer de mission sont en bas à gauche.',
+    'Révélation sur téléphone : une longue phrase du récit passe sous la case au lieu de couvrir le résultat.'
+  ] },
   { v: '0.4.19', date: '29 décembre 2026', items: [
     'Révélation sur téléphone, refaite. Une case par test, toujours bâtie pareil : l’étape et l’action en haut, le dessin au milieu, le calcul du jet en bas.',
     'Le secours a sa propre case, juste sous le test raté. Il ne cache plus rien.',
@@ -4905,7 +4917,7 @@ function missionPop(m) {
   if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml() + helpBarHtml(m) + '</div></div></div>';
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + launchHtml() + '</div></div></div>';
+    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button><button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml() + '</div></div></div>';
 }
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
@@ -5456,7 +5468,8 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var mv = pend ? '' : bdTime(k, live, true), mk = landed ? testMarks(rec) : [], lk = !pend && linkPart(rec.bd);
   var man = !a.n ? '' : !pend && POSES ? '<img class="mbman" decoding="sync" alt="" src="' + poseSrc(a, landed ? rec : trying(rec)) + '" style="' + (live && !phase ? '' : mv) + '">' : '<img class="mbman port" decoding="sync" alt="" src="' + hdSrc(a) + '">';
   var art = '<img class="bdsc" decoding="sync" alt="" src="' + scene + '" style="object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%"><i class="bdtint"></i>' + (landed ? '<i class="bdray" style="--at:62%"></i>' : '') + man + (live && landed ? '<i class="bdflash"></i>' : '');
-  var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + linkFaces(lk) + '<b>+' + lk.v + '</b></span>' : '') + (landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '');
+  var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + linkFaces(lk) + '<b>+' + lk.v + '</b></span>' : '') ;
+  var say = landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
   var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue −' + fatigueCost(G.cfg, build(a), fNow) + '</span>' : '') +
     (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
@@ -5465,7 +5478,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
     '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + '</div>' +
     '<footer class="mbr">' + (pend ? '' : '<b class="mbg s-' + act.stat + '"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><i>≤ ' + rec.target + '</i></b><span class="mbpc">' + pct(rec.target) + '</span>' + (phase >= 1 ? '<span class="mbd">' + diceHtml(rec, !landed) + '</span>' : '') + (landed ? '<em>=</em><b class="mbt">' + rec.roll + '</b>' : '')) + '</footer>' +
-    (mk.length ? '<div class="mbmk">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') + '</section>';
+    (long ? say : '') + (mk.length ? '<div class="mbmk">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') + '</section>';
 }
 function mbHtml(r, ri, first, vi, pos, after, ti, forBig) {
   var big = r.mission.big, n = r.plan.length, over = vi <= pos, start = big ? ti : first, live = pos >= start && !over, onTitle = big && pos === ti, t = String(r.mission.title), ph = BIG_PHOTO[big ? t : r.mission.place], out = '';
@@ -6317,6 +6330,8 @@ function castLine(kind, v) {
 }
 // pri : 2 ce qui compte (blessure, grande mission, marque), 1 un test, 0 un placement. Une ligne récente ne cède qu'à plus important qu'elle.
 function say(text, pri, bad) {
+  // Sur téléphone, il n'y a pas de place libre pendant qu'on place son monde : il parle seulement à la révélation et à la fin (Simon, 29 déc. : « C'est désagréable »).
+  if (bdTall() && G && G.phase !== 'resolve' && G.phase !== 'end') return;
   if (!casterOn || typeof document === 'undefined' || !text) return;
   pri = pri || 0;
   var now = Date.now();
