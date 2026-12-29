@@ -1527,6 +1527,10 @@ html.bdmode .mx.bd .mxcells:not(.away) .mxc:not(.on, .no) { color: #e9ecf1; } ht
 @media (prefers-reduced-motion: no-preference) { .legc.new { animation: legin .5s cubic-bezier(.2, 1.5, .4, 1) .2s both; } @keyframes legin { from { transform: translateY(40px) scale(.8) rotate(-4deg); opacity: 0; } } .legc.new .legp img { animation: legimg .6s cubic-bezier(.2, 1.2, .4, 1) .45s both; } @keyframes legimg { from { transform: translateX(-120px); } } .legc.new::after { content: ''; position: absolute; inset: -20%; z-index: 2; background: linear-gradient(105deg, transparent 42%, #fffbe6b8 50%, transparent 58%); animation: legshine .8s ease-out .8s both; pointer-events: none; } @keyframes legshine { from { transform: translateX(-80%); } to { transform: translateX(80%); } } }
 @media (max-width: 480px) { .legc { grid-template-columns: 112px minmax(0, 1fr); min-height: 160px; } .legp img { left: -58px; } .legn { font-size: 32px; } }
 .legs:empty { display: none; }
+.endpanel { height: 620px; } .epray { position: absolute; inset: -30%; background: repeating-conic-gradient(from 3deg at 55% 62%, #ffffff1c 0 5deg, transparent 5deg 12deg); } .epcrew { left: 0; right: 0; bottom: 0; top: 0; height: auto; display: block; } .epcrew img { left: var(--x); bottom: -5%; height: var(--h); filter: drop-shadow(0 0 0 #000) drop-shadow(-5px 0 0 #0006); }
+.epword { z-index: 30; left: 30px; top: 30px; pointer-events: none; transform: rotate(-5deg); transform-origin: 0 0; margin-top: 52px; } .epword b { rotate: none; color: var(--accent); text-shadow: 10px 12px 0 #000; } .lose .epword b { color: #fff; } .epword span { display: inline-block; margin: 2px 0 0 10px; padding: 7px 20px 10px 16px; background: #000; color: #fff; font: 900 34px/1 var(--display); text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 97% 100%, 1.5% 100%); }
+@media (prefers-reduced-motion: no-preference) { .epcrew img { animation: epin .5s cubic-bezier(.2, 1.3, .4, 1) var(--d) both; } @keyframes epin { from { transform: translateY(70%); opacity: 0; } } .epword b { animation: epw .3s cubic-bezier(.5, 0, .9, .6) .55s both; } @keyframes epw { from { transform: scale(3); opacity: 0; } } .epword span { animation: epin .3s ease-out .95s both; } }
+@media (max-width: 620px) { .endpanel { height: 500px; } .epcrew { bottom: 0; } .epcrew img { height: calc(var(--h) * .66); } .epword { left: 14px; top: 14px; } .epword span { font-size: 22px; } }
 .oddrow { min-height: 42px; align-items: center; } .oddrow .mxodds { margin: 0; align-items: center; }
 .mxc > b { font: 700 17px/1 var(--mono); color: var(--fine); }
 .csl { flex: none; align-self: center; padding: 0 4px 0 12px; color: var(--muted); font: 700 13px/1 var(--display); text-transform: uppercase; } .csq { align-items: center; } .csq em { padding: 0 2px; color: var(--fine); font: 500 11.5px/1 var(--body); } html.bdmode .nbonus { background: #f1f3f6; color: #000; } .cbon { margin-left: 1px; color: #fff; font: 800 15px/1 var(--display); } .csteps .csq .sq.plus { border: 0; box-shadow: none; outline: 0; }
@@ -3248,6 +3252,12 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.2', date: '29 décembre 2026', items: [
+    'Révélation : l\'attente entre deux grandes missions est coupée de moitié.',
+    'Tag légendaire gagné pendant un test : il passe devant tout.',
+    'Image de fin : toute l\'équipe y est, plus grande. La taille de chacun suit le nombre de jets qu\'il a lancés. Le bandeau du bas est retiré.',
+    'Tous les personnages de la révélation sont maintenant nets.'
+  ] },
   { v: '0.4.1', date: '28 décembre 2026', items: [
     'Révélation : la fumée est retirée de toutes les images d\'échec. Six images trop abîmées sont remplacées.',
     'Attribution : les chances des agents libres sont en blanc, la meilleure encadrée. Seuls ceux qui ne peuvent pas venir sont gris, et ils ne comptent plus dans la meilleure.',
@@ -4902,10 +4912,12 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
-    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (stack ? 66 : 73) : (stack ? (pg.tall ? 58 : 57) : 64))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
-    if (stack) o += '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 104) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
+    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 51 : stack ? 66 : 73) : mk.length ? 50 : (stack ? (pg.tall ? 58 : 57) : 64))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
+    if (stack) var resBox = '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 104) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
       (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
       (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
+    // Un tag gagné passe devant tout, même le mot du résultat.
+    if (stack) { if (mk.length) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px">' + resBox + '</div>'; else o += resBox; }
   }
   if (skipped) o += '<div class="bdskip">Pas jouée</div>';
   return bdFrame(q, inner, o, cls, fb, pg);
@@ -5465,9 +5477,17 @@ function endPanel() {
   if (!wallOn) return '<div class="endcall' + (G.won === true ? '' : ' lose') + '"><b>' + (G.won === true ? 'Victoire' : 'Défaite') + '</b><span>' + endLine() + '</span></div>';
   var last = G.log.filter(function (t) { return t.big || BIG_PHOTO[t.missionTitle]; }).pop() || G.log[G.log.length - 1], seen = {}, crew = [];
   if (last) G.log.forEach(function (t) { if (t.mission === last.mission && !seen[t.agentId]) { seen[t.agentId] = true; var a = agentById(G, t.agentId); if (a && a.n) crew.push(a); } });
-  crew = crew.slice(0, 5); var ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
-  return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><div class="epcrew" style="--n:' + Math.max(1, crew.length) + '">' + crew.map(function (a, i) { return '<span><img alt="' + esc(a.name) + '" src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i], outcome: 'fail' }) : hdSrc(a)) + '"></span>'; }).join('') + '</div>' +
-    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b></div><div class="epnote"><span>' + endLine() + '</span></div></div>';
+  // Toute l'équipe : la taille dit combien de jets chacun a lancés dans la partie. Le plus sollicité est au centre, devant.
+  var n = {}, ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
+  G.log.forEach(function (t) { n[t.agentId] = (n[t.agentId] || 0) + 1; });
+  crew = G.roster.filter(function (a) { return a.n && n[a.id]; }).sort(function (x, y) { return n[y.id] - n[x.id]; }).slice(0, 9);
+  var hi = crew.length ? n[crew[0].id] : 1, lo = crew.length ? n[crew[crew.length - 1].id] : 0, half = Math.max(1, Math.ceil((crew.length - 1) / 2));
+  var folk = crew.map(function (a, i) {
+    var t = hi > lo ? (n[a.id] - lo) / (hi - lo) : 1, side = i % 2 ? 1 : -1, step = Math.ceil(i / 2), x = 55 + side * step * Math.min(17, 38 / half), h = Math.round(64 + 50 * t);
+    return '<img alt="' + esc(a.name) + '" style="--x:' + x.toFixed(1) + '%;--h:' + h + '%;z-index:' + (20 - i) + ';--d:' + (i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, plural(n[a.id], 'jet lancé', 'jets lancés'))) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
+  }).join('');
+  return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><i class="epray"></i><div class="epcrew">' + folk + '</div>' +
+    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b><span>' + (win ? 'Coup final réussi' : G.won === false ? 'Grande mission ratée, ronde ' + Math.min(G.round, G.cfg.rounds) : 'Partie arrêtée avant le coup final') + '</span></div></div>';
 }
 function endLine() { return G.won === true ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.'; }
 function viewEnd() {
@@ -5965,7 +5985,7 @@ function scheduleReveal() {
     wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0] * pace;
     if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 0.9 * B; // un tag gagné : on prend le temps de le lire
   }
-  else wait = Math.max(it.type === 'verdict' && wallOn ? 2000 : it.type === 'inter' ? 2600 : (it.type === 'title' ? 1500 : 0), (it.type === 'title' ? 1.1 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.9 : 0) + (verdictMarks(G.results[it.ri]).length ? 0.9 : 0) : (it.type === 'inter' ? 2.5 : (it.type === 'marks' ? 1 : 0.5))) * B);
+  else wait = Math.max(it.type === 'verdict' && wallOn ? 2000 : it.type === 'inter' ? 1300 : (it.type === 'title' ? 1000 : 0), (it.type === 'title' ? 0.7 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.4 : 0) + (verdictMarks(G.results[it.ri]).length ? 0.9 : 0) : (it.type === 'inter' ? 1 : (it.type === 'marks' ? 1 : 0.5))) * B);
   if (it.type === 'test' && G.rphase === 1) {
     // Pendant que les dés roulent, le chiffre change sans arrêt.
     rollTimer = setInterval(function () {
