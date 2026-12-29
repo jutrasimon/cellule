@@ -1108,12 +1108,12 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .cst.flip, .cst.pop { box-shadow: 0 0 0 2px var(--accent); }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; }
 .cprep { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; border: 3px solid #000; background: #fff; text-align: left; font: inherit; color: #000; cursor: pointer; } .cprep.look { cursor: default; } .cprep.look:hover { outline: 0; }
-.cprep:last-child:nth-child(odd) { grid-column: 1 / -1; } /* pas de trou au bout de la planche */ .cprep.ready { box-shadow: 0 0 0 4px var(--accent); } .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
+.cprep.ready { box-shadow: 0 0 0 4px var(--accent); } .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
 .cph { position: relative; display: flex; align-items: flex-start; justify-content: space-between; height: 44px; } .cph > b { align-self: flex-end; min-width: 0; padding: 5px 10px 3px 7px; background: #fff; font: 900 18px/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cph .state { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; line-height: 13px; background: #000; color: #fff; font-size: 11px; font-weight: 700; } .cph .state.ok, .cph .state.want { color: var(--accent); } .cph .state.bad { color: #ff8d98; }
 .cpf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 6px 7px; } .cslots { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
-.cslot { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: 36px 15px; flex: 1 1 0; min-width: 0; max-width: 58px; background: #e6e9ec; } .cslot .sq { width: 20px; height: 36px; border: 0; border-radius: 0; background: #0c1018; } .cslot .sq .ai { width: 14px; height: 14px; } .cslot .sq.unk { --c: #c9d2da; } .cslot .portrait { position: static; width: 100%; height: 36px; border-radius: 0; } .cslot .owntag { left: 0; right: auto; top: auto; bottom: 0; width: 15px; height: 15px; margin: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9.5px; } /* la pastille du joueur est sous l'agent, jamais sur son visage */ .cslot .owntag ~ *, .cslot.own .pc { padding-left: 14px; }
-.cslot .pc { grid-column: 1 / -1; font: 700 11.5px/15px var(--mono); text-align: center; white-space: nowrap; } .cslot.void { background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; } .cslot.void .sq { height: 51px; grid-row: 1 / 3; } .cslot.want { background: var(--accent); box-shadow: inset 0 0 0 2px #000; }
+.cslot { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: 36px 15px; flex: 1 1 0; min-width: 0; max-width: 58px; background: #e6e9ec; } .cslot .sq { width: 20px; height: 36px; border: 0; border-radius: 0; background: #0c1018; } .cslot .sq .ai { width: 14px; height: 14px; } .cslot .sq.unk { --c: #c9d2da; } .cslot .portrait { position: static; width: 100%; height: 36px; border-radius: 0; } .cslot .owntag { left: 0; right: auto; top: auto; bottom: 0; width: 20px; height: 15px; margin: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9.5px; } /* la pastille du joueur est sous l'agent, jamais sur son visage */
+.cslot .pc { grid-column: 2; font: 700 11.5px/15px var(--mono); text-align: center; white-space: nowrap; } .cslot.void { background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; } .cslot.void .sq { height: 51px; grid-row: 1 / 3; } .cslot.want { background: var(--accent); box-shadow: inset 0 0 0 2px #000; }
 .cpm { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; font-weight: 700; color: #2c343b; } .cpm .bad { color: #a3101f; }
 .cdone { display: flex; flex-wrap: wrap; gap: 2px 14px; } .cdone .wok { margin: 0; color: #17573a; font-size: 13px; font-weight: 600; }
 @media (max-width: 1000px) { .comic { width: calc(100vw - 32px); } }
@@ -1264,6 +1264,10 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdd { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; line-height: 1; color: #c9d2da; } .bdd .pip { width: 20px; height: 20px; }
 .bdstamp { left: 50%; top: 76%; translate: -50% -50%; rotate: -9deg; z-index: 4; padding: .13em .27em .2em; border: .09em solid currentColor; outline: .03em solid currentColor; outline-offset: -.17em; font: 900 120px/1 "Big Shoulders Display", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; background: #0c1018d9;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); } .bdstamp.ok { color: #5ee39a; } .bdstamp.ko { color: #ff4d5e; }
+/* le coup de tampon, au moment du verdict ; caché quand on préfère moins de mouvement */
+.bdslam { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; container-type: size; pointer-events: none; overflow: hidden; } .bdslam::before { content: ''; position: absolute; inset: 0; opacity: 0; } 
+.bdslam b { position: relative; rotate: -8deg; padding: .1em .26em .18em; border: .085em solid currentColor; outline: .03em solid currentColor; outline-offset: -.16em; background: #0c1018f0; box-shadow: .07em .08em 0 #000; font: 900 min(19cqw, 46cqh)/1 "Big Shoulders Display", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.bdslam.ok { color: var(--good); } .bdslam.ko { color: #ff4d5e; } .bdslam i { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 100cqw; aspect-ratio: 1; background: repeating-conic-gradient(currentColor 0 2deg, transparent 2deg 9deg, currentColor 9deg 10deg, transparent 10deg 23deg); -webkit-mask-image: radial-gradient(transparent 30%, #000 34%, transparent 70%); mask-image: radial-gradient(transparent 30%, #000 34%, transparent 70%); opacity: 0; }
 /* la mission : papier blanc, à gauche */
 .bdms { display: flex; flex-direction: column; align-items: flex-start; z-index: 3; font-family: "Big Shoulders Display", Impact, sans-serif; }
 .bdti { background: #fff; color: #000; border: 5px solid #000; font-size: 36px; font-weight: 800; line-height: 1; text-transform: uppercase; padding: 7px 13px 9px; } .bdti small { display: block; font-size: 21px; font-weight: 600; line-height: 1.1; color: #5f6972; margin-bottom: 2px; }
@@ -1282,7 +1286,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bddie { position: relative; flex: none; width: 226px; height: 160px; display: grid; place-items: center; z-index: 4; background: #000; clip-path: polygon(100% 50%, 86% 61%, 92% 77%, 75% 79%, 71% 95%, 55% 88%, 43% 100%, 34% 86%, 17% 92%, 18% 76%, 2% 71%, 12% 58%, 0% 43%, 14% 38%, 8% 23%, 25% 21%, 29% 5%, 45% 12%, 57% 0%, 66% 14%, 83% 8%, 82% 24%, 98% 29%, 88% 42%); }
 .bddie b { font: 900 118px/1 "Big Shoulders Display", Impact, sans-serif; color: #fff; padding-bottom: 6px; }
 .landed.success .bddie b { color: var(--good); } .landed.cost .bddie b { color: var(--warn); } .landed.fail .bddie b { color: #ff4d5e; }
-.sm .bddie { width: 166px; height: 118px; } .sm .bddie b { font-size: 88px; } .sm .bdnum { gap: 8px; }
+.sm .bddie { width: 166px; height: 118px; } .sm .bddie b { font-size: 88px; } .sm .bdnum { gap: 8px; } .onecol .bdnum { flex-direction: column; align-items: flex-start; gap: 4px; } .onecol .bddie { width: 150px; height: 106px; margin-left: -8px; } .onecol .bddie b { font-size: 80px; } .tiny .bdnum { gap: 0; } .tiny .bddie { width: 128px; height: 92px; } .tiny .bddie b { font-size: 70px; }
 .fb .bddie { width: 176px; height: 122px; } .fb .bddie b { font-size: 90px; } .fb .bdgoal b { font-size: 50px; }
 /* le personnage : plaque à sa couleur, pastilles du jeu dessous, à droite */
 .bdps { display: flex; flex-direction: column; align-items: flex-end; z-index: 6; pointer-events: auto; cursor: pointer; }
@@ -1332,7 +1336,13 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
   .bdflash { inset: 0; background: #fff; opacity: 0; animation: bdflash .22s linear; } @keyframes bdflash { from { opacity: 1; } }
   .bdover.live.ph2 .fgain.up { animation: bdslam .34s cubic-bezier(.2, 1.6, .4, 1) .25s both; transform-origin: 100% 50%; }
   .markwin.new { animation: markwin .6s cubic-bezier(.2, 1.5, .4, 1) .2s both; } @keyframes markwin { from { transform: scale(1.7) rotate(-5deg); opacity: 0; } }
-  .bdstamp.new { animation: bdstamp .4s cubic-bezier(.3, 0, .2, 1) .5s both; } @keyframes bdstamp { from { transform: scale(4); opacity: 0; } }
+  .bdstamp.new { animation: bdstamp .2s cubic-bezier(.5, 0, .9, .6) 1.42s both; } @keyframes bdstamp { from { transform: scale(2.4); opacity: 0; } }
+  .bdverd .bdstamp.new { animation: bdslam .2s cubic-bezier(.7, 0, 1, .7) .1s both; }
+  .bdslam { display: grid; }
+  .bdslam b { animation: bdslam .2s cubic-bezier(.7, 0, 1, .7) .1s both, bdslamout .2s ease-in 1.32s forwards; } @keyframes bdslam { from { transform: scale(6) rotate(14deg); opacity: 0; } 40% { opacity: 1; } to { transform: none; } } @keyframes bdslamout { to { transform: scale(.45); opacity: 0; } }
+  .bdslam i { animation: bdslamray .5s cubic-bezier(.1, .8, .3, 1) .29s both; } @keyframes bdslamray { from { transform: scale(.3); opacity: 1; } 50% { opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+  .bdslam::before { animation: bdslamdim 1.5s linear both; } @keyframes bdslamdim { 0%, 18% { opacity: 0; } 19% { opacity: 1; background: #fff; } 25% { background: #08090bb8; opacity: 1; } 86% { opacity: 1; background: #08090bb8; } 100% { opacity: 0; background: #08090bb8; } }
+  .bdcard.hit { animation: bdshake .42s linear .29s; } @keyframes bdshake { 0% { transform: translate(0, 0); } 10% { transform: translate(-14px, 12px) rotate(-.7deg); } 25% { transform: translate(12px, -9px) rotate(.6deg); } 42% { transform: translate(-8px, 6px) rotate(-.35deg); } 60% { transform: translate(5px, -4px) rotate(.2deg); } 80% { transform: translate(-2px, 2px); } 100% { transform: none; } }
 }
 .bdflash { opacity: 0; }
 /* ---- Points bonus ---- */
@@ -1358,13 +1368,13 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 @media (max-width: 560px) { .titlebar { flex-wrap: nowrap; } .titlebar .logo { font-size: 24px; gap: 6px; letter-spacing: .04em; } .titlebar .logomark { width: 22px; height: 22px; } .topright { gap: 4px; } .hudrow > .modebtn, .topright .modebtn { padding: 3px 8px; } }
 .gposes .grw.o-try { color: var(--accent); }
 .bdover.success .bdout { color: #62e39c; } .bdover.cost .bdout { color: #ffd23f; } .bdover.fail .bdout { color: #ff5d6c; }
-.bdverd { display: flex; justify-content: center; padding: 14px 0 26px; } .bdverd .bdstamp { position: static; translate: none; } .bdverd .bdstamp.new { animation-delay: .1s; }
+.bdverd { display: flex; justify-content: center; padding: 14px 0 26px; } .bdverd .bdstamp { position: static; translate: none; }
 @media (prefers-reduced-motion: no-preference) { .bdpn.live.landed .bdman.pose { animation: bdreact .34s cubic-bezier(.2, 1.5, .4, 1), bddrift 14s cubic-bezier(.2, .5, .5, 1) both; } @keyframes bdreact { from { transform: scale(1.12); } } }
 /* ---- Soutien ---- */
 .supbtn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; min-width: 96px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--ink); font: 600 12.5px/1 var(--body); cursor: pointer; } .supbtn:disabled { opacity: .35; cursor: default; } .supbtn.has { border-color: var(--accent); } .supbtn.open { background: var(--accent); color: #000; } .supbtn b { font: 700 14px/1 var(--mono); color: var(--accent); } .supbtn.open b { color: #000; } .supbtn .portrait { width: 22px !important; height: 26px !important; border-radius: 2px; }
 .ptrow { grid-template-columns: 14px 18px minmax(0, 1fr) auto auto auto; min-height: 44px; } @media (max-width: 560px) { .ptrow { gap: 6px; } .ptrow .supbtn { min-width: 40px; } .ptrow .supbtn span { display: none; } .ptrow .ptstep { grid-template-columns: 32px 28px 32px; } }
 .supb { position: absolute; z-index: 1; left: -4px; bottom: -4px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #000; font: 700 11px/16px var(--mono); }
-.supbox { position: fixed; z-index: 65; left: 50%; bottom: 20px; translate: -50% 0; width: min(680px, calc(100vw - 20px)); padding: 14px 16px 16px; background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); color: var(--ink); }
+.supbox { position: fixed; z-index: 65; left: 10px; top: 0; width: max-content; min-width: min(340px, calc(100vw - 20px)); max-width: min(560px, calc(100vw - 20px)); max-height: calc(100vh - 20px); overflow-y: auto; padding: 14px 16px 16px; background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); color: var(--ink); }
 .suphead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } .suphead b { display: block; font: 800 21px/1.1 var(--display); text-transform: uppercase; } .suphead small { font-size: 13px; color: var(--muted); } .suplist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; } .suplist p { margin: 0; }
 .supag { display: flex; align-items: center; gap: 9px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--ink); font: 600 13.5px/1.15 var(--body); text-align: left; cursor: pointer; } .supag small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: var(--muted); } .supag.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .supag:disabled { opacity: .4; }
 /* La planche d'attribution : une rangée de 34 px par outil, points puis soutien */
@@ -1407,7 +1417,7 @@ html.bdmode .wpph .place { background: #000c; } html.bdmode .wpt { color: #fff; 
 html.bdmode .wprep .wslots { border: 0; background: #0d0f12; } html.bdmode .wprep .wslot, html.bdmode .wprep .wslot:not(.void) { background: #22252b; color: var(--ink); } html.bdmode .wprep .wslot.void { background: #0d0f12; color: var(--fine); } html.bdmode .wprep .wslot + .wslot { border-top: 2px solid #14161a; } html.bdmode .wprep .wslot.want { background: var(--accent); color: #000; }
 html.bdmode .wpaper { background: var(--panel); border: 3px solid #000; color: var(--ink); } html.bdmode .wt { color: #fff; } html.bdmode .wpaper .fact .k { color: var(--fine); } html.bdmode .wpaper .fact .v { color: var(--ink); } html.bdmode .wpaper .mods, html.bdmode .cdone .wok { color: var(--good); }
 /* Les coupons : le signe porte la couleur, le reste est sombre */
-html.bdmode .coupon { background: #0d0f12; color: var(--gs, #fff); border-color: #000; } html.bdmode .coupon .gsign { background: var(--gs); color: #000; } html.bdmode .g-bonus { --gs: #5fd596; } html.bdmode .g-reveal, html.bdmode .g-diff { --gs: var(--accent); } html.bdmode .g-case { --gs: #aab1bd; } html.bdmode .g-case .gsign { text-shadow: none; } html.bdmode .coupon .gtxt small { color: var(--muted); } html.bdmode .coupon .gtxt small :is(.s-corps, .s-esprit, .s-ame) { padding: 0; background: none; }
+html.bdmode .coupon { background: #0d0f12; color: var(--gs, #fff); border-color: #000; } html.bdmode .coupon .gsign { background: var(--gs); color: #000; } html.bdmode .g-bonus { --gs: #5fd596; } html.bdmode .g-diff { --gs: var(--accent); } html.bdmode .g-reveal { --gs: #f1f3f6; } html.bdmode .g-case { --gs: #8a929e; } html.bdmode .g-case .gsign { background: #4b525d; color: #fff; } html.bdmode .g-case .gsign { text-shadow: none; } html.bdmode .coupon .gtxt small { color: var(--muted); } html.bdmode .coupon .gtxt small :is(.s-corps, .s-esprit, .s-ame) { padding: 0; background: none; }
 /* La planche à plusieurs */
 html.bdmode .cpage { padding: 0; gap: 8px; background: none; box-shadow: none; } html.bdmode .cbig { background: #14161a; box-shadow: var(--sh); } html.bdmode .cbt { background: #14161af2; color: #fff; border: 0; padding: 0 16px 11px 12px; } html.bdmode .cst { border-width: 2px; }
 html.bdmode .cph > b { background: #14161a; color: #fff; } html.bdmode .cslot { background: #22252b; color: var(--ink); } html.bdmode .cslot.void { background: #0d0f12; box-shadow: none; } html.bdmode .cslot.want { background: var(--accent); color: #000; }
@@ -1462,6 +1472,10 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 /* La planche à plusieurs, au calme : une seule photo par grande mission, le reste en aplat */
 .cst, html.bdmode .cst { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; background: var(--panel); } .cst i, html.bdmode .cst i { position: static; min-width: 0; padding: 0; background: none; color: var(--fine); font-size: 13px; font-style: normal; } .cst .csq { position: static; gap: 2px; } .cst .csq .sq { width: 24px; height: 26px; background: none; } .cst .csq .sq .ai { width: 17px; height: 17px; } .cst .csq .sq.unk { --c: #5d6470; }
 .cph { height: auto; min-height: 38px; align-items: center; } .cph > b, html.bdmode .cph > b { align-self: center; padding: 9px 10px 7px 11px; background: none; font-size: 19px; } .cph .state { position: static; flex: none; background: none; margin-right: 6px; } html.bdmode .cph .pno, .cph .pno { background: none; color: var(--fine); padding: 0; margin-right: 8px; }
+.cbig { min-height: 98px; } .cbig > img { left: 34%; width: 66%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); } .cbig .cbt, html.bdmode .cbig .cbt { background: none; padding: 0 14px 11px 13px; } html.bdmode .cbig .wk, .cbig .wk { margin: 0 0 6px; padding: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; } .cbig .wk svg { color: var(--accent); } .cbig .cbt { flex: 1; } .cbig .cbt > b { max-width: 100%; }
+.cbig .cbf { margin-top: 6px; color: var(--muted); }
+.csteps, html.bdmode .csteps { gap: 0; background: var(--panel); border: 2px solid #000; } .csteps .cst, html.bdmode .csteps .cst { border: 0; background: none; box-shadow: none; } .csteps .cst + .cst { border-left: 1px solid var(--line); }
+.cday { align-self: center; margin-left: auto; margin-right: 16px; color: var(--muted); font: 600 14px/1.1 var(--body); white-space: nowrap; } .cday b { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; } .cday + .projbtn { margin-left: 0; } .cbig .cday { position: relative; padding: 5px 9px 6px; background: #0c1018e0; margin-right: 0; } @media (max-width: 600px) { .tabs .cday { display: none; } .tabs .cday + .projbtn { margin-left: auto; } } @media (min-width: 601px) { .cbig .cday.dbl { display: none; } }
 .cpreps2 { gap: 12px; } .cbig > img { filter: brightness(.72); } .cslot.void, html.bdmode .cslot.void { background: #1b1e23; }
 @media (min-width: 1100px) { .wrap:has(.comic) { max-width: min(1500px, calc(100vw - 56px)); } .wrap:has(.comic) .comic { width: 100%; margin-left: 0; margin-right: 0; left: auto; translate: none; transform: none; } }
 @media (max-width: 600px) { .cst, html.bdmode .cst { flex-direction: column; gap: 0; height: 58px; } .cst .csq { flex-direction: row; } .cst .csq .sq { width: 20px; } }
@@ -3145,6 +3159,14 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.96', date: '28 décembre 2026', items: [
+    'Soutien : le choix de l\'agent s\'ouvre juste sous le bouton et se ferme dès qu\'on a choisi, ou en touchant ailleurs.',
+    'Révélation : dans les petites cases, le dé tombe sous la cible au lieu de couvrir le visage.',
+    'Plan à plusieurs : le haut est plus calme. Bandeaux plus bas, étapes sur une seule bande, jour J écrit une seule fois.',
+    'Préparatifs : toutes les cases ont la même taille, même en nombre impair. Une couleur par récompense : vert pour le bonus, blanc pour une étape dévoilée, jaune pour la difficulté, gris pour une étape retirée.',
+    'Fin de mission : RÉUSSIE ou ÉCHOUÉE claque en plein milieu de la planche, puis va se ranger dans la case titre.',
+    'Cases des préparatifs : la pastille du joueur a la largeur de l\'icône au-dessus, et le pourcentage est centré sous le portrait.'
+  ] },
   { v: '0.3.95', date: '28 décembre 2026', items: [
     'Liens : plus de nom sur les cartes. On passe la souris, ou on touche, et une grande bulle montre tous les persos du lien et le bonus.',
     'Portraits : plus de contours dentelés quand ils sont petits.',
@@ -3644,7 +3666,7 @@ function topHtml(title, withSheet, tab) {
     (G.roster && G.roster.length ? crewHtml() : '') +
     (tabs.length < 2 ? '' : '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<button class="tab' + (t.id === cur ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === cur) + '" data-act="' + t.act + '">' + esc(t.label) + '</button>';
-    }).join('') + (wallOn && (cur === 'peek' || (cur === 'main' && G.phase === 'plan')) && wallOk(bigOf(G)) ? '<button class="btn ghost small projbtn" data-act="introOpen">' + PLAY_ICON + 'Projection</button>' : '') + '</div>') + '</div>' + lateHtml();
+    }).join('') + (wallOn && (cur === 'peek' || (cur === 'main' && G.phase === 'plan')) && wallOk(bigOf(G)) ? dayTab() + '<button class="btn ghost small projbtn" data-act="introOpen">' + PLAY_ICON + 'Projection</button>' : '') + '</div>') + '</div>' + lateHtml();
 }
 /* Pas de recrue prise : on le dit une fois, bien en vue. Un refus confirmé ne laisse que l'entrée du menu. */
 function lateHtml() {
@@ -3793,9 +3815,20 @@ function supBtn(m, i) {
   var k = key(m.id, i), l = supportersOf(G, k), free = mine(G.roster).some(function (a) { return canSupport(G, a); });
   var off = readOnly || isLocked(G, m) || G.phase !== 'plan' || !G.assign[k] || (!l.length && (!free || boostFull(G, m, i)));
   return '<button class="supbtn' + (l.length ? ' has' : '') + (supPick === k ? ' open' : '') + '" data-act="supOpen" data-id="' + k + '"' + (off ? ' disabled' : '') + ' aria-label="Soutien de la case ' + (i + 1) + '"' +
-    tip(tipLines('Soutien', 'Un agent libre donne +1 à ce jet', 'Il ne risque rien, mais il ne se repose pas')) + '>' + (l.length ? '<b>+' + l.length + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
+    (supPick === k ? '' : tip(tipLines('Soutien', 'Un agent libre donne +1 à ce jet', 'Il ne risque rien, mais il ne se repose pas'))) + '>' + (l.length ? '<b>+' + l.length + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
 }
-/* Le choix de l'agent qui soutient : une barre par-dessus l'écran, rien ne bouge dessous. */
+/* Le choix de l'agent qui soutient s'ouvre sous son bouton, par-dessus le reste : rien ne bouge dessous.
+   Au-dessus seulement quand il ne tient pas en bas. La correction finale vaut pour un parent transformé. */
+function supPlace() {
+  var box = document.querySelector('.supbox'), btn = document.querySelector('.supbtn.open');
+  if (!box || !btn) return;
+  var b = btn.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, W = document.documentElement.clientWidth, H = window.innerHeight;
+  var x = Math.max(10, Math.min(b.left + b.width / 2 - w / 2, W - w - 10)), y = b.bottom + 8;
+  if (y + h > H - 10) y = b.top - 8 - h >= 10 ? b.top - 8 - h : Math.max(10, H - h - 10);
+  box.style.left = x + 'px'; box.style.top = y + 'px';
+  var g = box.getBoundingClientRect();
+  if (Math.abs(g.left - x) > 1 || Math.abs(g.top - y) > 1) { box.style.left = (2 * x - g.left) + 'px'; box.style.top = (2 * y - g.top) + 'px'; }
+}
 function supBox(m) {
   if (!supPick || supPick.split(':')[0] !== String(m.id) || !G.assign[supPick] || readOnly) return '';
   var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }), full = boostFull(G, m, ni);
@@ -4683,7 +4716,7 @@ function bdTime(k, live, past) {
 }
 function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale : la phrase du récit, en petit sous le résultat
   var b = bdBox(q), a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, was = asLeft(a), act = ACTION_BY_ID[rec.action], fb = !!rec.fallback, col = agentHex(a);
-  var pend = phase < 0, landed = phase >= 2, small = b.w < 700, cut = !fb && pg.cut, pad = small ? 20 : 26;
+  var pend = phase < 0, landed = phase >= 2, small = b.w < 700, cut = !fb && pg.cut, col1 = !fb && !cut && b.w < 820, pad = small ? 20 : 26;
   var L = Math.max(q[0][0], q[3][0]) - b.x + pad, R = b.x + b.w - Math.min(q[1][0], q[2][0]) + pad, Tp = Math.max(0, q[0][1] - b.y) + 22, BL = b.y + b.h - q[3][1] + 22, BR = b.y + b.h - q[2][1] + 22;
   var cls = (pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait')) + (fb ? ' fb' : '') + (live ? ' live ph' + phase : '') + (skipped ? ' skipped' : '');
   // le cadre
@@ -4698,7 +4731,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   // Sur une étape, ce bloc est sur le calque du devant : la case du secours, qui se pose par-dessus, ne cache jamais un chiffre.
   var o = '', at = 'left:' + L + 'px;top:' + Tp + 'px;max-width:' + (b.w - L - R) + 'px';
   if (fb) o = '<div class="bdms" style="' + at + '">' + ms + '</div>' + (goal ? '<div class="bdnum" style="left:' + L + 'px;bottom:' + BL + 'px">' + goal + '</div>' : '');
-  else pg.front += '<div class="bdover ' + cls + (small || pg.sub || cut ? ' sm' : '') + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><div class="bdms" style="' + at + '">' + ms + (goal ? '<div class="bdnum">' + goal + '</div>' : '') + '</div></div>';
+  else pg.front += '<div class="bdover ' + cls + (small || pg.sub || cut ? ' sm' : '') + (col1 ? ' onecol' : '') + (cut && small ? ' tiny' : '') + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><div class="bdms" style="' + at + '">' + ms + (goal ? '<div class="bdnum">' + goal + '</div>' : '') + '</div></div>';
   // le personnage
   var owner = multi(G) && a.owner ? '<span class="bdjo"><i style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' + esc(playerName(G, a.owner)) + '</span>' : '';
   var tags = ''; // pas les tags qu'il avait déjà : seulement ce que ce test change (fatigue, blessure), et le tag gagné a son bandeau
@@ -4710,7 +4743,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
-    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : (stack ? (pg.tall ? 58 : 57) : 64))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
+    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (stack ? 66 : 73) : (stack ? (pg.tall ? 58 : 57) : 64))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
     if (stack) o += '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 104) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
       (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
       (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
@@ -4736,8 +4769,8 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
     (over ? bdStamp(r.success, vi === pos, tb) : '');
   var hits = over ? pg.p.map(function (q, i) { var b = bdBox(q); return '<button class="bdhit" data-act="bdZoom" data-id="' + ri + ':' + i + '" aria-label="' + (z === i ? 'Revoir toute la page' : 'Voir de près l\'étape ' + (i + 1)) + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"></button>'; }).join('') : '';
   var vm = over && r.success ? verdictMarks(r) : [];
-  return '<div class="bdcard"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage"' + (live || vi === pos ? ' id="livestep"' : '') + ' data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="' + (cam ? [cam.x, cam.y, cam.w, cam.h].join(',') : 'all') + '"><div class="bdpage" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
-    bdFrame(pg.T, ph ? '<img class="bdsc" decoding="sync" alt="" src="img/plan/' + ph + '.webp"><i class="bdshade"></i>' : '', title, 'bdT' + (onTitle ? ' live ph0' : ''), false, pg) + panels + insets + pg.front + hits + '</div>' + (z >= 0 ? '<button class="bdback" data-act="bdZoom" data-id="' + ri + ':-1">Toute la page</button>' : '') + '</div>' +
+  return '<div class="bdcard' + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage"' + (live || vi === pos ? ' id="livestep"' : '') + ' data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="' + (cam ? [cam.x, cam.y, cam.w, cam.h].join(',') : 'all') + '"><div class="bdpage" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
+    bdFrame(pg.T, ph ? '<img class="bdsc" decoding="sync" alt="" src="img/plan/' + ph + '.webp"><i class="bdshade"></i>' : '', title, 'bdT' + (onTitle ? ' live ph0' : ''), false, pg) + panels + insets + pg.front + hits + '</div>' + (z >= 0 ? '<button class="bdback" data-act="bdZoom" data-id="' + ri + ':-1">Toute la page</button>' : '') + (vi === pos ? bdSlam(r.success) : '') + '</div>' +
     (over ? linkWin(r) : '') + (vm.length ? '<div class="bdvm">' + vm.map(function (x) { return markWin(x.id, x.who, vi === pos); }).join('') + '</div>' : '') + after + '</div>';
 }
 /* La caméra : la page est redessinée à chaque pas, mais le mouvement part toujours d'où elle était. */
@@ -4824,6 +4857,9 @@ function wallPrep(p) {
 /* ---- La planche : toutes les grandes missions et tous leurs préparatifs d'un seul coup d'œil, en cases de BD ----
    C'est la vue d'ensemble du mode mur. Une grande case par coup, sa bande d'étapes, puis une petite case par préparatif. Toucher un préparatif l'ouvre par-dessus. */
 function comicOn() { return wallOn && bigsOf(G).every(wallOk); }
+/* Le même jour J pour toutes les grandes missions : il se dit une seule fois, au bout des onglets. */
+function oneDay() { var l = bigsOf(G); return l.every(function (m) { return m.day === l[0].day; }); }
+function dayTab() { return comicOn() && oneDay() && !G.open ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
 function comicPrep(p) {
   var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
   var slots = p.nodes.map(function (nd, i) {
@@ -4843,7 +4879,7 @@ function comicHtml() {
     }).join('');
     return '<section class="cpage"><button class="cbig" data-act="bigOpen" data-id="' + m.id + '" aria-label="Ouvrir ' + esc(m.title) + '">' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
       '<span class="cbt"><span class="wk">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</span><b>' + esc(m.title) + '</b><span class="cbf"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(m.diff) + '</span><span' + tip(TIP.agents()) + '>' + agentsN(lo === hi ? String(lo) : lo + ' à ' + hi) + '</span></span></span>' +
-      '<span class="wday"' + tip(TIP.jourJ()) + '>Jour J<b>' + dayText(m) + '</b></span></button><div class="csteps">' + steps + '</div>' +
+      ('<span class="cday' + (oneDay() ? ' dbl' : '') + '"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(m) + '</b></span>') + '</button><div class="csteps">' + steps + '</div>' +
       '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + (won.length ? '<div class="cdone">' + won.map(wallDone).join('') + '</div>' : '') + '</section>';
   }).join('') + '</div>';
 }
@@ -4900,6 +4936,8 @@ function subOk(r) { return !!(wallOn && !r.mission.big && r.plan && r.plan.lengt
 function bdStamp(ok, fresh, tb) {
   return '<div class="bdstamp ' + (ok ? 'ok' : 'ko') + (fresh ? ' new' : '') + '" style="font-size:' + Math.round(Math.min(190, tb.h * .3, tb.w * .86 / 4.5)) + 'px">' + (ok ? 'Réussie' : 'Échouée') + '</div>';
 }
+/* Le coup de tampon : énorme, en travers de toute la planche, qui tremble sous le choc. Puis il laisse sa place au tampon rangé dans la case titre. */
+function bdSlam(ok) { return '<div class="bdslam ' + (ok ? 'ok' : 'ko') + '" aria-hidden="true"><i></i><b>' + (ok ? 'Réussie' : 'Échouée') + '</b></div>'; }
 function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   var n = r.plan.length, tall = bdTall(), pg = bdLayout(n, tall, true), over = vi <= pos, live = pos >= first && !over, panels = '', insets = '', spot = null;
   pg.tall = tall; pg.sub = true; pg.front = ''; var low = tall || pg.h > 1000; /* planche plus haute que l'écran : le sceau vient à la fin */ pg.scene = 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp';
@@ -4914,9 +4952,9 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">Préparatif</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdpl">' + esc(r.mission.place) + '</span>' + (forBig && forBig.title ? '<span class="bdfor">Pour ' + STAR + esc(forBig.title) + '</span>' : '') + '<span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
     (over && !low ? bdStamp(r.success, vi === pos, tb) : '');
   if (over) spot = vi === pos && !low ? tb : null;
-  if (over && low) after = '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 330, h: 1000 }) + '</div>' + after;
-  return '<div class="bdcard' + (pos < first ? ' soon' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
-    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div></div>' + after + '</div>';
+  if (over && low) after = '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 400, h: 1000 }) + '</div>' + after;
+  return '<div class="bdcard' + (pos < first ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
+    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div>' + (vi === pos && !low ? bdSlam(r.success) : '') + '</div>' + after + '</div>';
 }
 function viewResolve() {
   posePreload();
@@ -5489,7 +5527,7 @@ function render() {
   var mxr2 = document.getElementById('mxright'); if (mxr2 && mxScroll && mxOpen === (G && G.open)) mxr2.scrollLeft = mxScroll; // même mission : on reste où on était
   var pb2 = document.getElementById('popbody'); if (pb2 && pbScroll && mxOpen === (G && G.open)) pb2.scrollTop = pbScroll;
   var flw2 = document.querySelector('.mxview > .missions'); if (flw2 && flScroll && mxOpen === (G && G.open)) flw2.scrollTop = flScroll;
-  mxShade();
+  mxShade(); supPlace();
   if (NET.role !== 'guest') saveGame();
   navSync();
   casterTick();
@@ -5761,7 +5799,7 @@ function scheduleReveal() {
     wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0] * pace;
     if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 0.9 * B; // un tag gagné : on prend le temps de le lire
   }
-  else wait = Math.max(it.type === 'inter' ? 2600 : (it.type === 'title' ? 1500 : 0), (it.type === 'title' ? 1.1 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.9 : 0) + (verdictMarks(G.results[it.ri]).length ? 0.9 : 0) : (it.type === 'inter' ? 2.5 : (it.type === 'marks' ? 1 : 0.5))) * B);
+  else wait = Math.max(it.type === 'verdict' && wallOn ? 2000 : it.type === 'inter' ? 2600 : (it.type === 'title' ? 1500 : 0), (it.type === 'title' ? 1.1 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.9 : 0) + (verdictMarks(G.results[it.ri]).length ? 0.9 : 0) : (it.type === 'inter' ? 2.5 : (it.type === 'marks' ? 1 : 0.5))) * B);
   if (it.type === 'test' && G.rphase === 1) {
     // Pendant que les dés roulent, le chiffre change sans arrêt.
     rollTimer = setInterval(function () {
@@ -6139,6 +6177,7 @@ function onClick(e) {
   if (celebrating) return; // le gain est en train de se montrer
   hideTip();
   var el = e.target.closest('[data-act]');
+  if (supPick && G && !e.target.closest('.supbox, .supbtn')) { supPick = ''; if (!el || el.classList.contains('popback')) { render(); return; } }
   if (!el) { if (menuOpen && !(e.target.closest('.menupanel'))) { menuOpen = false; G.confirm = null; render(); } return; } // toucher ailleurs ferme le menu
   var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
   if (netClick(act, id)) return;
@@ -6150,7 +6189,7 @@ function onClick(e) {
   if (act === 'restart') { newParty(); }
   else if (act === 'newGame') { if (G.confirm === 'new') { menuOpen = false; newParty(); } else G.confirm = 'new'; }
   else if (act === 'supOpen') supPick = supPick === id ? '' : id;
-  else if (act === 'support') { var sp = supPick.split(':'); op('support', { mid: sp[0], ni: parseInt(sp[1], 10), aid: id }); if (!agentById(G, id) || boostFull(G, missionById(G, sp[0]), parseInt(sp[1], 10))) supPick = ''; }
+  else if (act === 'support') { var sp = supPick.split(':'); op('support', { mid: sp[0], ni: parseInt(sp[1], 10), aid: id }); supPick = ''; }
   else if (act === 'boost') op('boost', { mid: el.getAttribute('data-mid'), ni: parseInt(el.getAttribute('data-ni'), 10), d: parseInt(el.getAttribute('data-d'), 10) });
   else if (act === 'start0') { var sk = el.getAttribute('data-k'), sv = parseInt(id, 10); if (NET.role !== 'guest') cfg[sk] = sv; op('start0', { k: sk, v: sv }); }
   else if (act === 'rounds') { var r = parseInt(id, 10); if (NET.role !== 'guest') cfg.rounds = r; op('rounds', { r: r }); }
@@ -6298,7 +6337,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointercancel', onTipUp);
   document.addEventListener('scroll', hideTip, true);
   document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
-  window.addEventListener('resize', mxShade);
+  window.addEventListener('resize', mxShade); window.addEventListener('resize', supPlace); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
   var wideWas = window.innerWidth >= 900; window.addEventListener('resize', function () { var w = window.innerWidth >= 900; if (w !== wideWas) { wideWas = w; if (G && G.open) render(); } }); // la planche d'attribution n'existe qu'en large
   window.addEventListener('resize', function () { if (G && G.phase === 'resolve') { render(); bdCam(true); } });
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
@@ -6314,6 +6353,7 @@ if (typeof document !== 'undefined') {
     if (e.target && NAME_IDS.indexOf(e.target.id) >= 0) { if (e.key === 'Enter') e.target.blur(); return; }
     if (galOpen && galPick && (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { var gd = e.key === 'ArrowRight' ? 1 : -1; if (e.key === 'Escape') { if (galZoom >= 0) galClick('galZoom', -1); else galClick('galBack'); } else if (galZoom >= 0) galClick('galZoom', (galZoom + gd + 20) % 20); else galClick(gd > 0 ? 'galNext' : 'galPrev'); e.preventDefault(); return; }
     if (notesOpen && e.key === 'Escape') { notesOpen = false; render(); e.preventDefault(); return; }
+    if (supPick && e.key === 'Escape' && document.querySelector('.supbox')) { supPick = ''; render(); e.preventDefault(); return; }
     if (e.key === 'Escape' && !dlgAgent() && !introShown() && popOn()) { var px = document.querySelector('.popbar [data-act="close"]'); if (px) px.click(); e.preventDefault(); return; }
     if (document.querySelector('.intro') && (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { introClick(e.key === 'Escape' ? 'introClose' : (e.key === 'ArrowRight' ? 'introNext' : 'introPrev')); e.preventDefault(); return; }
     if (!G || (NET.role === 'guest' && (NET.pending || NET.late)) || !dlgAgent() || celebrating) return;
