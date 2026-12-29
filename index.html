@@ -1817,7 +1817,6 @@ function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 :
 var LINKS = [
   { who: ['Stan', 'Vieux Lazlo'], nom: 'Frères' },
   { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
-  { who: ['Hobbs', 'La Diva'], nom: 'Relation secrète' },
   { who: ['Bonnet', 'Smoking'], nom: 'Amis de longue date' },
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
   { who: ['Fouine', 'Zéro'], nom: 'Univers parallèle' },
@@ -3113,6 +3112,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.3.91', date: '28 décembre 2026', items: [
+    'Hobbs et La Diva n’ont plus de lien, et le commentateur ne parle plus de leur relation secrète.'
+  ] },
   { v: '0.3.90', date: '28 décembre 2026', items: [
     'Duo : il se gagne maintenant à 10 cases jouées ensemble, dans les mêmes missions, réussies ou non. Avant : 5 missions réussies, impossible en un acte.',
     'La fiche d’un agent dit avec qui son Duo s’en vient, et où il en est.',
@@ -5550,7 +5552,7 @@ var CAST_WHO = {
   'Révérend Amos': { ok: ['Révérend Amos. Il a fait son travail.'], go: ['Allez, Révérend Amos!'] },
   'Le Chiro': { ok: ['No stress, Le Chiro.'], clutch: ['Le Chiro, de justesse.'] }
 };
-var CAST_PAIR = { 'Hobbs|La Diva': ['Oh, Hobbs et la Diva. On dit qu\'ils ont une relation secrète.'], 'Hobbs|Vieux Lazlo': ['Oh, les vieux gars, man! Hobbs et le vieux Lazlo.'], 'Stan|Vieux Lazlo': ['Stan et le vieux Lazlo. C\'est son frère, Stan.'], 'Hobbs|Stan': ['Hobbs et Stan. Team de vieux dudes.'], 'Ortega|Zéro': ['Zéro et Ortega. C\'est peut-être même le même dude, en fait.'], 'Agnès Roy|Edith Varga': ['Edith Varga, c\'est la sœur d\'Agnès. C\'est connu.'], 'Piston|Prototype': ['Piston et Prototype. C\'est le team de cyborgs!', 'Ah, ça, c\'est deux cyborgs, en plus.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh. C\'est leur team de détectives.'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams, là!'], 'Fouine|Zéro': ['Oh oui, la Fouine et Zéro, quelle belle équipe!', 'Dans un univers parallèle, Zéro et la Fouine sont la même personne.'], 'Bonnet|Smoking': ['Bonnet et Smoking, deux amis de longue date. Des vieux routiers.', 'Bonnet et Smoking, on connaît leur dynamique.'], 'Hibou|Zéro': ['Allez, Zéro, Hibou! Ça, c\'est le gros team.'], 'Gouttière|Sir Edmund': ['Edmund avec Gouttière, ça, c\'est une belle team.'], 'Imani Okoro|Stan': ['Oh, Okoro et le vieux Stan! Allez, Stan!'] };
+var CAST_PAIR = { 'Hobbs|Vieux Lazlo': ['Oh, les vieux gars, man! Hobbs et le vieux Lazlo.'], 'Stan|Vieux Lazlo': ['Stan et le vieux Lazlo. C\'est son frère, Stan.'], 'Hobbs|Stan': ['Hobbs et Stan. Team de vieux dudes.'], 'Ortega|Zéro': ['Zéro et Ortega. C\'est peut-être même le même dude, en fait.'], 'Agnès Roy|Edith Varga': ['Edith Varga, c\'est la sœur d\'Agnès. C\'est connu.'], 'Piston|Prototype': ['Piston et Prototype. C\'est le team de cyborgs!', 'Ah, ça, c\'est deux cyborgs, en plus.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh. C\'est leur team de détectives.'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams, là!'], 'Fouine|Zéro': ['Oh oui, la Fouine et Zéro, quelle belle équipe!', 'Dans un univers parallèle, Zéro et la Fouine sont la même personne.'], 'Bonnet|Smoking': ['Bonnet et Smoking, deux amis de longue date. Des vieux routiers.', 'Bonnet et Smoking, on connaît leur dynamique.'], 'Hibou|Zéro': ['Allez, Zéro, Hibou! Ça, c\'est le gros team.'], 'Gouttière|Sir Edmund': ['Edmund avec Gouttière, ça, c\'est une belle team.'], 'Imani Okoro|Stan': ['Oh, Okoro et le vieux Stan! Allez, Stan!'] };
 /* Une grande mission qui tombe à une étape précise. */
 var CAST_STEP = { 'Vider les coffres': ['On n\'a pas vidé les coffres, les gars!'] };
 var CAST_GROUP = { easy: 'ok', good: 'ok', star: 'ok', newOk: 'ok', backOk: 'ok', snake: 'ok', hero: 'clutch', edge: 'clutch', saved: 'clutch', savedAgain: 'clutch', miss: 'miss', upset: 'miss', missTired: 'miss', missAgain: 'miss', boxcars: 'miss',
