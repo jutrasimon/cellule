@@ -202,7 +202,7 @@ button.tbar { width: 100%; background: none; border: 0; border-radius: 6px; padd
 .mxwhy ul { list-style: none; margin: 4px 0 0; padding: 10px 14px; background: #0c1018; color: #e8edf5; } .mxwhy li { display: grid; grid-template-columns: minmax(90px, 170px) 52px minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid #263043; font-size: 14.5px; } .mxwhy li:last-child { border-bottom: 0; } .mxwhy li b { font: 800 17px/1.1 var(--display); text-transform: uppercase; } .mxwhy li strong { font-family: var(--mono); text-align: right; } .mxwhy p { margin: 8px 4px 0; font-size: 13px; opacity: .75; }
 @media (max-width: 620px) { .mxwhy li { grid-template-columns: minmax(0, 1fr) auto; } .mxwhy li span { grid-column: 1 / 3; } }
 .rwcard.heal { border-color: var(--good); background: color-mix(in srgb, var(--good) 13%, var(--panel)); } .rwheal { color: var(--good); font-weight: 600; font-size: 14px; }
-.wprep.key { outline: 4px solid var(--accent); outline-offset: 0; } .g-diff .gtxt small svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; color: var(--accent); }
+.wprep.key { outline: 4px solid var(--accent); outline-offset: 0; } .g-diff .gtxt small svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; color: currentColor; }
 .tbhi { font-family: var(--mono); font-size: 18px; font-weight: 700; text-align: right; }
 .tbsub { font-size: var(--fs-4); color: var(--fine); white-space: nowrap; } .tbsub b { color: var(--muted); font-weight: 700; }
 .tsec.first { padding-top: 0; border-top: 0; }
@@ -1090,7 +1090,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .wt { margin: 9px 4px 10px; font: 900 29px/1.04 var(--display); text-transform: uppercase; color: #000; }
 .wpaper .facts { margin: 0 4px; gap: 6px 20px; } .wpaper .fact .k { color: #4a545d; } .wpaper .fact .v { color: #000; }
 .wpaper .mods { margin: 11px 4px 0; color: #17573a; font-weight: 600; } .wpaper .mods .s-corps, .wpaper .mods .s-esprit, .wpaper .mods .s-ame { color: inherit; }
-.wday { align-self: center; padding: 11px 20px 13px; background: var(--accent); transform: rotate(2deg); box-shadow: 4px 6px 0 rgba(0, 0, 0, .55); font-family: "Permanent Marker", "Bangers", cursive; font-size: 16px; line-height: 1; } .wday b { display: block; margin-top: 7px; font-size: 27px; font-weight: 400; white-space: nowrap; } .wday .urgent { color: #a3101f; }
+.wday { align-self: center; padding: 11px 20px 13px; background: var(--accent); transform: rotate(2deg); box-shadow: 4px 6px 0 rgba(0, 0, 0, .55); font-family: "Permanent Marker", "Bangers", cursive; font-size: 16px; line-height: 1; } .wday b { display: block; margin-top: 7px; font-size: 27px; font-weight: 400; white-space: nowrap; } .wday .urgent { color: #a3101f; } .wday { text-align: center; } .wday b { font-family: var(--display); font-weight: 900; font-size: 34px; line-height: .95; text-transform: uppercase; letter-spacing: .01em; } .bxt .wday b { font-weight: 900; font-size: 23px; }
 /* Les étapes : une seule ligne, les numéros posés sur un trait jaune droit. Le trait est dessiné par chaque étape vers la suivante : il ne peut pas se désaligner. */
 .wline { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 12px; padding: 14px 14px 13px; background: #17191ce6; color: #c9d2da; }
 .wst { position: relative; min-width: 0; padding-top: 34px; } .wst::before { content: ""; position: absolute; left: 50%; top: 11px; width: calc(100% + 12px); height: 3px; background: var(--accent); } .wst:last-child::before { display: none; }
@@ -1146,7 +1146,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .coupon { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 54px; border: 3px solid #000; background: var(--gb); color: var(--gt); text-align: left; }
 .gsign { display: grid; place-items: center; background: var(--sb); color: var(--sc); border-right: 3px solid #000; font: 900 33px/1 var(--display); letter-spacing: -.01em; } .gtxt { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 5px 8px 6px 9px; } .gtxt small { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; font-size: 12px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
 .gmain { font: 800 17px/1.02 var(--display); text-transform: uppercase; text-wrap: balance; } .gtxt small .s-corps, .gtxt small .s-esprit, .gtxt small .s-ame { padding: 1px 5px 2px; background: #0c1018; } .gtxt small .ai { width: 12px; height: 12px; margin-right: 3px; }
-.g-bonus { --gb: #58d68d; --gt: #04170c; --sb: #0f5132; --sc: #fff; } .g-reveal { --gb: var(--accent); --gt: #000; --sb: #000; --sc: var(--accent); } .g-diff { --gb: #0c1018; --gt: var(--accent); --sb: var(--accent); --sc: #000; } .g-diff small { color: #fff; }
+.g-bonus { --gb: #f1f3f6; --gt: #000; --sb: #000; --sc: #fff; } .g-reveal { --gb: var(--accent); --gt: #000; --sb: #000; --sc: var(--accent); } .g-diff { --gb: #58d68d; --gt: #04170c; --sb: #0f5132; --sc: #fff; }
 .g-case { --gb: #dfe4e8; --gt: #000; --sb: repeating-linear-gradient(-45deg, #000 0 7px, #59636d 7px 12px); --sc: #fff; } .g-case .gsign { font-family: var(--body, inherit); font-size: 27px; text-shadow: 0 0 4px #000, 0 0 4px #000; } .g-case s { text-decoration-thickness: 2.5px; }
 .gpips { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; vertical-align: 1px; } .gpips i { font-style: normal; } .gpips > i:not(.pip) { margin: 0 3px; font-size: 19px; line-height: 12px; } .gpips .pip { width: 9px; height: 9px; border-color: var(--accent); } .gpips .pip.on { background: var(--accent); }
 .cprep .coupon { min-height: 44px; border-width: 3px 0; grid-template-columns: 44px minmax(0, 1fr); } .cprep .gsign { font-size: 29px; } .cprep .gmain { font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cprep .gtxt { gap: 1px; padding: 3px 7px 4px 9px; }
@@ -1339,6 +1339,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
   .bdpn.live.ph2, .bdover.live.ph2 { animation: bdshake .38s linear; } @keyframes bdshake { 0% { transform: translate(-16px, 9px); } 25% { transform: translate(13px, -8px); } 50% { transform: translate(-8px, 5px); } 75% { transform: translate(5px, -3px); } }
   .bdpn.live.ph2 .bdray { animation: bdray .42s ease-out; } @keyframes bdray { from { transform: scale(1.5); } }
   .bdflash { inset: 0; background: #fff; opacity: 0; animation: bdflash .22s linear; } @keyframes bdflash { from { opacity: 1; } }
+  .bdover.live.ph2 .bdz.up { animation: bdslam .34s cubic-bezier(.2, 1.6, .4, 1) .25s both; transform-origin: 100% 50%; }
   .bdover.live.ph2 .fgain.up { animation: bdslam .34s cubic-bezier(.2, 1.6, .4, 1) .25s both; transform-origin: 100% 50%; }
   .markwin.new { animation: markwin .6s cubic-bezier(.2, 1.5, .4, 1) .2s both; } @keyframes markwin { from { transform: scale(1.7) rotate(-5deg); opacity: 0; } }
   .bdstamp.new { animation: bdstamp .2s cubic-bezier(.5, 0, .9, .6) 1.42s both; } @keyframes bdstamp { from { transform: scale(2.4); opacity: 0; } }
@@ -1422,7 +1423,7 @@ html.bdmode .wpph .place { background: #000c; } html.bdmode .wpt { color: #fff; 
 html.bdmode .wprep .wslots { border: 0; background: #0d0f12; } html.bdmode .wprep .wslot, html.bdmode .wprep .wslot:not(.void) { background: #22252b; color: var(--ink); } html.bdmode .wprep .wslot.void { background: #0d0f12; color: var(--fine); } html.bdmode .wprep .wslot + .wslot { border-top: 2px solid #14161a; } html.bdmode .wprep .wslot.want { background: var(--accent); color: #000; }
 html.bdmode .wpaper { background: var(--panel); border: 3px solid #000; color: var(--ink); } html.bdmode .wt { color: #fff; } html.bdmode .wpaper .fact .k { color: var(--fine); } html.bdmode .wpaper .fact .v { color: var(--ink); } html.bdmode .wpaper .mods, html.bdmode .cdone .wok { color: var(--good); }
 /* Les coupons : le signe porte la couleur, le reste est sombre */
-html.bdmode .coupon { background: #0d0f12; color: var(--gs, #fff); border-color: #000; } html.bdmode .coupon .gsign { background: var(--gs); color: #000; } html.bdmode .g-bonus { --gs: #f1f3f6; } html.bdmode .g-diff { --gs: var(--accent); } html.bdmode .g-reveal { --gs: #5fd596; } html.bdmode .g-case { --gs: #8a929e; } html.bdmode .g-case .gsign { background: #4b525d; color: #fff; } html.bdmode .g-case .gsign { text-shadow: none; } html.bdmode .coupon .gtxt small { color: var(--muted); } html.bdmode .coupon .gtxt small :is(.s-corps, .s-esprit, .s-ame) { padding: 0; background: none; }
+html.bdmode .coupon { background: #0d0f12; color: var(--gs, #fff); border-color: #000; } html.bdmode .coupon .gsign { background: var(--gs); color: #000; } html.bdmode .g-bonus { --gs: #f1f3f6; } html.bdmode .g-diff { --gs: #5fd596; } html.bdmode .g-reveal { --gs: var(--accent); } html.bdmode .g-case { --gs: #8a929e; } html.bdmode .g-case .gsign { background: #4b525d; color: #fff; } html.bdmode .g-case .gsign { text-shadow: none; } html.bdmode .coupon .gtxt small { color: var(--muted); } html.bdmode .coupon .gtxt small :is(.s-corps, .s-esprit, .s-ame) { padding: 0; background: none; }
 /* La planche à plusieurs */
 html.bdmode .cpage { padding: 0; gap: 8px; background: none; box-shadow: none; } html.bdmode .cbig { background: #14161a; box-shadow: var(--sh); } html.bdmode .cbt { background: #14161af2; color: #fff; border: 0; padding: 0 16px 11px 12px; } html.bdmode .cst { border-width: 2px; }
 html.bdmode .cph > b { background: #14161a; color: #fff; } html.bdmode .cslot { background: #22252b; color: var(--ink); } html.bdmode .cslot.void { background: #0d0f12; box-shadow: none; } html.bdmode .cslot.want { background: var(--accent); color: #000; }
@@ -1431,7 +1432,7 @@ html.bdmode .popbox.bdpop { background: #1b1e23; color: var(--ink); border: 3px 
 html.bdmode .bdpop :is(.pager, .pagerpos) { color: var(--muted); } html.bdmode .bdpop .pagerpos b { color: #fff; } html.bdmode .bdpop .popfoot { background: #0d0f12; border-top: 3px solid #000; } html.bdmode .bdpop .popfoot .btn.ghost { background: #2d3138; color: var(--ink); } html.bdmode .bdpop .popfoot .btn:not(.ghost) { background: var(--accent); color: #000; } html.bdmode .bdpop .popfoot .btn { border-width: 2px; }
 html.bdmode .bdpop :is(.mxhead, .mxlh, .bxt) { box-shadow: 0 -10px 0 #1b1e23, 0 6px 0 #1b1e23; } html.bdmode .bx { background: #1b1e23; color: var(--ink); border: 3px solid #000; } html.bdmode .bx .mxrwrap::before { background: linear-gradient(90deg, #1b1e23, transparent); } html.bdmode .bx .mxrwrap::after { background: linear-gradient(270deg, #1b1e23, transparent); }
 html.bdmode .bxt { border-width: 2px; } html.bdmode .bxt .cbt .wk { background: none; padding: 0; margin: 9px 0 5px; } html.bdmode .bxt .cbf { color: var(--muted); } html.bdmode .bxt .state { color: var(--muted); } html.bdmode .bxt .state.ok { background: none; padding: 0; color: var(--accent); }
-html.bdmode .bxs { background: #14161a; border-width: 2px; } html.bdmode .bxs.sel { box-shadow: 0 0 0 2px var(--accent); } html.bdmode .bxpic span { background: #14161aeb; color: #fff; } html.bdmode .bxs .slot { background: #14161a; color: var(--ink); } html.bdmode .bxs .slot .hint { color: var(--fine); } html.bdmode .bxs .slot.sel { background: #37321c; } html.bdmode .bxs .slot.sel .hint, html.bdmode .bxs .slot.want .hint { color: var(--accent); } html.bdmode .bxs .slot.filled { background: #22252b; } html.bdmode .bxs .slot :is(.pct, .who) { color: var(--ink); } html.bdmode .bxs .slot .pct { font-size: 19px; }
+html.bdmode .bxs { background: #14161a; border-width: 2px; } html.bdmode .bxs.sel { box-shadow: 0 0 0 2px var(--accent); } html.bdmode .bxpic span { background: #14161aeb; color: #fff; } html.bdmode .bxs .slot { background: #14161a; color: var(--ink); } html.bdmode .bxs .slot .hint { color: var(--fine); } html.bdmode .bxs .slot.sel { background: #20242a; } html.bdmode .bxs .slot.sel .hint, html.bdmode .bxs .slot.want .hint { color: var(--accent); } html.bdmode .bxs .slot.filled { background: #22252b; } html.bdmode .bxs .slot :is(.pct, .who) { color: var(--ink); } html.bdmode .bxs .slot .pct { font-size: 19px; }
 html.bdmode .mx.bd .mxwho { background: #14161a !important; border: 2px solid #000 !important; } html.bdmode .mx.bd .mxc { background: #14161a; border: 2px solid #000; color: var(--fine); font-weight: 500; } html.bdmode .mx.bd .mxc:not([disabled]):hover { border-color: var(--accent); color: #fff; } html.bdmode .mx.bd .mxc.col { background: #25231a; } html.bdmode .mx.bd .mxc.best { border: 2px solid #6f7683; color: #fff; font-weight: 700; } html.bdmode .mx.bd .mxc.taken { background: color-mix(in srgb, var(--pc) 13%, #14161a); border-color: #000; } html.bdmode .mx.bd .mxc.on { background: var(--accent); border: 2px solid #000; color: #000; } html.bdmode .mx.bd .mxghost { opacity: .22; } html.bdmode .mx.bd .mxstar { color: var(--accent); } html.bdmode .mx.bd .mxc.on .mxstar { color: #000; }
 html.bdmode .ptstep button, html.bdmode .supbtn { background: #2d3138; border-color: #000; color: var(--ink); } html.bdmode .ptstep b { border-color: #000; background: #14161a; color: var(--fine); } html.bdmode .ptstep.has b { background: var(--accent); color: #000; } html.bdmode .bxs :is(.ptstep button, .supbtn):disabled { opacity: 1; background: #1b1e23; color: #5b616c; } html.bdmode .supbtn.open { background: var(--accent); color: #000; } html.bdmode .bxs .ptstep b { color: var(--fine); } html.bdmode .bxs .ptstep.has b { color: #000; }
 /* La révélation : les étiquettes blanches passent en noir */
@@ -1443,7 +1444,7 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .supbtn .portrait > * { display: none; }
 /* ---- Liens entre personnages ---- */
 .lkic { width: 14px; height: 14px; flex: none; }
-.lkmini { position: absolute; z-index: 1; right: 10px; bottom: 9px; display: flex; align-items: center; gap: 4px; color: var(--fine); pointer-events: none; } .lkmini .portrait { width: 22px; height: 26px; border-radius: 3px; filter: grayscale(1) brightness(.6); } .lkmini .lkmate.in .portrait { filter: none; box-shadow: 0 0 0 2px var(--accent); } .lkmini.in { color: var(--accent); }
+.lkmini { flex: none; display: flex; align-items: center; gap: 8px; color: var(--fine); pointer-events: none; } .lkmini .portrait { width: 22px; height: 26px; border-radius: 3px; filter: grayscale(1) brightness(.6); } .lkmini .lkmate.in .portrait { filter: none; box-shadow: 0 0 0 2px var(--accent); } .lkmini.in { color: var(--accent); }
 .acard { position: relative; }
 .oddrow { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
 .lkrow { display: flex; flex-wrap: wrap; gap: 6px 14px; min-height: 34px; align-items: center; }
@@ -1461,10 +1462,16 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 :is(.lkmini, .lkpair, .lkpill, .bdlk) .portrait { display: block; flex: none; margin: 0; }
 .lkmini .portrait { width: 24px !important; height: 28px !important; } .lkpair .portrait { width: 28px !important; height: 34px !important; } .lkpill .portrait { width: 22px !important; height: 26px !important; border-radius: 2px; } .bdlk .portrait { width: 46px !important; height: 54px !important; border: 0 !important; }
 .lkmini em { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1 var(--body); } .lkpair > span:not(.lkline) { flex: none; }
-.lkmini { top: 56px; bottom: auto; } .oddrow { margin-bottom: 12px; }
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 30px; margin: 3px 0; } .srow > * { margin: 0 !important; } .oddrow { margin-bottom: 12px; }
 @media (max-width: 560px) { .lkpair { font-size: 12px; } .lkpair .lkline { width: 26px; } }
-.lkmini { pointer-events: auto; cursor: help; padding: 6px 0 6px 6px; margin: -6px 0; } .lkmini .portrait { pointer-events: none; }
+.lkmini { pointer-events: auto; cursor: help; } .lkmini .portrait { pointer-events: none; }
 .tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
+.lkbig.many .lkbp, .lkbig.many .lkbp img { width: 66px; } .lkbig.many .lkbp img { height: 80px; } .tip.rich .lkbig.many .lkbp span { font-size: 12px; } .lkbig.many .lkbf { gap: 8px; }
+.lkfaces { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; cursor: help; } .lkfaces .portrait { flex: none; width: 28px !important; height: 34px !important; margin: 0; border-radius: 2px; }
+.bdz { display: inline-flex; align-items: baseline; gap: 8px; padding: 5px 16px 7px 14px; background: #000; color: #ff4d5e; font: 900 34px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); } .bdz b { font-size: 42px; line-height: .8; } .bdz.up { background: #ff4d5e; color: #000; }
+.lgh { color: var(--ink) !important; margin: 30px 0 8px; font: 800 26px/1 var(--display); text-transform: uppercase; } .lgt { table-layout: fixed; width: 100%; border-collapse: collapse; } .lgt tr { border-top: 2px solid var(--line); } .lgt th { width: 216px; padding: 14px 16px 14px 0; text-align: left; vertical-align: top; } .lgt th b { display: block; font: 800 22px/1.05 var(--display); text-transform: uppercase; color: var(--accent); } .lgt th span { display: block; margin-top: 5px; color: var(--muted); font: 500 14px/1.2 var(--body); } .lgt td { padding: 14px 0; }
+.lgw { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; } .lgw { align-items: start; } .lgp { min-width: 0; white-space: normal; padding: 0; background: none; border: 0; color: var(--ink); text-align: left; cursor: pointer; } .lgp img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 0; background: #353a42; border: 2px solid #000; } .lgp:hover img, .lgp:focus-visible img { border-color: var(--accent); } .lgp span { display: block; margin-top: 5px; font: 600 13px/1.15 var(--body); }
+@media (max-width: 700px) { .lgt tr, .lgt th, .lgt td { display: block; width: auto; } .lgt th { padding: 12px 0 8px; } .lgt td { padding: 0 0 14px; } .lgw { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); } }
 .lkbig + .lkbig { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); } .lkbh { display: flex; align-items: center; gap: 8px; color: var(--accent); } .lkbh .lkic { width: 20px; height: 20px; } .lkbh b { font: 800 22px/1.05 var(--display) !important; text-transform: uppercase; } .lkbh em { margin-left: auto; padding: 2px 8px; background: var(--accent); color: #000; font: 800 20px/1.1 var(--mono); }
 .lkbf { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; } .lkbp { width: 104px; } .lkbp img { display: block; width: 104px; height: 128px; object-fit: cover; object-position: 50% 0; border: 2px solid #000; background: #353a42; filter: grayscale(.85) brightness(.75); } .lkbp.in img { filter: none; border-color: var(--accent); } .tip.rich .lkbp span { margin-top: 5px; font-weight: 600; font-size: 14px; line-height: 1.15; } .lkbn { margin-top: 12px; font-size: 14px; color: var(--muted); } .lkbn b { color: var(--accent); }
 @media (max-width: 560px) { .lkbp, .lkbp img { width: 92px; } .lkbp img { height: 112px; } } html.bdmode .tip.rich { border: 3px solid var(--accent); border-radius: 0; }
@@ -1480,7 +1487,7 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 .cbig { min-height: 98px; } .cbig > img { left: 34%; width: 66%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); } .cbig .cbt, html.bdmode .cbig .cbt { background: none; padding: 0 14px 11px 13px; } html.bdmode .cbig .wk, .cbig .wk { margin: 0 0 6px; padding: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; } .cbig .wk svg { color: var(--accent); } .cbig .cbt { flex: 1; } .cbig .cbt > b { max-width: 100%; }
 .cbig .cbf { margin-top: 6px; color: var(--muted); }
 .csteps, html.bdmode .csteps { gap: 0; background: var(--panel); border: 2px solid #000; } .csteps .cst, html.bdmode .csteps .cst { border: 0; background: none; box-shadow: none; } .csteps .cst + .cst { border-left: 1px solid var(--line); }
-.cday { align-self: center; margin-left: auto; margin-right: 16px; color: var(--muted); font: 600 14px/1.1 var(--body); white-space: nowrap; } .cday b { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; } .cday + .projbtn { margin-left: 0; } .cbig .cday { position: relative; padding: 5px 9px 6px; background: #0c1018e0; margin-right: 0; } @media (max-width: 600px) { .tabs .cday { display: none; } .tabs .cday + .projbtn { margin-left: auto; } } @media (min-width: 601px) { .cbig .cday.dbl { display: none; } }
+.cday { align-self: center; margin-left: auto; margin-right: 16px; color: var(--muted); font: 600 14px/1.1 var(--body); white-space: nowrap; } .cday b { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; } .cday + .projbtn { margin-left: 0; } .projbtn + .projbtn { margin-left: 10px; } .projbtn { white-space: nowrap; } @media (max-width: 600px) { .projbtn + .projbtn { padding-inline: 11px; } .projbtn + .projbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tab { padding-inline: 11px; } } .cbig .cday { position: relative; padding: 5px 9px 6px; background: #0c1018e0; margin-right: 0; } @media (max-width: 600px) { .tabs .cday { display: none; } .tabs .cday + .projbtn { margin-left: auto; } } @media (min-width: 601px) { .cbig .cday.dbl { display: none; } }
 .footrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .footrow .helpbar { margin: 0; min-height: 0; }
 .btn.go, html.bdmode .btn.go, .bdpop .popfoot .btn.go { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; min-height: 72px; min-width: 210px; padding: 11px 28px 12px 22px; overflow: hidden; text-align: left; transition: transform .12s cubic-bezier(.2, 1.6, .4, 1), box-shadow .12s, background .15s; }
 .btn.go b { display: flex; align-items: center; gap: 9px; font: 900 38px/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; } .btn.go b i { font-style: normal; font-size: 30px; } .btn.go small { font: 600 13px/1.1 var(--body); text-transform: none; opacity: .8; }
@@ -1529,15 +1536,26 @@ html.bdmode .mx.bd .mxcells:not(.away) .mxc:not(.on, .no) { color: #e9ecf1; } ht
 @media (prefers-reduced-motion: no-preference) { .legc.new { animation: legin .5s cubic-bezier(.2, 1.5, .4, 1) .2s both; } @keyframes legin { from { transform: translateY(40px) scale(.8) rotate(-4deg); opacity: 0; } } .legc.new .legp img { animation: legimg .6s cubic-bezier(.2, 1.2, .4, 1) .45s both; } @keyframes legimg { from { transform: translateX(-120px); } } .legc.new::after { content: ''; position: absolute; inset: -20%; z-index: 2; background: linear-gradient(105deg, transparent 42%, #fffbe6b8 50%, transparent 58%); animation: legshine .8s ease-out .8s both; pointer-events: none; } @keyframes legshine { from { transform: translateX(-80%); } to { transform: translateX(80%); } } }
 @media (max-width: 480px) { .legc { grid-template-columns: 112px minmax(0, 1fr); min-height: 160px; } .legp img { left: -58px; } .legn { font-size: 32px; } }
 .legs:empty { display: none; }
-.endpanel { height: 620px; } .epray { position: absolute; inset: -30%; background: repeating-conic-gradient(from 3deg at 55% 62%, #ffffff1c 0 5deg, transparent 5deg 12deg); } .epcrew { left: 0; right: 0; bottom: 0; top: 0; height: auto; display: block; } .epcrew img { left: var(--x); bottom: -5%; height: var(--h); filter: drop-shadow(0 0 0 #000) drop-shadow(-5px 0 0 #0006); }
+.endpanel { height: auto; aspect-ratio: 1256 / 620; } .epray { position: absolute; inset: -30%; background: repeating-conic-gradient(from 3deg at 55% 62%, #ffffff1c 0 5deg, transparent 5deg 12deg); } .epcrew { left: 0; right: 0; bottom: 0; top: 0; height: auto; display: block; } .epcrew img { left: var(--l); bottom: var(--b); height: var(--h); z-index: var(--z); translate: none; filter: drop-shadow(0 0 0 #000) drop-shadow(-5px 0 0 #0006); }
 .epword { z-index: 30; left: 30px; top: 30px; pointer-events: none; transform: rotate(-5deg); transform-origin: 0 0; margin-top: 52px; } .epword b { rotate: none; color: var(--accent); text-shadow: 10px 12px 0 #000; } .lose .epword b { color: #fff; } .epword span { display: inline-block; margin: 2px 0 0 10px; padding: 7px 20px 10px 16px; background: #000; color: #fff; font: 900 34px/1 var(--display); text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 97% 100%, 1.5% 100%); }
 @media (prefers-reduced-motion: no-preference) { .epcrew img { animation: epin .5s cubic-bezier(.2, 1.3, .4, 1) var(--d) both; } @keyframes epin { from { transform: translateY(70%); opacity: 0; } } .epword b { animation: epw .3s cubic-bezier(.5, 0, .9, .6) .55s both; } @keyframes epw { from { transform: scale(3); opacity: 0; } } .epword span { animation: epin .3s ease-out .95s both; } }
-@media (max-width: 620px) { .endpanel { height: 500px; } .epcrew { bottom: 0; } .epcrew img { height: calc(var(--h) * .66); } .epword { left: 14px; top: 14px; } .epword span { font-size: 22px; } }
+@media (max-width: 620px) { .endpanel { height: auto; aspect-ratio: 366 / 500; } .epcrew { bottom: 0; height: auto; } .epcrew img { left: var(--lm); bottom: var(--bm); height: var(--hm); z-index: var(--zm); } .epword { left: 14px; top: 14px; } .epword span { font-size: 22px; } }
 .d2 { display: inline-flex; gap: 6px; } .d2 svg { display: block; width: 26px; height: 26px; } .d2 rect { fill: #fff; stroke: #000; stroke-width: 3; } .d2 circle { fill: #000; } .d2 svg:first-child { rotate: -7deg; } .d2 svg:last-child { rotate: 8deg; }
 .pres .d2, .live .d2 { min-height: 26px; min-width: 58px; align-items: center; justify-content: center; }
-.bdgoal { position: relative; } .bdnum .bdgoal { margin-right: 62px; } .bdgoal .d2 { position: absolute; left: calc(100% + 13px); top: 1px; min-width: 0; flex-direction: column; gap: 7px; } .bdgoal .d2 svg { width: 47px; height: 47px; } .fb .bdnum .bdgoal { margin-right: 48px; } .cut .bdgoal { margin-right: 0; } .cut .bdgoal .d2 { display: none; } .fb .bdgoal .d2 { left: calc(100% + 8px); gap: 5px; } .fb .bdgoal .d2 svg { width: 40px; height: 40px; } .fb .bddie, .bdsub .fb .bddie { width: 146px; height: 104px; } .fb .bddie b, .bdsub .fb .bddie b { font-size: 76px; }
+.bdnum { flex-direction: column; align-items: flex-start; gap: 12px !important; } .bdnum .bdgoal { flex-direction: row; align-items: center; gap: 16px; }
+.bdroll { display: flex; align-items: center; gap: 12px; height: var(--dh, 128px); } .bdroll .d2 { min-width: 0; min-height: 0; gap: 9px; } .bdroll .d2 svg { width: var(--ds, 78px); height: var(--ds, 78px); } .bdroll em { font: 900 62px/1 "Big Shoulders Display", Impact, sans-serif; color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+.sm .bdroll { --ds: 62px; --dh: 104px; } .onecol .bdroll { --ds: 52px; --dh: 92px; gap: 8px; } .fb .bdroll { --ds: 52px; --dh: 92px; gap: 8px; } .fb .bdroll em, .onecol .bdroll em { font-size: 48px; } .bdroll .bddie { margin: 0 !important; } .onecol .bddie { width: 132px; height: 94px; } .onecol .bddie b { font-size: 72px; } .fb .bddie, .bdsub .fb .bddie { width: 132px; height: 94px; } .fb .bddie b, .bdsub .fb .bddie b { font-size: 72px; }
+.bdnum .bddie { width: 166px; height: 118px; } .bdnum .bddie b { font-size: 88px; } .bdroll { --dh: 104px; } .bdnum { gap: 8px !important; }
+.onecol .bdgoal, .cut .bdgoal { flex-direction: column !important; gap: 5px !important; } .onecol .bdroll { flex-wrap: wrap; width: 170px; height: auto; gap: 6px 4px; } .onecol .bdroll em { margin-left: 8px; } .onecol .bdroll .d2 { flex: 0 0 100%; justify-content: flex-start; padding-left: 6px; } .onecol .bdnum .bddie, .fb .bdnum .bddie, .bdsub .fb .bdnum .bddie { width: 128px; height: 92px; } .onecol .bdnum .bddie b, .fb .bdnum .bddie b, .bdsub .fb .bdnum .bddie b { font-size: 70px; }
+.fb .bdfat { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; } .bdover .bdfat .pill.st-injured, .bdsub:not(.tall) .bdover .bdfat .pill.st-injured { height: auto; border: 0; padding: 6px 16px 8px 14px; background: #ff4d5e; color: #000; font: 900 34px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.cut .bdnum { flex-direction: row; } .cut .bdroll :is(.d2, em) { display: none; }
 .oddrow { min-height: 42px; align-items: center; } .oddrow .mxodds { margin: 0; align-items: center; }
 .mxc > b { font: 700 17px/1 var(--mono); color: var(--fine); }
+.mxcells:not(.away) .mxc:not(.on, .no) :is(span, .rng) { opacity: var(--o, 1); } html.bdmode .mx.bd .mxcells:not(.away) .mxc:not(.on, .no) { color: #fff; }
+.mx .mxc.taken:not(.on) { background: var(--panel); } html.bdmode .mx.bd .mxc:is(.col, .taken):not(.on) { background: #14161a; } html.bdmode .mx.bd .mxc.col:not(.on) { background: #20242a; }
+/* Ce que le joueur fait se trouve toujours en bas à droite. */
+.resfoot { padding-bottom: 70px; } .cday, .cbig .cday { font: 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; } .cday b { font: inherit; } .cbig .cday { font-size: 22px; }
+.acts { flex-direction: row-reverse; justify-content: flex-start; } .footrow, .bdpop .popfoot { flex-direction: row-reverse; } .popfoot > .acts, .footrow > .acts { flex: 1 1 auto; }
 .csl { flex: none; align-self: center; padding: 0 4px 0 12px; color: var(--muted); font: 700 13px/1 var(--display); text-transform: uppercase; } .csq { align-items: center; } .csq em { padding: 0 2px; color: var(--fine); font: 500 11.5px/1 var(--body); } html.bdmode .nbonus { background: #f1f3f6; color: #000; } .cbon { margin-left: 1px; color: #fff; font: 800 15px/1 var(--display); } .csteps .csq .sq.plus { border: 0; box-shadow: none; outline: 0; }
 @media (max-width: 600px) { .csl { display: none; } .csq em { font-size: 9px; padding: 0; } .cbon { font-size: 11px; } }
 .cday.now { color: var(--accent); font: 800 19px/1 var(--display); text-transform: uppercase; }
@@ -1594,7 +1612,7 @@ var DEFAULTS = {
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
   speed: 1,          // vitesse de la résolution, de 1 à 10
   jokerNeed: 3,      // secours réussis pour devenir le Joker
-  supNeed: 2,        // soutiens donnés pour devenir l'Ange gardien
+  supNeed: 5,        // soutiens donnés pour devenir l'Ange gardien
   duoCases: 10,      // cases jouées ensemble pour devenir le Duo
   virtuoseNeed: 5,   // tests réussis dans une action pour en devenir le Virtuose
   ancienCases: 6,    // longueur de la grande mission qui fait des Anciens
@@ -1856,23 +1874,24 @@ function lkTipHtml(el) {
   return el.getAttribute('data-lk').split(',').map(function (i) {
     var x = LINKS[+i]; if (!x) return '';
     var ps = x.who.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean).sort(function (a, b) { return (b.name === me) - (a.name === me); });
-    return '<div class="lkbig"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>+1</em></div><div class="lkbf">' + ps.map(function (p) {
+    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>+1</em></div><div class="lkbf">' + ps.map(function (p) {
       var on = team.some(function (t) { return t.n === p.n; }); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
   }).join('') + '<div class="lkbn"><b>+1 à chacun</b> quand ils sont sur la même mission. Encadré : dans ton équipe.</div>';
 }
 /* Sur une carte : le visage des personnes liées. Gris si elles ne sont pas dans l'équipe, allumé sinon. */
 function linkMini(a) {
-  var l = linkMates(a); if (!l.length || !G) return '';
-  var team = G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster, any = false;
+  var ls = linksOf(a.name); if (!ls.length || !G) return '';
+  var team = G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
   var is = function (p) { return team.some(function (t) { return t.n === p.n; }); };
-  l.sort(function (x, y) { return is(y) - is(x); }); // ceux de l'équipe d'abord
-  var faces = l.slice(0, 3).map(function (p) { var on = is(p); any = any || on; return '<span class="lkmate' + (on ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
-  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Lié à ' + esc(l.map(function (p) { return p.name; }).join(', ')) + '"' + lkTip(LINKS.filter(function (x) { return x.who.indexOf(a.name) >= 0; }), a.name) + '>' + LINK_ICON + faces + (l.length > 3 ? '…' : '') + '</span>';
+  // Deux visages au plus : d'abord ceux de l'équipe, ensuite les liens personnels. Une crew dont personne n'est dans l'équipe ne montre que la chaîne ; la bulle a tout le monde.
+  var near = function (p) { return ls.some(function (x) { return !x.crew && x.who.indexOf(p.name) >= 0; }); };
+  var l = linkMates(a).filter(function (p) { return is(p) || near(p); }).sort(function (x, y) { return is(y) - is(x) || near(y) - near(x); }), any = l.some(is);
+  var faces = l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (is(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
+  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' + LINK_ICON + faces + '</span>';
 }
-/* Deux visages reliés par un trait. Plein et jaune : les deux sont sur la mission. Pointillé : le lien attend. */
-function linkPairHtml(x, m) {
-  var ids = m ? agentsIn(G, m) : null, ina = !ids || ids.indexOf(x.a.id) >= 0, inb = !ids || ids.indexOf(x.b.id) >= 0, on = ina && inb;
-  return '<span class="lkpair' + (on ? ' on' : '') + '"' + lkTip([linkBetween(x.a.name, x.b.name) || LINKS[0]], x.a.name) + '><span class="' + (ina ? 'here' : '') + '">' + portrait({ n: x.a.n }) + '</span><span class="lkline"><span>' + LINK_ICON + '</span></span><span class="' + (inb ? 'here' : '') + '">' + portrait({ n: x.b.n }) + '</span><span class="lkt"><b>+1</b></span></span>';
+/* Les gens liés sur une mission : leurs visages reliés par un trait, puis le bonus. */
+function linkChainHtml(g) {
+  return '<span class="lkpair on"' + lkTip([g.x], g.l[0].name) + '>' + g.l.map(function (a) { return '<span class="here">' + portrait({ n: a.n }) + '</span>'; }).join('<span class="lkline"><span>' + LINK_ICON + '</span></span>') + '<span class="lkt"><b>+1</b></span></span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
 function duoNear(a) {
@@ -1882,18 +1901,18 @@ function duoNear(a) {
 }
 /* Où en est l'agent vers l'Ange gardien. Rien tant qu'il n'a pas soutenu, ni une fois la marque donnée. */
 function angeNear(a) {
-  var n = a.tally && a.tally.sup || 0, need = G.cfg.supNeed || 2;
+  var n = a.tally && a.tally.sup || 0, need = G.cfg.supNeed || 5;
   return !n || (G.marksClosed && G.marksClosed.ange) || hasMark(a, 'ange') ? '' : '<div class="frow"><div class="ftag">' + markPill('ange') + '</div><div class="ffx">En vue : ' + plural(Math.min(n, need), 'soutien donné', 'soutiens donnés') + ' sur ' + need + '.</div></div>';
 }
-function linkRow(m) { var on = agentsIn(G, m), l = teamLinks().filter(function (x) { return on.indexOf(x.a.id) >= 0 && on.indexOf(x.b.id) >= 0; }); return l.length ? '<div class="lkrow">' + l.map(function (x) { return linkPairHtml(x, m); }).join('') + '</div>' : ''; }
+function linkRow(m) { var l = activeLinks(agentsIn(G, m).map(function (id) { return agentById(G, id); }).filter(Boolean)); return l.length ? '<div class="lkrow">' + l.map(linkChainHtml).join('') + '</div>' : ''; }
 /* La mission a réussi avec des gens liés : le lien, et la phrase du commentateur sur eux quand il y en a une. */
 function linkWin(r) {
-  if (!r.success) return ''; var seen = {}, out = '';
-  r.steps.forEach(function (st) {
-    var l = linkPart(st.rec.bd), a = agentById(G, st.rec.agentId), b = l && agentById(G, l.id); if (!a || !b) return;
-    var k = [a.name, b.name].sort().join('|'); if (seen[k]) return; seen[k] = true;
-    out += '<div class="lkwin">' + linkPairHtml({ a: a, b: b, nom: l.nom }) + (CAST_PAIR[k] ? '<i>«\u00a0' + esc(CAST_PAIR[k][0]) + '\u00a0»</i>' : '') + '</div>';
-  }); return out;
+  if (!r.success) return ''; var on = [];
+  r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (a && linkPart(st.rec.bd) && on.indexOf(a) < 0) on.push(a); });
+  var out = activeLinks(on).map(function (g) {
+    var say = ''; g.l.forEach(function (a) { g.l.forEach(function (b) { var c = CAST_PAIR[a.name + '|' + b.name]; if (c && !say) say = c[0]; }); });
+    return '<div class="lkwin">' + linkChainHtml(g) + (say ? '<i>«\u00a0' + esc(say) + '\u00a0»</i>' : '') + '</div>';
+  }).join(''); return out;
 }
 function slotLine(a, add) { var u = slotsUsed(a), t = slotsOf(a); return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
 function slotsOf(a) { return (G ? G.cfg : cfg).slots + (a && hasMark(a, 'complet') ? 2 : 0); } // la marque Suréquipé ajoute deux emplacements
@@ -1930,7 +1949,7 @@ var MARKS = [
 })).concat([
   { id: 'ancien', nom: 'Baptême du feu', cond: function () { return 'A fait partie de la première grande mission réussie de la partie'; }, effet: function () { return 'Ignore un point de difficulté sur les missions de 4 cases et plus'; } },
   { id: 'duo', nom: 'Duo', cond: function (c) { return (c.duoCases || 10) + ' cases jouées ensemble, dans les mêmes missions'; }, effet: function () { return '+1 à chacun des deux quand ils sont sur la même mission'; } },
-  { id: 'ange', nom: 'Ange gardien', cond: function (c) { return (c.supNeed || 2) + ' soutiens donnés à des tests joués'; }, effet: function () { return 'Quand il soutient, il donne +2 au lieu de +1'; } },
+  { id: 'ange', nom: 'Ange gardien', cond: function (c) { return (c.supNeed || 5) + ' soutiens donnés à des tests joués'; }, effet: function () { return 'Quand il soutient, il donne +2 au lieu de +1'; } },
   { id: 'complet', nom: 'Suréquipé', cond: function (c) { return 'Premier agent dont les ' + c.slots + ' emplacements sont pris'; }, effet: function () { return 'Deux emplacements de plus'; } },
   { id: 'temeraire', nom: 'Téméraire', cond: function () { return 'Blessé pour la deuxième fois'; }, effet: function () { return 'Se relève tout de suite, et ne peut plus être blessé, même en ratant un secours'; } },
   { id: 'sangfroid', nom: 'Sang-froid', cond: function (c) { return (c.sangNeed || 5) + ' réussites de justesse'; }, effet: function () { return 'Une réussite de justesse ne le fatigue plus, dans toutes les actions'; } },
@@ -1949,20 +1968,28 @@ var LINKS = [
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
   { who: ['Fouine', 'Zéro'], nom: 'Univers parallèle' },
   { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
-  { who: ['Fouine', 'Lena Marsh'], nom: 'Détectives' },
-  { who: ['Agnès Roy', 'Doc Linh'], nom: 'Médecins' },
   { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' },
-  { who: ['Don Calò', 'Virgule', 'Bà Huong'], nom: 'Pègre' }
+  // Les crews (Simon, 29 déc.) : crew: true les range à part dans l'onglet « Liens ».
+  { crew: true, nom: 'Pègre', who: ['Don Calò', 'Virgule', 'Rin', 'Odin', 'Niko Pappas', 'Orchidée', 'Maître Leclair', 'Gambit', 'Bà Huong'] },
+  { crew: true, nom: 'Féministes', who: ['Samira', 'Sénatrice Demir', 'Hiroko Ōta', 'Col. Aliya', 'Colombe', 'Maggie'] },
+  { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Madame Li', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan'] },
+  { crew: true, nom: 'Crados de la rue', who: ['Terrier', 'Thiago Moura', 'Vaurien', 'Stan', 'Piston', 'Prototype', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet'] }
 ];
+function linksOf(name) { return LINKS.filter(function (x) { return x.who.indexOf(name) >= 0; }); }
+/* Les liens actifs dans un groupe d'agents : un seul par groupe de gens. Des frères dans un trio déjà montré ne reviennent pas une deuxième fois. */
+function activeLinks(list) {
+  var out = LINKS.map(function (x) { return { x: x, l: list.filter(function (a) { return x.who.indexOf(a.name) >= 0; }) }; }).filter(function (g) { return g.l.length > 1; });
+  out.sort(function (a, b) { return b.l.length - a.l.length || LINKS.indexOf(a.x) - LINKS.indexOf(b.x); });
+  return out.filter(function (g, i) { return !out.slice(0, i).some(function (o) { return g.l.every(function (a) { return o.l.indexOf(a) >= 0; }); }); });
+}
 function linkBetween(x, y) { for (var i = 0; i < LINKS.length; i++) if (x !== y && LINKS[i].who.indexOf(x) >= 0 && LINKS[i].who.indexOf(y) >= 0) return LINKS[i]; return null; }
+function poolOf(names) { return names.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean); }
 /* Les personnes liées à un personnage, dans tout le bassin. */
 function linkMates(a) { return POOL.filter(function (p) { return linkBetween(a.name, p.name); }); }
 /* Celui qui donne le +1 à cet agent sur cette mission, s'il y en a un. */
 function linkHelp(G, a, m) {
   var ids = agentsIn(G, m); for (var i = 0; i < ids.length; i++) { var o = agentById(G, ids[i]), l = o && linkBetween(a.name, o.name); if (l) return { id: o.id, n: o.n, name: o.name, nom: l.nom }; } return null;
 }
-/* Les paires liées qui sont toutes les deux dans la cellule, dans un ordre qui ne change pas. */
-function teamLinks() { var out = []; G.roster.forEach(function (a, i) { G.roster.slice(i + 1).forEach(function (b) { var l = linkBetween(a.name, b.name); if (l) out.push({ a: a, b: b, nom: l.nom }); }); }); return out; }
 /* Le Duo : deux agents qui ont réussi assez de missions ensemble. Chacun a +1 quand l'autre est sur la même mission. */
 function duoHelps(G, a, m) { return hasMark(a, 'duo') && !!a.duo && agentsIn(G, m).indexOf(a.duo) >= 0; }
 function ancienHelps(a, m) { return hasMark(a, 'ancien') && m.nodes.length >= 4 && m.diff > 0; }
@@ -2591,7 +2618,7 @@ function launch(G) {
       if (sups.length) rec.sup = sups.map(function (x) { return { id: x.id, n: x.n, name: x.name, v: supVal(x) }; });
       sups.forEach(function (x) {
         x.tally = x.tally || { fb: 0, act: {} }; x.tally.sup = (x.tally.sup || 0) + 1;
-        if (x.tally.sup < (G.cfg.supNeed || 2) || G.marksClosed.ange || (earned.ange && earned.ange[x.id])) return;
+        if (x.tally.sup < (G.cfg.supNeed || 5) || G.marksClosed.ange || (earned.ange && earned.ange[x.id])) return;
         earn('ange', x.id, rec); (rec.ange = rec.ange || []).push(x.name);
       });
       steps.push({ rec: rec, text: m.nodes[i].text, label: m.nodes[i].label });
@@ -3164,7 +3191,7 @@ function agentCard(a, opts) {
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
   return '<div class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
-    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + '</div></button>' + (opts.rich ? linkMini(a) : '') + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
+    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + (opts.rich ? '<div class="srow">' + statsHtml(a) + linkMini(a) + '</div>' : statsHtml(a)) + tagsHtml(a) + note + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
 var INFO_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -3265,6 +3292,20 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.4', date: '29 décembre 2026', items: [
+    'Quatre crews : la Pègre, les Féministes, la Haute et les Crados de la rue. +1 à chacun quand au moins deux sont sur la même mission.',
+    'Les liens Médecins et Détectives sont retirés.',
+    'Tous les agents du jeu : un onglet « Liens » montre les crews, les liens et les agents sans crew.',
+    'Missions, une seule grande mission : un bouton passe du mur à la vue d\'ensemble, et ton choix est gardé.',
+    'Récompenses : le « ? » est jaune, la difficulté est verte.',
+    'Papier Jour J : centré, avec des chiffres lisibles.',
+    'Attribution : le jaune veut seulement dire « il est ici ». Plus la chance est haute, plus le chiffre est blanc.',
+    'Les boutons d\'action sont en bas à droite, et « Lancer la ronde » est jaune dès qu\'une mission est prête.',
+    'Révélation : la cible en haut, puis les deux dés = le total. La fatigue tient sur une seule plaque.',
+    'Ange gardien : il faut maintenant 5 soutiens.',
+    'Image de fin : toute l\'équipe est là, et tous les visages se voient.',
+    'Cartes d\'agents : les visages des liens sont alignés avec les stats.'
+  ] },
   { v: '0.4.3', date: '29 décembre 2026', items: [
     'Soutien : un seul par mission.',
     'Révélation : deux petits dés roulent, puis leur addition donne le total.',
@@ -3823,7 +3864,7 @@ function topHtml(title, withSheet, tab) {
     (G.roster && G.roster.length ? crewHtml() : '') +
     (tabs.length < 2 ? '' : '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<button class="tab' + (t.id === cur ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === cur) + '" data-act="' + t.act + '">' + esc(t.label) + '</button>';
-    }).join('') + (wallOn && (cur === 'peek' || (cur === 'main' && G.phase === 'plan')) && wallOk(bigOf(G)) ? dayTab() + '<button class="btn ghost small projbtn" data-act="introOpen">' + PLAY_ICON + 'Projection</button>' : '') + '</div>') + '</div>' + lateHtml();
+    }).join('') + (wallOn && (cur === 'peek' || (cur === 'main' && G.phase === 'plan')) && wallOk(bigOf(G)) ? dayTab() + boardBtn() + '<button class="btn ghost small projbtn" data-act="introOpen">' + PLAY_ICON + '<span>Projection</span></button>' : '') + '</div>') + '</div>' + lateHtml();
 }
 /* Pas de recrue prise : on le dit une fois, bien en vue. Un refus confirmé ne laisse que l'entrée du menu. */
 function lateHtml() {
@@ -3911,7 +3952,7 @@ function viewDraft() {
     field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Bonus de base', 'À tous les jets', 'baseBonus', true) + field('Plafond naturel', 'Sans les points ni le soutien', 'natCap') + '</div><div class="sgroup">' +
     field('Points à poser', 'Par joueur, à chaque ronde', 'points') + field('Soutien', '+1, un seul par mission', 'support') + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
-    '<div class="row">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
+    '<div class="row acts">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
     (solo ? netHtml() : '') +
     rulesHtml() + settingsHtml() + '<p class="small">Graine ' + G.seed + '</p></div>';
 }
@@ -4243,12 +4284,12 @@ function matrixHtml(m, comic) {
       // Deux voies, aucune prise : la case montre les deux chances. Toucher l'une prend cette voie et place l'agent, d'un seul geste.
       if (c.open) return '<span class="mx2' + (selNi === i ? ' col' : '') + '">' + [m.nodes[i], m.nodes[i].alt].map(function (w, wi) {
         var x = breakdown(G, a, ACTION_BY_ID[w.action], m, false, w), ac = ACTION_BY_ID[w.action];
-        return '<button class="mxc way' + (c.why ? ' no' : '') + '" data-act="cell" data-way="' + wi + '" data-id="' + a.id + '" data-ni="' + i + '"' + tip(c.why ? c.why : w.hidden ? tipLines(a.name + ' : case cachée', 'De ' + blindRange(a, m, i).lo + ' % à ' + blindRange(a, m, i).hi + ' % selon l\'action') : tipLines(a.name + ' : ' + ac.label, breakdownText(x))) + '>' + (w.hidden ? '<small class="rng">' + blindText(blindRange(a, m, i)) + '</small>' : '<i class="s-' + ac.stat + '">' + aIcon(ac.id) + '</i><span>' + Math.round(chance(x.target) * 100) + '</span>') + '</button>';
+        return '<button class="mxc way' + (c.why ? ' no' : '') + '" data-act="cell" data-way="' + wi + '" data-id="' + a.id + '" data-ni="' + i + '"' + tip(c.why ? c.why : w.hidden ? tipLines(a.name + ' : case cachée', 'De ' + blindRange(a, m, i).lo + ' % à ' + blindRange(a, m, i).hi + ' % selon l\'action') : tipLines(a.name + ' : ' + ac.label, breakdownText(x))) + '>' + (w.hidden ? '<small class="rng"' + oddTone((blindRange(a, m, i).lo + blindRange(a, m, i).hi) / 2) + '>' + blindText(blindRange(a, m, i)) + '</small>' : '<i class="s-' + ac.stat + '">' + aIcon(ac.id) + '</i><span' + oddTone(chance(x.target) * 100) + '>' + Math.round(chance(x.target) * 100) + '</span>') + '</button>';
       }).join('') + '</span>';
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && !a.injured && !(r.at && r.at !== m.id) && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng">' + blindText(c.blind) + '</small>' : '<span>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '</i>' : '') + '</button>';
     }).join('');
     // Il a déjà joué cette mission et l'a ratée : une bande à la place de ses chiffres, qui ne servent plus.
     var done = !held && !a.injured && triedIt(G, m, a);
@@ -4276,23 +4317,25 @@ function d0launchWarn() {
   if (!ready) return true;
   return G.missions.some(function (m) { return !isLocked(G, m) && (!agentsIn(G, m).length || !isReady(G, m)); });
 }
+/* Plus la chance est haute, plus le chiffre est blanc : 28 % presque éteint, 92 % et plus plein blanc. */
+function oddTone(p) { return ' style="--o:' + Math.max(.32, Math.min(1, .32 + .68 * (p - 28) / 64)).toFixed(2) + '"'; }
 function launchHtml() { return launchRow().replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
 /* Le bouton qui lance : le plus gros de l'écran. Un mot, puis ce que ça engage. hot : tout ce qui est commencé est prêt, il appelle. */
 function goBtn(act, word, sub, cls) { return '<button class="btn go' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><b>' + word + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
 function launchRow() {
   var ready = G.missions.filter(function (m) { return isReady(G, m); }).length;
   if (multi(G)) {
-    if (G.ready[ME]) return '<div class="row gorow">' + goBtn('unready', '<i>✓</i>Prêt', 'Toucher pour changer mes choix', 'set') + playersHtml() + '</div>';
-    return '<div class="row gorow">' + goBtn('launch', 'Prêt !', plural(ready, 'mission complète', 'missions complètes'), !ready ? 'ghost' : G.missions.some(function (m) { return agentsIn(G, m).length && !isReady(G, m); }) ? '' : 'hot') + playersHtml() + '</div>';
+    if (G.ready[ME]) return '<div class="row gorow acts">' + goBtn('unready', '<i>✓</i>Prêt', 'Toucher pour changer mes choix', 'set') + playersHtml() + '</div>';
+    return '<div class="row gorow acts">' + goBtn('launch', 'Prêt !', plural(ready, 'mission complète', 'missions complètes'), !ready ? 'ghost' : G.missions.some(function (m) { return agentsIn(G, m).length && !isReady(G, m); }) ? '' : 'hot') + playersHtml() + '</div>';
   }
   // Un seul bouton. Jaune seulement quand tout ce qu'on a commencé est prêt et qu'aucune mission n'est laissée vide.
   // Sinon il reste discret, et le toucher pose la question : laisser des missions de côté est un choix normal, on le confirme une fois.
   // Personne de placé : il passe la ronde, tout le monde se repose.
   var open = G.missions.filter(function (m) { return !isLocked(G, m) && (!m.forBig || bigFor(G, m) === bigOf(G)); });
   var empty = open.filter(function (m) { return !agentsIn(G, m).length; }).length, partial = open.filter(function (m) { return agentsIn(G, m).length && !isReady(G, m); }).length;
-  if (!ready) return '<div class="row"><button class="btn ghost" data-act="launch">' + (G.confirm === 'launch' ? 'Confirmer : personne ne part, tout le monde se repose' : 'Passer la ronde') + '</button></div>';
+  if (!ready) return '<div class="row acts"><button class="btn ghost" data-act="launch">' + (G.confirm === 'launch' ? 'Confirmer : personne ne part, tout le monde se repose' : 'Passer la ronde') + '</button></div>';
   var warn = [empty ? plural(empty, 'mission sans agent', 'missions sans agent') : '', partial ? plural(partial, 'mission incomplète', 'missions incomplètes') : ''].filter(Boolean).join(', ');
-  return '<div class="row gorow">' + (G.confirm === 'launch' ? goBtn('launch', 'Lancer quand même ?', warn, '') : goBtn('launch', 'Lancer la ronde', plural(ready, 'mission complète', 'missions complètes'), warn ? 'ghost' : 'hot')) + '</div>';
+  return '<div class="row gorow acts">' + (G.confirm === 'launch' ? goBtn('launch', 'Lancer quand même ?', warn, '') : goBtn('launch', 'Lancer la ronde', plural(ready, 'mission complète', 'missions complètes'), warn ? '' : 'hot')) + '</div>';
 }
 
 /* L'écran des missions a deux niveaux.
@@ -4326,10 +4369,11 @@ function soloBig() {
 }
 function viewPlan() {
   if (bigsOf(G).length > 1 && !G.open && !G.bigView) { if (!dayNow()) return viewBigs(); G.bigView = bigsOf(G)[0].id; }
+  if (!G.open && boardOn()) return viewBigs();
   if (!G.open && soloBig()) openMission(soloBig().id);
   var m = G.open ? missionById(G, G.open) : null;
   // Au mur, un préparatif s'ouvre par-dessus : on place ses agents sans quitter le plan des yeux.
-  if (m && popOn()) return '<div class="under" inert aria-hidden="true">' + (G.fromBigs ? viewBigs() : viewOverview()) + '</div>' + missionPop(m);
+  if (m && popOn()) return '<div class="under" inert aria-hidden="true">' + (G.fromBigs || boardOn() ? viewBigs() : viewOverview()) + '</div>' + missionPop(m);
   return m ? viewMission(m) : viewOverview();
 }
 /* La vue d'ensemble, quand il y a plusieurs grandes missions : une carte par coup. On en touche une pour ouvrir son plan.
@@ -4576,7 +4620,7 @@ function viewPeek() {
   var big = bigOf(G); readOnly = true;
   // À plusieurs grandes missions, la consultation a aussi sa vue d'ensemble : le bouton « Vue d'ensemble » y ramène, comme pendant la planification.
   var over = bigsOf(G).length > 1 && !G.bigView;
-  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + (over ? bigsView() : bigNavHtml() + (big ? planView(big) : '<div class="missions"><p class="lead">Aucune mission sur la table.</p></div>')) + '</div>';
+  var html = '<div class="wrap">' + topHtml('Missions', true, 'peek') + (over || boardOn() ? bigsView() : bigNavHtml() + (big ? planView(big) : '<div class="missions"><p class="lead">Aucune mission sur la table.</p></div>')) + '</div>';
   readOnly = false;
   return html;
 }
@@ -4921,8 +4965,8 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var inner = '<img class="bdsc far" decoding="sync" alt="" src="' + (pend ? scn : planeSrc(scn, 'f')) + '"' + sc + (pend ? '' : '<img class="bdsc near' + (POSES ? ' cut' : '') + '" decoding="sync" alt="" src="' + planeSrc(scn, 'n') + '"' + sc) + '<i class="bdtint" style="--c:' + col + '"></i>' + (landed ? '<i class="bdray" style="--at:' + Math.round((30 + cx * 100) / 1.6) + '%"></i>' : '') +
     (a.n ? (!pend && POSES ? poseImg(a, landed ? rec : trying(rec), b, fb, cx, live && !phase ? '' : mv) : '<img class="bdman" decoding="sync" alt="" src="' + hdSrc(a) + '" style="' + (live && !phase ? '' : mv) + 'left:' + Math.round(b.w * cx - iw * .51) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(iw) + 'px;height:' + Math.round(ih) + 'px">') : '') + (live && landed ? '<i class="bdflash"></i>' : '');
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
-  var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i>' + (phase >= 1 ? diceHtml(rec, !landed) : '') + '</div>' +
-    (landed ? '<div class="bddw"><div class="bddie"><b>' + rec.roll + '</b></div>' + '</div>' : '');
+  var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i>' + '</div>' +
+    (phase >= 1 ? '<div class="bdroll">' + diceHtml(rec, !landed) + (landed ? '<em>=</em><div class="bddie"><b>' + rec.roll + '</b></div>' : '') + '</div>' : '');
   var ms = (pg.sub && !fb ? (n > 1 ? '<span class="bdti">Étape ' + (i + 1) + ' sur ' + n + '</span>' : '') : (fb ? '<b class="bdsos">Secours !</b>' : '<span class="bdti"><small>Étape ' + (i + 1) + ' sur ' + n + '</small>' + esc(label) + '</span>')) + '<span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
   // Sur une étape, ce bloc est sur le calque du devant : la case du secours, qui se pose par-dessus, ne cache jamais un chiffre.
   var o = '', at = 'left:' + L + 'px;top:' + Tp + 'px;max-width:' + (b.w - L - R) + 'px';
@@ -4933,13 +4977,13 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var tags = ''; // pas les tags qu'il avait déjà : seulement ce que ce test change (fatigue, blessure), et le tag gagné a son bandeau
   if (!pend) {
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueGain(a, rec, landed) : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
+    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue ? TIP.fatigue() : 'Fatigue') + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + portrait({ n: linkPart(rec.bd).n }) + '+1</span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
-    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 51 : stack ? 66 : 73) : mk.length ? 50 : (stack ? (pg.tall ? 58 : 57) : 64))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
+    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 51 : stack ? 66 : 73) : mk.length ? 52 : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
     if (stack) var resBox = '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 104) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
       (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
       (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
@@ -5054,10 +5098,14 @@ function wallPrep(p) {
 }
 /* ---- La planche : toutes les grandes missions et tous leurs préparatifs d'un seul coup d'œil, en cases de BD ----
    C'est la vue d'ensemble du mode mur. Une grande case par coup, sa bande d'étapes, puis une petite case par préparatif. Toucher un préparatif l'ouvre par-dessus. */
+/* Avec une seule grande mission, on choisit entre le mur et la planche ; le choix reste sur cet appareil. */
+var BOARD_KEY = 'cellule-planche', onePage = false; try { onePage = localStorage.getItem(BOARD_KEY) === '1'; } catch (e) { /* sans effet */ }
+function boardOn() { return onePage && bigsOf(G).length === 1 && comicOn() && !dayNow() && !soloBig(); }
+function boardBtn() { return bigsOf(G).length === 1 && comicOn() && !dayNow() && !soloBig() ? '<button class="btn ghost small projbtn" data-act="boardSwap">' + (onePage ? 'Voir le mur' : 'Vue d\'ensemble') + '</button>' : ''; }
 function comicOn() { return wallOn && bigsOf(G).every(wallOk); }
 /* Le même jour J pour toutes les grandes missions : il se dit une seule fois, au bout des onglets. */
 function oneDay() { var l = bigsOf(G); return l.every(function (m) { return m.day === l[0].day; }); }
-function dayTab() { if (dayNow()) return '<span class="cday now"' + tip(TIP.jourJ()) + '>C\'est le jour J</span>'; return comicOn() && oneDay() && !G.open ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
+function dayTab() { if (dayNow()) return '<span class="cday now"' + tip(TIP.jourJ()) + '>C\'est le jour J</span>'; return comicOn() && oneDay() && !G.open && (bigsOf(G).length > 1 || boardOn()) ? '<span class="cday"' + tip(TIP.jourJ()) + '>Jour J <b>' + dayText(bigsOf(G)[0]) + '</b></span>' : ''; }
 function stepSq(nd) { return sqOne(nd, '') + (nd.bonus ? '<b class="cbon">+' + nd.bonus.v + '</b>' : ''); }
 function comicPrep(p) {
   var lo = minOf(p), hi = maxOf(p), look = G.phase !== 'plan', short = staffed(G, p) === p.nodes.length && !isReady(G, p), ph = BIG_PHOTO[p.place];
@@ -5240,9 +5288,9 @@ function viewResolve() {
   }
   var btn = !done
     ? '<button class="btn ghost" data-act="revealAll">Tout afficher</button>'
-    : (multi(G) && G.ready[ME] ? playersHtml() : '<button class="btn" data-act="afterResolve">Continuer</button>');
+    : (multi(G) && G.ready[ME] ? playersHtml() : goBtn('afterResolve', 'Continuer', '', ''));
   // La vitesse est en haut, à une place fixe : un réglage ne doit pas se sauver sous le doigt pendant que la page défile.
-  return '<div class="wrap resolving">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + '<div class="missions">' + cards + '</div>' + head + legend + '<div class="row resfoot">' + btn + '</div></div>';
+  return '<div class="wrap resolving">' + topHtml('Résolution') + (G.results.length ? speedHtml() : '') + '<div class="missions">' + cards + '</div>' + head + legend + '<div class="row resfoot acts">' + btn + '</div></div>';
 }
 
 /* ---- Récompense ----
@@ -5291,7 +5339,7 @@ function viewReward() {
   if (!rw) return '<div class="wrap">' + topHtml('Récompense', true) + waitHtml() + '</div>';
   G.rewardSeen = true;
   var cards = rw.offer.map(function (id, i) { return rewardCard(id, first, i); }).join('');
-  var skip = '<div class="row"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? 'Confirmer : aucune récompense' : 'Passer la récompense') + '</button></div>';
+  var skip = '<div class="row acts"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? 'Confirmer : aucune récompense' : 'Passer la récompense') + '</button></div>';
   if (pick && pick.rest) {
     var tired = mine(G.roster).filter(function (a) { return a.fatigue && !a.injured; });
     return '<div class="wrap">' + topHtml('Récompense', true) + '<div class="rwlist">' + cards + '</div><div class="rwnow" id="pickgrid"><p><b>Repos</b> : ' + plural(tired.length, 'agent récupère', 'agents récupèrent') + '.</p><button class="btn" data-act="takeRest">Reposer toute l\'équipe</button></div>' +
@@ -5315,8 +5363,8 @@ function viewRecruit() {
   if (!recruitsOf(G)) return '<div class="wrap">' + topHtml('Nouvelle recrue', true) + waitHtml() + '</div>';
   return '<div class="wrap">' + topHtml('Nouvelle recrue', true) +
     pickerHtml(recruitsOf(G), { act: 'recruit', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: 'Une recrue rejoint la cellule. Choisis-en une.' }) +
-    '<div class="norec">' + (G.confirm === 'noRecruit' ? '<p><b>Continuer sans recrue ?</b> Ton équipe reste à ' + plural(mine(G.roster).length, 'agent', 'agents') + '.</p><div class="row"><button class="btn danger" data-act="recruit" data-id="">Oui, ne recruter personne</button><button class="btn ghost" data-act="moveNo">Non, je choisis une recrue</button></div>'
-      : '<p>Touche une carte pour recruter cet agent.</p><div class="row"><button class="btn ghost small quiet" data-act="recruit" data-id="">Ne recruter personne</button></div>') + '</div></div>';
+    '<div class="norec">' + (G.confirm === 'noRecruit' ? '<p><b>Continuer sans recrue ?</b> Ton équipe reste à ' + plural(mine(G.roster).length, 'agent', 'agents') + '.</p><div class="row acts"><button class="btn danger" data-act="recruit" data-id="">Oui, ne recruter personne</button><button class="btn ghost" data-act="moveNo">Non, je choisis une recrue</button></div>'
+      : '<p>Touche une carte pour recruter cet agent.</p><div class="row acts"><button class="btn ghost small quiet" data-act="recruit" data-id="">Ne recruter personne</button></div>') + '</div></div>';
 }
 
 /* G.sheet vaut true pour tout l'effectif, ou l'identifiant d'un agent pour sa seule fiche. */
@@ -5344,7 +5392,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linkMates(a).map(function (p) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + portrait({ n: p.n }) + esc(p.name) + '</span></div><div class="ffx">' + esc(linkBetween(a.name, p.name).nom) + '. +1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>+1 à chacun sur la même mission.</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
@@ -5393,18 +5441,32 @@ function galClick(act, id) {
   if (act === 'galPick') { galPick = +String(id).replace('gal', ''); galZoom = -1; render(); toTop(); return true; }
   if (act === 'galBack') { var was = galPick; galPick = 0; galZoom = -1; render(); var c = document.querySelector('[data-act="galPick"][data-id="gal' + was + '"]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); return true; }
   if (act === 'galPrev' || act === 'galNext') { galStep(act === 'galNext' ? 1 : -1); galZoom = -1; render(); toTop(); return true; }
+  if (act === 'galTab') { galTab = id; render(); return true; }
   if (act === 'galZoom') { galZoom = +id; render(); return true; }
   if (act === 'galRedo') { if (galRedo[id]) delete galRedo[id]; else galRedo[id] = 1; try { localStorage.setItem(REDO_KEY, JSON.stringify(galRedo)); } catch (e) { /* sans effet */ } render(); return true; }
   if (act === 'galCopy') { copyOut(redoText()); galSaid = true; render(); return true; }
   return false;
 }
 var galSaid = false;
+var galTab = 'agents';
+function galTabs() { return '<div class="tabs" role="tablist">' + [['agents', 'Agents'], ['liens', 'Liens']].map(function (t) { return '<button class="tab' + (galTab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (galTab === t[0]) + '" data-act="galTab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
+/* Le tableau des liens : une rangée par crew, une par petit lien, puis ceux qui n'ont pas de crew. */
+function galWho(ps) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span></button>'; }).join('') + '</div>'; }
+function galRow(nom, ps) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + galWho(ps) + '</td></tr>'; }
+function viewLinks() {
+  var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by)); };
+  var out = POOL.filter(function (p) { return !linksOf(p.name).some(function (x) { return x.crew; }); }).sort(by), some = out.filter(function (p) { return linksOf(p.name).length; }), none = out.filter(function (p) { return !linksOf(p.name).length; });
+  var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
+  return '<p class="lead">+1 à chacun quand au moins deux agents d\'un même lien sont sur la même mission.</p>' +
+    table('Crews', LINKS.filter(function (x) { return x.crew; }).map(sorted).join('')) + table('Petits liens', LINKS.filter(function (x) { return !x.crew; }).map(sorted).join('')) +
+    table('Sans crew', galRow('Ont un petit lien', some) + galRow('Aucun lien', none));
+}
 function viewGallery() {
   var list = galAgents(), one = galPick ? list.filter(function (a) { return a.n === galPick; })[0] : null, said = galSaid && exportText ? '<div class="gcopy"><p>' + esc(copyMsg) + '</p><textarea readonly rows="4">' + esc(exportText) + '</textarea></div>' : '';
   if (one) return galAgentView(one).replace('<div class="dhead">', said + '<div class="dhead">');
   return '<div class="wrap">' + brandHtml() + '<div class="row"><button class="btn ghost small" data-act="galClose">‹ Retour à la partie</button>' + redoBar() + '</div>' + said +
-    '<div class="dhead"><h2>Tous les agents du jeu</h2><p class="lead">' + list.length + ' agents. Leurs stats et leurs tags de départ, avant toute partie. Touche un agent pour voir toutes ses images.</p></div>' +
-    '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'galPick', rich: true, noteHtml: '<i>' + esc(a.qui) + '</i>', noInfo: true }); }).join('') + '</div></div>';
+    '<div class="dhead"><h2>Tous les agents du jeu</h2></div>' + galTabs() + (galTab === 'liens' ? viewLinks() + '</div>' : '<p class="lead">' + list.length + ' agents. Leurs stats et leurs tags de départ, avant toute partie. Touche un agent pour voir toutes ses images.</p>' +
+    '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'galPick', rich: true, noteHtml: '<i>' + esc(a.qui) + '</i>', noInfo: true }); }).join('') + '</div></div>');
 }
 /* ---- La fenêtre de détails ----
    La fiche d'un agent s'ouvre par-dessus l'écran en cours, sans le quitter : on garde sa place et son défilement.
@@ -5499,6 +5561,46 @@ function playerStatsHtml(list) {
       (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + heroSrc(best.a) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + best.good + ' sur ' + best.tests.length + '</em></div></div>' : '') + '</section>';
   }).join('') + '</div>';
 }
+/* Les silhouettes des poses de victoire : une grille de 32 sur 24, puis le centre de la tête et son sommet, en % de l'image. Sert à placer l'équipe sans cacher un visage. */
+var WIN_MASK = {"1":["AAAAAAAAAAAAAQAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAA8AAAAfAAAAf8AAAP/gAAD/8AAB//AAAf/wAAH/+AAB//gAAf/4AAH/+AAB//gAAP/gAAB/4AAAf+AAAH/gA",50,12],"2":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAP4AAAH/gAAD/8AAB//gAAf/4AAP//AAD//wAA//8AAP//gAH//4AB//+AAf//gAH//4AD//8AA//8A",53,11],"3":["AAAAAAAAAAAAAYAAAAPgAAAH4QABh/OAA8fzgAPH8cAHh/ngBwf44A8f/vAP///wD///8A////AP///wD///8AA//sAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4A",50,11],"4":["AAAAAAAAAAAAAYAAAAfgAAAP8AADj/HAB4/zwAeP4cAOB+DgHgfg8B4H/PAeD/54Hv//eD////g////4H///+A////gAf//gAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,12],"5":["AAAAAAAAAAAAAMAAAAHgAAAD8AAAM/AAAHPwAABz8AAAceAAAGDgAABn+AAAb/wAAP/+AAD//wAA//8AAOfzgAAH8YAAB+OAAAfjAAAH/gAAD/wAAA/4AAAP8AAAH/gA",52,12],"6":["AAAAAAAAAAAAAIAAAAPgAAAH8AAAB/AAAAf4AAAH+AAAB/gAAAfwAAAD8AAAA/gAAA/+AAAf/wAAH/4AAD/+AAA//gAAf/4AAH/+AAD//AAA//wAAP/4AAA/+AAAH/gA",52,12],"7":["AAAAAAAAAAAAAYAAAAfgAAAP8AAAD/AAAA/wAAAP+AAAD/gAAA/4AAAP8AABA/AAAf/8AAH//gAB//4AAP/+AAB//gAA//wAAP/8AAD//AAA//gAAH/4AAA/+AAAH/gA",50,11],"8":["AAAAAAAAAAAADAAAAB8AAAAfgAAAf4AAAf+AAAPfgAAPn4AAHx+AAD4fgAA8f+AAf//4AH///AD///wAf//+AD///gAB//4AAP//AAD//wAA//8AAP//AAD//wAA//8A",42,12],"9":["AAAAAAAAAAAAAcAAAAPgAADD44AD4+PAB+fj4AeH4GAOA+BwDgPgeB4///gf///4H////B////wP///4A///wAA//gAAP/4AAD/+AAA//AAAP/wAAD/8AAA//AAAP/wA",50,11],"10":["AAAAAAAAAAAABgAAAB+AAAA/gAAAP4AAAD+AAAB/gAAA/4AAAd+AAAH/gAADz8YAA5//AAd//wAP//8AD///AB///wAf//8AP///AD///wA///8APv//AAD//wAA//8A",42,11],"11":["AAAAAAAAAAAAAAAAAAfgAAAH/AAAD/wAAA/8AAAP/gAAH/wAAJ/8AAOP30ABj/3AA4/9gAHP/8AB3/+AAN//gADf/4AA//8AAP//AAD/9wAAZ/cAAAfjAAAP8AAAD/AA",53,13],"12":["AAAAAAAAAAAAAg4AAA+eAAAfngAAf88AAf/HAAH/w4AB/8OAA7/DwAc//8APf//AD///wB///8Af//8AH//8AB//+AAAf/gAAH/wAAB/8AAAf/AAAH/8AAB//gAAf/4A",47,12],"13":["AAAAAAAAAAAAAIAAAAPggAAH4MAAB/DgAAfg4AAD4OAAA+BwAAP4cAAD/HgAB/94AA//+AAf//wAH//8AD///AA///gAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/4A",51,12],"14":["AAAAAAAAAAAAAwAAAAfAAAAPwAAA/8AAAf/AAAHvwAABz8AAA4fAAAOH8AAHP/wAB//+AA///wAP//8AD///gAf//4ABP/+AAD//wAA//8AAP//AAB//wAA//4AAP/wA",46,11],"15":["AAAAAAAAAAAAAAAAAADwAAAB8AAAA/AAAAPwAAAD8AAAA+AAAAPgAAAB8AAAA/gAAAf8AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAP/4AAD/8AAA//AAAP/gA",55,12],"16":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB/AAAAfwAAAH8AAAB/gAAAf4AAAP/AAAf/+AAP//gAD//4AB///AA///wAP//+AH///gD///4A////APv//wDz//8AA//uAAf/4A",50,11],"17":["AAAAAAAAAAAAAEAAAAHgAAAD8AABw/GAA8fzwAOD8eAGA/BgBgPwcA4D8HAP///4D///+B////gH///wAB/8AAAf+AAAH/gAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",53,12],"18":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAA/gAAAPwAAAB8AAAAfgAAAH+AAAH/4AAv//AAP//wAD//8AAf//AAD//wAB//4AAf/+AAH//gAB//4AAP/8AAAf/AAAP/wA",48,12],"19":["EAAAGHAAABh8AABcfAPgfDwH8HgcD/hwHA/8cBwf/HAeH/xwHh/8cB4P/HAPB/jwD4Px8A/7//AH///gA///wAH//4AAf/8AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",51,14],"20":["AAAAAAAADgAAAQ8AAAfHAAAHw4AAD+OAAA/DgAAPw8AAB8PAAAf/wAAP/4AAH/8AAD/+AAB/+AAA//gAAf/wAAH/8AAB//AAA//wAAP/8AAB//AAAf/wAAAP8AAAH/gA",49,12],"21":["AAAAAAAAAAAAAIAAAAHgCx4D4A8eA+AfDwPgPAeD4HgDw/n4Af//8AD//+AAf//AAD//AAAf/AAAP/wAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAC/4AAAf8AAAH/AA",52,12],"22":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB8AAAAfgAADf+AAB//wAAf/+AAH//gAB//4AAf//AAH//wAB//8AAf//AADf/wAAH/4AAB/4AAAf+AAAH/gA",48,12],"23":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAD4AAAA+AAAAPgAAAD4AAAB/AAAB/8AAA//gAAP/8AAH//AAB//wAAf/+AAP//gAD//4AA//+AAH//gAAP/4AAD/+AAA//gAAf/4A",45,12],"24":["AAAAAAAAAAAAAYAAAAfAAAAP4AAAf+AAAPPgAAHj4AAB/+AAAP/wAAB/+AAAP/gAAB/8AAA//AAAL/wAAC/8AABP/AAA7/4AAP/+AAH//gAB//4AAf/+AAD//gAAP/4A",48,12],"25":["AAAAAAYAAOAGAYDgBwPAYAcD4OADg+DgA4PBwAPjw8AB///AAP//gAB//wAAP/4AAB/8AAAP+AAAD/gAAA/4AAAP+AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",51,12],"26":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB+AAAAfgAAAH8AAAA+AAAAPAAAAD8AAAD/wAAB/+AAA//wAAf/8AAP//gAHv+8ABz/nAAc/zwADv84AAf/8AAD/+AAAf/AAAH/gA",50,11],"27":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAB/wAAAH4AAAB8AAAAfgAAAP8AAAH/wAAD/+AAB//gAAf/4AAH/+AAB//wAA//8AAP//AAD//wAA//8AAP//AAB//gAAH/gA",49,12],"28":["AAAAAAMAAAADhgAAB5+AAAcfwAAGD8AADg/AAA4fgAAcD4AAHA+AAB8HgAAf/8AAD//wAAH/+AAAP/gAAH/4AAB/+AAAf/gAAD/8AAA/3AAAP5wAAD+cAAA/3AAAP8wA",45,11],"29":["AAAAAAAAAAAABwAAAB+AAAA/wwAA/8eAA//HgAP/w8AD38PAA5+BwAcPweAPD+HgDw/+8B4///Ae///wP///+D////g////4P///+B8//PAAP/wAAD/8AAA//AAAP/wA",44,11],"30":["AAAAAAAAAAAAAYAAAAPgAABn4AAA9/AAAPfwAAHH8AABh/AAA4fwAAeH+AAH//wAB//+AAP//gAB//4AAB/+AAAf/AAAH/wAAB/4AAAf+AAAD/gAAB/4AAAf8AAAH/gA",49,11],"31":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAPgAAAD+AAAD/wAAB/8AAAf/AAAP/wAAD/4AAB/+AAAf/AAAH/wAAAP4AAAD/AAAA/wAAAP8AAAH/gA",51,12],"32":["AAAAAAAAAAAAAQAAAAPAAAAHwAAAB+AAAAfgAAAHwAAAA8AAAAfgAAAf+AAAP/wAAH/8AAB//gAAf/4AAP//AAD//wAA//8AAf//gAD//wAA//8AAD/8AAAf+AAAH/gA",49,12],"33":["AAAAAAAAAAAAAwAAAA/AAAAP4AAAH+AAAB/gAAAf8AAAH/AAAB/wAAAf+AAAH/gAAB/+AAB//wAAf/8AAP//gAD//4AB//+AAf//gAP//8AD///AB///wAf//8AD///A",48,11],"34":["AAAAAAAAAAAABgAAAB8AAAA/wAAAP8AAAD8AAAD/AAAB34AAAd+AAAH/4AADv/gAB//8AAf//AAH//4AD//+AA///wAP//8AD///AAJ//4AAf/+AAH//gAB//wAA//4A",42,11],"35":["AAAAAAAAAAAAAEAAAAHwAAAB8AAAAfDgAAHw4AAB8PAAAPAwAADwMAAB/jgAB/+4AA//+AAP//wAD//8AA/+/AAP/DgAD/wAAA/8AAAf+AAAH/gAAD/4AAA//AAAN/wA",55,12],"36":["AAAAAAAAA4AAAQPAAAfDwAAP4cAAD+DwAA/g8AAP4PAAD+DwAA/wcAEP/PADj//wA5//8AM//+AHP/+ABz/8AAf/+AAH//gAA//4AAP/+AAD//gAAd/4AAAf+AAAP/wA",48,12],"37":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAB+AAAAfgAAAH4AAAB8AAAAPgAAAD4AAAD/wAAH//AAB//wAAf/8AAH//AAD//wAA//8AAP//AAH//gAB//4AAP/+AAAf/AAAH/wA",50,12],"38":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAA/gAAAPwAAAB8AAAAfgAAAP+AAAf/4AAP//AAH//4AB//+AA///4Af//+AH///gD///4Af//8ADn/gAAB/4AAAf+AAAH/gA",48,12],"39":["AAAAAAAAACAAAYDgAAfg4AAH8OAAD/DwAA/44AAP+OAAD/jwAA/4+AAP+HAAD/5wAA//+AAf//gAH//4AB//+AA///AAP/4AAD/8AAA//AAAP/wAAD/8AAA//AAAf/wA",50,11],"40":["AAAAAAAAAAAAAwAAAAeAAAAPwAAAD8AAAA/gAAAf4AAAP8AAAH/gAAB/8AAAf/wAAH//AAD//wAB//8AAf//AAH//wAD//8AA///AAP//gAD//4AAb/8AAA//AAAP/wA",47,11],"41":["AAAAAAAAAAAABgAAAA+AAAAPwAAAH8AAAB/AAAAfwAAAH8AAAB/AAAA/8AAAf/wAAP//AAD//wAB//8AAf//AAP//wAD//+AB///gAf//4AH//+AA///gAB//wAAf/wA",46,11],"42":["BgAA4A8AAeAfAAHwHgPA8BwH4HAcB+AwHAfgODwH4Hg8B/B4Pwfw+D////g////4H///8Af//+AD//+AAH/+AAB//gAAf/4AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",49,13],"43":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAD+AAAA/gAAAP4QABj+OAA8fnwAeH4eAPB/ngDj/+8A5///AP///wH///+B////gP///4D7/9+AA//AAAP/wAAD/8AAA//AAAP/wA",49,12],"44":["AAAAAAAAAAAAAIAAAAPgAAAD8AAAB/AAAA/+AAAH/wAAB/8AAAPzgAAD+cAAA/jgAwf/8AMf//gDH//4Az//8AN//8ADf/wAA//8AAP/+AAD7/gAAc/4AACP+AAAH/gA",52,12],"45":["AAAAAAAAAAAAAEAAAAPgAAAH8AAAB+AAAAfgAAAH4AAAB+AAAAPgAAAD8AAAB/wAAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAP/8AAD//AAA//gAAH/4AAAf+AAAH/gA",51,12],"46":["AAAAAAAAAAAAAYAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB+AAAAP4AAAP/AAAH/8AAD//AAB//wAAf/+AAP//gAH//4AB//+AA///AAP//wAB//8AAP//AAA//AAAP/wA",49,11],"47":["AAAAAADgAAAB4YAAAefAAAHH4AADh+AAA4fgAAMH4AAHA+AABwPwAAf/+AAH//wAA//8AAB//gAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAD/cAAA/wAAAP8AAAD/AA",49,11],"48":["AAAAAAAAAAAAAIAAAAPgAAAD4AAAA+AAAAPgAAADwAAAA+AAAAf4AAAP/AAAD/wAAB/8AAAf/gAAH/4AAD/2AAAf5wAAH+YAAB/+AAA//AAAP/gAAD/4AAAf+AAAD/gA",51,12],"49":["AAAAAAAAAAAAAAAAAOfAAAH3wAAD58AAA4fAAAIHwAAAB8AAAw/wAAOP+AADn/wAAZ/8AAH//AAB//4AAP/+AAD//gAAb/4AAB/+AAAf/gAAH/4AAB/8AAAf/AAAP/gA",47,12],"50":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPwAAAP/AAAH/wAAD/+AAB//wAA//+AAf//wAHP88AB7/PAAP/3gAA//gAAH/gAAB/4AAAf+AAAH/gA",50,12],"51":["AAAAAAAAAAAHAYHgB4fh4A+H8fAPD/DwHg/wMBwP8DgcD/A4PAfwPDwH4Dx8B/Q+fH///n////5////+P////B////gH///gAP//AAB//gAAf/4AAH/+AAB//gAAf/4A",50,12],"52":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAP4AAAD+AAAAfgAAAH8AAAD/wAAD/+AAA//wAAf/8AAH//AAD//wAA//8AAf//AAH//wAB//8AAf/8AAD//AAAP/wA",49,12],"53":["AAAAAAAAAAAAAQAAAA/AAAAP4AAAD+AAAA/wAAAP4AAAD+AAAA/wAAAH8AACA/AAAwf4AAcf/gAHP/8AB3//AAd//wAH//+AB///gAf//4AH///AB///wAP//8ABv//A",48,12],"54":["AAAAAAAAAAAAAQAAAAfAAAAPwAAAD+AAAA/gAABP4AAA58AAAOfAAAHnwAABz+AAAf/4AAP//AAD//4AA//+AAf//wAH//+AB///wAf//8AHv//AAR/7wAAf+IAAH/gA",48,11],"55":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAH4AAAB8AABgfAgAIH4IAHH/nAB3//wAd//8AG///AB///wAf//8AP///gD///4A///+APn/3gBx/44AAf+AAAH/gA",48,12],"56":["AAAAAAAAAAAAAAAAAAFAAAAD4AAAB/AAAAfgAAAH8AAAB+AAAAfgAAADwAAAM8wAAHfuAAB//gAAf/4AAH/+AAB//gAA//8AAP//AAH//4AB//+AAf//gAD//wAAX/oA",51,15],"57":["AAAB4AAAAeAAAAHwAAAB8AADwHAAA+BwAAPgMAAD4HgAA+B4AAPgeAAB//gAA//4AA//4AIf/8AHP/+ABz/+AAe//gADv/4AA//+AAH//AAB//wAAP/8AAB//gAAH/4A",51,17],"58":["AAAAAAAAAAAAAMAAAAPgAAAH8AAAB/gAAAf4AAAH+AAAH/wAADf4AAA78AAAe/AAAHH4AAB3/wAAf/+AAP//gAD//4AA//+AAP//gAD//4AA//+AAP//gAD//wAA//8A",52,11],"59":["IAAABDAAAAw0AAAsPAPAPDwH4DwYB+A4GAfgODwH4Dw8A8A8PAPAPDw3/Hwf///4H///+B////gP///wA///wAA//AAAP/wAAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,14],"60":["AAAAAAAAAAAAAYAAAAfAAADn4AAA5+AAAYfAAAGHwAABg+AAA5/4AAP//AAD//wAA//8AAAf/gAAH/4AAB/+AAAf/wAAH/4AAB/8AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"61":["AAAAYAAAAcAAAAHAAAABgAAAAYAAAYEAAAfjAAAP8wAAD/cAAB//AAAf/gAAH/4AAB/+AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/wA",50,24],"62":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAeAAAAHgAAAA8AAAA/wAAAf+AAAH/wAAD/8AAB//gAAf/4AAP/+AAD//wAA//8AAP/+AAB//gAAf/wAAD/4AAAf+AAAH/gA",48,11],"63":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAAfAAAHHxwAD58+AA+PPgAHn94AD3/+AA///gAH//wAB//+AA///gAP//4AD///AA///wAP//8AD///AAb/8gAA//AAAP/wA",48,12],"64":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAB+AAAA/8AAA//gAAf/4AAH//AAD//4AB///AA///wAP//+AB///AAf//gAD//wAAP/4AAD/8AAA//AAAP/wA",50,12],"65":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPgAAAD8AAAD/wAAB/+AAA//gAAP/4AAD/+AAB//gAA//wAAP/8AAD//AAA//wAAB/4AAAf+AAAP/wA",51,12],"66":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/gAAAP4AAAD+AAAA/BwAAHwcAAD/HAAD/8wAB//eAA///gAf//wAP//8AH///AB9/3wAef84AD3+AAA//gAAH/8AAB//AAAD/wA",54,11],"68":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAD8AAAAfAAAAHgAAAB8AAAAPwAAAP+AAB3/wAAd/8AAH//gAB//4AAf//AAH//wAA//8AAP//AABP9gAAD/AAAA/wAAAf+AAAH/gA",47,12],"69":["AAAAAAAAAAAAAIAAAAHgAAAD4AAAA+AAAAPoAAIH+AAHB/gAB4P4AA+P/vAPn//4B5//8Ac///AP///wD///4A///+AP///gD///8A////AP///wD///8A////AP///w",52,12],"70":["AAAAAAAAAAAAAAAAAAPxwAAH+cAAD/zAAA/84AAP/GAAD/xgAAf48AAD8PAAA//wAAf/8AAP/8AAD/+AAA/+AAAf/AAAH/wAAB/8AAAf/AAAH/4AAD/+AAA//AAAP/wA",53,12],"71":["AAAAAAAAAAAAAQAAAAeAAAAPwAAAH8AAAB/AAAAPwAAAD8AAAB/AAAAf8AAAP/gAAH/8AAD//AAA//4AAf/+AAH//gAD//4AB///AAf//wAD//8AAX//AAB//gAAf/4A",46,12],"72":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/gAAAP4AAAP/AAAD/4AAB/+AAAf/gAAP/8AAH//AAB//gAAf/gAAH/4AAAP+AAAD/gAAA/4AAAf+AAAH/gA",50,12],"73":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/AAAAfwAAAP+AAAH/wAAB/8AAAf/AAAP/4AAD/+AAB//AAAf/wAAH/8AAB//AAAP/gAAB/4AAAf+AAAH/gA",49,11],"74":["AAAAAAAAAAAAAIAAAAfAAAAPwAAAD8AAAA/AAAAPgAAAB8AAAA/wAAAf+AAAH/gAAD/4AAA//AAAP/wAAH/4AAB/+AAAf/gAAD/4AAA/+AAAH/gAAB/4AAAf+AAAH/gA",48,12],"75":["AAAAAAAAAAAAAYAAAAPAAAAHwAAAB+CABwfB4AcHweAPB+HgDg/88A4//nAOf/9wDv//8A////AP///4D///+A////APn/zwBh/4AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"76":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAH4AAAB+AAAAPgAAAD4AAAA/AAAAf8AAAf/gAAH/8AAB//AAA//wAAP/8AAH//AAB//wAAf/+AAH//gAAP/4AAD/+AAA//gAAP/wA",45,12],"77":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAfwAAAf/AAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4AAH/8AAAP/AAAH/wAAD/8AAA//AAAP/wA",50,12],"78":["AAAAEBwAAHAeAADgBwAAwAMDwYABh+GAAcfjgADH4wAA5+cAAH/+AAA//AAAH/gAAA/4AAAP+AAAB/gAAAf4AAAD8AAAA/AAAAPwAAAH8AAAB/AAAA/wAAAP8AAAD/AA",50,16]}, winBits = {}, endCache = {};
+function winMask(n, win) {
+  var k = win && WIN_MASK[n] ? n : 0; if (winBits[k]) return winBits[k];
+  var b = [], i, x, y; if (k) { var t = atob(WIN_MASK[n][0]); for (i = 0; i < 768; i++) b.push(t.charCodeAt(i >> 3) >> (7 - i % 8) & 1); }
+  else for (i = 0; i < 768; i++) { x = Math.abs(i % 32 - 15.5) / 32; y = Math.floor(i / 32) / 24; b.push(y > .08 && (y < .42 ? x < .15 : x < .27) ? 1 : 0); } // défaite : une silhouette moyenne
+  return winBits[k] = { b: b, cx: k ? WIN_MASK[n][1] / 100 : .5, top: k ? WIN_MASK[n][2] / 100 : .11 };
+}
+/* Place l'équipe dans une case de W sur H. crew : { n, t } où t, de 0 à 1, dit combien de jets. words : les boîtes du titre, en parts de la case.
+   On part d'une photo d'équipe et on bouge les gens un à un tant que ça découvre des visages. Même équipe, même image. */
+function placeCrew(crew, W, H, words, win) {
+  var N = crew.length, k = Math.min(1, Math.pow((W > H ? 8 : 6) / N, .5)), seed = N, base = W > H ? [.6, .4] : [.4, .22], R = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  var p = crew.map(function (c, i) { seed = (seed * 31 + c.n) % 2147483648; var h = (base[0] + base[1] * c.t) * k * H, side = i % 2 ? 1 : -1; return { m: winMask(c.n, win), h: h, w: h * 4 / 3, x: W * (.55 + side * Math.ceil(i / 2) * .8 / N), up: 0, z: N - i, t: c.t }; });
+  var hit = function (q, x, y) { var u = Math.floor((x - q.x + q.w * q.m.cx) / q.w * 32), v = Math.floor((y - (H - q.up - q.h)) / q.h * 24); return u >= 0 && u < 32 && v >= 0 && v < 24 && q.m.b[v * 32 + u]; };
+  var word = function (x, y) { return words.some(function (o) { return x > o[0] * W && x < o[2] * W && y > o[1] * H && y < o[3] * H; }); };
+  var cost = function () {
+    var c = 0, worst = 0, i, j, a, b, x, y;
+    for (i = 0; i < N; i++) { var q = p[i], top = H - q.up - q.h + q.h * q.m.top, bad = 0;
+      for (a = 0; a < 5; a++) for (b = 0; b < 5; b++) {
+        x = q.x + (a - 2) * q.w * .042; y = top + q.h * (.02 + b * .065); var no = x < W * .015 || x > W * .985 || y < H * .02 || word(x, y);
+        for (j = 0; j < N && !no; j++) if (j !== i && p[j].z > q.z && hit(p[j], x, y)) no = true; if (no) bad++;
+      }
+      c += bad * bad * 3 + bad * 12; worst = Math.max(worst, bad);
+      if (q.up > 2) for (a = 0; a < 9; a++) { x = q.x + (a - 4) * q.w * .06; y = H - q.up - 2; if (!hit(q, x, y - q.h * .03)) continue; no = false; for (j = 0; j < N && !no; j++) if (p[j].z > q.z && hit(p[j], x, y)) no = true; if (!no) c += 9; } // le bas coupé d'une image ne doit pas se voir
+      c += Math.abs(q.x / W - .55) * (4 + 26 * q.t) + q.up / H * 10 + (q.z < N * .5 ? q.t * 6 : 0);
+    }
+    return { c: c, worst: worst };
+  };
+  var cur = cost(), best = cur, keep = null, its = Math.round(60000 / N), i;
+  var save = function () { keep = p.map(function (q) { return { x: q.x, up: q.up, z: q.z }; }); }; save();
+  for (i = 0; i < its; i++) {
+    var T = 40 * Math.pow(1 - i / its, 2), q = p[Math.floor(R() * N)], o = p[Math.floor(R() * N)], old = [q.x, q.up, q.z, o.x, o.up, o.z], g = R(), s = .25 + .75 * (1 - i / its);
+    if (g < .5) { q.x = Math.max(W * .04, Math.min(W * .96, q.x + (R() - .5) * W * .4 * s)); if (R() < .5) q.up = Math.max(0, Math.min(H * .42, q.up + (R() - .5) * H * .3 * s)); }
+    else if (g < .7) q.up = R() < .35 ? 0 : Math.max(0, Math.min(H * .42, q.up + (R() - .5) * H * .3 * s));
+    else if (g < .85) { q.z = old[5]; o.z = old[2]; } else { q.x = old[3]; o.x = old[0]; }
+    var nx = cost(); if (nx.c <= cur.c || R() < Math.exp((cur.c - nx.c) / Math.max(.01, T))) { cur = nx; if (nx.c < best.c) { best = nx; save(); } }
+    else { q.x = old[0]; q.up = old[1]; q.z = old[2]; if (o !== q) { o.x = old[3]; o.up = old[4]; o.z = old[5]; } }
+  }
+  var out = p.map(function (q, i) { var s = keep[i]; return { l: (s.x - q.w * q.m.cx) / W * 100, b: s.up / H * 100, h: q.h / H * 100, z: s.z }; }); out.worst = best.worst; return out;
+}
 /* La dernière case : le lieu du coup, l'équipe qui y était, et le verdict. */
 function endPanel() {
   if (!wallOn) return '<div class="endcall' + (G.won === true ? '' : ' lose') + '"><b>' + (G.won === true ? 'Victoire' : 'Défaite') + '</b><span>' + endLine() + '</span></div>';
@@ -5507,11 +5609,15 @@ function endPanel() {
   // Toute l'équipe : la taille dit combien de jets chacun a lancés dans la partie. Le plus sollicité est au centre, devant.
   var n = {}, ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
   G.log.forEach(function (t) { n[t.agentId] = (n[t.agentId] || 0) + 1; });
-  crew = G.roster.filter(function (a) { return a.n && n[a.id]; }).sort(function (x, y) { return n[y.id] - n[x.id]; }).slice(0, 9);
-  var hi = crew.length ? n[crew[0].id] : 1, lo = crew.length ? n[crew[crew.length - 1].id] : 0, half = Math.max(1, Math.ceil((crew.length - 1) / 2));
+  crew = G.roster.filter(function (a) { return a.n; }).sort(function (x, y) { return (n[y.id] || 0) - (n[x.id] || 0); });
+  var hi = crew.length ? n[crew[0].id] || 0 : 1, lo = crew.length ? n[crew[crew.length - 1].id] || 0 : 0, sig = win + crew.map(function (a) { return a.n + '.' + (n[a.id] || 0); }).join();
+  if (!endCache[sig]) {
+    var cs = crew.map(function (a) { return { n: a.n, t: hi > lo ? ((n[a.id] || 0) - lo) / (hi - lo) : .5 }; });
+    endCache[sig] = [placeCrew(cs, 1256, 620, win ? [[.03, .05, .47, .37], [.04, .36, .28, .5]] : [[.03, .05, .44, .37], [.04, .36, .46, .5]], win), placeCrew(cs, 366, 500, [[0, 0, 1, .4]], win)];
+  }
+  var at = endCache[sig], v = function (o, s) { return '--l' + s + ':' + o.l.toFixed(1) + '%;--b' + s + ':' + o.b.toFixed(1) + '%;--h' + s + ':' + o.h.toFixed(1) + '%;--z' + s + ':' + o.z; };
   var folk = crew.map(function (a, i) {
-    var t = hi > lo ? (n[a.id] - lo) / (hi - lo) : 1, side = i % 2 ? 1 : -1, step = Math.ceil(i / 2), x = 55 + side * step * Math.min(17, 38 / half), h = Math.round(64 + 50 * t);
-    return '<img alt="' + esc(a.name) + '" style="--x:' + x.toFixed(1) + '%;--h:' + h + '%;z-index:' + (20 - i) + ';--d:' + (i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, plural(n[a.id], 'jet lancé', 'jets lancés'))) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
+    return '<img alt="' + esc(a.name) + '" style="' + v(at[0][i], '') + ';' + v(at[1][i], 'm') + ';--d:' + Math.min(.8, i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, plural(n[a.id] || 0, 'jet lancé', 'jets lancés'))) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
   }).join('');
   return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><i class="epray"></i><div class="epcrew">' + folk + '</div>' +
     '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b><span>' + (win ? 'Coup final réussi' : G.won === false ? 'Grande mission ratée, ronde ' + Math.min(G.round, G.cfg.rounds) : 'Partie arrêtée avant le coup final') + '</span></div></div>';
@@ -6404,6 +6510,7 @@ function onClick(e) {
   else if (act === 'start0') { var sk = el.getAttribute('data-k'), sv = parseInt(id, 10); if (NET.role !== 'guest') cfg[sk] = sv; op('start0', { k: sk, v: sv }); }
   else if (act === 'rounds') { var r = parseInt(id, 10); if (NET.role !== 'guest') cfg.rounds = r; op('rounds', { r: r }); }
   else if (act === 'unready') { op('unready'); }
+  else if (act === 'boardSwap') { onePage = !onePage; try { localStorage.setItem(BOARD_KEY, onePage ? '1' : '0'); } catch (e) { /* sans effet */ } G.open = null; G.sel = null; }
   else if (act === 'bigOpen') { G.fromBigs = false; G.bigView = id; G.open = null; G.sel = null; toTop(); }
   else if (act === 'bigsBack') { G.bigView = null; G.open = null; G.sel = null; toTop(); }
   else if (act === 'bigPrev' || act === 'bigNext') { var bl = bigsOf(G), bi = bl.indexOf(bigOf(G)); if (bl.length) { G.bigView = bl[(bi + (act === 'bigNext' ? 1 : bl.length - 1)) % bl.length].id; G.open = null; G.sel = null; } }
