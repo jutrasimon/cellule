@@ -3345,6 +3345,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.13', date: '29 décembre 2026', items: [
+    'Chaque page a son adresse : les agents, les liens, la page d\'un agent, l\'effectif, une fiche, une mission, les nouveautés. On peut la copier, la garder en favori ou recharger sans perdre sa place.',
+    'Le bouton Précédent du navigateur marche aussi dans « Tous les agents du jeu ».'
+  ] },
   { v: '0.4.12', date: '29 décembre 2026', items: [
     'La crew « Crados de la rue » s\'appelle maintenant Streetwise.'
   ] },
@@ -5882,30 +5886,66 @@ function bindToast(host) {
 }
 /* Le bouton retour du navigateur (ou du téléphone) défait le dernier déplacement dans l'écran : mission ouverte, onglet, fiche, notes.
    Chaque déplacement ajoute une entrée à l'historique ; un changement de phase repart d'une entrée neuve, on ne revient pas dans une ronde finie. */
-var navLast = null, navFromPop = false;
-function navSnap() { return { k: phaseKey(G), open: G.open || null, sheet: G.sheet || false, peek: !!G.peek, big: G.bigView || null, notes: !!notesOpen }; }
+var navLast = null, navFromPop = false, bootPath = null;
+function slugOf(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function bySlug(list, k, sl) { return list.filter(function (x) { return slugOf(x[k]) === sl; })[0] || null; }
+/* L'adresse de ce qu'on regarde, après le #. La même partie reste sur l'appareil : l'adresse dit seulement où on est. */
+var PHASE_PATH = { draft: 'recrutement', plan: 'missions', resolve: 'resolution', reward: 'recompense', recruit: 'recrue', end: 'fin' };
+function navPath() {
+  if (notesOpen) return ['nouveautes', 'Nouveautés'];
+  if (galOpen) { var p = galPick && POOL_BY_N[galPick]; return p ? ['agents/' + slugOf(p.name), p.name] : galTab === 'liens' ? ['liens', 'Liens'] : ['agents', 'Agents']; }
+  if (G.sheet === true) return ['effectif', 'Effectif'];
+  var a = dlgAgent(); if (a) return ['effectif/' + slugOf(a.name), a.name];
+  if (G.peek) return ['missions', 'Missions'];
+  if (G.phase === 'plan') { var m = missionById(G, G.open || (bigsOf(G).length > 1 && G.bigView)); if (m) return ['missions/' + slugOf(m.title), m.title]; }
+  return [PHASE_PATH[G.phase] || '', PHASE_TITLE[G.phase] || { draft: 'Recrutement', end: 'Fin de la run' }[G.phase] || ''];
+}
+/* Aller à une adresse : tapée, gardée en favori ou rechargée. Une adresse qui n'existe pas dans la partie en cours montre la partie. */
+function goPath(hash) {
+  var q = String(hash || '').replace(/^#\/?/, '').split('/'), id = q[1] || '', m;
+  galOpen = false; galPick = 0; galZoom = -1; notesOpen = false; G.sheet = false; G.peek = false; G.open = null; G.sel = null; G.bigView = null;
+  if (q[0] === 'agents' || q[0] === 'liens') { galOpen = true; galTab = q[0]; var p = id && bySlug(POOL, 'name', id); if (p) galPick = p.n; }
+  else if (q[0] === 'nouveautes') notesOpen = true;
+  else if (q[0] === 'effectif') { var a = id && bySlug((G.roster || []).concat(G.candidates || [], allRecruits(G)), 'name', id); if (a) { G.sheet = a.id; dlgOrder = []; } else if (G.roster && G.roster.length && G.phase !== 'draft' && G.phase !== 'end') G.sheet = true; }
+  else if (q[0] === 'missions') {
+    if (G.phase === 'plan') { m = id && bySlug(G.missions, 'title', id); if (m && m.big) G.bigView = m.id; else if (m) { G.fromBigs = bigsOf(G).length > 1; openMission(m.id); } }
+    else if (PHASE_TITLE[G.phase]) G.peek = true;
+  } else return;
+  introOn = false;
+}
+function navSnap() { return { k: phaseKey(G), open: G.open || null, sheet: G.sheet || false, peek: !!G.peek, big: G.bigView || null, notes: !!notesOpen, gal: galOpen ? { p: galPick, t: galTab } : null }; }
 function navSync() {
   if (typeof history === 'undefined' || !history.pushState || !G) return;
-  var s = navSnap(), j = JSON.stringify(s);
-  try {
-    if (navFromPop || navLast === null) history.replaceState({ cel: s }, '');
-    else if (j !== navLast) { if (JSON.parse(navLast).k !== s.k) history.replaceState({ cel: s }, ''); else history.pushState({ cel: s }, ''); }
-  } catch (e) { /* sans effet */ }
+  var s = navSnap(), j = JSON.stringify(s), at = navPath(), hash = '#/' + at[0];
+  // Certains cadres refusent qu'on change l'adresse : le bouton retour marche alors sans elle.
+  var put = function (fn) { try { history[fn]({ cel: s }, '', location.pathname + location.search + hash); } catch (e) { try { history[fn]({ cel: s }, ''); } catch (e2) { /* sans effet */ } } };
+  if (navFromPop || navLast === null) put('replaceState');
+  else if (j !== navLast) put(JSON.parse(navLast).k !== s.k ? 'replaceState' : 'pushState');
+  else if (location.hash !== hash) put('replaceState');
+  document.title = (at[1] ? at[1] + ' · ' : '') + 'Cellule';
   navLast = j; navFromPop = false;
 }
 function onPopState(e) {
   if (!G) return;
-  var s = e.state && e.state.cel, same = s && s.k === phaseKey(G);
-  G.open = same ? s.open : null; G.sheet = same ? s.sheet : false; G.peek = same ? s.peek : false; G.bigView = same ? s.big : null; notesOpen = same ? s.notes : false;
-  if (G.open && !missionById(G, G.open)) G.open = null;
-  G.sel = null; G.confirm = null; menuOpen = false; introOn = false; navFromPop = true;
-  if (G.open) openMission(G.open);
-  render(); toTop();
+  var s = e.state && e.state.cel, same = s && s.k === phaseKey(G), was = galOpen && galPick;
+  if (!s) goPath(location.hash); // une adresse tapée à la main
+  else {
+    G.open = same ? s.open : null; G.sheet = same ? s.sheet : false; G.peek = same ? s.peek : false; G.bigView = same ? s.big : null; notesOpen = !!s.notes;
+    galOpen = !!s.gal; galPick = s.gal ? s.gal.p : 0; if (s.gal) galTab = s.gal.t; galZoom = -1;
+    if (G.open && !missionById(G, G.open)) G.open = null;
+    G.sel = null; if (G.open) openMission(G.open);
+  }
+  G.confirm = null; menuOpen = false; introOn = false; navFromPop = true;
+  render();
+  // De la page d'un agent à la liste : on retrouve cet agent, pas le haut de la page.
+  var c = was && galOpen && !galPick && document.querySelector('[data-act="galPick"][data-id="gal' + was + '"]');
+  if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); else toTop();
 }
 var lastHtml = null;
 function render() {
   if (NET.role === 'guest' && (NET.pending || !G || NET.late)) { lastHtml = null; document.getElementById('app').innerHTML = joinHtml() + (notesOpen ? notesHtml() : ''); return; }
   syncView();
+  if (bootPath !== null) { var bp = bootPath; bootPath = null; if (bp) goPath(bp); }
   try { document.documentElement.style.setProperty('--flow-t', '-' + (Date.now() % 3600) + 'ms'); } catch (e) { /* sans effet */ }
   var html = '';
   var dlg = !!dlgAgent();
@@ -6769,6 +6809,7 @@ if (typeof document !== 'undefined') {
     if (e.key === 'Escape') { G.sheet = false; G.confirm = null; render(); e.preventDefault(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { dlgStep(e.key === 'ArrowRight' ? 1 : -1); render(); e.preventDefault(); }
   });
+  try { bootPath = location.hash || ''; } catch (e) { bootPath = ''; }
   netBoot();
   if (NET.role !== 'guest') {
     if (!loadGame()) fresh();
