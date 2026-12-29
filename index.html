@@ -1443,7 +1443,7 @@ html.bdmode .wday { color: #17140a; } html.bdmode .bxt .wday, html.bdmode .bxt .
 html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff; }
 .supbtn .portrait > * { display: none; }
 /* ---- Liens entre personnages ---- */
-.lkic { width: 14px; height: 14px; flex: none; }
+.lkic { width: 14px; height: 14px; flex: none; } .mxlk .lkic.crew { width: 16px !important; height: 16px !important; } .bdlk .lkic.crew { width: 34px !important; height: 34px !important; } .lkmini .lkic.crew { width: 22px; height: 22px; } .lkpill .lkic.crew { width: 18px; height: 18px; } .lgt th .lkic { width: 26px; height: 26px; margin-right: 8px; vertical-align: -5px; }
 .lkmini { flex: none; display: flex; align-items: center; gap: 8px; color: var(--fine); pointer-events: none; } .lkmini .portrait { width: 22px; height: 26px; border-radius: 3px; filter: grayscale(1) brightness(.6); } .lkmini .lkmate.in .portrait { filter: none; box-shadow: 0 0 0 2px var(--accent); } .lkmini.in { color: var(--accent); }
 .acard { position: relative; }
 .oddrow { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
@@ -1452,7 +1452,7 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .lkpair .lkline { display: flex; align-items: center; justify-content: center; width: 40px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px); } .lkpair .lkline > * { display: flex; padding: 3px; border-radius: 9px; background: var(--panel); }
 .lkpair .lkt { margin-left: 8px; } .lkpair .lkt b { font-family: var(--mono); }
 .lkpair.on { color: var(--ink); } .lkpair.on .portrait { box-shadow: 0 0 0 2px var(--accent); } .lkpair.on .lkline { background: var(--accent); } .lkpair.on .lkline > * { background: var(--accent); color: #000; } .lkpair.on .lkt b { color: var(--accent); }
-.lkb { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: #000; font: 700 11px/14px var(--mono); } .lkb .lkic { width: 11px; height: 11px; }
+.lkb { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: #000; font: 700 11px/14px var(--mono); } .lkb .lkic { width: 11px; height: 11px; } .lkb .lkic.crew { width: 14px; height: 14px; stroke-width: 2; }
 .slot.filled { position: relative; } .slot .lkb { position: absolute; right: 3px; bottom: 3px; z-index: 1; }
 .mxlk { position: absolute; left: 4px; top: 4px; display: flex; color: var(--accent); } .mxlk .lkic { width: 12px; height: 12px; } .mxc { position: relative; } .mxc.on .mxlk { color: #000; }
 .lkpill { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12.5px; font-weight: 600; } .lkpill .portrait { width: 20px; height: 24px; border-radius: 2px; }
@@ -1467,7 +1467,7 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .lkmini { pointer-events: auto; cursor: help; } .lkmini .portrait { pointer-events: none; }
 .tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
 .lkbig.many .lkbp, .lkbig.many .lkbp img { width: 66px; } .lkbig.many .lkbp img { height: 80px; } .tip.rich .lkbig.many .lkbp span { font-size: 12px; } .lkbig.many .lkbf { gap: 8px; }
-.lkrun { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); cursor: help; } .lkrun > .lkic { width: 18px; height: 18px; margin-right: 2px; } .lkone { display: flex; flex-direction: column; width: 34px; background: #000; border: 2px solid #000; } .lkone .portrait { display: block; flex: none; width: 100% !important; height: 34px !important; margin: 0; border: 0 !important; border-radius: 0; } .lkone b { font: 800 15px/18px var(--display); text-align: center; color: var(--fine); } .lkone.up { border-color: var(--accent); } .lkone.up b { background: var(--accent); color: #000; }
+.lkrun { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); cursor: help; } .lkrun > .lkic { width: 18px; height: 18px; margin-right: 2px; } .lkrun > .lkic.crew { width: 28px; height: 28px; margin-right: 4px; } .lkone { display: flex; flex-direction: column; width: 34px; background: #000; border: 2px solid #000; } .lkone .portrait { display: block; flex: none; width: 100% !important; height: 34px !important; margin: 0; border: 0 !important; border-radius: 0; } .lkone b { font: 800 15px/18px var(--display); text-align: center; color: var(--fine); } .lkone.up { border-color: var(--accent); } .lkone.up b { background: var(--accent); color: #000; }
 .lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } .brief .bdwin .mwf { display: none; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk .lkic { display: none; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
 .lgp small { display: block; margin-top: 2px; color: var(--muted); font: 400 12px/1.2 var(--body); } .lgnone { color: var(--muted); }
 .bxway.on { background: var(--c, #e9ecf1); color: #000; font-weight: 700; box-shadow: none; } .bxway.on :is(span, svg, .ai) { color: #000 !important; } .bxway.on.s-corps { --c: var(--corps); } .bxway.on.s-esprit { --c: var(--esprit); } .bxway.on.s-ame { --c: var(--ame); } .bxway em { margin-left: 4px; padding: 2px 5px; background: #000; color: #fff; font: 700 10.5px/1 var(--body); text-transform: uppercase; letter-spacing: .03em; }
@@ -1477,7 +1477,7 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .lgh { color: var(--ink) !important; margin: 30px 0 8px; font: 800 26px/1 var(--display); text-transform: uppercase; } .lgt { table-layout: fixed; width: 100%; border-collapse: collapse; } .lgt tr { border-top: 2px solid var(--line); } .lgt th { width: 216px; padding: 14px 16px 14px 0; text-align: left; vertical-align: top; } .lgt th b { display: block; font: 800 22px/1.05 var(--display); text-transform: uppercase; color: var(--accent); } .lgt th span { display: block; margin-top: 5px; color: var(--muted); font: 500 14px/1.2 var(--body); } .lgt td { padding: 14px 0; }
 .lgw { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; } .lgw { align-items: start; } .lgp { min-width: 0; white-space: normal; padding: 0; background: none; border: 0; color: var(--ink); text-align: left; cursor: pointer; } .lgp img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 0; background: #353a42; border: 2px solid #000; } .lgp:hover img, .lgp:focus-visible img { border-color: var(--accent); } .lgp span { display: block; margin-top: 5px; font: 600 13px/1.15 var(--body); }
 @media (max-width: 700px) { .lgt tr, .lgt th, .lgt td { display: block; width: auto; } .lgt th { padding: 12px 0 8px; } .lgt td { padding: 0 0 14px; } .lgw { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); } }
-.lkbig + .lkbig { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); } .lkbh { display: flex; align-items: center; gap: 8px; color: var(--accent); } .lkbh .lkic { width: 20px; height: 20px; } .lkbh b { font: 800 22px/1.05 var(--display) !important; text-transform: uppercase; } .lkbh em { margin-left: auto; padding: 2px 8px; background: var(--accent); color: #000; font: 800 20px/1.1 var(--mono); }
+.lkbig + .lkbig { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); } .lkbh { display: flex; align-items: center; gap: 8px; color: var(--accent); } .lkbh .lkic { width: 20px; height: 20px; } .lkbh .lkic.crew { width: 30px; height: 30px; } .lkbh b { font: 800 22px/1.05 var(--display) !important; text-transform: uppercase; } .lkbh em { margin-left: auto; padding: 2px 8px; background: var(--accent); color: #000; font: 800 20px/1.1 var(--mono); }
 .lkbf { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; } .lkbp { width: 104px; } .lkbp img { display: block; width: 104px; height: 128px; object-fit: cover; object-position: 50% 0; border: 2px solid #000; background: #353a42; filter: grayscale(.85) brightness(.75); } .lkbp.in img { filter: none; border-color: var(--accent); } .tip.rich .lkbp span { margin-top: 5px; font-weight: 600; font-size: 14px; line-height: 1.15; } .lkbn { margin-top: 12px; font-size: 14px; color: var(--muted); } .lkbn b { color: var(--accent); }
 @media (max-width: 560px) { .lkbp, .lkbp img { width: 92px; } .lkbp img { height: 112px; } } html.bdmode .tip.rich { border: 3px solid var(--accent); border-radius: 0; }
 .tbars { gap: 14px; } .tbar { grid-template-columns: 64px minmax(0, 1fr) 84px; gap: 5px 12px; } .tbl { font-size: 18px; }
@@ -1867,6 +1867,18 @@ function slotBar(used, total, add) {
   return '<span class="slotbar" role="img" aria-label="' + label + '" data-tip="Emplacements\n' + label + '">' + out + '</span>';
 }
 var LINK_ICON = '<svg class="lkic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.2 3.2 0 0 0 4.6 0l3-3a3.25 3.25 0 0 0-4.6-4.6l-1 1M11.6 8.4a3.2 3.2 0 0 0-4.6 0l-3 3A3.25 3.25 0 0 0 8.6 16l1-1"/></svg>';
+/* Le symbole de chaque crew. Un petit lien garde la chaîne. */
+var CREW_ICONS = {
+  'Pègre': '<path d="M1.8 13.6c3 2.2 13.4 2.2 16.4 0M4.9 13.7l1-7.4C6.1 4.7 7.3 4.2 8.5 4.9L10 5.7l1.5-.8c1.2-.7 2.4-.2 2.6 1.4l1 7.4M5.4 10.8h9.2"/>',
+  'Féministes': '<circle cx="10" cy="7" r="4.7"/><path d="M10 11.7v6.3M6.8 15h6.4"/>',
+  'La haute': '<path d="M5.8 3.5h8.4l4 5L10 17.5 1.8 8.5zM1.8 8.5h16.4M10 17.5 6.9 8.5 10 3.5l3.1 5z"/>',
+  'Streetwise': '<path d="M4.5 9.5h7.5v8.5H4.5zM6 9.5V6.8h4.5v2.7M8.25 6.8V4.2M4.5 13.5H12"/><path d="M12.2 4h.01M15 2.3h.01M15 5.7h.01M17.8 1.5h.01M17.8 4h.01M17.8 6.5h.01" stroke-width="2.3"/>',
+  'Lab crew': '<path d="M7 2.3h6M8.3 2.3v5.4L3.7 15.4c-.7 1.2 0 2.3 1.3 2.3h10c1.3 0 2-1.1 1.3-2.3L11.7 7.7V2.3M6 12h8"/>',
+  'Sur le terrain': '<circle cx="10" cy="10" r="7.8"/><path d="m13.5 6.5-2 5-5 2 2-5z"/>',
+  'Route de la soie': '<path d="M4 2.8h12M4 17.2h12M6 2.8v14.4M14 2.8v14.4M6 8.2l8-2.6M6 11.6l8-2.6M6 15l8-2.6"/>',
+  'Dangereux': '<path d="M10 2a7 7 0 0 0-4.3 12.5V17.8h8.6v-3.3A7 7 0 0 0 10 2zM8.7 17.8v-2M11.3 17.8v-2"/><path d="M7.3 9.5h.01M12.7 9.5h.01" stroke-width="3.6"/>'
+};
+function lkIcon(x) { return x && x.crew && CREW_ICONS[x.nom] ? '<svg class="lkic crew" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CREW_ICONS[x.nom] + '</svg>' : LINK_ICON; }
 /* Qui soutient ce test : le visage, le nom, ce qu'il donne. */
 function supPills(r, cls) { return (r.sup || []).map(function (x) { return '<span class="' + cls + '"' + tip(tipLines('Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '>' + SUP_ICON + portrait({ n: x.n }) + '<span>' + esc(x.name) + '</span><b>+' + x.v + '</b></span>'; }).join(''); }
 /* Le soutien, sur la page de BD : une petite case dans la case. Son visage sur sa couleur, son nom, et ce qu'il donne dans un éclat. */
@@ -1876,9 +1888,9 @@ function supCards(r) {
   }).join('');
 }
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
-function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Joue après ' + l.who.map(function (p) { return p.name; }).join(', ') + ' : +' + l.v)) + '>' + LINK_ICON + '+' + l.v + '</span>' : ''; }
-function slotLinks(l, pal) { return !pal ? linkBadge(l) : '<span class="lkb"' + tip(tipLines(pal.nom, 'Avec ' + pal.name + ' : pas de fatigue', l ? l.nom + ' : +' + l.v : '')) + '>' + LINK_ICON + (l ? '+' + l.v + ' ' : '') + '<s>z</s></span>'; }
-function linkPill(l) { return l ? '<span class="lkpill">' + LINK_ICON + linkFaces(l) + '+' + l.v + '</span>' : ''; }
+function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Joue après ' + l.who.map(function (p) { return p.name; }).join(', ') + ' : +' + l.v)) + '>' + lkIcon(LINKS[l.k]) + '+' + l.v + '</span>' : ''; }
+function slotLinks(l, pal) { return !pal ? linkBadge(l) : '<span class="lkb"' + tip(tipLines(pal.nom, 'Avec ' + pal.name + ' : pas de fatigue', l ? l.nom + ' : +' + l.v : '')) + '>' + (l ? lkIcon(LINKS[l.k]) + '+' + l.v + ' ' : '') + LINK_ICON + '<s>z</s></span>'; }
+function linkPill(l) { return l ? '<span class="lkpill">' + lkIcon(LINKS[l.k]) + linkFaces(l) + '+' + l.v + '</span>' : ''; }
 function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
 function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
@@ -1886,11 +1898,14 @@ var CREW_RULE = '<b>Crew</b> : dans une mission, le premier jet n\'a rien, le de
 function linkRule(l) { return [l.some(function (x) { return x && x.crew; }) ? CREW_RULE : '', l.some(function (x) { return x && !x.crew; }) ? PAIR_RULE : ''].filter(Boolean).join('<br>'); }
 function lkTipHtml(el) {
   var me = el.getAttribute('data-me'), team = !G ? [] : G.phase === 'draft' ? (G.candidates || []).filter(function (c) { return G.picked[c.id]; }) : G.roster;
-  return el.getAttribute('data-lk').split(',').map(function (i) {
+  // Ce qui est allumé passe en premier : la personne, ceux de l'équipe, puis les autres ; et le lien où quelqu'un d'autre est déjà là en haut.
+  var inTeam = function (p) { return team.some(function (t) { return t.n === p.n; }); }, rank = function (p) { return p.name === me ? 0 : inTeam(p) ? 1 : 2; };
+  var lit = function (i) { return LINKS[+i] && poolOf(LINKS[+i].who).some(function (p) { return p.name !== me && inTeam(p); }) ? 0 : 1; };
+  return el.getAttribute('data-lk').split(',').sort(function (a, b) { return lit(a) - lit(b); }).map(function (i) {
     var x = LINKS[+i]; if (!x) return '';
-    var ps = x.who.map(function (w) { return POOL.filter(function (p) { return p.name === w; })[0]; }).filter(Boolean).sort(function (a, b) { return (b.name === me) - (a.name === me); });
-    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + LINK_ICON + '<b>' + esc(x.nom) + '</b><em>' + (x.crew ? '+1 +2 +3…' : 'Pas de fatigue') + '</em></div><div class="lkbf">' + ps.map(function (p) {
-      var on = team.some(function (t) { return t.n === p.n; }); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
+    var ps = poolOf(x.who).sort(function (a, b) { return rank(a) - rank(b); });
+    return '<div class="lkbig' + (x.who.length > 4 || el.getAttribute('data-lk').indexOf(',') > 0 ? ' many' : '') + '"><div class="lkbh">' + lkIcon(x) + '<b>' + esc(x.nom) + '</b><em>' + (x.crew ? '+1 +2 +3…' : 'Pas de fatigue') + '</em></div><div class="lkbf">' + ps.map(function (p) {
+      var on = inTeam(p); return '<div class="lkbp' + (on ? ' in' : '') + '"><img src="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp" srcset="img/m/' + (p.n < 10 ? '0' : '') + p.n + '.webp 1x, img/' + (p.n < 10 ? '0' : '') + p.n + '.webp 2x" alt=""><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div></div>';
   }).join('') + '<div class="lkbn">' + linkRule(el.getAttribute('data-lk').split(',').map(function (i) { return LINKS[+i]; })) + ' Encadré : dans ton équipe.</div>';
 }
 /* Sur une carte : le visage des personnes liées. Gris si elles ne sont pas dans l'équipe, allumé sinon. */
@@ -1900,13 +1915,13 @@ function linkMini(a) {
   var is = function (p) { return team.some(function (t) { return t.n === p.n; }); };
   // Deux visages au plus : d'abord ceux de l'équipe, ensuite les liens personnels. Une crew dont personne n'est dans l'équipe ne montre que la chaîne ; la bulle a tout le monde.
   var near = function (p) { return ls.some(function (x) { return !x.crew && x.who.indexOf(p.name) >= 0; }); };
-  var l = linkMates(a).filter(function (p) { return is(p) || near(p); }).sort(function (x, y) { return is(y) - is(x) || near(y) - near(x); }), any = l.some(is);
+  var l = linkMates(a).filter(function (p) { return is(p) || near(p); }).sort(function (x, y) { return is(y) - is(x) || near(y) - near(x); }), crew = ls.filter(function (x) { return x.crew; })[0], any = crew ? poolOf(crew.who).some(function (p) { return p.name !== a.name && is(p); }) : l.some(is);
   var faces = l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (is(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('');
-  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' + LINK_ICON + faces + '</span>';
+  return '<span class="lkmini' + (any ? ' in' : '') + '" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' + lkIcon(crew) + faces + '</span>';
 }
 /* Les gens liés sur une mission, dans l'ordre des jets : un visage par jet, et son bonus dessous. */
 function linkChainHtml(g) {
-  return '<span class="lkrun"' + lkTip([g.x], g.l[0].a.name) + '>' + LINK_ICON + g.l.map(function (e) { return '<span class="lkone' + (e.v ? ' up' : '') + '">' + portrait({ n: e.a.n }) + (g.x.crew ? '<b>' + (e.v ? '+' + e.v : '0') + '</b>' : '') + '</span>'; }).join('') + (g.x.crew ? '' : '<b class="lknof">Pas de fatigue</b>') + '</span>';
+  return '<span class="lkrun"' + lkTip([g.x], g.l[0].a.name) + '>' + lkIcon(g.x) + g.l.map(function (e) { return '<span class="lkone' + (e.v ? ' up' : '') + '">' + portrait({ n: e.a.n }) + (g.x.crew ? '<b>' + (e.v ? '+' + e.v : '0') + '</b>' : '') + '</span>'; }).join('') + (g.x.crew ? '' : '<b class="lknof">Pas de fatigue</b>') + '</span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
 function duoNear(a) {
@@ -3373,6 +3388,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.17', date: '29 décembre 2026', items: [
+    'Chaque crew a son symbole : sur les cartes, dans les missions, dans les bulles, sur la fiche et dans l’onglet Liens. La chaîne reste pour les petits liens.',
+    'Sur une carte, le symbole est jaune quand quelqu’un d’autre de la crew est dans ton équipe.',
+    'Bulle des liens : les agents de ton équipe viennent en premier, et le lien où tu as déjà quelqu’un passe en haut.'
+  ] },
   { v: '0.4.16', date: '29 décembre 2026', items: [
     'Trois nouveaux agents, pour arriver à 80 : Dre Volta, la réanimatrice ; Lazare, la créature ; Blanche, la revenante.',
     'Volta rejoint la Lab crew, Lazare et Blanche les Dangereux. Ensemble, ils forment le petit lien Les ramenés.',
@@ -4425,7 +4445,7 @@ function matrixHtml(m, comic) {
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && !a.injured && !(r.at && r.at !== m.id) && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + LINK_ICON + '+' + linkPart(c.bd).v + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + lkIcon(LINKS[linkPart(c.bd).k]) + '+' + linkPart(c.bd).v + '</i>' : '') + '</button>';
     }).join('');
     // Il a déjà joué cette mission et l'a ratée : une bande à la place de ses chiffres, qui ne servent plus.
     var done = !held && !a.injured && triedIt(G, m, a);
@@ -5116,7 +5136,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
     tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue ? TIP.fatigue() : 'Fatigue') + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + 'Pas de fatigue</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
-  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + LINK_ICON + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
+  o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
     var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
@@ -5529,7 +5549,7 @@ function sheetCard(a, big, mine) {
       (state ? '<div class="fstates">' + state + '</div>' : '') +
       (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
-    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + LINK_ICON + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>' + (x.crew ? '+1, +2, +3… selon son rang dans la mission.' : 'Ensemble sur une mission, aucune fatigue.') + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
+    '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + lkIcon(x) + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).map(function (p) { return portrait({ n: p.n }); }).join('') + '</span>' + (x.crew ? '+1, +2, +3… selon son rang dans la mission.' : 'Ensemble sur une mission, aucune fatigue.') + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
 /* L'écran Effectif : toute la cellule. */
 function viewSheet() {
@@ -5589,9 +5609,9 @@ var galTab = 'agents';
 function galTabs() { return '<div class="tabs" role="tablist">' + [['agents', 'Agents'], ['liens', 'Liens']].map(function (t) { return '<button class="tab' + (galTab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (galTab === t[0]) + '" data-act="galTab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
 /* Le tableau des liens : une rangée par crew, une par petit lien, puis ceux qui n'ont pas de crew. */
 function galWho(ps, sub) { return '<div class="lgw">' + ps.map(function (p) { var f = (p.n < 10 ? '0' : '') + p.n; return '<button class="lgp" data-act="galPick" data-id="gal' + p.n + '"><img loading="lazy" alt="" src="img/m/' + f + '.webp" srcset="img/m/' + f + '.webp 1x, img/' + f + '.webp 2x"><span>' + esc(p.name) + '</span>' + (sub ? '<small>' + esc(sub(p)) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
-function galRow(nom, ps, sub, more) { return '<tr><th scope="row"><b>' + esc(nom) + '</b><span>' + (more ? esc(more) + ' · ' : '') + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
+function galRow(nom, ps, sub, more, ic) { return '<tr><th scope="row"><b>' + (ic || '') + esc(nom) + '</b><span>' + (more ? esc(more) + ' · ' : '') + plural(ps.length, 'agent', 'agents') + '</span></th><td>' + (ps.length ? galWho(ps, sub) : '<span class="lgnone">Personne</span>') + '</td></tr>'; }
 function viewLinks() {
-  var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by), null, x.prop ? 'Proposition' : ''); };
+  var by = function (a, b) { return a.name.localeCompare(b.name, 'fr'); }, sorted = function (x) { return galRow(x.nom, poolOf(x.who).sort(by), null, x.prop ? 'Proposition' : '', x.crew ? lkIcon(x) : ''); };
   var has = function (p, crew) { return linksOf(p.name).some(function (x) { return !!x.crew === crew; }); }, sort2 = function (crew, small) { return POOL.filter(function (p) { return has(p, true) === crew && has(p, false) === small; }).sort(by); };
   var table = function (t, rows) { return '<h3 class="lgh">' + t + '</h3><table class="lgt"><tbody>' + rows + '</tbody></table>'; };
   // Le but : une crew et un petit lien au plus par personne. Ceux qui débordent sont ici.
