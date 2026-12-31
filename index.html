@@ -1648,6 +1648,11 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .stview .cbig .state { position: absolute; right: 8px; top: 8px; margin: 0; padding: 4px 8px 5px; font-size: 12px; } .stview .cbig .state:not(.miss) { background: #0c1018; } .stbox .bxways { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .stbox .bxway { min-height: 40px; } .stbox .bxway + .bxway { border-top: 0; border-left: 2px solid #000; } .mx.step .mxc .rng { font-size: 14px; }
 @media (max-width: 760px) { .wrap:has(.stview) .footrow { position: sticky; bottom: 0; z-index: 30; margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, #1c1f24 30%); } }
 .stview { display: block; } .stview .hist { margin-top: 16px; }
+/* v0.4.23 : la bande des liens, au bas de la carte. À gauche la crew, à droite le petit lien. */
+.agent:has(.lkbar) > .abody { align-self: stretch; } .lkbar { display: flex; flex: none; height: 42px; margin: auto -10px -10px; border-top: 1px solid var(--line); background: #0b0d10; overflow: hidden; } html.bdmode .agent .lkbar { margin: auto -12px -11px; border-top: 2px solid #000; }
+.lkbar .lkmini { flex: 1 1 auto; gap: 0; align-items: stretch; } .lkbar .lkcrew { gap: 7px; padding: 0 12px; } .lkbar .lkcrew .lkic.crew { width: 25px; height: 25px; } .lkbar .lkcrew b { font: 900 22px/1 var(--display); }
+.lkbar .lkmate { display: block; border-left: 2px solid #000; } .lkbar .lkmate:first-child, .lkbar .lkcrew + .lkmate { margin-left: auto; }
+.lkbar .lkmini .lkmate .portrait { width: 40px !important; height: 100% !important; border: 0 !important; border-radius: 0; filter: grayscale(1) brightness(.75); } .lkbar .lkmini .lkmate.in .portrait { filter: none; box-shadow: inset 0 0 0 3px var(--accent); }
 </style>
 </head>
 <body>
@@ -2000,7 +2005,7 @@ function linkMini(a, solo) {
   l.sort(function (p, q) { return inCell(q) - inCell(p); });
   if (!show && !l.length) return '';
   return '<span class="lkmini" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' +
-    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '">' + lkIcon(crew) + (hire && !galOpen ? '<b>' + n + '</b>' : '') + '</span>' : '') +
+    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '">' + lkIcon(crew) + (hire && !galOpen && n ? '<b>' + n + '</b>' : '') + '</span>' : '') +
     l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>';
 }
 /* Les gens liés sur une mission, dans l'ordre des jets : un visage par jet, et son bonus dessous. */
@@ -3384,7 +3389,7 @@ function agentCard(a, opts) {
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
   return '<div data-k="c' + a.id + '" class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
-    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + (opts.rich ? '<div class="srow">' + statsHtml(a) + linkMini(a) + '</div>' : statsHtml(a)) + tagsHtml(a) + note + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
+    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + (opts.rich && linkMini(a) ? '<div class="lkbar">' + linkMini(a) + '</div>' : '') + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
 var INFO_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -3490,6 +3495,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.23', date: '30 décembre 2026', items: [
+    'Cartes d’agent : les liens ont leur propre bande au bas de la carte. À gauche, le symbole de la crew et combien on en a ; à droite, le visage du petit lien. Plus rien n’est coupé, et les stats respirent.',
+    'Le compte de la crew s’affiche seulement quand on a déjà quelqu’un.'
+  ] },
   { v: '0.4.22', date: '29 décembre 2026', items: [
     'Sur téléphone, une mission de quatre étapes ou plus se remplit une étape à la fois. En haut, toutes les étapes et qui les tient ; dessous, l’étape choisie, puis les agents et leur chance. Plus de tableau qui défile de côté.',
     'Sur téléphone, la grande mission garde son image et son titre pendant qu’on place l’équipe.',
