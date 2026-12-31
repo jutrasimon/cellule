@@ -904,6 +904,10 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .gv { display: inline-flex; align-items: baseline; font-family: var(--mono); font-variant-numeric: tabular-nums; } .gv i { margin: 0 3px; font-style: normal; color: var(--fine); }
 .gain .g0 { color: var(--muted); } .gain b { font-weight: 700; color: var(--ink); }
 .gain.same .gv b { color: var(--fine); font-weight: 400; }
+/* L'effectif au complet : une vignette de la même taille que les portraits, au bout de la rangée. */
+.plall { box-sizing: border-box; padding: 0; gap: 5px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); } .plall svg { width: 24px; height: 24px; } .plall span { font: 800 13px/1 var(--display); text-transform: uppercase; } .plall:hover { border-color: var(--accent); color: var(--accent); }
+html.bdmode .plall { border-color: #000; } html.bdmode .plall:hover { border-color: var(--accent); }
+@media (max-width: 899px) { .plall { flex: 1 1 0; min-width: 46px; max-width: 76px; width: auto; height: auto; aspect-ratio: 42 / 51; align-self: flex-start; } } @media (min-width: 900px) { .plall { width: 64px; height: 78px; } }
 /* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
 .plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
 .crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
@@ -1746,7 +1750,7 @@ ACTIONS.forEach(function (a) { ACTION_BY_ID[a.id] = a; });
 
 var STAT_LETTER = { corps: 'C', esprit: 'E', ame: 'Â' };
 var FLAGS = {
-  endurant: { label: 'Endurant', desc: 'Malus de fatigue réduit de moitié' },
+  endurant: { label: 'Endurant', desc: 'La fatigue lui coûte la moitié' },
   debrouillard: { label: 'Débrouillard', desc: 'Bonus sur les tests de secours' },
   veteran: { label: 'Vétéran', desc: 'Bonus à tous les tests' },
   brasdroit: { label: 'Bras droit', desc: 'Donne +1 de plus quand il soutient' }
@@ -3233,7 +3237,7 @@ function sWrap(k, html, tipText) { return '<span class="s-' + k + '"' + tip(tipT
 function tip(text) { return text ? ' data-tip="' + esc(text) + '"' : ''; }
 function flagText(flag) {
   var c = G ? G.cfg : cfg;
-  if (flag === 'endurant') return 'Endurant : malus de fatigue réduit de moitié';
+  if (flag === 'endurant') return 'Endurant : la fatigue lui coûte la moitié, arrondie vers le haut (−1 au lieu de −2)';
   if (flag === 'debrouillard') return 'Débrouillard : +' + c.fallbackBonus + ' sur les tests de secours';
   if (flag === 'brasdroit') return 'Bras droit : quand il soutient, il donne +1 de plus';
   return 'Vétéran : +' + c.vetBonus + ' à tous les tests';
@@ -3523,6 +3527,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.27', date: '30 décembre 2026', items: [
+    'Le bouton « Tout » devient « Effectif » : une vignette de la même taille que les portraits.',
+    'Endurant : son texte dit exactement ce que la fatigue lui coûte. La règle ne change pas.'
+  ] },
   { v: '0.4.26', date: '30 décembre 2026', items: [
     'Liens : deux bulles distinctes. Le symbole montre la crew, les visages montrent le petit lien.'
   ] },
@@ -4911,7 +4919,7 @@ function crewHtml() {
       '<span class="plfoot">' + miniStats(a) + crewMark(a) + '</span>' + (some && !at && !a.injured && !supportOf(G, a.id) ? '<span class="plfree">Libre</span>' : '') + '</button>';
   }).join('') +
     // L'onglet Effectif n'existe plus : on y va d'ici.
-    '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
+    '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Effectif</span></button></div>';
 }
 /* Le résumé de l'acte à date : trois comptes toujours visibles, et la liste des missions terminées quand on l'ouvre. */
 var OUT_LABEL = { ok: 'Réussi', ko: 'Échoué', exp: 'Non tenté' };
@@ -5343,7 +5351,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var tags = ''; // pas les tags qu'il avait déjà : seulement ce que ce test change (fatigue, blessure), et le tag gagné a son bandeau
   if (!pend) {
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue ? TIP.fatigue() : 'Fatigue') + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + 'Pas de fatigue</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
+    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue(fatigueCost(G.cfg, build(a), fNow))) + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + 'Pas de fatigue</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
@@ -5721,7 +5729,8 @@ function gainHtml(a, e) {
     var t0 = benchTarget(before, id), t1 = benchTarget(after, id), n = function (t) { return Math.round(chance(t) * 100); };
     return '<span class="gain' + (t1 === t0 ? ' same' : '') + '"><span class="gk">' + aName(id) + '</span><span class="gv">' + (t1 === t0 ? '' : '<span class="g0">' + n(t0) + '</span><i>→</i>') + '<b>' + n(t1) + '</b></span></span>';
   });
-  e.fx.forEach(function (f) { if (f.flag) lines.push('<span class="gain txt">' + esc(flagText(f.flag).split(' : ').slice(1).join(' : ').replace(/^./, function (c) { return c.toUpperCase(); }) || flagText(f.flag)) + '</span>'); });
+  // Un trait fait la même chose pour tout le monde : l'offre choisie le dit déjà, on ne le répète pas sur chaque carte.
+  if (!lines.length) return '';
   return '<span class="gains">' + lines.join('') + '</span>';
 }
 function rewardCard(id, first, i) {
@@ -5753,7 +5762,7 @@ function viewReward() {
   return '<div class="wrap">' + topHtml('Récompense', true) +
     '<div class="rwlist">' + cards + '</div>' +
     pickerHtml(mine(G.roster), { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')',
-      gridTitle: pick ? '<b>' + esc(elLabel(pick)) + '</b> : pour qui ? <span class="small">Chances en % sur une mission difficile <span class="pips">' + pips(BENCH_DIFF) + '</span></span>' : '',
+      gridTitle: pick ? '<b>' + esc(elLabel(pick)) + '</b> : pour qui ?' + (pick.fx.every(function (f) { return f.flag || directOf(f); }) ? '' : ' <span class="small">Chances en % sur une mission difficile <span class="pips">' + pips(BENCH_DIFF) + '</span></span>') : '',
       card: function (a) {
       if (!pick) return { noteHtml: slotLine(a) };
       var no = whyNot(G, a, pick.id);
