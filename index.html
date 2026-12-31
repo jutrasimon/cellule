@@ -133,7 +133,7 @@ p { margin: 0; }
 .tlr b { width: 100%; height: 22px; display: grid; place-items: center; border-radius: 4px; border: 1px solid var(--line); font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); }
 .tlr.past b { background: var(--panel-2); color: var(--fine); border-color: transparent; }
 .tlr.now b { background: var(--accent); border-color: var(--accent); color: #1a1405; font-weight: 700; }
-.tlr.day b { border-color: var(--ink); color: var(--ink); }
+.tlr.day b { border-color: #fff; color: #fff; } .tl .tlr.day b svg { width: 18px !important; height: 18px !important; }
 .tlr.now.day b { border-color: var(--accent); color: #1a1405; } /* l'icône de la case allumée est foncée, sur le jaune */
 .tlr i { display: inline-flex; gap: 2px; height: 11px; color: var(--muted); font-style: normal; }
 .tlr.day i { color: var(--ink); }
@@ -1172,7 +1172,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bxs .slotwrap { display: flex; min-width: 0; } .bxs .slot { position: relative; flex: 1 1 auto; width: 100%; min-width: 0; height: 66px; padding: 4px; gap: 6px; border: 0; border-radius: 0; background: #fff; color: #000; box-shadow: none; } .bxs .slot .hint { color: #59636d; font-size: 13px; } .bxs .slot.sel { background: var(--accent); } .bxs .slot.sel .hint, .bxs .slot.want .hint { color: #000; font-weight: 700; } .bxs .slot.want { box-shadow: inset 0 0 0 3px var(--accent); }
 .bxs .slot.filled { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: 26px 1fr; gap: 0 6px; background: #e6e9ec; text-align: left; } .bxs .slot .portrait { grid-row: 1 / 3; position: static; width: 44px; height: 58px; border-radius: 0; } .bxs .slot .pct { grid-column: 2; grid-row: 1; align-self: end; color: #000; font-size: 18px; letter-spacing: -.04em; } .bxs .slot .who { grid-column: 2; grid-row: 2; align-self: start; padding-right: 2px; margin-top: 3px; color: #000; font-size: 12px; line-height: 1.1; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .bxs .slot .owntag { right: 0; bottom: auto; top: 0; min-width: 15px; height: 15px; border-radius: 0; font-size: 10px; line-height: 15px; box-shadow: none; }
-.mx.bd .mxwho { background: #0c1018 !important; border: 3px solid #000 !important; border-radius: 0; padding: 0 8px 0 0; } .mx.bd .mxwho:hover { outline: 3px solid var(--accent); } .mx.bd .mxid { flex-direction: row; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: space-between; gap: 3px 8px; } .mx.bd .mxid .mxname { flex: 1 1 0; min-width: 0; color: #fff; font-size: 16px; } .mx.bd .mxtags { flex: 0 0 100%; }
+.mx.bd .mxwho { background: #0c1018 !important; border: 3px solid #000 !important; border-radius: 0; padding: 0 8px 0 0; } .mx.bd .mxwho:hover { outline: 3px solid var(--accent); outline-offset: -3px; } .mx.bd .mxid { flex-direction: row; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: space-between; gap: 3px 8px; } .mx.bd .mxid .mxname { flex: 1 1 0; min-width: 0; color: #fff; font-size: 16px; } .mx.bd .mxtags { flex: 0 0 100%; }
 .mx.bd .mxc { width: 100%; height: 100%; border: 2px solid #aab3bb; border-radius: 0; background: #fff; color: #59636d; font-size: 18px; } .mx.bd .mxc small { font-size: 12px; } .mx.bd .mxc:not([disabled]):hover { border-color: #000; color: #000; } .mx.bd .mxc.col { background: #fdf0c4; } .mx.bd .mxc.best { border: 3px solid #000; color: #000; } .mx.bd .mxc.taken { background: color-mix(in srgb, var(--pc) 26%, #fff); border-color: var(--pc); } .mx.bd .mxc.taken.best { border-color: var(--pc); } .mx.bd .mxghost { height: 190%; width: 74px; left: auto; right: 0; translate: 0; opacity: .3; } .mx.bd .mxc.on { background: var(--accent); border: 3px solid #000; color: #000; } .mx.bd .mxc.na { border: 2px dashed #c9d2da; } .mx.bd .mxc.ask { border-color: #000; background: var(--accent); color: #000; }
 .mx.bd .mxstar { color: #000; } .mx.bd .mxstar svg { width: 11px; height: 11px; } .popbody > .bx { box-shadow: none; }
 .norec { display: grid; gap: 10px; min-height: 84px; align-content: start; } .norec p { margin: 0; } .btn.danger { background: var(--bad); border-color: var(--bad); color: #000; }
@@ -1204,7 +1204,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .unkact { font-style: italic; opacity: .85; }
 .pno { font: 700 .72em/1 var(--mono); font-style: normal; letter-spacing: -.03em; margin-right: 7px; padding: 0 .32em; vertical-align: .08em; background: #000; color: var(--accent); }
 .mxtags .pills.lots .pl, .bdps .pills.lots .pl { display: none; } .mxtags .pills.lots .pill .ai, .mxtags .pills.lots .pill svg { margin-right: 0; }
-.markpop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(8, 11, 17, .74); cursor: pointer; animation: mpin .2s ease-out; } @keyframes mpin { from { opacity: 0; } } .markpop > div { position: relative; width: min(620px, 92vw); padding-top: 300px; } .markpop img { position: absolute; left: 50%; bottom: 84px; height: 380px; translate: -50% 0; } .markpop .markwin { position: relative; border: 6px solid #000; border-radius: 0; box-shadow: 10px 10px 0 #000; padding: 16px 24px 18px; rotate: -2deg; } .markpop .mwk { font-size: 17px; } .markpop .mwn { font-size: 64px; } .markpop .mww { font-size: 22px; } .markpop .mwf { font-size: 17px; }
+.markpop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(8, 11, 17, .74); cursor: pointer; animation: mpin .2s ease-out; } @keyframes mpin { from { opacity: 0; } } .markpop > div { position: relative; width: min(620px, 92vw); padding-top: 300px; } .markpop img { position: absolute; left: 50%; bottom: 84px; height: 380px; translate: -50% 0; } .markpop .markwin { position: relative; border: 6px solid #000; border-radius: 0; box-shadow: 10px 10px 0 #000; padding: 16px 24px 18px; rotate: -2deg; } .markpop.two img:nth-of-type(1) { left: 27%; } .markpop.two img:nth-of-type(2) { left: 73%; } .markpop .mwk { font-size: 17px; } .markpop .mwn { font-size: 64px; } .markpop .mww { font-size: 22px; } .markpop .mwf { font-size: 17px; }
 .endpanel { position: relative; height: 540px; overflow: hidden; border: 5px solid #000; isolation: isolate; background: #2c343b; } .epbg { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(1.3); animation: epbg 22s ease-out both; } @keyframes epbg { from { scale: 1.09; translate: -1.2% 0; } } .eptint { position: absolute; inset: 0; mix-blend-mode: multiply; background: #35b56c; } .lose .eptint { background: #c4203a; }
 .epcrew { position: absolute; left: 4%; right: 4%; bottom: -2%; display: flex; height: 66%; animation: epcrew 22s ease-out both; transform-origin: 50% 100%; } @keyframes epcrew { from { scale: .95; } } .epcrew span { position: relative; flex: 1 1 0; min-width: 0; } .epcrew img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; max-width: none; }
 .epsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .epword { position: absolute; left: 24px; top: 26px; } .epnote { position: absolute; left: 22px; bottom: 18px; right: 22px; } .epword b { display: block; rotate: -4deg; transform-origin: 0 100%; font: 400 clamp(70px, 13vw, 168px)/.95 Bangers, Impact, sans-serif; letter-spacing: .02em; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; } .epnote span { display: inline-block; margin-top: 8px; padding: 7px 13px 9px; background: #fff; color: #000; border: 4px solid #000; font-size: 17px; font-weight: 700; }
@@ -1345,6 +1345,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdpl { display: block; margin: -4px 0 10px; font: italic 400 26px/1.2 "IBM Plex Sans", sans-serif; text-transform: none; color: #c9d2da; } .bdfor { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; } .bdfor svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
 .bddw { flex: none; display: flex; flex-direction: column; align-items: center; }
 .bdtale { z-index: 6; padding: 9px 14px 11px; background: #fff; color: #000; border: 4px solid #000; font: italic 400 30px/1.22 "IBM Plex Sans", sans-serif; } .bdtale b { font-style: normal; font-weight: 700; } .tall .bdtale { font-size: 25px; } .fb .bdtale { font-size: 20px; line-height: 1.18; padding: 5px 9px 7px; border-width: 3px; }
+.bdtitle b.gk-bonus, .mbtop h3.gk-bonus, .mhead h3.gk-bonus { color: #fff !important; } .bdtitle b.gk-diff, .mbtop h3.gk-diff, .mhead h3.gk-diff { color: #5fd596 !important; } .bdtitle b.gk-case, .mbtop h3.gk-case, .mhead h3.gk-case { color: #aab1bd !important; } .bdtitle b.gk-reveal, .mbtop h3.gk-reveal, .mhead h3.gk-reveal { color: var(--accent) !important; }
+.bdgoalfx { display: block; zoom: 1.75; } .tall .bdgoalfx { zoom: 1.45; } .bdtitle .gsign { display: grid; margin: 0; font: 900 33px/1 var(--display); color: #000; } .bdgoalfx .coupon { display: inline-grid; max-width: 100%; } .bdsub .bdk { font-size: 30px; } .mbtop .coupon { margin-top: 8px; }
 .bdsub .fb .bddie { width: 166px; height: 112px; } .bdsub .fb .bddie b { font-size: 84px; } .bdsub .fb .bdfat { flex-direction: column; align-items: flex-end; gap: 6px; } .bdsub .fb .fgain { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .bdsub:not(.tall) .bdti { font-size: 34px; } .bdsub:not(.tall) .bdact { font-size: 36px; } .bdsub:not(.tall) .bdact .ai { width: 32px; height: 32px; } .bdsub:not(.tall) .bdjo { font-size: 27px; } .bdsub:not(.tall) .bdnm { font-size: 42px; } .bdsub:not(.tall) .bdover .pill { height: 46px; font-size: 28px; } .bdsub:not(.tall) .bdgoal i { font-size: 38px; }
 .bdsub .bdstamp { top: 79%; } .bdsub.tall .bdstamp { left: 72%; top: 66%; }
@@ -1528,6 +1530,8 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 .btn.go.ghost { box-shadow: 0 4px 0 #000; } html.bdmode .btn.go.ghost { box-shadow: 5px 6px 0 #000; } .btn.go:not(.set):hover { transform: translateY(-3px) rotate(-.6deg); } html.bdmode .btn.go:not(.set):hover { box-shadow: 8px 11px 0 #000; } .btn.go:not(.ghost, .set):hover { background: #ffe27a !important; }
 .btn.go:active:not([disabled]), html.bdmode .btn.go:active:not([disabled]) { transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; transition-duration: .03s; }
 .btn.go.set, html.bdmode .btn.go.set, .bdpop .popfoot .btn.go.set { background: #5fd596; color: #04170c; transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; }
+.crewln { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-right: auto; } .crewb { padding: 0; border: 0; background: none; cursor: pointer; } .crewb .portrait { width: 34px; height: 42px; } .crewn { display: inline-flex; align-items: baseline; gap: 5px; margin-right: 4px; font: 700 16px/1 var(--display); text-transform: uppercase; color: var(--muted); } .crewn b { font-size: 26px; font-weight: 900; color: var(--ink); }
+@media (max-width: 760px) { .crewln { flex: 1 1 100%; order: 9; flex-wrap: nowrap; gap: 5px; } .crewb { flex: 0 1 30px; min-width: 0; } .crewb .apic { display: block; } .crewb .portrait { width: 100%; height: 37px; } .crewb .bdg.tired { font-size: 10px; right: -2px; } .crewn { flex: none; font-size: 13px; } .crewn b { font-size: 22px; } }
 .gorow { padding: 2px 0 10px; gap: 12px 18px; } .btn.go > * { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .btn.go.hot::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 26%; background: linear-gradient(90deg, transparent, #fffbe6d9, transparent); transform: skewX(-20deg); animation: goshine 3.2s ease-in-out infinite; } @keyframes goshine { 0%, 62% { left: -40%; } 92%, 100% { left: 125%; } }
@@ -1712,17 +1716,17 @@ var DEFAULTS = {
   draftTimes: 2,     // candidats offerts au draft : ce nombre de fois la taille de l'équipe (Simon, 29 déc.)
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
-  tuning: 13,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
+  tuning: 14,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
   crewOver: 1,       // le bonus de crew dépasse le plafond naturel, jusqu'à maxTarget (Simon, 30 déc.) ; 0 : il s'arrête au plafond comme le reste
   support: 1,        // un agent libre peut soutenir un jet : +1, mais il ne se repose pas
   points: 0,         // points bonus que chaque joueur pose sur les cases, à chaque ronde (0 : règle éteinte)
-  baseBonus: 2,      // aisance de base ajoutée à toutes les cibles
+  baseBonus: 1,      // aisance de base ajoutée à toutes les cibles
   vetBonus: 1,       // bonus du Vétéran
   fallbackBonus: 2,  // bonus du Débrouillard sur un secours
   fatigueMalus: 1,   // malus par point de fatigue. Les points s'empilent ; une ronde à la base les retire tous
   fatigueOn: true,   // la fatigue est-elle en jeu
   minTarget: 5,      // cible plancher : jamais moins de 28 %
-  natCap: 11,        // plafond naturel : la cible la plus haute sans points bonus (11 = 97 %, 10 = 92 %, 9 = 83 %, 8 = 72 %)
+  natCap: 10,        // plafond naturel : la cible la plus haute sans points bonus (11 = 97 %, 10 = 92 %, 9 = 83 %, 8 = 72 %)
   maxTarget: 11,     // cible plafond : jamais plus de 97 %
   recruitEvery: 2,   // une recrue offerte toutes les X rondes
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
@@ -1985,7 +1989,7 @@ var CREW_ICONS = {
   'La haute': '<path d="M5.8 3.5h8.4l4 5L10 17.5 1.8 8.5zM1.8 8.5h16.4M10 17.5 6.9 8.5 10 3.5l3.1 5z"/>',
   'Streetwise': '<path d="M4.5 9.5h7.5v8.5H4.5zM6 9.5V6.8h4.5v2.7M8.25 6.8V4.2M4.5 13.5H12"/><path d="M12.2 4h.01M15 2.3h.01M15 5.7h.01M17.8 1.5h.01M17.8 4h.01M17.8 6.5h.01" stroke-width="2.3"/>',
   'Lab crew': '<path d="M7 2.3h6M8.3 2.3v5.4L3.7 15.4c-.7 1.2 0 2.3 1.3 2.3h10c1.3 0 2-1.1 1.3-2.3L11.7 7.7V2.3M6 12h8"/>',
-  'Sur le terrain': '<circle cx="10" cy="10" r="7.8"/><path d="m13.5 6.5-2 5-5 2 2-5z"/>',
+  'Équipe d\'intervention': '<circle cx="10" cy="10" r="7.8"/><path d="m13.5 6.5-2 5-5 2 2-5z"/>',
   'Route de la soie': '<path d="M4 2.8h12M4 17.2h12M6 2.8v14.4M14 2.8v14.4M6 8.2l8-2.6M6 11.6l8-2.6M6 15l8-2.6"/>',
   'Dangereux': '<path d="M10 2a7 7 0 0 0-4.3 12.5V17.8h8.6v-3.3A7 7 0 0 0 10 2zM8.7 17.8v-2M11.3 17.8v-2"/><path d="M7.3 9.5h.01M12.7 9.5h.01" stroke-width="3.6"/>'
 };
@@ -2159,7 +2163,7 @@ var LINKS = [
   { crew: true, nom: 'La haute', who: ['Baronne Voronova', 'Kelvin', 'Nobel', 'Prince Faisal', 'Révérend Amos', 'Sir Edmund', 'Smoking', 'Tyler Voss', 'Zoltan', 'Condor'] },
   { crew: true, nom: 'Streetwise', who: ['Terrier', 'Vaurien', 'Stan', 'Piston', 'Nitro', 'Milo', 'Hibou', 'Gouttière', 'Bonnet', 'David Awashish'] },
   { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli', 'Prototype', 'Ortega', 'Dre Volta'] },
-  { crew: true, nom: 'Sur le terrain', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Bélier', 'Imani Okoro', 'Major'] },
+  { crew: true, nom: 'Équipe d\'intervention', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Bélier', 'Imani Okoro', 'Major'] },
   { crew: true, nom: 'Route de la soie', who: ['Lâmina', 'Sifu Wen', 'Dix-Tonnes', 'Doc Linh', 'Madame Li', 'Hiroko Ōta', 'Col. Aliya', 'Bà Huong', 'Orchidée', 'Rin'] },
   { crew: true, nom: 'Dangereux', who: ['Zéro', 'Givre', 'Le Chiro', 'Mendoza', 'Miaou', 'Rhino', 'Thiago Moura', 'Finch', 'Lazare', 'Blanche'] }
 ];
@@ -2199,6 +2203,8 @@ function linkRuns(seq) {
       var v = before.filter(function (o) { return o !== a; }).length; if (before.indexOf(a) < 0) before.push(a); return { a: a, v: v }; }) };
   });
 }
+/* Une blessure pour les comptes : celle qui donne Téméraire compte, même si l'agent se relève aussitôt. */
+function tookHurt(t) { return !!t.hurts || t.spared === 'temeraire' && (t.marks || []).indexOf('temeraire') >= 0; }
 /* Le Duo : deux agents qui ont réussi assez de missions ensemble. Chacun a +1 quand l'autre est sur la même mission. */
 function duoHelps(G, a, m) { return hasMark(a, 'duo') && !!a.duo && agentsIn(G, m).indexOf(a.duo) >= 0; }
 function ancienHelps(a, m) { return hasMark(a, 'ancien') && m.nodes.length >= 4 && m.diff > 0; }
@@ -2250,8 +2256,8 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   var lk = linkHelp(G, a, m, at); if (lk) parts.push({ label: lk.nom, v: lk.v, lien: lk });
   if (nd && nd.bonus) parts.push({ label: nd.bonus.name, v: nd.bonus.v }); // un préparatif réussi a préparé cette case
   var raw = parts.reduce(function (n, x) { return n + x.v; }, 0), floor = floorFor(G, a);
-  // Le talent s'arrête au plafond naturel. Les points, le soutien et, selon le réglage de départ, la crew vont plus haut.
-  var cv = lk && c.crewOver !== 0 ? lk.v : 0, t = Math.max(floor, Math.min(c.maxTarget, Math.min(natCapOf(c), raw - cv) + cv));
+  // Le talent s'arrête au plafond naturel. Les points, le soutien, le Duo (Simon, 31 déc.) et, selon le réglage de départ, la crew vont plus haut.
+  var cv = (lk && c.crewOver !== 0 ? lk.v : 0) + (duoHelps(G, a, m) ? 1 : 0), t = Math.max(floor, Math.min(c.maxTarget, Math.min(natCapOf(c), raw - cv) + cv));
   if (t !== raw) parts.push({ label: t > raw ? (floor > c.minTarget ? 'plancher du Miraculé' : 'plancher') : 'plafond', v: t - raw });
   // Les points s'ajoutent après le plancher : chacun se voit toujours. Le plafond, lui, reste le même.
   var ni = nd && !isFallback ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', own = bk && G.assign[bk] === a.id, bn = own ? boostN(G, bk) : 0, sn = own ? supSum(G, bk) : 0;
@@ -3213,7 +3219,8 @@ function loadGame() {
     clean(g.roster); clean(g.candidates); clean(allRecruits(g)); Object.keys(g.passed || {}).forEach(function (k) { clean(g.passed[k].list); });
     Object.keys(g.rewards || {}).forEach(function (pid) { g.rewards[pid].forEach(function (r) { r.offer = r.offer.filter(function (id) { return ELEMENT_BY_ID[id]; }); }); });
     if (!ELEMENT_BY_ID[g.rewardPick]) g.rewardPick = null;
-    g.cfg = withDefaults(g.cfg);
+    var own = g.cfg || {}; g.cfg = withDefaults(g.cfg);
+    for (var sk in START_CHOICES) if (START_CHOICES[sk].indexOf(own[sk]) >= 0) g.cfg[sk] = own[sk]; // une partie commencée garde les réglages choisis à son départ
     // Un recrutement gardé d'une version où l'on prenait plus d'agents : on retire les choix en trop.
     if (g.phase === 'draft' && g.picked) trimPicks(g);
     (g.roster || []).forEach(function (a) { if ((a.marks || []).indexOf('temeraire') >= 0) a.injured = false; }); // Téméraire gagné avant la v0.3.71 : il se relève
@@ -3548,6 +3555,16 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.42', date: '31 décembre 2026', items: [
+    'Réglages de départ : 5 agents, +1, plafond 92 %.',
+    'Le Duo dépasse le plafond naturel, jusqu’à 97 %, et s’annonce en plein écran quand il est gagné.',
+    'Révélation d’un préparatif : le lieu, le titre à la couleur de son effet, puis ce qu’il donne.',
+    'Secours : le visage n’est plus caché par le savoir-faire, ni la main par le pourcentage.',
+    'À côté du bouton Prêt : ton équipe en petit, avec le nombre d’agents libres.',
+    'La blessure qui donne Téméraire compte dans les statistiques.',
+    'Sur téléphone, le numéro d’un préparatif est aussi devant son titre quand on place ses agents.',
+    'L’étoile de la grande mission est blanche et plus grande dans la ligne du temps. Sur le terrain devient Équipe d’intervention. Le cadre jaune d’un agent est complet. Un filet gris est parti de 35 images.'
+  ] },
   { v: '0.4.41', date: '31 décembre 2026', items: [
     'Images : une image qui ne charge pas est redemandée. Avant, un seul raté faisait perdre toutes les poses jusqu’à la fin de la partie, image de victoire comprise.'
   ] },
@@ -4303,7 +4320,7 @@ function rulesHtml() {
     (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
     (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
-    '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' par le talent seul, ' + pct(c.maxTarget) + ' avec les points, le soutien' + (c.crewOver !== 0 ? ' ou la crew' : '') : pct(c.maxTarget)) + '.</p>' +
+    '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' par le talent seul, ' + pct(c.maxTarget) + ' avec les points, le soutien' + (c.crewOver !== 0 ? ', la crew' : '') + ' ou le Duo' : pct(c.maxTarget)) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
     '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe sur la cible ou un de moins) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
@@ -4564,7 +4581,7 @@ function missionHtml(m, opts) {
   var lo = minOf(m), n = m.nodes.length, short = st === n && agentsIn(G, m).length < lo;
   var state = stateHtml(m);
   var msgs = '';
-  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + (!m.big && bigFor(G, m) ? '<div class="rfor on">Préparatif pour ' + STAR + '<b>' + esc(bigFor(G, m).title) + '</b></div>' : '') + '<div class="head"><h3>' + esc(m.title) + '</h3>' +
+  return '<div class="mission' + cls + (m.big ? ' grande' : '') + (opts.plan ? ' plan' : '') + (opts.mx ? ' withmx' : '') + '"><div class="mhead">' + kickerHtml(m) + (!m.big && bigFor(G, m) ? '<div class="rfor on">Préparatif pour ' + STAR + '<b>' + esc(bigFor(G, m).title) + '</b></div>' : '') + '<div class="head"><h3>' + (m.big ? '' : prepNo(m)) + esc(m.title) + '</h3>' +
     state + '</div>' + (m.place ? '<div class="mplace">' + esc(m.place) + '</div>' : '') + missionFacts(m, short) + fxHtmlOf(m) + msgs + '</div>' + (opts.mid || '') + '<div class="crows">' + (opts.lead || '') + nodes + '</div>' + (opts.foot || '') + '</div>';
 }
 
@@ -4781,7 +4798,14 @@ function d0launchWarn() {
 }
 /* Plus la chance est haute, plus le chiffre est blanc : 28 % presque éteint, 92 % et plus plein blanc. */
 function oddTone(p) { return ' style="--o:' + Math.max(.32, Math.min(1, .32 + .68 * (p - 28) / 64)).toFixed(2) + '"'; }
-function launchHtml(inPop) { return launchRow(inPop).replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
+function launchHtml(inPop) { return launchRow(inPop).replace(/<\/div>$/, ptLeftHtml() + (inPop ? '' : crewLine()) + '</div>'); }
+/* Le rappel de l'équipe, à côté du bouton (Simon, 31 déc.) : les mêmes portraits qu'en haut, en petit, avec le même état ; les libres d'abord. */
+function crewLine() {
+  if (G.phase !== 'plan') return '';
+  var l = mine(G.roster), ok = l.filter(function (a) { return !a.injured; }), busy = ok.filter(function (a) { return missionOfAgent(G, a.id) || supportOf(G, a.id); });
+  return '<div class="crewln"><span class="crewn"><b>' + (ok.length - busy.length) + '</b>' + plural2(ok.length - busy.length, 'libre', 'libres') + '</span>' + l.map(function (a) {
+    return '<button class="crewb" data-k="cl' + a.id + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' + tip(tipLines(a.name, a.injured ? 'Blessé' : missionOfAgent(G, a.id) ? 'Part sur ' + missionById(G, missionOfAgent(G, a.id)).title : supportOf(G, a.id) ? 'En soutien' : a.fatigue ? 'Fatigué' : 'Libre')) + '>' + agentPic(a) + '</button>'; }).join('') + '</div>';
+}
 /* Le bouton qui lance : le plus gros de l'écran. Un mot, puis ce que ça engage. hot : tout ce qui est commencé est prêt, il appelle. */
 function goBtn(act, word, sub, cls) { return '<button class="btn go' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><b>' + word + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
 function launchRow(inPop) {
@@ -5415,7 +5439,7 @@ function planeSrc(src, k) { return POSES ? src.replace(/\.webp$/, '-' + k + '.we
 /* Deux temps par test : l'agent TENTE l'action (image « try », tant que le dé n'est pas tombé), puis on voit sa RÉACTION, selon le résultat. */
 function trying(rec) { return { action: rec.action, tries: true }; }
 function poseImg(a, rec, b, fb, cx, mv) {
-  var h = b.h * (fb ? 1.16 : 1.04), w = h * 4 / 3; if (!fb && b.w < 700) cx = .66;
+  var h = b.h * (fb ? .9 : 1.04), w = h * 4 / 3; if (fb) cx = .77; if (!fb && b.w < 700) cx = .66;
   return '<img class="bdman pose" decoding="sync" alt="" src="' + poseSrc(a, rec) + '" style="' + mv + 'left:' + Math.round(b.w * cx - w / 2) + 'px;top:' + Math.round(b.h - h + b.h * .03) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px">';
 }
 /* Les poses de la ronde se chargent dès le lancement : aucune n'arrive en retard sur son dé. */
@@ -5449,7 +5473,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   // la mission : l'étape, le savoir-faire, puis la cible et le dé, d'un seul bloc
   var goal = pend ? '' : '<div class="bdgoal"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><b class="s-' + act.stat + '">≤ ' + rec.target + '</b><i>' + pct(rec.target) + '</i>' + '</div>' +
     (phase >= 1 ? '<div class="bdroll">' + diceHtml(rec, !landed) + (landed ? '<em>=</em><div class="bddie"><b>' + rec.roll + '</b></div>' : '') + '</div>' : '');
-  var ms = (pg.sub && !fb ? (n > 1 ? '<span class="bdti">Étape ' + (i + 1) + ' sur ' + n + '</span>' : '') : (fb ? '<b class="bdsos">Secours !</b>' : '<span class="bdti"><small>Étape ' + (i + 1) + ' sur ' + n + '</small>' + esc(label) + '</span>')) + '<span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
+  var ms = (pg.sub && !fb ? (n > 1 ? '<span class="bdti">Étape ' + (i + 1) + '</span>' : '') : (fb ? '<b class="bdsos">Secours !</b>' : '<span class="bdti"><small>Étape ' + (i + 1) + '</small>' + esc(label) + '</span>')) + '<span class="bdact s-' + act.stat + '">' + aIcon(act.id) + esc(act.label) + '</span>';
   // Sur une étape, ce bloc est sur le calque du devant : la case du secours, qui se pose par-dessus, ne cache jamais un chiffre.
   var o = '', at = 'left:' + L + 'px;top:' + Tp + 'px;max-width:' + (b.w - L - R) + 'px';
   if (fb) o = '<div class="bdms" style="' + at + '">' + ms + '</div>' + (goal ? '<div class="bdnum" style="left:' + L + 'px;bottom:' + BL + 'px">' + goal + '</div>' : '');
@@ -5558,13 +5582,16 @@ function wallNote(p) {
 function slotPct(who, p, nd) { return nd.hidden ? blindText(blindRange(who, p, p.nodes.indexOf(nd))) + ' %' : pct(breakdown(G, who, ACTION_BY_ID[nd.action], p, false, nd).target); }
 /* Le coupon d'un préparatif : ce qu'il rapporte. C'est l'information la plus importante de la carte, et chaque type a son dessin :
    bonus vert, dévoilement jaune, étape retirée grise et barrée, difficulté noir et or. À gauche le signe, à droite l'étape visée. */
-function prepGain(p, won) { // won : l'effet appliqué, une fois la mission réussie
+/* À la révélation : ce que la mission donnera, dit au futur même si l'effet est déjà appliqué. */
+function goalGain(r) { return r.effect ? prepGain(r.mission, r.effect, true) : prepGain(r.mission); }
+function goalKind(r) { var f = r.effect || r.mission.fx; return f ? 'gk-' + f.type : ''; }
+function prepGain(p, won, pre) { // won : l'effet appliqué, une fois la mission réussie
   var fx = won || p.fx, big = bigFor(G, p); if (!fx) return '';
   var at = fx.sid && big ? stepNo(big, fx.sid) : 0, nd = at ? big.nodes[at - 1] : null, no = won && fx.n || at, name = won && fx.label ? esc(fx.label) : nd && nd.label ? esc(nd.label) : '';
   var out = function (k, sign, over, main) { return '<span class="coupon g-' + k + '"><b class="gsign">' + sign + '</b><span class="gtxt">' + (over ? '<small>' + over + '</small>' : '') + '<span class="gmain">' + main + '</span></span></span>'; };
   if (fx.type === 'bonus') return out('bonus', '+' + fx.v, '<span>Étape ' + no + '</span>' + (nd ? stepActs(big, fx) : ''), name);
-  if (fx.type === 'reveal') return out('reveal', '?', won ? 'Étape ' + no + ' dévoilée' : 'Dévoile l\'étape ' + no, name);
-  if (fx.type === 'case') return out('case', '✕', '', won ? 'Étape ' + no + ' retirée' : 'Retire l\'étape ' + no);
+  if (fx.type === 'reveal') return out('reveal', '?', won && !pre ? 'Étape ' + no + ' dévoilée' : 'Dévoile l\'étape ' + no, name);
+  if (fx.type === 'case') return out('case', '✕', '', won && !pre ? 'Étape ' + no + ' retirée' : 'Retire l\'étape ' + no);
   return out('diff', '−1', STAR + 'Aide toutes les étapes', 'Difficulté' + (big ? ' <span class="gpips">' + pips(won && fx.from || big.diff) + '<i class="garr"><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M1 6h20M15 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' + pips(Math.max(0, (won && fx.from || big.diff) - 1)) + '</span>' : ''));
 }
 function wallPrep(p) {
@@ -5688,7 +5715,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue −' + fatigueCost(G.cfg, build(a), fNow) + '</span>' : '') +
     (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
-  return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '<small>/' + n + '</small></b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
+  return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '</b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
     '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + '</div>' +
     '<footer class="mbr">' + (pend ? '' : '<b class="mbg s-' + act.stat + '"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><i>≤ ' + rec.target + '</i></b><span class="mbpc">' + pct(rec.target) + '</span>' + (phase >= 1 ? '<span class="mbd">' + diceHtml(rec, !landed) + '</span>' : '') + (landed ? '<em>=</em><b class="mbt">' + rec.roll + '</b>' : '')) + '</footer>' +
@@ -5704,7 +5731,7 @@ function mbHtml(r, ri, first, vi, pos, after, ti, forBig) {
   });
   var vm = over && r.success ? verdictMarks(r) : [];
   return '<div class="bdcard mb' + (pos < start ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="mbs"><header class="mbtop"' + (onTitle ? ' id="livestep"' : '') + '>' + (ph ? '<img alt="" src="img/plan/' + ph + '.webp">' : '') +
-    '<span class="mbk">' + (big ? STAR + 'Grande mission' : 'Préparatif' + (forBig && forBig.title ? ' pour ' + STAR + esc(forBig.title) : '')) + '</span><h3>' + esc(t) + '</h3><span class="mbs2">' + (big ? '' : '<i>' + esc(r.mission.place) + '</i>') + '<span class="pips"' + tip(TIP.difficulte()) + '>' + pips(r.mission.diff) + '</span></span></header>' + out + '</div>' +
+    '<span class="mbk">' + (big ? STAR + 'Grande mission' : esc(r.mission.place)) + '</span><h3 class="' + (big ? '' : goalKind(r)) + '">' + esc(t) + '</h3>' + (big ? '<span class="mbs2"><span class="pips"' + tip(TIP.difficulte()) + '>' + pips(r.mission.diff) + '</span></span>' : goalGain(r)) + '</header>' + out + '</div>' +
     (over ? '<div class="mbend ' + (r.success ? 'ok' : 'ko') + (vi === pos ? ' new" id="livestep' : '') + '">' + (big ? 'Grande mission ' : 'Mission ') + (r.success ? 'réussie' : 'échouée') + '</div>' + (big ? linkWin(r) : '') : '') + (big && vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
 }
 function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
@@ -5719,7 +5746,7 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
     if (fb && fi <= pos) { var iq = bdInset(q, tall, true); pg.k = fi; insets += bdShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) spot = bdBox(iq); }
   });
   var t = String(r.mission.title), tb = bdBox(pg.T), room = tb.w - 92, longest = t.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1), fs = Math.min(tall ? 74 : 96, Math.floor(room / (longest * .47)));
-  var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">Préparatif</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdpl">' + esc(r.mission.place) + '</span>' + (forBig && forBig.title ? '<span class="bdfor">Pour ' + STAR + esc(forBig.title) + '</span>' : '') + '<span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
+  var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">' + esc(r.mission.place) + '</span><b class="' + goalKind(r) + '" style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdgoalfx">' + goalGain(r) + '</span></div>' +
     (over && !low ? bdStamp(r.success, vi === pos, tb) : '');
   if (over) spot = vi === pos && !low ? tb : null;
   if (over && low) after = '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 400, h: 1000 }) + '</div>' + after;
@@ -5760,8 +5787,8 @@ function viewResolve() {
     if (gain && subOk(r)) { var cp = prepGain(r.mission, r.effect); if (cp) gain = '<div class="bdgain' + (vi === pos ? ' new' : '') + '"><b>Gagné</b>' + cp + (forBig && forBig.title ? '<span>pour ' + STAR + esc(forBig.title) + '</span>' : '') + '</div>'; }
     if (subOk(r)) return bdSubHtml(r, ri, firstIdx, vi, pos, gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : ''), forBig) + interHtml(r, ri);
     var onTitle = pos === ti, isLive = (started || onTitle) && vi > pos, entering = isLive && pos === (ti >= 0 ? ti : firstIdx) && !(G.rphase > 0);
-    return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started || onTitle ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + (forBig && forBig.title ? '<div class="rfor">Préparatif pour ' + STAR + esc(forBig.title) + '</div>' : '') + '<div class="head"><h3>' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
-      '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' + after + '</div>' + rows + gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : '') + '</div>' + interHtml(r, ri);
+    return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started || onTitle ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + (forBig ? '<div class="rfor">' + esc(r.mission.place) + '</div>' : '') + '<div class="head"><h3 class="' + (forBig ? goalKind(r) : '') + '">' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
+      (r.mission.big ? '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' : goalGain(r)) + after + '</div>' + rows + gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : '') + '</div>' + interHtml(r, ri);
     function interHtml(r, ri) {
       var nx = G.results[ri + 1];
       if (!(r.mission.big && nx && nx.mission.big)) return '';
@@ -6041,7 +6068,7 @@ function roundStats(G) {
   (G.history || []).forEach(function (h) { var x = out[h.round - 1]; if (x) x[h.out === 'ok' ? 'ok' : (h.out === 'ko' ? 'ko' : 'exp')]++; });
   G.log.forEach(function (t) {
     var x = out[t.round - 1]; if (!x) return;
-    x.tests++; x.want += chance(t.target); if (t.outcome !== 'fail') x.good++; if (t.hurts) x.hurt++;
+    x.tests++; x.want += chance(t.target); if (t.outcome !== 'fail') x.good++; if (tookHurt(t)) x.hurt++;
     // Une case : réussie du premier coup, sauvée par le secours, ou perdue (secours raté, un blessé).
     if (!t.fallback) { if (t.outcome !== 'fail') x.cOk++; } else if (t.outcome !== 'fail') x.cSaved++; else x.cLost++;
   });
@@ -6055,7 +6082,7 @@ function agentStats(G) {
   G.log.forEach(function (t) {
     var x = by[t.agentId]; if (!x) return;
     x.tests.push(t); x.missions[t.mission] = true;
-    if (t.outcome !== 'fail') x.good++; if (t.outcome === 'cost') x.cost++; if (t.fallback) x.fb++; if (t.hurts) x.hurt++;
+    if (t.outcome !== 'fail') x.good++; if (t.outcome === 'cost') x.cost++; if (t.fallback) x.fb++; if (tookHurt(t)) x.hurt++;
   });
   return list;
 }
@@ -6278,9 +6305,21 @@ var markSeen = null;
 function markPop() {
   if (typeof document === 'undefined' || !G || !G.roster) return;
   var id = G.seed + '', all = {}; G.roster.forEach(function (a) { marksOf(a).forEach(function (k) { all[a.id + ':' + k] = a; }); });
-  var old = markSeen; markSeen = { id: id, all: all }; if (!old || old.id !== id || G.phase === 'resolve' || G.phase === 'end') return;
+  var old = markSeen; markSeen = { id: id, all: all };
+  if (G.phase === 'resolve') return duoPop();
+  if (!old || old.id !== id || G.phase === 'end') return;
   var k = Object.keys(all).filter(function (x) { return !old.all[x] && x.split(':')[1] === 'complet'; })[0]; if (!k) return;
-  var a = all[k], h = document.createElement('div'); h.className = 'markpop'; h.innerHTML = '<div>' + (a.n ? '<img alt="" src="' + heroSrc(a) + '">' : '') + markWin('complet', [a.name], true) + '</div>';
+  bigPop([all[k]], 'complet');
+}
+/* Le Duo se gagne à la fin d'une mission, sous la planche ou après toutes les autres : personne ne le voyait. Il s'annonce au verdict de la mission qui l'a donné, chez tous les joueurs. */
+var duoSeen = null;
+function duoPop() {
+  var it = timeline()[G.reveal], r = it && it.type === 'verdict' ? G.results[it.ri] : null; if (!r) return;
+  var d = verdictMarks(r).filter(function (v) { return v.id === 'duo'; })[0], id = G.seed + ':' + G.round + ':' + (G.tries || 0) + ':' + it.ri; if (!d || duoSeen === id) return;
+  duoSeen = id; var a1 = G.roster.filter(function (a) { return a.name === d.who[0]; })[0]; if (a1) bigPop([a1, agentById(G, a1.duo)].filter(Boolean), 'duo'); // l'autre peut n'avoir rien joué : sa case venait après l'échec
+}
+function bigPop(who, mark) {
+  var h = document.createElement('div'); h.className = 'markpop' + (who.length > 1 ? ' two' : ''); h.innerHTML = '<div>' + who.map(function (a) { return a.n ? '<img alt="" src="' + heroSrc(a) + '">' : ''; }).join('') + markWin(mark, who.map(function (a) { return a.name; }), true).replace(/<span class="mwp">.*?<\/span>(?=<span class="mw)/g, '') + '</div>';
   document.body.appendChild(h); var out = function () { if (h.parentNode) h.parentNode.removeChild(h); }; h.addEventListener('click', out); setTimeout(out, 4200);
 }
 function dropToast(dir) {
@@ -6723,7 +6762,7 @@ function scheduleReveal() {
     wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0] * pace;
     if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 0.9 * B; // un tag gagné : on prend le temps de le lire
   }
-  else wait = Math.max(it.type === 'verdict' && wallOn ? 1500 : it.type === 'inter' ? 1300 : (it.type === 'title' ? 1000 : 0), (it.type === 'title' ? 0.7 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.4 : 0) + (verdictMarks(G.results[it.ri]).length ? 0.9 : 0) : (it.type === 'inter' ? 1 : (it.type === 'marks' ? 1 : 0.5))) * B);
+  else wait = Math.max(it.type === 'verdict' && wallOn ? 1500 : it.type === 'inter' ? 1300 : (it.type === 'title' ? 1000 : 0), (it.type === 'title' ? 0.7 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.4 : 0) + (verdictMarks(G.results[it.ri]).length ? (verdictMarks(G.results[it.ri]).some(function (v) { return v.id === 'duo'; }) ? 3 : 0.9) : 0) : (it.type === 'inter' ? 1 : (it.type === 'marks' ? 1 : 0.5))) * B);
   if (it.type === 'test' && G.rphase === 1) {
     // Pendant que les dés roulent, le chiffre change sans arrêt.
     rollTimer = setInterval(rollTick, 70);
