@@ -331,8 +331,9 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .state.bad { color: var(--bad); font-weight: 600; }
 .notice { color: var(--ink); }
 .pips { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
-.pip { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
-.pip.on { background: currentColor; }
+.pip { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); box-sizing: border-box; } /* une seule couleur de difficulté, partout */
+.pip.on { background: var(--ink); }
+.wnote .pip { border-color: #2c343b; } .wnote .pip.on { background: #2c343b; } /* papier clair : même rond, en foncé */
 /* Niveau 1 : les points de la mission, puis son verdict */
 .pts, .verdict { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; line-height: 1; }
 .pts b, .verdict b { font-family: var(--display); font-weight: 800; font-size: var(--fs-1); text-transform: uppercase; letter-spacing: .02em; }
@@ -1148,7 +1149,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .gmain { font: 800 17px/1.02 var(--display); text-transform: uppercase; text-wrap: balance; } .gtxt small .s-corps, .gtxt small .s-esprit, .gtxt small .s-ame { padding: 1px 5px 2px; background: #0c1018; } .gtxt small .ai { width: 12px; height: 12px; margin-right: 3px; }
 .g-bonus { --gb: #f1f3f6; --gt: #000; --sb: #000; --sc: #fff; } .g-reveal { --gb: var(--accent); --gt: #000; --sb: #000; --sc: var(--accent); } .g-diff { --gb: #58d68d; --gt: #04170c; --sb: #0f5132; --sc: #fff; }
 .g-case { --gb: #dfe4e8; --gt: #000; --sb: repeating-linear-gradient(-45deg, #000 0 7px, #59636d 7px 12px); --sc: #fff; } .g-case .gsign { font-family: var(--body, inherit); font-size: 27px; text-shadow: 0 0 4px #000, 0 0 4px #000; } .g-case s { text-decoration-thickness: 2.5px; }
-.gpips { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; vertical-align: 1px; } .gpips i { font-style: normal; } .gpips > i:not(.pip) { margin: 0 3px; font-size: 19px; line-height: 12px; } .gpips .pip { width: 9px; height: 9px; border-color: var(--accent); } .gpips .pip.on { background: var(--accent); }
+.gpips { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; vertical-align: 1px; } .gpips i { font-style: normal; } .gpips > i:not(.pip) { margin: 0 3px; font-size: 19px; line-height: 12px; } 
 .cprep .coupon { min-height: 44px; border-width: 3px 0; grid-template-columns: 44px minmax(0, 1fr); } .cprep .gsign { font-size: 29px; } .cprep .gmain { font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cprep .gtxt { gap: 1px; padding: 3px 7px 4px 9px; }
 .wprep .coupon { margin: 0 -10px; border-width: 3px 0; min-height: 62px; } .wprep .coupon .gtxt { padding-right: 6px; }
 /* Les cases d'une carte : une seule grille serrée, une colonne d'icônes noire, un filet entre les rangées. */
@@ -1429,7 +1430,7 @@ html.bdmode .cpage { padding: 0; gap: 8px; background: none; box-shadow: none; }
 html.bdmode .cph > b { background: #14161a; color: #fff; } html.bdmode .cslot { background: #22252b; color: var(--ink); } html.bdmode .cslot.void { background: #0d0f12; box-shadow: none; } html.bdmode .cslot.want { background: var(--accent); color: #000; }
 /* L'attribution */
 html.bdmode .popbox.bdpop { background: #1b1e23; color: var(--ink); border: 3px solid #000; box-shadow: 8px 9px 0 rgba(0, 0, 0, .7); } html.bdmode .bdpop .popbar { background: #0d0f12; border-bottom: 3px solid #000; } html.bdmode .bdpop .iconbtn { width: 42px; height: 42px; background: #2d3138; color: var(--ink); } html.bdmode .bdpop .iconbtn:hover { background: var(--accent); color: #000; }
-html.bdmode .bdpop :is(.pager, .pagerpos) { color: var(--muted); } html.bdmode .bdpop .pagerpos b { color: #fff; } html.bdmode .bdpop .popfoot { background: #0d0f12; border-top: 3px solid #000; } html.bdmode .bdpop .popfoot .btn.ghost { background: #2d3138; color: var(--ink); } html.bdmode .bdpop .popfoot .btn:not(.ghost) { background: var(--accent); color: #000; } html.bdmode .bdpop .popfoot .btn { border-width: 2px; }
+html.bdmode .bdpop :is(.pager, .pagerpos) { color: var(--muted); } html.bdmode .bdpop .pagerpos b { color: #fff; } html.bdmode .bdpop .popfoot { background: #0d0f12; border-top: 3px solid #000; } html.bdmode .bdpop .popfoot .btn.ghost { background: #2d3138; color: var(--ink); } html.bdmode .bdpop .popfoot .btn:not(.ghost, .set) { background: var(--accent); color: #000; } html.bdmode .bdpop .popfoot .btn { border-width: 2px; }
 html.bdmode .bdpop :is(.mxhead, .mxlh, .bxt) { box-shadow: 0 -10px 0 #1b1e23, 0 6px 0 #1b1e23; } html.bdmode .bx { background: #1b1e23; color: var(--ink); border: 3px solid #000; } html.bdmode .bx .mxrwrap::before { background: linear-gradient(90deg, #1b1e23, transparent); } html.bdmode .bx .mxrwrap::after { background: linear-gradient(270deg, #1b1e23, transparent); }
 html.bdmode .bxt { border-width: 2px; } html.bdmode .bxt .cbt .wk { background: none; padding: 0; margin: 9px 0 5px; } html.bdmode .bxt .cbf { color: var(--muted); } html.bdmode .bxt .state { color: var(--muted); } html.bdmode .bxt .state.ok { background: none; padding: 0; color: var(--accent); }
 html.bdmode .bxs { background: #14161a; border-width: 2px; } html.bdmode .bxs.sel { box-shadow: 0 0 0 2px var(--accent); } html.bdmode .bxpic span { background: #14161aeb; color: #fff; } html.bdmode .bxs .slot { background: #14161a; color: var(--ink); } html.bdmode .bxs .slot .hint { color: var(--fine); } html.bdmode .bxs .slot.sel { background: #20242a; } html.bdmode .bxs .slot.sel .hint, html.bdmode .bxs .slot.want .hint { color: var(--accent); } html.bdmode .bxs .slot.filled { background: #22252b; } html.bdmode .bxs .slot :is(.pct, .who) { color: var(--ink); } html.bdmode .bxs .slot .pct { font-size: 19px; }
@@ -3495,6 +3496,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.24', date: '30 décembre 2026', items: [
+    'Les ronds de difficulté ont la même couleur et la même taille partout, y compris dans la récompense qui baisse la difficulté.',
+    'À plusieurs, le bouton Prêt dans la fenêtre d’une mission ferme la fenêtre et allume le bouton Prêt de l’écran principal.'
+  ] },
   { v: '0.4.23', date: '30 décembre 2026', items: [
     'Cartes d’agent : les liens ont leur propre bande au bas de la carte. À gauche, le symbole de la crew et combien on en a ; à droite, le visage du petit lien. Plus rien n’est coupé, et les stats respirent.',
     'Le compte de la crew s’affiche seulement quand on a déjà quelqu’un.'
@@ -4645,12 +4650,14 @@ function d0launchWarn() {
 }
 /* Plus la chance est haute, plus le chiffre est blanc : 28 % presque éteint, 92 % et plus plein blanc. */
 function oddTone(p) { return ' style="--o:' + Math.max(.32, Math.min(1, .32 + .68 * (p - 28) / 64)).toFixed(2) + '"'; }
-function launchHtml() { return launchRow().replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
+function launchHtml(inPop) { return launchRow(inPop).replace(/<\/div>$/, ptLeftHtml() + '</div>'); }
 /* Le bouton qui lance : le plus gros de l'écran. Un mot, puis ce que ça engage. hot : tout ce qui est commencé est prêt, il appelle. */
 function goBtn(act, word, sub, cls) { return '<button class="btn go' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><b>' + word + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
-function launchRow() {
+function launchRow(inPop) {
   var ready = G.missions.filter(function (m) { return isReady(G, m); }).length;
   if (multi(G)) {
+    // Dans le popup d'une mission, Prêt ferme le popup ; changer d'avis se fait sur le bouton de l'écran principal.
+    if (G.ready[ME] && inPop) return '<div class="row gorow acts">' + goBtn('close', '<i>✓</i>Prêt', 'Fermer', 'set') + playersHtml() + '</div>';
     if (G.ready[ME]) return '<div class="row gorow acts">' + goBtn('unready', '<i>✓</i>Prêt', 'Toucher pour changer mes choix', 'set') + playersHtml() + '</div>';
     return '<div class="row gorow acts">' + goBtn('launch', 'Prêt !', plural(ready, 'mission complète', 'missions complètes'), !ready ? 'ghost' : G.missions.some(function (m) { return agentsIn(G, m).length && !isReady(G, m); }) ? '' : 'hot') + playersHtml() + '</div>';
   }
@@ -4974,9 +4981,9 @@ function missionPager(m) {
 function missionPop(m) {
   // En planche : une seule rangée en haut (se déplacer, ce que ça rapporte, fermer), le tableau, puis lancer. Le cadre a la hauteur de son contenu.
   if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml() + helpBarHtml(m) + '</div></div></div>';
+    '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml(true) + helpBarHtml(m) + '</div></div></div>';
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button>' + missionPager(m).replace(/^.*?(<span class="pagerpos">.*?<\/span>).*$/, '$1') + '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml() + '</div></div></div>';
+    '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button>' + missionPager(m).replace(/^.*?(<span class="pagerpos">.*?<\/span>).*$/, '$1') + '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml(true) + '</div></div></div>';
 }
 function viewMission(m) {
   // Les flèches parcourent les préparatifs dans l'ordre du plan. La grande mission n'en fait pas partie.
@@ -7074,7 +7081,7 @@ function onClick(e) {
   else if (act === 'launch') {
     // Le bouton demande une confirmation quand des missions restent vides ou incomplètes, ou quand personne ne part.
     var lb = d0launchWarn();
-    if (lb && G.confirm !== 'launch') G.confirm = 'launch'; else { G.confirm = null; op('ready'); }
+    if (lb && G.confirm !== 'launch') G.confirm = 'launch'; else { G.confirm = null; if (multi(G) && G.open && popOn()) { if (G.fromBigs) { G.bigView = null; G.fromBigs = false; } G.open = null; G.sel = null; } op('ready'); }
   }
   else if (act === 'pass') { if (G.confirm === 'pass') { G.confirm = null; op('ready'); } else G.confirm = 'pass'; }
   else if (act === 'revealAll') { rvControl({ all: true }); return; }
