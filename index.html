@@ -3582,6 +3582,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.45', date: '31 décembre 2026', items: ['Un jet réussi à 42 % ou moins est toujours commenté, même de justesse ou en secours.'] },
   { v: '0.4.44', date: '31 décembre 2026', items: ['Deux voix pendant le match : le commentateur crie l\'action, l\'analyste donne les chiffres et le contexte. Chacun a son allure.', 'Ils ne parlent plus à chaque jet. Chaque moment a sa chance de déclencher une réplique, et jamais les deux en même temps.', 'De temps en temps, l\'un répond à l\'autre.', 'Nouveaux moments commentés : deux échecs de suite à haute chance, deux ou trois réussites de suite, une équipe qui revient d\'une réussite, un agent qu\'on n\'a pas vu depuis longtemps, une mission tendue, le dernier tour avant la grande mission, un Duo, l\'agent de la partie.', 'Plus de phrases, tirées de nos parties, dont celles du 30 décembre. Celles dont on doutait sont retirées.'] },
   { v: '0.4.43', date: '31 décembre 2026', items: [
     'Nouvelle ligne du temps. Après la deuxième mission d’un acte : une recrue, sans cadeau. Entre deux actes : un double cadeau, deux à choisir parmi six.',
@@ -6658,7 +6659,7 @@ var CAST_ECHO = {
 /* Par moment : la chance de parler, la part de l'analyste, la chance que l'autre réponde. */
 var CAST_TALK = {
   easy: [.16, .35, .12], good: [.22, .25, .12], star: [.4, .45, 0], newOk: [.55, .4, 0], backOk: [.5, .45, 0], streak: [.7, .5, 0],
-  triple: [1, .4, 0], snake: [.9, .3, 0], hero: [.95, .2, .45], edge: [.32, .4, .3], saved: [.55, .35, .3], savedAgain: [.95, .3, .4],
+  triple: [1, .4, 0], snake: [1, .3, 0], hero: [1, .2, .45], edge: [.32, .4, .3], saved: [.55, .35, .3], savedAgain: [.95, .3, .4],
   miss: [.4, .4, .35], missLow: [.4, .6, .4], missTired: [.6, .7, 0], missAgain: [.6, .5, 0], upset: [.85, .45, .5], backBack: [1, .7, .7],
   boxcars: [.9, .35, 0], fall: [1, .35, .45], fallTwo: [1, .4, .4], fallMany: [1, .35, .5], fallLast: [1, .15, .4], fallStar: [1, .4, 0],
   standUp: [1, .5, 0], team: [.35, .45, .3], teamHot: [.8, .5, 0], tense: [.7, .5, .4], duo: [.5, .45, .4], solo: [.55, .4, .3],
@@ -6907,13 +6908,15 @@ function casterTest(r, k) {
   if (rec.roll === 2 && rec.outcome !== 'fail') return castSay(1, 'snake', v);
   if (rec.roll === 12 && rec.outcome === 'fail') return castSay(1, 'boxcars', v);
   if (rec.fallback && rec.outcome === 'fail') return castSay(2, 'standUp', v);
+  // Réussi à 42 % ou moins : c'est l'exploit qu'on raconte, même de justesse, même en secours.
+  if (rec.outcome !== 'fail' && odds <= .42) return castSay(1.5, 'hero', v);
   if (rec.fallback) return castSay(1.5, saves >= 1 ? 'savedAgain' : 'saved', v);
   if (rec.outcome === 'fail') return castSay(1, odds >= 0.83 ? 'upset' : odds <= .42 ? 'missLow' : (rec.fatigueBefore > 0 && often ? 'missTired' : (past.choke && often ? 'missAgain' : 'miss')), v);
   if (rec.outcome === 'cost') return castSay(1, 'edge', v);
   if (row >= 3 && same >= 3) return castSay(1.5, 'triple', v);
   if (row === 2 && same === 2) return castSay(1, 'streak', v);
   if (odds > 0.42 && often && (past.fresh || past.back || past.star)) return castSay(1, past.star ? 'star' : (past.fresh ? 'newOk' : 'backOk'), v);
-  castSay(1, odds <= 0.42 ? 'hero' : (odds >= 0.83 ? 'easy' : 'good'), v);
+  castSay(1, odds >= 0.83 ? 'easy' : 'good', v);
 }
 /* Pendant la planification : un mot quand je place un agent (le chiffre, la fatigue, une case de trop). */
 function casterPlan() {
