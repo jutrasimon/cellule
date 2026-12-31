@@ -1662,7 +1662,7 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 /* v0.4.23 : la bande des liens, au bas de la carte. À gauche la crew, à droite le petit lien. */
 .agent:has(.lkbar) > .abody { align-self: stretch; } .lkbar { display: flex; flex: none; height: 42px; margin: auto -10px -10px; border-top: 1px solid var(--line); background: #0b0d10; overflow: hidden; } html.bdmode .agent .lkbar { margin: auto -12px -11px; border-top: 2px solid #000; }
 .lkbar .lkmini { flex: 1 1 auto; gap: 0; align-items: stretch; } .lkbar .lkcrew { gap: 7px; padding: 0 12px; } .lkbar .lkcrew .lkic.crew { width: 25px; height: 25px; } .lkbar .lkcrew b { font: 900 22px/1 var(--display); }
-.lkbar .lkmate { display: block; border-left: 2px solid #000; } .lkbar .lkmate:first-child, .lkbar .lkcrew + .lkmate { margin-left: auto; }
+.lkbar .lkmate { display: block; border-left: 2px solid #000; } .lkpals { display: flex; align-items: center; gap: inherit; } .lkbar .lkpals { margin-left: auto; align-items: stretch; } .lkbar .lkcrew { display: flex; align-items: center; } .lkcrew, .lkpals { cursor: help; }
 .lkbar .lkmini .lkmate .portrait { width: 40px !important; height: 100% !important; border: 0 !important; border-radius: 0; filter: grayscale(1) brightness(.75); } .lkbar .lkmini .lkmate.in .portrait { filter: none; box-shadow: inset 0 0 0 3px var(--accent); }
 </style>
 </head>
@@ -2021,9 +2021,10 @@ function linkMini(a, solo) {
   var l = []; ls.forEach(function (x) { if (!x.crew) poolOf(x.who).forEach(function (p) { if (p.name !== a.name && l.indexOf(p) < 0 && (hire || inCell(p))) l.push(p); }); });
   l.sort(function (p, q) { return inCell(q) - inCell(p); });
   if (!show && !l.length) return '';
-  return '<span class="lkmini" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '"' + lkTip(ls, a.name) + '>' +
-    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '">' + lkIcon(crew) + (hire && !galOpen && n ? '<b>' + n + '</b>' : '') + '</span>' : '') +
-    l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>';
+  return '<span class="lkmini" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '">' +
+    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '"' + lkTip([crew], a.name) + '>' + lkIcon(crew) + (hire && !galOpen && n ? '<b>' + n + '</b>' : '') + '</span>' : '') +
+    // Deux bulles distinctes : le symbole ouvre la crew, les visages ouvrent le petit lien.
+    (l.length ? '<span class="lkpals"' + lkTip(ls.filter(function (x) { return !x.crew; }), a.name) + '>' + l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>' : '') + '</span>';
 }
 /* Les gens liés sur une mission, dans l'ordre des jets : un visage par jet, et son bonus dessous. */
 function linkChainHtml(g) {
@@ -3522,6 +3523,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.26', date: '30 décembre 2026', items: [
+    'Liens : deux bulles distinctes. Le symbole montre la crew, les visages montrent le petit lien.'
+  ] },
   { v: '0.4.25', date: '30 décembre 2026', items: [
     'Récompense : une fois l’offre choisie, chaque carte montre l’agent tel qu’il sera après. Le nouveau tag est à sa place, la stat a déjà monté, les emplacements sont pris ; ce qui change est marqué en jaune.',
     'Les chances avant et après sont alignées, une action par ligne.',
