@@ -3548,6 +3548,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.40', date: '31 décembre 2026', items: [
+    'Tableau d’une mission : les agents libres sont classés par leur chance sur la case choisie, fatigués compris. À chance égale, le plus reposé passe devant.'
+  ] },
   { v: '0.4.39', date: '31 décembre 2026', items: [
     'Crew : le nombre d’agents de la crew dans l’équipe est toujours écrit à côté du symbole, sur toutes les cartes et dans le tableau d’une mission.'
   ] },
@@ -4693,8 +4696,8 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
   var rank = selNi >= 0, order = {}, firstHeld = function (r) { for (var i = 0; i < r.cells.length; i++) if (r.cells[i].on) return i; return -1; };
   rows.forEach(function (r, i) { order[r.a.id] = i; });
   rows.sort(function (x, y) {
-    // En bas, dans l'ordre : les fatigués, ceux partis ailleurs, les blessés. On ne touche pas par réflexe un agent qui ne devrait pas partir.
-    var rk = function (r) { return r.a.injured ? 4 : triedIt(G, m, r.a) ? 3 : (r.at && r.at !== m.id ? 2 : (r.a.fatigue && r.at !== m.id ? 1 : 0)); }, ax = rk(x), ay = rk(y);
+    // En bas, dans l'ordre : ceux partis ailleurs, ceux qui l'ont déjà ratée, les blessés. Un fatigué se classe avec les autres : son chiffre compte déjà sa fatigue (Simon, 31 déc.).
+    var rk = function (r) { return r.a.injured ? 4 : triedIt(G, m, r.a) ? 3 : (r.at && r.at !== m.id ? 2 : 0); }, ax = rk(x), ay = rk(y);
     if (ax !== ay) return ax - ay;
     // Tout en haut : les agents déjà placés sur cette mission, dans l'ordre de leurs cases. On voit d'un coup qui est là.
     var hx = x.at === m.id ? firstHeld(x) : -1, hy = y.at === m.id ? firstHeld(y) : -1;
@@ -4703,7 +4706,7 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
     if (hx < 0 && rank) {
       var cx = x.cells[selNi], cy = y.cells[selNi];
       // case connue : la meilleure cible d'abord ; case cachée : le meilleur pari, en moyenne sur toutes les actions
-      var d = (cx.why && !cx.on ? 1 : 0) - (cy.why && !cy.on ? 1 : 0) || (cx.unk ? cy.blind.avg - cx.blind.avg : cy.bd.raw - cx.bd.raw) || x.a.name.localeCompare(y.a.name);
+      var d = (cx.why && !cx.on ? 1 : 0) - (cy.why && !cy.on ? 1 : 0) || (cx.unk ? cy.blind.avg - cx.blind.avg : cy.bd.target - cx.bd.target) || fatiguePoints(x.a) - fatiguePoints(y.a) || (cx.unk ? 0 : cy.bd.raw - cx.bd.raw) || x.a.name.localeCompare(y.a.name);
       if (d) return d;
     }
     return order[x.a.id] - order[y.a.id];
