@@ -908,6 +908,13 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .plall { box-sizing: border-box; padding: 0; gap: 5px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); } .plall svg { width: 24px; height: 24px; } .plall span { font: 800 13px/1 var(--display); text-transform: uppercase; } .plall:hover { border-color: var(--accent); color: var(--accent); }
 html.bdmode .plall { border-color: #000; } html.bdmode .plall:hover { border-color: var(--accent); }
 @media (max-width: 899px) { .plall { flex: 1 1 0; min-width: 46px; max-width: 76px; width: auto; height: auto; aspect-ratio: 42 / 51; align-self: flex-start; } } @media (min-width: 900px) { .plall { width: 64px; height: 78px; } }
+/* Une seule ligne au-dessus du tableau : la chance, ce que les préparatifs ont changé, puis les liens à droite. */
+.modrow { display: flex; flex-wrap: wrap; gap: 8px; } .oddrow .lkrow { margin-left: auto; } .oddrow { justify-content: flex-start; } .oddrow .mxodds.off { display: none; }
+.coupon.mini { grid-template-columns: 38px auto; min-height: 42px; border-width: 2px; } .coupon.mini .gsign { font-size: 24px; border-right-width: 2px; } .coupon.mini .gtxt { gap: 1px; padding: 3px 12px 4px 9px; } .coupon.mini .gtxt small { font-size: 11.5px; } .coupon.mini .gmain { font-size: 17px; white-space: nowrap; }
+html.bdmode .bxfx .retryk { color: var(--bad); }
+/* Colonne étroite : la voie prise se lit à sa couleur pleine, le mot « Actif » n'apparaît que s'il a la place. */
+.bxways { container-type: inline-size; } @container (max-width: 178px) { .bxway em { display: none; } } @container (max-width: 124px) { .bxway:has(.nbonus) .ai { display: none; } .bxway { font-size: 12px; gap: 3px; padding: 0 3px; } .bxway .nbonus { padding: 0 4px; font-size: 11px; } }
+@media (min-width: 761px) and (max-width: 1240px) { .bx .bxs .slot.filled { grid-template-columns: 34px minmax(0, 1fr); gap: 0 5px; } .bx .bxs .slot .portrait { width: 34px; } .bx .bxs .slot .pct, html.bdmode .bx .bxs .slot .pct { font-size: 15px; } }
 /* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
 .plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
 .crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
@@ -3524,6 +3531,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.30', date: '30 décembre 2026', items: [
+    'Grande mission : ce que les préparatifs ont changé est en coupons lisibles, sur la même ligne que les liens. Plus de texte vert foncé ni de grand vide.',
+    'Les noms des actions ne débordent plus des colonnes étroites.'
+  ] },
   { v: '0.4.29', date: '30 décembre 2026', items: [
     'Soutien : un par case, et non plus un par mission.'
   ] },
@@ -4523,7 +4534,7 @@ function assignHtml(m) {
   var big = soloBig() === m;
   if (big && wallOn && bdTall()) return '<div class="mxview stview">' + bigHead(m, stateHtml(m)) + retryLine() + matrixHtml(m) + actSummaryHtml(m.act) + '</div>';
   if (!assignComic(m)) return '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: big ? actSummaryHtml(m.act) : '', mx: true }) + '</div>' + matrixHtml(m) + '</div>';
-  var top = m.big ? fxHtmlOf(m) + retryLine() : prepGain(m);
+  var top = m.big ? retryLine() : prepGain(m); // ce que les préparatifs ont changé est sur la ligne du dessus du tableau, avec les liens (modChips)
   return '<div class="bx">' + (top ? '<div class="bxfx">' + top + '</div>' : '') + matrixHtml(m, true) + '</div>' + (big ? actSummaryHtml(m.act) : '');
 }
 /* La case titre, dans le coin du tableau : la photo du lieu, puis tout ce qui concerne la mission. */
@@ -4573,6 +4584,14 @@ function missionChance(m) {
   return out;
 }
 /* La même ligne, de la même hauteur, que la mission soit complète ou non : rien ne bouge quand on place quelqu'un. */
+/* Ce que les préparatifs réussis ont changé sur toute la grande mission : les mêmes coupons que sur les préparatifs, en petit. */
+function modChips(m) {
+  if (!m.big || !m.mods.length) return '';
+  return '<div class="modrow">' + m.mods.map(function (x) {
+    var c = x.fx.type === 'case';
+    return '<span class="coupon mini g-' + (c ? 'case' : 'diff') + '"><b class="gsign">' + (c ? '✕' : '−1') + '</b><span class="gtxt"><small>' + esc(x.title) + '</small><span class="gmain">' + (c ? 'Étape ' + (x.fx.n || '') + ' retirée' : 'Difficulté') + '</span></span></span>';
+  }).join('') + '</div>';
+}
 function oddsHtml(m) {
   var c = missionChance(m);
   if (c === null) return '<div class="mxodds off"></div>';
@@ -4680,7 +4699,7 @@ function matrixHtml(m, comic) {
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
   // En planche, la chance et les liens sont sur une ligne. Sans la planche, la chance va dans le coin vide du tableau, et les liens sous la grille : rien ne bouge sous le doigt.
-  return (comic ? '<div class="oddrow">' + oddsHtml(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
+  return (comic ? '<div class="oddrow">' + oddsHtml(m) + modChips(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
     '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
