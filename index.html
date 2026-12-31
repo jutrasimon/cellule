@@ -2562,12 +2562,13 @@ function prepFx(G, big, type, title) {
   return null;
 }
 /* La taille d'un préparatif suit ce qu'il rapporte : plus l'effet pèse, plus la mission est grosse.
-   Dévoiler une étape ou en rendre une plus facile : 1 ou 2 cases. Retirer une étape : 3 ou 4, à 2 agents au moins.
+   Dévoiler une étape : 1 ou 2 cases. En rendre une plus facile : 2 ou 3. Retirer une étape : 3 ou 4, à 2 agents au moins.
    Baisser la difficulté : 4 cases au premier acte, une de plus à chaque acte, à 2 agents au moins. */
 function prepShape(G, type, act) {
   var c = G.cfg;
   if (type === 'diff') return { n: Math.min(7, c.diffCases + act * c.diffGrow), min: 2 };
   if (type === 'case') return { n: rint(G, 3, 4), min: 2 };
+  if (type === 'bonus') return { n: rint(G, 2, 3), min: 1 };
   return { n: rint(G, 1, 2), min: 1 };
 }
 /* Un préparatif : une petite mission, avec son effet sur la grande mission de l'acte.
@@ -2580,7 +2581,7 @@ function makeMission(G, big) {
   if (!fx) return null;
   var title = prepGoal(G, fx), place = freePlace(G, GOAL_PLACES[title]); if (fx.type === 'bonus') fx.name = title;
   var shape = prepShape(G, fx.type, act), n = shape.n;
-  var diff = fx.type === 'bonus' ? Math.max(0, act - 1) : Math.min(3, act + (G.rng() < 0.25 ? 1 : 0)); // un bonus rapporte moins : un cran plus facile que les autres (Simon, 31 déc.)
+  var diff = Math.min(3, act + (G.rng() < 0.25 ? 1 : 0));
   // Fourchette d'agents. À 4 cases et plus, il est rare de pouvoir envoyer un agent par case : il faut que quelqu'un en prenne deux.
   var maxAgents = n;
   if (n >= 4) { if (G.rng() >= c.fullChance) maxAgents = rint(G, Math.max(shape.min, n - 2), n - 1); }
@@ -3582,6 +3583,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.46', date: '31 décembre 2026', items: ['Les préparatifs +1 reviennent à leur difficulté d\'avant : deux ou trois cases, et la même difficulté que les autres préparatifs.'] },
   { v: '0.4.45', date: '31 décembre 2026', items: ['Un jet réussi à 42 % ou moins est toujours commenté, même de justesse ou en secours.'] },
   { v: '0.4.44', date: '31 décembre 2026', items: ['Deux voix pendant le match : le commentateur crie l\'action, l\'analyste donne les chiffres et le contexte. Chacun a son allure.', 'Ils ne parlent plus à chaque jet. Chaque moment a sa chance de déclencher une réplique, et jamais les deux en même temps.', 'De temps en temps, l\'un répond à l\'autre.', 'Nouveaux moments commentés : deux échecs de suite à haute chance, deux ou trois réussites de suite, une équipe qui revient d\'une réussite, un agent qu\'on n\'a pas vu depuis longtemps, une mission tendue, le dernier tour avant la grande mission, un Duo, l\'agent de la partie.', 'Plus de phrases, tirées de nos parties, dont celles du 30 décembre. Celles dont on doutait sont retirées.'] },
   { v: '0.4.43', date: '31 décembre 2026', items: [
