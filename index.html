@@ -898,10 +898,20 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .rwlist { margin-bottom: 14px; }
 .gridtitle { margin: 4px 0 8px; font-size: var(--fs-2); line-height: 1.3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; scroll-margin-top: 10px; }
 /* Avant, après : ce que l'offre change pour un agent */
-.gain { display: block; font-size: var(--fs-3); line-height: 1.5; color: var(--ink); }
-.gain .g0 { color: var(--muted); font-family: var(--mono); }
-.gain b { font-family: var(--mono); font-weight: 700; color: var(--accent); }
-.gain.same { opacity: .55; } .gain.same b { color: var(--muted); font-weight: 400; }
+.gains { display: grid; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.gain { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
+.gain.txt { white-space: normal; color: var(--ink); line-height: 1.35; }
+.gv { display: inline-flex; align-items: baseline; font-family: var(--mono); font-variant-numeric: tabular-nums; } .gv i { margin: 0 3px; font-style: normal; color: var(--fine); }
+.gain .g0 { color: var(--muted); } .gain b { font-weight: 700; color: var(--ink); }
+.gain.same .gv b { color: var(--fine); font-weight: 400; }
+/* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
+.plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
+.crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
+.plmate:is(.hurt, .away) .crewmark { opacity: .45; }
+/* Ce que la récompense ajoute, à sa vraie place sur la carte : cerclé de jaune. */
+.pill.newtag { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent); }
+.agent .slotline .hudk { letter-spacing: .04em; } .agent .slotbar { flex: 1 1 0; min-width: 0; } .agent .slotbar i { flex: 0 1 11px; min-width: 4px; } /* six emplacements tiennent aussi : les traits rétrécissent */ .pill.newtag.land { animation: tagland .7s cubic-bezier(.2, 1.7, .4, 1) .35s both; }
+.newst { position: relative; } .newst::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); }
 
 .team { gap: 12px; }
 /* Ouverte ou fermée, la carte garde le même rembourrage : son en-tête ne bouge pas d'un pixel quand on la touche. */
@@ -1998,6 +2008,12 @@ function inCell(p) { return cellNow().some(function (t) { return t.n === p.n; })
 /* Le symbole de la crew, puis les visages du petit lien.
    Au recrutement : toujours là, avec le nombre qu'on a déjà de cette crew. Jaune dès qu'on a quelqu'un, gris sinon.
    Une fois dans l'équipe : seulement ce qui peut servir, donc quand l'autre est dans l'équipe aussi. */
+/* Le symbole de sa crew, seul. Jaune quand quelqu'un d'autre de la crew est dans l'équipe, gris sinon : la même règle que sur les cartes. */
+function crewMark(a) {
+  var x = linksOf(a.name).filter(function (y) { return y.crew; })[0]; if (!x) return '';
+  var on = poolOf(x.who).some(function (p) { return p.name !== a.name && inCell(p); });
+  return '<span class="crewmark' + (on ? ' in' : '') + '"' + lkTip([x], a.name) + '>' + lkIcon(x) + '</span>';
+}
 function linkMini(a, solo) {
   var ls = linksOf(a.name); if (!ls.length || !G) return '';
   var crew = ls.filter(function (x) { return x.crew; })[0], hire = !solo && (G.phase === 'draft' || galOpen || !inCell(a));
@@ -2034,7 +2050,7 @@ function linkWin(r) {
     return '<div class="lkwin">' + linkChainHtml(g) + (say ? '<i>«\u00a0' + esc(say) + '\u00a0»</i>' : '') + '</div>';
   }).join(''); return out;
 }
-function slotLine(a, add) { var u = slotsUsed(a), t = slotsOf(a); return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
+function slotLine(a, add) { var u = slotsUsed(a) - (add || 0), t = slotsOf(a); /* add : ce que la récompense choisie vient de prendre, déjà compté dans a */ return '<span class="slotline"><span class="hudk">Emplacements</span>' + slotBar(u, t, add) + '<span class="fslotk">' + u + ' sur ' + t + '</span></span>'; }
 function slotsOf(a) { return (G ? G.cfg : cfg).slots + (a && hasMark(a, 'complet') ? 2 : 0); } // la marque Suréquipé ajoute deux emplacements
 function slotsUsed(a) { return a.elements.reduce(function (n, id) { return n + ELEMENT_BY_ID[id].cost; }, 0); }
 /* Pourquoi un agent ne peut pas prendre un élément. Chaîne vide : il peut. */
@@ -3334,15 +3350,17 @@ function injuredPill() { return '<span class="pill st-injured"' + tip(TIP.injure
 /* Les états d'un agent, toujours dans cet ordre. */
 function statePills(a) { return (a.injured ? injuredPill() : '') + (a.fatigue ? fatiguePill(a) : ''); }
 
-function statsHtml(a) {
+function statsHtml(a, was) { // was : l'agent avant la récompense choisie ; une stat qui change est marquée
   return '<div class="stats">' + ['corps', 'esprit', 'ame'].map(function (k) {
-    return sWrap(k, '<i>' + STAT_SHORT[k] + '</i>' + effStat(a, k), TIP.stat(k));
+    var h = sWrap(k, '<i>' + STAT_SHORT[k] + '</i>' + effStat(a, k), TIP.stat(k));
+    return was && effStat(was, k) !== effStat(a, k) ? '<span class="newst">' + h + '</span>' : h;
   }).join('') + '</div>';
 }
-function tagsHtml(a, noState) { // noState : l'état est déjà sur le portrait (z, +)
+function tagsHtml(a, noState, was) { // noState : l'état est déjà sur le portrait (z, +)
   var out = '';
-  a.elements.forEach(function (id) { ELEMENT_BY_ID[id].fx.forEach(function (f) { out += fxPill(f); }); });
-  marksOf(a).forEach(function (id) { out += markPill(id); });
+  var fresh = function (h) { return h.replace('class="pill', 'class="pill newtag'); };
+  a.elements.forEach(function (id, i) { ELEMENT_BY_ID[id].fx.forEach(function (f) { out += was && i >= was.elements.length ? fresh(fxPill(f)) : fxPill(f); }); });
+  marksOf(a).forEach(function (id) { out += was && !hasMark(was, id) ? fresh(markPill(id)) : markPill(id); });
   if (!noState) out += statePills(a);
   return '<div class="pills' + (out.split('class="pill').length > 5 ? ' lots' : '') + '">' + out + '</div>'; // lots : là où la place manque, les icônes seules
 }
@@ -3382,15 +3400,23 @@ function portrait(a, size) {
   return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt=""' + (galOpen ? ' loading="lazy"' : ' decoding="sync"') + ' draggable="false">' + (tag ? tag + '</span>' : '')
     : '<span class="portrait face" style="background-image:' + bg + '">' + tag + '</span>';
 }
+/* L'agent tel qu'il sera une fois la récompense donnée. Les mêmes règles que giveReward : la carte d'aperçu est la vraie carte d'après, pas un dessin à part. */
+function agentAfter(a, e) {
+  var b = {}; for (var k in a) b[k] = a[k];
+  if (e.heal) { b.injured = false; return b; }
+  b.elements = a.elements.concat([e.id]);
+  if (!G.marksClosed.complet && !hasMark(a, 'complet') && slotsUsed(b) >= G.cfg.slots) b.marks = marksOf(a).concat(['complet']);
+  return b;
+}
 function agentCard(a, opts) {
-  opts = opts || {};
+  opts = opts || {}; var was = opts.was || null; // was : la carte montre l'agent après la récompense, was est l'agent d'aujourd'hui
   var cls = 'agent' + (opts.cls ? ' ' + opts.cls : '');
   var right = opts.right ? '<span class="pct">' + esc(opts.right) + '</span>' : '';
   var note = opts.noteHtml ? '<div class="small">' + opts.noteHtml + '</div>' : (opts.note ? '<div class="small">' + esc(opts.note) + '</div>' : '');
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
   return '<div data-k="c' + a.id + '" class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
-    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a) + tagsHtml(a) + note + (opts.rich && linkMini(a) ? '<div class="lkbar">' + linkMini(a) + '</div>' : '') + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
+    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a, was) + tagsHtml(a, false, was) + note + (opts.rich && linkMini(a) ? '<div class="lkbar">' + linkMini(a) + '</div>' : '') + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
 var INFO_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -3496,6 +3522,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.25', date: '30 décembre 2026', items: [
+    'Récompense : une fois l’offre choisie, chaque carte montre l’agent tel qu’il sera après. Le nouveau tag est à sa place, la stat a déjà monté, les emplacements sont pris ; ce qui change est marqué en jaune.',
+    'Les chances avant et après sont alignées, une action par ligne.',
+    'Équipe en haut : le symbole de la crew à côté des stats, en jaune quand deux agents ou plus de la même crew sont dans l’équipe.'
+  ] },
   { v: '0.4.24', date: '30 décembre 2026', items: [
     'Les ronds de difficulté ont la même couleur et la même taille partout, y compris dans la récompense qui baisse la difficulté.',
     'À plusieurs, le bouton Prêt dans la fenêtre d’une mission ferme la fenêtre et allume le bouton Prêt de l’écran principal.'
@@ -4226,7 +4257,7 @@ function pickerHtml(pool, opts) {
   var cards = shown.map(function (a) {
     // Les emplacements se lisent sur toutes les cartes (recrutement, recrue, effectif), sans ouvrir la fiche.
     var extra = opts.card ? opts.card(a) : { noteHtml: slotLine(a) };
-    return agentCard(a, { act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
+    return agentCard(extra.after || a, { was: extra.was, act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
   }).join('');
   if (!shown.length) cards = '<p class="lead">Personne ne correspond à ces filtres.</p>';
   // Le tri et le filtre se font dans la vue d'équipe : ses barres trient, ses pastilles filtrent. Ici, seulement le rappel de ce qui est affiché.
@@ -4873,7 +4904,7 @@ function crewHtml() {
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + (some && canSupport(G, a) && !supportOf(G, a.id) ? ' free' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
       tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (supportOf(G, a.id) ? 'En soutien : +' + supVal(a) + ' au jet d\'un autre' : a.fatigue ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
       // Ses trois stats, en très court sous la photo : Corps, Esprit, Âme, chacune dans sa couleur.
-      miniStats(a) + (some && !at && !a.injured && !supportOf(G, a.id) ? '<span class="plfree">Libre</span>' : '') + '</button>';
+      '<span class="plfoot">' + miniStats(a) + crewMark(a) + '</span>' + (some && !at && !a.injured && !supportOf(G, a.id) ? '<span class="plfree">Libre</span>' : '') + '</button>';
   }).join('') +
     // L'onglet Effectif n'existe plus : on y va d'ici.
     '<button class="plall" data-act="sheetAll" aria-label="Effectif complet">' + FOLD_ICON.teamToggle + '<span>Tout</span></button></div>';
@@ -5672,7 +5703,7 @@ function rarity(e) { return e.w <= 2 ? 'Épique' : (e.w <= 5 ? 'Rare' : 'Commun'
 function teamHas(actionId) { return mine(G.roster).filter(function (x) { return build(x).skills[actionId]; }).length; }
 /* Ce que l'élément change pour cet agent : une ligne par action touchée, ou l'effet du trait. */
 function gainHtml(a, e) {
-  if (e.heal) return '<span class="gain">De retour dès cette ronde</span>';
+  if (e.heal) return '<span class="gains"><span class="gain txt">De retour dès cette ronde</span></span>';
   // Le gain se juge sur l'agent reposé : la fatigue est passagère, l'élément est permanent. Un agent fatigué n'est pas montré plus faible qu'il ne l'est.
   var before = { stats: a.stats, elements: a.elements, fatigue: false, marks: a.marks };
   var after = { stats: a.stats, elements: a.elements.concat([e.id]), fatigue: false, marks: a.marks };
@@ -5681,12 +5712,13 @@ function gainHtml(a, e) {
     if (f.skill) acts.push(f.skill);
     else if (f.stat) ACTIONS.forEach(function (x) { if (x.stat === f.stat) acts.push(x.id); });
   });
+  // Une rangée par action : le nom à gauche, les chances alignées à droite. Rien ne change : un seul chiffre, pâle.
   var lines = acts.map(function (id) {
-    var t0 = benchTarget(before, id), t1 = benchTarget(after, id);
-    return '<span class="gain' + (t1 === t0 ? ' same' : '') + '">' + aName(id) + ' <span class="g0">' + pct(t0) + '</span> → <b>' + pct(t1) + '</b></span>';
+    var t0 = benchTarget(before, id), t1 = benchTarget(after, id), n = function (t) { return Math.round(chance(t) * 100); };
+    return '<span class="gain' + (t1 === t0 ? ' same' : '') + '"><span class="gk">' + aName(id) + '</span><span class="gv">' + (t1 === t0 ? '' : '<span class="g0">' + n(t0) + '</span><i>→</i>') + '<b>' + n(t1) + '</b></span></span>';
   });
-  e.fx.forEach(function (f) { if (f.flag) lines.push('<span class="gain">' + esc(flagText(f.flag)) + '</span>'); });
-  return lines.join('');
+  e.fx.forEach(function (f) { if (f.flag) lines.push('<span class="gain txt">' + esc(flagText(f.flag).split(' : ').slice(1).join(' : ').replace(/^./, function (c) { return c.toUpperCase(); }) || flagText(f.flag)) + '</span>'); });
+  return '<span class="gains">' + lines.join('') + '</span>';
 }
 function rewardCard(id, first, i) {
   var e = ELEMENT_BY_ID[id], rar = rarity(e), sel = G.rewardPick === id;
@@ -5717,11 +5749,11 @@ function viewReward() {
   return '<div class="wrap">' + topHtml('Récompense', true) +
     '<div class="rwlist">' + cards + '</div>' +
     pickerHtml(mine(G.roster), { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')',
-      gridTitle: pick ? '<b>' + esc(elLabel(pick)) + '</b> : pour qui ? <span class="small">Chances sur une mission difficile <span class="pips">' + pips(BENCH_DIFF) + '</span></span>' : '',
+      gridTitle: pick ? '<b>' + esc(elLabel(pick)) + '</b> : pour qui ? <span class="small">Chances en % sur une mission difficile <span class="pips">' + pips(BENCH_DIFF) + '</span></span>' : '',
       card: function (a) {
       if (!pick) return { noteHtml: slotLine(a) };
       var no = whyNot(G, a, pick.id);
-      return no ? { cls: 'full', noteHtml: slotLine(a) + '<span class="notice">' + esc(no) + '</span>' } : { cls: 'ask', noteHtml: slotLine(a, pick.cost) + gainHtml(a, pick) };
+      return no ? { cls: 'full', noteHtml: slotLine(a) + '<span class="notice">' + esc(no) + '</span>' } : { cls: 'ask', was: a, after: agentAfter(a, pick), noteHtml: slotLine(agentAfter(a, pick), pick.cost) + gainHtml(a, pick) };
     } }) +
     skip + '</div>';
 }
@@ -6949,8 +6981,9 @@ function celebrate(card, elementId, done) {
   fl.innerHTML = '<span class="gainburst">' + sparks + '</span>' + (num ? '<b>' + num + '</b>' : '') + '<span class="pills">' + e.fx.map(fxPill).join('') + '</span>';
   card.classList.add('got'); card.appendChild(fl);
   // Le tag arrive aussi à sa place, dans la rangée de tags de l'agent, pendant que le gain monte.
-  var row = card.querySelector('.pills');
-  if (row) { var box = document.createElement('span'); box.className = 'tagnew'; box.innerHTML = e.fx.map(fxPill).join(''); row.appendChild(box); }
+  var row = card.querySelector('.pills'), there = card.querySelectorAll('.pill.newtag'); // l'aperçu l'a déjà mis à sa place : il y atterrit, on ne l'ajoute pas deux fois
+  if (there.length) for (var t = 0; t < there.length; t++) there[t].classList.add('land');
+  else if (row) { var box = document.createElement('span'); box.className = 'tagnew'; box.innerHTML = e.fx.map(fxPill).join(''); row.appendChild(box); }
   setTimeout(function () { celebrating = false; done(); }, 1250);
 }
 var CONFIRM_ACTS = ['recruit', 'remove', 'newGame', 'pass', 'launch', 'agent', 'skipReward', 'cell', 'rowpick', 'moveYes'];
