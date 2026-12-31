@@ -3548,6 +3548,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.41', date: '31 décembre 2026', items: [
+    'Images : une image qui ne charge pas est redemandée. Avant, un seul raté faisait perdre toutes les poses jusqu’à la fin de la partie, image de victoire comprise.'
+  ] },
   { v: '0.4.40', date: '31 décembre 2026', items: [
     'Tableau d’une mission : les agents libres sont classés par leur chance sur la case choisie, fatigués compris. À chance égale, le plus reposé passe devant.'
   ] },
@@ -5384,7 +5387,27 @@ function bdFrame(q, inner, over, cls, white, pg) {
 /* phase : -1 à venir, 0 annoncé, 1 le dé roule, 2 le résultat. live : c'est le test en cours, il s'anime. */
 /* Une pose par savoir-faire et par résultat (img/pose) : le portrait attend le dé, puis l'agent réagit. Les secours prennent les mêmes.
    La toile fait 960 x 720, hanches au centre, coupée à la taille : elle se pose sur le bas de la case. */
-var POSES = true, poseSeen = {};
+var POSES = true, poseSeen = {}, poseOk = false, poseKo = 0;
+/* Une image qui ne vient pas : on la redemande, deux fois. Une connexion qui hoquette ne doit jamais faire perdre les poses pour le reste de la partie (Simon, 31 déc.).
+   On n'y renonce que si aucune n'est jamais venue : là, cette adresse n'en a pas. */
+function poseLoad(u, n) {
+  var im = poseSeen[u] = new Image(); n = n || 0;
+  im.onload = function () { poseOk = true; };
+  im.onerror = function () {
+    if (n < 2) { setTimeout(function () { poseLoad(u, n + 1); }, 700 * (n + 1)); return; }
+    if (!poseOk && ++poseKo >= 3 && POSES) { POSES = false; render(); }
+  };
+  im.src = u + (n ? '?r=' + n : '');
+}
+/* Même chose pour une image déjà à l'écran : deux nouvelles demandes, puis, pour elle seulement, le portrait ou le décor entier. */
+function imgRetry(e) {
+  var im = e.target; if (!im || im.tagName !== 'IMG') return;
+  var u = im.getAttribute('src') || '', base = u.replace(/\?r=\d+$/, ''), pose = /img\/pose\/(\d+)-/.exec(base), plane = /-[fn]\.webp$/.test(base); if (!pose && !plane) return;
+  if (im._base !== base) { im._base = base; im._n = 0; }
+  if (++im._n <= 2) setTimeout(function () { if (im._base === base && im.isConnected) im.setAttribute('src', base + '?r=' + im._n); }, 700 * im._n);
+  else im.setAttribute('src', pose ? 'img/hd/' + pose[1] + '.webp' : base.replace(/-[fn]\.webp$/, '.webp'));
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('error', imgRetry, true);
 function hdSrc(a) { return 'img/hd/' + (a.n < 10 ? '0' : '') + a.n + '.webp'; }
 function poseSrc(a, rec) { return 'img/pose/' + (a.n < 10 ? '0' : '') + a.n + '-' + rec.action + '-' + (rec.tries ? 'try' : rec.outcome) + '.webp'; }
 /* Les deux plans d'un décor, découpés d'après sa profondeur : -f, le fond ; -n, le devant (transparent). Sans eux (POSES faux), l'image entière sert aux deux. */
@@ -5399,7 +5422,7 @@ function poseImg(a, rec, b, fb, cx, mv) {
 function posePreload() {
   if (!POSES || typeof Image === 'undefined' || !G || !G.results) return;
   G.results.forEach(function (r) { (r.plan || []).forEach(function (st) { var sn = r.mission.big ? 'img/bd/' + BD_SCENE[st.label] + '.webp' : BIG_PHOTO[r.mission.place] ? 'img/plan/' + BIG_PHOTO[r.mission.place] + '.webp' : ''; if (sn) ['f', 'n'].forEach(function (k) { var u = planeSrc(sn, k); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].src = u; } }); });
-    r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (!a || !a.n) return; [trying(st.rec), st.rec].forEach(function (z) { var u = poseSrc(a, z); if (!poseSeen[u]) { poseSeen[u] = new Image(); poseSeen[u].onerror = function () { if (POSES) { POSES = false; render(); } }; /* pas de poses à cette adresse : on garde les portraits */ poseSeen[u].src = u; } }); }); });
+    r.steps.forEach(function (st) { var a = agentById(G, st.rec.agentId); if (!a || !a.n) return; [trying(st.rec), st.rec].forEach(function (z) { var u = poseSrc(a, z); if (!poseSeen[u]) { poseLoad(u); } }); }); });
 }
 /* Le mouvement d'une case : l'agent avance très lentement, le décor glisse derrière lui, plus lent au loin que devant. Il ne repart pas quand l'écran est redessiné
    ni quand la pose change : le temps écoulé est gardé par test. Une case passée reste figée où elle en était. */
