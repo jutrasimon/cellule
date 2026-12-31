@@ -177,6 +177,7 @@ p { margin: 0; }
 .s-corps { color: var(--corps); } .s-esprit { color: var(--esprit); } .s-ame { color: var(--ame); }
 .pills { display: flex; flex-wrap: wrap; gap: 4px; }
 .pill { font-size: 11px; line-height: 1; padding: 4px 6px; border-radius: 3px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; vertical-align: middle; } .pill > svg, .pill .pl > svg { flex: none; } /* icône, mot et compte sur le même axe, partout */
 .pill.off { opacity: .32; border-style: dashed; }
 /* Icône d'action : toujours collée à gauche du nom de l'action ou du savoir-faire */
 .ai { flex: 0 0 auto; vertical-align: -2px; margin-right: 4px; }
@@ -219,7 +220,7 @@ button.tbar { width: 100%; background: none; border: 0; border-radius: 6px; padd
 .agn { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .agicon { width: .95em; height: .95em; flex: none; opacity: .75; }
 .tgrow { display: flex; flex-wrap: wrap; gap: 6px; }
-.pcount { display: inline-flex; align-items: center; margin-left: 7px; padding-left: 7px; border-left: 1px solid currentColor; opacity: .8; font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.pcount { display: inline-flex; align-items: center; margin-left: 7px; padding-left: 7px; border-left: 1px solid currentColor; opacity: .8; font-family: var(--body); font-variant-numeric: tabular-nums; font-size: 1em; line-height: 1; font-weight: 700; } .pcount > * { display: inline-flex; align-items: center; gap: 3px; }
 .pcount .agicon { width: 11px; height: 11px; }
 
 button.pill { font-family: var(--body); cursor: pointer; padding: 7px 9px; font-size: 12px; }
@@ -3533,6 +3534,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.32', date: '30 décembre 2026', items: [
+    'Pastilles : l’icône, le mot et le compte sont alignés sur le même axe, partout.',
+    'Gouttière : cinq poses refaites, sans corde en double ni bras coupé.'
+  ] },
   { v: '0.4.31', date: '30 décembre 2026', items: [
     'Tableau : l’agent d’une case est toujours à gauche, en haut comme en filigrane, et le bonus de crew toujours en bas à droite.'
   ] },
