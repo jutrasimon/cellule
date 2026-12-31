@@ -915,6 +915,8 @@ html.bdmode .bxfx .retryk { color: var(--bad); }
 /* Colonne étroite : la voie prise se lit à sa couleur pleine, le mot « Actif » n'apparaît que s'il a la place. */
 .bxways { container-type: inline-size; } @container (max-width: 178px) { .bxway em { display: none; } } @container (max-width: 124px) { .bxway:has(.nbonus) .ai { display: none; } .bxway { font-size: 12px; gap: 3px; padding: 0 3px; } .bxway .nbonus { padding: 0 4px; font-size: 11px; } }
 @media (min-width: 761px) and (max-width: 1240px) { .bx .bxs .slot.filled { grid-template-columns: 34px minmax(0, 1fr); gap: 0 5px; } .bx .bxs .slot .portrait { width: 34px; } .bx .bxs .slot .pct, html.bdmode .bx .bxs .slot .pct { font-size: 15px; } }
+/* Même côté partout : l'agent à gauche, dans l'en-tête comme en filigrane ; le bonus de crew en bas à droite, comme dans l'en-tête. */
+.mx.bd .mxghost { left: 0 !important; right: auto !important; } .mx.bd .mxlk { left: auto; right: 5px; top: auto; bottom: 5px; }
 /* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
 .plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
 .crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
@@ -3531,6 +3533,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.31', date: '30 décembre 2026', items: [
+    'Tableau : l’agent d’une case est toujours à gauche, en haut comme en filigrane, et le bonus de crew toujours en bas à droite.'
+  ] },
   { v: '0.4.30', date: '30 décembre 2026', items: [
     'Grande mission : ce que les préparatifs ont changé est en coupons lisibles, sur la même ligne que les liens. Plus de texte vert foncé ni de grand vide.',
     'Les noms des actions ne débordent plus des colonnes étroites.'
