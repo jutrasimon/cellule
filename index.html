@@ -925,6 +925,11 @@ html.bdmode .bxfx .retryk { color: var(--bad); }
 /* Ce que la récompense ajoute, à sa vraie place sur la carte : cerclé de jaune. */
 .pill.newtag { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent); }
 .agent .slotline .hudk { letter-spacing: .04em; } .agent .slotbar { flex: 1 1 0; min-width: 0; } .agent .slotbar i { flex: 0 1 11px; min-width: 4px; } /* six emplacements tiennent aussi : les traits rétrécissent */ .pill.newtag.land { animation: tagland .7s cubic-bezier(.2, 1.7, .4, 1) .35s both; }
+ /* Pas encore là : tout ce que la récompense ajouterait respire lentement, ensemble. Une fois donnée, ça devient fixe. */
+@keyframes pasencore { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.pill.newtag:not(.land), .newst, .agent .slotbar i.add { animation: pasencore 2.4s ease-in-out infinite; }
+.acard.got :is(.newst, .slotbar i.add) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pill.newtag:not(.land), .newst, .agent .slotbar i.add { animation: none; opacity: .6; } }
 .newst { position: relative; } .newst::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); }
 
 .team { gap: 12px; }
@@ -3534,6 +3539,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.34', date: '30 décembre 2026', items: [
+    'Récompense : ce que l’agent n’a pas encore (tag, stat, emplacements) pulse lentement. Ce qu’il a déjà reste fixe.',
+    'Gouttière : sept autres poses refaites.'
+  ] },
   { v: '0.4.33', date: '30 décembre 2026', items: [
     'Vue d’ensemble : le cadre jaune d’une case à remplir fait tout le tour.'
   ] },
