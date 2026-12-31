@@ -919,6 +919,8 @@ html.bdmode .bxfx .retryk { color: var(--bad); }
 /* Même côté partout : l'agent à gauche, dans l'en-tête comme en filigrane ; le bonus de crew en bas à droite, comme dans l'en-tête. */
 .mx.bd .mxghost { left: 0 !important; right: auto !important; } .mx.bd .mxlk { left: auto; right: 5px; top: auto; bottom: 5px; }
 .bdpop .popbar .mxodds { flex: none; display: flex; align-items: baseline; gap: 10px; margin: 0 14px 0 0; } .bdpop .popbar .mxodds.off { display: none; } .bdpop .popbody { padding-top: 9px !important; } .bdpop .popbody > .lkrow { margin-top: 12px; } .bdpop .mxhead, .bdpop .mxlh { top: 0; } @media (max-width: 1060px) { .bdpop .popbar .mxodds span { display: none; } }
+.stline { display: flex; gap: 6px; min-height: 22px; margin: 2px 0 3px; } .sx { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; font: 800 14px/1 var(--display); text-transform: uppercase; white-space: nowrap; } .sx .pno { margin: 0; padding: 0; background: none; color: inherit; font: inherit; } .stline { flex-wrap: wrap; } .acard:has(.stline) .apic :is(.supb, .plno) { display: none; }
+.sx.bad { background: var(--bad); color: #000; } .sx.tired { box-shadow: inset 0 0 0 2px var(--bad); color: var(--bad); } .sx.go { background: #e9ecf1; color: #000; } .sx.ok { padding: 0; color: var(--fine); }
 /* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
 .plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
 .crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
@@ -3428,6 +3430,15 @@ function agentAfter(a, e) {
   if (!G.marksClosed.complet && !hasMark(a, 'complet') && slotsUsed(b) >= G.cfg.slots) b.marks = marksOf(a).concat(['complet']);
   return b;
 }
+/* L'état d'un agent en toutes lettres, toujours au même endroit sur sa carte : blessé, fatigué, parti ou en soutien. Écran Effectif, pour son équipe comme pour celles des autres. */
+function stateLine(a) {
+  var at = missionOfAgent(G, a.id), m = at ? missionById(G, at) : null, sup = supportOf(G, a.id), out = '';
+  if (a.injured) out = '<b class="sx bad"' + tip(TIP.injured()) + '>Blessé</b>';
+  else if (a.fatigue) { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); out = '<b class="sx tired"' + tip(TIP.fatigue(c)) + '>Fatigué −' + c + '</b>'; }
+  if (m) out += '<b class="sx go"' + tip(tipLines('En mission', m.title)) + '>Mission ' + missionNo(m) + '</b>';
+  else if (sup) out += '<b class="sx go"' + tip(tipLines('En soutien', '+' + supVal(a) + ' au jet d\'un autre')) + '>Soutien</b>';
+  return '<div class="stline">' + (out || '<b class="sx ok">En forme</b>') + '</div>';
+}
 function agentCard(a, opts) {
   opts = opts || {}; var was = opts.was || null; // was : la carte montre l'agent après la récompense, was est l'agent d'aujourd'hui
   var cls = 'agent' + (opts.cls ? ' ' + opts.cls : '');
@@ -3436,7 +3447,7 @@ function agentCard(a, opts) {
   var status = opts.status ? '<div class="status">' + esc(opts.status) + '</div>' : '';
   var role = opts.rich && a.title ? '<div class="arole">' + esc(a.title) + '</div>' : '';
   return '<div data-k="c' + a.id + '" class="acard' + (opts.rich ? ' rich' : '') + '"><button class="' + cls + '" data-act="' + opts.act + '" data-id="' + a.id + '">' + agentPic(a, opts.rich ? 'md' : '') +
-    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + statsHtml(a, was) + tagsHtml(a, false, was) + note + (opts.rich && linkMini(a) ? '<div class="lkbar">' + linkMini(a) + '</div>' : '') + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
+    '<div class="abody">' + status + '<div class="name"><span>' + esc(a.name) + '</span>' + right + '</div>' + role + (opts.state ? stateLine(a) : '') + statsHtml(a, was) + tagsHtml(a, !!opts.state, was) + note + (opts.rich && linkMini(a) ? '<div class="lkbar">' + linkMini(a) + '</div>' : '') + '</div></button>' + (opts.noInfo ? '' : infoBtn(a)) + '</div>';
 }
 /* Le bouton de fiche : le même partout où une carte d'agent apparaît. */
 var INFO_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -3542,6 +3553,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.37', date: '31 décembre 2026', items: [
+    'Effectif : l’état de chaque agent est écrit sous son nom (blessé, fatigué, parti, en soutien), pour ton équipe comme pour celles des autres.'
+  ] },
   { v: '0.4.36', date: '30 décembre 2026', items: [
     'Grande mission : la chance de réussir s’affiche aussi quand une étape est encore inconnue, en fourchette, du pire au meilleur cas.'
   ] },
@@ -4316,7 +4330,7 @@ function pickerHtml(pool, opts) {
   var cards = shown.map(function (a) {
     // Les emplacements se lisent sur toutes les cartes (recrutement, recrue, effectif), sans ouvrir la fiche.
     var extra = opts.card ? opts.card(a) : { noteHtml: slotLine(a) };
-    return agentCard(extra.after || a, { was: extra.was, act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
+    return agentCard(extra.after || a, { was: extra.was, state: extra.state, act: opts.act, cls: (opts.picked && opts.picked[a.id] ? 'picked' : '') + (extra.cls ? ' ' + extra.cls : ''), rich: true, note: extra.note, noteHtml: extra.noteHtml });
   }).join('');
   if (!shown.length) cards = '<p class="lead">Personne ne correspond à ces filtres.</p>';
   // Le tri et le filtre se font dans la vue d'équipe : ses barres trient, ses pastilles filtrent. Ici, seulement le rappel de ce qui est affiché.
@@ -5880,10 +5894,10 @@ function viewSheet() {
   var others = multi(G) ? playersOf(G).filter(function (p) { return p.id !== ME; }).map(function (p) {
     var list = G.roster.filter(function (a) { return a.owner === p.id; });
     return '<h2 class="otherteam"><i class="owntag inline" style="--pc:' + playerColor(G, p.id) + '">' + esc(playerInitial(G, p.id)) + '</i>Équipe de ' + esc(playerName(G, p.id)) + ' (' + list.length + ')</h2>' +
-      '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'info', rich: true, noteHtml: slotLine(a) }); }).join('') + '</div>';
+      '<div class="grid">' + list.map(function (a) { return agentCard(a, { act: 'info', rich: true, state: true, noteHtml: slotLine(a) }); }).join('') + '</div>';
   }).join('') : '';
   return '<div class="wrap">' + topHtml('Effectif', true, 'sheet') +
-    pickerHtml(mine(G.roster), { act: 'info', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', card: function (a) { return { noteHtml: slotLine(a) }; } }) + others + '</div>';
+    pickerHtml(mine(G.roster), { act: 'info', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', card: function (a) { return { state: true, noteHtml: slotLine(a) }; } }) + others + '</div>';
 }
 /* Tous les agents du jeu, hors partie : portrait, rôle, stats et tags de départ. Ouvert du menu, même au recrutement. */
 function galAgents() {
