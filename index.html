@@ -3095,9 +3095,8 @@ var OPS = {
     G.support = G.support || {}; cleanBoost(G);
     if (G.support[a.aid] === k) { if (ownerOf(who) === ME) delete G.support[a.aid]; }
     else if (canSupport(G, who)) {
-      // La mission a déjà son soutien : s'il est à moi, il cède sa place ; sinon on ne fait rien.
+      // La mission a déjà son soutien : il cède sa place, à moi ou à un ami, comme sur une case (Simon, 30 déc.).
       var was = {}; m.nodes.forEach(function (x, i) { supportersOf(G, key(m.id, i)).forEach(function (y) { was[y.id] = key(m.id, i); }); });
-      if (Object.keys(was).some(function (id) { return ownerOf(agentById(G, id)) !== ME; })) return;
       Object.keys(was).forEach(function (id) { delete G.support[id]; });
       if (!boostFull(G, m, a.ni)) G.support[a.aid] = k; else for (var w in was) G.support[w] = was[w];
     }
@@ -3527,6 +3526,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.28', date: '30 décembre 2026', items: [
+    'Soutien : on peut remplacer celui d’une mission par un autre agent, même si c’est celui d’un ami, ou le déplacer sur une autre case. La liste dit qui on remplace.'
+  ] },
   { v: '0.4.27', date: '30 décembre 2026', items: [
     'Le bouton « Tout » devient « Effectif » : une vignette de la même taille que les portraits.',
     'Endurant : son texte dit exactement ce que la fatigue lui coûte. La règle ne change pas.'
@@ -4363,9 +4365,9 @@ var SUP_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="tru
 function supBtn(m, i) {
   if (!G.cfg.support) return '';
   var k = key(m.id, i), l = supportersOf(G, k), free = mine(G.roster).some(function (a) { return canSupport(G, a); });
-  var off = readOnly || isLocked(G, m) || G.phase !== 'plan' || !G.assign[k] || (!l.length && (!free || supFull(G, m) || boostFull(G, m, i)));
+  var off = readOnly || isLocked(G, m) || G.phase !== 'plan' || !G.assign[k] || (!l.length && (!free || boostFull(G, m, i)));
   return '<button class="supbtn' + (l.length ? ' has' : '') + (supPick === k ? ' open' : '') + '" data-act="supOpen" data-id="' + k + '"' + (off ? ' disabled' : '') + ' aria-label="Soutien de la case ' + (i + 1) + '"' +
-    (supPick === k ? '' : tip(!l.length && G.assign[k] && supFull(G, m) ? tipLines('Soutien', 'Un seul par mission : celle-ci a déjà le sien') : tipLines('Soutien', 'Un agent libre donne +1 à ce jet. Un seul par mission', 'Il ne risque rien, mais il ne se repose pas'))) + '>' + (l.length ? '<b>+' + supSum(G, k) + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
+    (supPick === k ? '' : tip(!l.length && G.assign[k] && supFull(G, m) ? tipLines('Soutien', 'Un seul par mission : le choisir ici remplace celui qui est déjà là') : tipLines('Soutien', 'Un agent libre donne +1 à ce jet. Un seul par mission', 'Il ne risque rien, mais il ne se repose pas'))) + '>' + (l.length ? '<b>+' + supSum(G, k) + '</b>' + l.map(function (a) { return portrait(a); }).join('') : SUP_ICON + '<span>Soutien</span>') + '</button>';
 }
 /* Le choix de l'agent qui soutient s'ouvre sous son bouton, par-dessus le reste : rien ne bouge dessous.
    Au-dessus seulement quand il ne tient pas en bas. La correction finale vaut pour un parent transformé. */
@@ -4381,9 +4383,9 @@ function supPlace() {
 }
 function supBox(m) {
   if (!supPick || supPick.split(':')[0] !== String(m.id) || !G.assign[supPick] || readOnly) return '';
-  var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }), full = boostFull(G, m, ni) && !supportersOf(G, supPick).some(function (x) { return ownerOf(x) === ME; });
+  var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }), full = boostFull(G, m, ni) && !supportersOf(G, supPick).length, cur = null; m.nodes.forEach(function (x, i) { cur = supportersOf(G, key(m.id, i))[0] || cur; }); // cur : celui qui soutient déjà cette mission, à moi ou à un ami
   return '<div class="supbox" role="dialog" aria-label="Choisir un soutien"><div class="suphead"><span><b>Qui soutient ' + esc(who.name) + ' ?</b><small>+1 à son jet. L\'agent ne risque rien, mais il ne se repose pas.</small></span><button class="iconbtn" data-act="supOpen" data-id="' + supPick + '" aria-label="Fermer">' + CLOSE_ICON + '</button></div><div class="suplist">' +
-    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + (supVal(a) > 1 ? ' <b class="supx">+' + supVal(a) + '</b>' : '') + '<small>' + (on ? 'Soutient : retirer' : other ? 'Soutient ailleurs' : a.fatigue ? 'Fatigué' : 'Libre') + '</small></span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
+    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + (supVal(a) > 1 ? ' <b class="supx">+' + supVal(a) + '</b>' : '') + '<small>' + (on ? 'Soutient : retirer' : other ? (cur && cur.id === a.id ? 'Déplacer ici' : 'Soutient ailleurs') : cur ? 'Remplace ' + esc(cur.name) : a.fatigue ? 'Fatigué' : 'Libre') + '</small></span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
 }
 /* Hors de la planche de BD, les colonnes sont trop étroites : une ligne par case, sous le tableau. */
 function ptList(m) {
