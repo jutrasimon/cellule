@@ -3542,6 +3542,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.36', date: '30 décembre 2026', items: [
+    'Grande mission : la chance de réussir s’affiche aussi quand une étape est encore inconnue, en fourchette, du pire au meilleur cas.'
+  ] },
   { v: '0.4.35', date: '30 décembre 2026', items: [
     'Crew : son bonus peut dépasser le plafond naturel, jusqu’à 97 %. C’est un réglage de départ, à Oui par défaut.',
     'Fenêtre d’une mission : la chance de réussir est dans l’en-tête, elle ne défile plus. Les liens sont sous le tableau.',
@@ -4595,19 +4598,24 @@ function whyHtml(m, selNi, rows, shown) {
     (open ? '<ul>' + l.map(function (r) { return '<li><b>' + esc(r.a.name) + '</b><strong>' + Math.round(chance(r.cells[i].bd.target) * 100) + ' %</strong><span>' + breakdownHtml(r.cells[i].bd) + '</span></li>'; }).join('') + '</ul><p>Il faut rouler ce total ou moins avec deux dés. Plus le total est haut, plus la chance est grande.</p>' : '') + '</div>';
 }
 /* La chance que toute la mission passe, secours et fatigue compris : le calcul exact, case après case, avec la fatigue que chaque jet ajoute. */
-function missionChance(m) {
-  if (!isReady(G, m) || m.nodes.some(function (nd) { return nd.hidden; })) return null;
+/* side : pour une étape encore inconnue, -1 prend la pire action pour l'agent qui la tient, 1 la meilleure. Rien de ce qui est caché n'est lu. */
+function missionChance(m, side) {
+  if (!isReady(G, m) || !side && m.nodes.some(function (nd) { return nd.hidden; })) return null;
+  var pickAct = function (a, nd, fb) {
+    if (!nd.hidden) return ACTION_BY_ID[fb ? nd.fallback : nd.action];
+    return ACTIONS.map(function (x) { return { x: x, t: breakdown(G, a, x, m, fb, nd).target }; }).sort(function (p, q) { return (q.t - p.t) * side; })[0].x;
+  };
   var who = m.nodes.map(function (nd, i) { return agentById(G, G.assign[key(m.id, i)]); }), keep = who.map(function (a) { return a.fatigue; }), memo = {}, on = G.cfg.fatigueOn;
   function add(a, n, fn) { var f = a.fatigue; if (on && n) a.fatigue = fatiguePoints(a) + n; var v = fn(); a.fatigue = f; return v; }
   function spare(a, act) { return hasMark(a, 'virtuose:' + act) || hasMark(a, 'sangfroid'); }
   function go(i) {
     if (i === m.nodes.length) return 1;
     var k = i + '|' + who.map(function (a) { return fatiguePoints(a); }).join(','); if (memo[k] !== undefined) return memo[k];
-    var a = who[i], nd = m.nodes[i], t = breakdown(G, a, ACTION_BY_ID[nd.action], m, false, nd).target, ps = chance(t - 2), pc = chance(t) - ps, next = function () { return go(i + 1); };
-    var v = ps * next() + pc * add(a, spare(a, nd.action) ? 0 : 1, next);
+    var a = who[i], nd = m.nodes[i], ac = pickAct(a, nd, false), t = breakdown(G, a, ac, m, false, nd).target, ps = chance(t - 2), pc = chance(t) - ps, next = function () { return go(i + 1); };
+    var v = ps * next() + pc * add(a, spare(a, ac.id) ? 0 : 1, next);
     if (1 - ps - pc > 0) v += (1 - ps - pc) * add(a, 1, function () {
-      var t2 = breakdown(G, a, ACTION_BY_ID[nd.fallback], m, true, nd).target, fs = chance(t2 - 2), fc = chance(t2) - fs, base = hasMark(a, 'joker') ? 0 : 1;
-      return fs * add(a, base, next) + fc * add(a, base + (spare(a, nd.fallback) ? 0 : 1), next);
+      var fa = pickAct(a, nd, true), t2 = breakdown(G, a, fa, m, true, nd).target, fs = chance(t2 - 2), fc = chance(t2) - fs, base = hasMark(a, 'joker') ? 0 : 1;
+      return fs * add(a, base, next) + fc * add(a, base + (spare(a, fa.id) ? 0 : 1), next);
     });
     return memo[k] = v;
   }
@@ -4623,10 +4631,16 @@ function modChips(m) {
     return '<span class="coupon mini g-' + (c ? 'case' : 'diff') + '"><b class="gsign">' + (c ? '✕' : '−1') + '</b><span class="gtxt"><small>' + esc(x.title) + '</small><span class="gmain">' + (c ? 'Étape ' + (x.fx.n || '') + ' retirée' : 'Difficulté') + '</span></span></span>';
   }).join('') + '</div>';
 }
+/* La chance en texte : un chiffre quand tout est connu, une fourchette (pire cas à meilleur cas) quand une étape est cachée. Vide tant que la mission n'est pas prête. */
+function oddsText(m) {
+  if (!m.nodes.some(function (nd) { return nd.hidden; })) { var c = missionChance(m); return c === null ? '' : Math.round(c * 100) + ' %'; }
+  var lo = missionChance(m, -1), hi = missionChance(m, 1);
+  return lo === null ? '' : blindText({ lo: Math.round(lo * 100), hi: Math.round(hi * 100) }) + ' %';
+}
 function oddsHtml(m) {
-  var c = missionChance(m);
-  if (c === null) return '<div class="mxodds off"></div>';
-  return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute')) + '><b>' + Math.round(c * 100) + ' %</b><span>de réussir la mission</span></div>';
+  var c = oddsText(m), blind = m.nodes.some(function (nd) { return nd.hidden; });
+  if (!c) return '<div class="mxodds off"></div>';
+  return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute' + (blind ? '\nÉtape inconnue : du pire au meilleur cas' : ''))) + '><b>' + c + '</b><span>de réussir la mission</span></div>';
 }
 /* Sur téléphone, plus de trois colonnes ne tiennent pas : on remplit une étape à la fois. Même calcul, mêmes gestes que le tableau, une seule colonne montrée.
    stepAt : l'étape regardée, gardée quand tout est rempli et que plus rien n'est choisi. */
@@ -4783,12 +4797,12 @@ function dayNow() { return G.phase === 'plan' && G.missions.length > 0 && G.miss
 function dayCards() {
   var cur = bigOf(G);
   return '<div class="dcards">' + bigsOf(G).map(function (m) {
-    var on = m === cur, st = staffed(G, m), n = m.nodes.length, c = missionChance(m), full = st === n;
+    var on = m === cur, st = staffed(G, m), n = m.nodes.length, c = oddsText(m), full = st === n;
     var cells = m.nodes.map(function (nd, i) {
       var who = agentById(G, G.assign[key(m.id, i)]);
       return '<span class="dcell' + (who ? ' full' : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label, who ? who.name : 'Vide')) + '>' + (who ? portrait(who) : '<i>' + (i + 1) + '</i>') + '</span>';
     }).join('');
-    return '<button class="dcard' + (on ? ' on' : '') + '" data-act="bigOpen" data-id="' + m.id + '" aria-pressed="' + on + '"><span class="dct"><b>' + esc(m.title) + '</b><span class="dcs' + (full ? ' ok' : '') + '">' + (c !== null ? Math.round(c * 100) + ' %' : st + ' sur ' + n) + '</span></span><span class="dcells">' + cells + '</span></button>';
+    return '<button class="dcard' + (on ? ' on' : '') + '" data-act="bigOpen" data-id="' + m.id + '" aria-pressed="' + on + '"><span class="dct"><b>' + esc(m.title) + '</b><span class="dcs' + (full ? ' ok' : '') + '">' + (c || st + ' sur ' + n) + '</span></span><span class="dcells">' + cells + '</span></button>';
   }).join('') + '</div>';
 }
 /* Le jour J, la grande mission est seule sur la table : on est directement sur son écran d'attribution. */
