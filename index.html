@@ -918,6 +918,7 @@ html.bdmode .bxfx .retryk { color: var(--bad); }
 @media (min-width: 761px) and (max-width: 1240px) { .bx .bxs .slot.filled { grid-template-columns: 34px minmax(0, 1fr); gap: 0 5px; } .bx .bxs .slot .portrait { width: 34px; } .bx .bxs .slot .pct, html.bdmode .bx .bxs .slot .pct { font-size: 15px; } }
 /* Même côté partout : l'agent à gauche, dans l'en-tête comme en filigrane ; le bonus de crew en bas à droite, comme dans l'en-tête. */
 .mx.bd .mxghost { left: 0 !important; right: auto !important; } .mx.bd .mxlk { left: auto; right: 5px; top: auto; bottom: 5px; }
+.bdpop .popbar .mxodds { flex: none; display: flex; align-items: baseline; gap: 10px; margin: 0 14px 0 0; } .bdpop .popbar .mxodds.off { display: none; } .bdpop .popbody { padding-top: 9px !important; } .bdpop .popbody > .lkrow { margin-top: 12px; } .bdpop .mxhead, .bdpop .mxlh { top: 0; } @media (max-width: 1060px) { .bdpop .popbar .mxodds span { display: none; } }
 /* Rangée de l'équipe : les stats, puis la crew, sur la même ligne ; dessous quand la vignette est étroite. */
 .plfoot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; } .plfoot .plst { margin-top: 0; }
 .crewmark { display: inline-flex; color: var(--fine); } .crewmark.in { color: var(--accent); } .crewmark .lkic.crew { width: 16px; height: 16px; }
@@ -1715,6 +1716,7 @@ var DEFAULTS = {
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
   tuning: 13,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
+  crewOver: 1,       // le bonus de crew dépasse le plafond naturel, jusqu'à maxTarget (Simon, 30 déc.) ; 0 : il s'arrête au plafond comme le reste
   support: 1,        // un agent libre peut soutenir un jet : +1, mais il ne se repose pas
   points: 0,         // points bonus que chaque joueur pose sur les cases, à chaque ronde (0 : règle éteinte)
   baseBonus: 2,      // aisance de base ajoutée à toutes les cibles
@@ -2251,7 +2253,8 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   var lk = linkHelp(G, a, m, at); if (lk) parts.push({ label: lk.nom, v: lk.v, lien: lk });
   if (nd && nd.bonus) parts.push({ label: nd.bonus.name, v: nd.bonus.v }); // un préparatif réussi a préparé cette case
   var raw = parts.reduce(function (n, x) { return n + x.v; }, 0), floor = floorFor(G, a);
-  var t = Math.max(floor, Math.min(natCapOf(c), raw)); // le talent s'arrête au plafond naturel ; seuls les points bonus vont plus haut
+  // Le talent s'arrête au plafond naturel. Les points, le soutien et, selon le réglage de départ, la crew vont plus haut.
+  var cv = lk && c.crewOver !== 0 ? lk.v : 0, t = Math.max(floor, Math.min(c.maxTarget, Math.min(natCapOf(c), raw - cv) + cv));
   if (t !== raw) parts.push({ label: t > raw ? (floor > c.minTarget ? 'plancher du Miraculé' : 'plancher') : 'plafond', v: t - raw });
   // Les points s'ajoutent après le plancher : chacun se voit toujours. Le plafond, lui, reste le même.
   var ni = nd && !isFallback ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', own = bk && G.assign[bk] === a.id, bn = own ? boostN(G, bk) : 0, sn = own ? supSum(G, bk) : 0;
@@ -3171,7 +3174,7 @@ function exportCsv(G) {
 
 var G = null, timer = null, cfg = JSON.parse(JSON.stringify(DEFAULTS)), exportText = '', copyMsg = '';
 /* Les deux réglages de départ que Simon module à chaque partie : la taille de l'équipe et l'aisance de base. Choisis au recrutement, gardés d'une partie à l'autre. */
-var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3], points: [0, 1, 2, 3, 4, 5, 6], natCap: [11, 10, 9, 8], support: [1, 0] };
+var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3], points: [0, 1, 2, 3, 4, 5, 6], natCap: [11, 10, 9, 8], support: [1, 0], crewOver: [1, 0] };
 function trimPicks(g) {
   (g.players || [{ id: ME }]).forEach(function (pl) {
     (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }).slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; });
@@ -3539,6 +3542,11 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.35', date: '30 décembre 2026', items: [
+    'Crew : son bonus peut dépasser le plafond naturel, jusqu’à 97 %. C’est un réglage de départ, à Oui par défaut.',
+    'Fenêtre d’une mission : la chance de réussir est dans l’en-tête, elle ne défile plus. Les liens sont sous le tableau.',
+    'Gouttière : la pose de piratage est refaite.'
+  ] },
   { v: '0.4.34', date: '30 décembre 2026', items: [
     'Récompense : ce que l’agent n’a pas encore (tag, stat, emplacements) pulse lentement. Ce qu’il a déjà reste fixe.',
     'Gouttière : sept autres poses refaites.'
@@ -4271,7 +4279,7 @@ function rulesHtml() {
     (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
     (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
-    '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' sans points bonus, ' + pct(c.maxTarget) + ' avec' : pct(c.maxTarget)) + '.</p>' +
+    '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' par le talent seul, ' + pct(c.maxTarget) + ' avec les points, le soutien' + (c.crewOver !== 0 ? ' ou la crew' : '') : pct(c.maxTarget)) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
     '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe sur la cible ou un de moins) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
     '<p>Un agent part sur une seule mission par ronde, mais il peut y prendre plusieurs cases. Chaque mission indique combien d\'agents elle accepte, par exemple 2 à 4. Sous le minimum, elle ne part pas. Au maximum, il faut qu\'un même agent couvre plusieurs cases.</p>' +
@@ -4319,9 +4327,10 @@ function viewDraft() {
   var rounds = ROUND_CHOICES.map(function (r) {
     return '<button class="btn ghost small' + (G.cfg.rounds === r ? ' on' : '') + '" data-act="rounds" data-id="' + r + '"' + (host ? '' : ' disabled') + '><b>' + plural(r / G.cfg.actLen, 'acte', 'actes') + '</b><small>' + r + ' rondes</small></button>';
   }).join('');
+  var now = function (k) { return G.cfg[k] === undefined ? DEFAULTS[k] : G.cfg[k]; };
   var startSeg = function (k, sign) {
     return '<div class="seg nums">' + START_CHOICES[k].map(function (v) {
-      return '<button class="btn ghost small' + (G.cfg[k] === v ? ' on' : '') + '" data-act="start0" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (G.cfg[k] === v) + '"' + (host ? '' : ' disabled') + '><b>' + (k === 'natCap' ? pct(v) : k === 'support' ? (v ? 'Oui' : 'Non') : (sign && v ? '+' : '') + v) + '</b></button>';
+      return '<button class="btn ghost small' + (now(k) === v ? ' on' : '') + '" data-act="start0" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (now(k) === v) + '"' + (host ? '' : ' disabled') + '><b>' + (k === 'natCap' ? pct(v) : k === 'support' || k === 'crewOver' ? (v ? 'Oui' : 'Non') : (sign && v ? '+' : '') + v) + '</b></button>';
     }).join('') + '</div>';
   };
   var field = function (lab, sub, k, sign) { return '<div class="dfield"><span class="dlab">' + lab + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + startSeg(k, sign) + '</div>'; };
@@ -4337,7 +4346,7 @@ function viewDraft() {
     (solo ? '' : netHtml()) +
     '<div class="card setup"><div class="sgroup">' + (solo ? '<label class="dfield"><span class="dlab">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
     '<div class="dfield"><span class="dlab">Longueur</span><div class="seg">' + rounds + '</div></div>' +
-    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Bonus de base', 'À tous les jets', 'baseBonus', true) + field('Plafond naturel', 'Sans les points ni le soutien', 'natCap') + '</div><div class="sgroup">' +
+    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Bonus de base', 'À tous les jets', 'baseBonus', true) + field('Plafond naturel', 'Le talent seul', 'natCap') + field('Crew au-dessus du plafond', 'Son bonus monte jusqu\'à 97 %', 'crewOver') + '</div><div class="sgroup">' +
     field('Points à poser', 'Par joueur, à chaque ronde', 'points') + field('Soutien', '+1, un seul par case', 'support') + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
     '<div class="row acts">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
@@ -4635,7 +4644,7 @@ function stepStrip(m, cur) {
     return '<button class="stt' + (i === cur ? ' on' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="Étape ' + (i + 1) + (a ? ' : ' + esc(a.name) : ' : vide') + '"><span class="stn">' + (i + 1) + (nd.bonus ? '<em>+' + nd.bonus.v + '</em>' : '') + '</span><span class="sti">' + ic(nd) + (und ? ic(nd.alt) : '') + '</span><span class="stp">' + (a ? portrait(a) : '') + '</span></button>';
   }).join('') + '</div>';
 }
-function matrixHtml(m, comic) {
+function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif, la chance est dans l'en-tête, qui ne défile pas, et les liens sont sous la grille
   var step = !comic && stepMode(m), n = m.nodes.length, selNi = step ? stepNow(m) : G.sel && G.sel.type === 'slot' && G.sel.mid === m.id ? G.sel.ni : -1;
   // Une étape à deux voies tenue par l'agent d'un autre joueur : on ne change pas sa voie. On peut seulement regarder l'autre voie, pour soi (G.viewAlt).
   var shown = m.nodes.map(function (nd, i) { return nd.alt && G.viewAlt && G.viewAlt[key(m.id, i)] && heldByOther(m, i) ? nd.alt : nd; });
@@ -4721,8 +4730,8 @@ function matrixHtml(m, comic) {
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
   // En planche, la chance et les liens sont sur une ligne. Sans la planche, la chance va dans le coin vide du tableau, et les liens sous la grille : rien ne bouge sous le doigt.
-  return (comic ? '<div class="oddrow">' + oddsHtml(m) + modChips(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
-    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
+  return (comic && !pop ? '<div class="oddrow">' + oddsHtml(m) + modChips(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
+    '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic && !pop ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
 function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
@@ -5067,8 +5076,8 @@ function missionPager(m) {
 }
 function missionPop(m) {
   // En planche : une seule rangée en haut (se déplacer, ce que ça rapporte, fermer), le tableau, puis lancer. Le cadre a la hauteur de son contenu.
-  if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="popbody" id="popbody">' + matrixHtml(m, true) + '</div><div class="popfoot">' + launchHtml(true) + helpBarHtml(m) + '</div></div></div>';
+  if (assignComic(m)) return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox bdpop" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + prepGain(m) + oddsHtml(m) + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
+    '<div class="popbody" id="popbody">' + matrixHtml(m, true, true) + '</div><div class="popfoot">' + launchHtml(true) + helpBarHtml(m) + '</div></div></div>';
   return '<div class="pop"><div class="popback" data-act="close"></div><div class="popbox" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '"><div class="popbar">' + (missionPager(m) || '<span></span>') + '<span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="close" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
     '<div class="popbody" id="popbody">' + assignHtml(m) + helpBarHtml(m) + '</div><div class="popfoot">' + (missionPager(m) ? '<div class="pagfoot"><button class="iconbtn" data-act="prevMission" aria-label="Mission précédente">' + CHEV_LEFT + '</button>' + missionPager(m).replace(/^.*?(<span class="pagerpos">.*?<\/span>).*$/, '$1') + '<button class="iconbtn" data-act="nextMission" aria-label="Mission suivante">' + CHEV_RIGHT + '</button></div>' : '') + launchHtml(true) + '</div></div></div>';
 }
@@ -6115,7 +6124,7 @@ function viewEnd() {
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
-      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + fact('Plafond naturel', pct(natCapOf(G.cfg))) + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
+      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + fact('Plafond naturel', pct(natCapOf(G.cfg))) + (natCapOf(G.cfg) < G.cfg.maxTarget ? fact('Crew au-dessus', G.cfg.crewOver !== 0 ? 'Oui' : 'Non') : '') + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
     playerStatsHtml(agentStats(G)) +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
