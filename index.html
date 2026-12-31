@@ -1679,7 +1679,7 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 /* v0.4.23 : la bande des liens, au bas de la carte. À gauche la crew, à droite le petit lien. */
 .agent:has(.lkbar) > .abody { align-self: stretch; } .lkbar { display: flex; flex: none; height: 42px; margin: auto -10px -10px; border-top: 1px solid var(--line); background: #0b0d10; overflow: hidden; } html.bdmode .agent .lkbar { margin: auto -12px -11px; border-top: 2px solid #000; }
 .lkbar .lkmini { flex: 1 1 auto; gap: 0; align-items: stretch; } .lkbar .lkcrew { gap: 7px; padding: 0 12px; } .lkbar .lkcrew .lkic.crew { width: 25px; height: 25px; } .lkbar .lkcrew b { font: 900 22px/1 var(--display); }
-.lkbar .lkmate { display: block; border-left: 2px solid #000; } .lkpals { display: flex; align-items: center; gap: inherit; } .lkbar .lkpals { margin-left: auto; align-items: stretch; } .lkbar .lkcrew { display: flex; align-items: center; } .lkcrew, .lkpals { cursor: help; }
+.lkbar .lkmate { display: block; border-left: 2px solid #000; } .mxwho .lkcrew { display: inline-flex; align-items: center; gap: 3px; } .mxwho .lkcrew b { font: 900 16px/1 var(--display); } .lkpals { display: flex; align-items: center; gap: inherit; } .lkbar .lkpals { margin-left: auto; align-items: stretch; } .lkbar .lkcrew { display: flex; align-items: center; } .lkcrew, .lkpals { cursor: help; }
 .lkbar .lkmini .lkmate .portrait { width: 40px !important; height: 100% !important; border: 0 !important; border-radius: 0; filter: grayscale(1) brightness(.75); } .lkbar .lkmini .lkmate.in .portrait { filter: none; box-shadow: inset 0 0 0 3px var(--accent); }
 </style>
 </head>
@@ -2035,12 +2035,12 @@ function crewMark(a) {
 function linkMini(a, solo) {
   var ls = linksOf(a.name); if (!ls.length || !G) return '';
   var crew = ls.filter(function (x) { return x.crew; })[0], hire = !solo && (G.phase === 'draft' || galOpen || !inCell(a));
-  var n = crew ? poolOf(crew.who).filter(inCell).length : 0, show = hire ? !!crew : n > 1;
+  var n = crew ? poolOf(crew.who).filter(inCell).length : 0, show = solo ? n > 1 : !!crew; // sur une carte, la crew et son compte sont toujours là ; dans le tableau d'une mission, seulement si quelqu'un d'autre de la crew est dans l'équipe
   var l = []; ls.forEach(function (x) { if (!x.crew) poolOf(x.who).forEach(function (p) { if (p.name !== a.name && l.indexOf(p) < 0 && (hire || inCell(p))) l.push(p); }); });
   l.sort(function (p, q) { return inCell(q) - inCell(p); });
   if (!show && !l.length) return '';
   return '<span class="lkmini" role="img" aria-label="Liens : ' + esc(ls.map(function (x) { return x.nom; }).join(', ')) + '">' +
-    (show ? '<span class="lkcrew' + (n ? ' in' : '') + '"' + lkTip([crew], a.name) + '>' + lkIcon(crew) + (hire && !galOpen && n ? '<b>' + n + '</b>' : '') + '</span>' : '') +
+    (show ? '<span class="lkcrew' + ((hire ? n : n > 1) ? ' in' : '') + '"' + lkTip([crew], a.name) + '>' + lkIcon(crew) + (galOpen ? '' : '<b>' + n + '</b>') + '</span>' : '') +
     // Deux bulles distinctes : le symbole ouvre la crew, les visages ouvrent le petit lien.
     (l.length ? '<span class="lkpals"' + lkTip(ls.filter(function (x) { return !x.crew; }), a.name) + '>' + l.slice(0, 2).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>' : '') + '</span>';
 }
@@ -3548,6 +3548,9 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.39', date: '31 décembre 2026', items: [
+    'Crew : le nombre d’agents de la crew dans l’équipe est toujours écrit à côté du symbole, sur toutes les cartes et dans le tableau d’une mission.'
+  ] },
   { v: '0.4.38', date: '31 décembre 2026', items: [
     'Révélation : le tampon Réussie ou Échouée tombe directement à sa place. Plus de grand tampon qui cache la planche, et une demi-seconde de moins par mission.'
   ] },
