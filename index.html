@@ -1367,8 +1367,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdslap { position: absolute; z-index: 20; display: grid; gap: 16px; width: 560px; transform-origin: 0 0; } .mbslap { left: 8px; right: 12px; bottom: 10px; z-index: 20; display: grid; gap: 8px; } .mbslap .legc { width: 100%; }
 :is(.bdslap, .mbslap) .legc { rotate: -3deg; box-shadow: 0 0 0 4px var(--accent), 12px 14px 0 4px #000; } .mbslap .legc { rotate: -2deg; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.bdslap, .mbslap) .legc.new { animation: legslap .24s cubic-bezier(.7, 0, 1, .7) .75s both; } @keyframes legslap { from { transform: scale(3.2) rotate(14deg); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }
-  :is(.bdstage, .mbi):has(:is(.bdslap, .mbslap)) { animation: slapshake .32s linear .99s; } @keyframes slapshake { 15% { transform: translate(-7px, 6px); } 35% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(2px, -2px); } }
+  :is(.bdslap, .mbslap) .legc.new { animation: legslap .24s cubic-bezier(.7, 0, 1, .7) .5s both; } @keyframes legslap { from { transform: scale(3.2) rotate(14deg); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }
+  :is(.bdstage, .mbi):has(:is(.bdslap, .mbslap)) { animation: slapshake .32s linear .74s; } @keyframes slapshake { 15% { transform: translate(-7px, 6px); } 35% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(2px, -2px); } }
 }
 /* La bande d'un préparatif : tout est vu de plus loin, donc les petits textes sont plus gros. */
 .bdstage.bdstrip { height: auto; } .bdcard.soon .bdstage { filter: brightness(.45); } .bdspot { position: absolute; pointer-events: none; }
@@ -1518,7 +1518,7 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .slot.filled { position: relative; } .slot .lkslot { position: absolute; right: 3px; bottom: 3px; z-index: 1; display: flex; align-items: stretch; gap: 3px; }
 .lkpairon { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border: 1px solid #0c1018; background: var(--link); color: #0c1018; font: 800 11px/14px var(--mono); }
 :root { --link: #80e4ed; } /* un petit lien actif : toujours cette couleur, jamais le jaune de la crew */ .lkrun > .lkic:not(.crew), .bdz.spare > .lkic, .mbf.two > .lkic { color: var(--link); } .lkrun .lknof { background: var(--link); }
-.lkpairon .lkic { width: 12px; height: 12px; } .mbf .lkpairon { padding: 2px 4px; }
+.lkpairon .lkic { width: 12px; height: 12px; } .mxlk .lkpairon { margin-right: 3px; } .mxlk .lkpairon:last-child { margin-right: 0; } .mbf .lkpairon { padding: 2px 4px; }
 .mxlk { position: absolute; left: 4px; top: 4px; display: flex; color: var(--accent); } .mxlk .lkic { width: 12px; height: 12px; } .mxc { position: relative; } .mxc.on .mxlk { color: #000; }
 .lkpill { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12.5px; font-weight: 600; } .lkpill .portrait { width: 20px; height: 24px; border-radius: 2px; }
 .lkwin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; padding: 9px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; } .lkwin i { color: var(--muted); } .lkwin .lkt { font-weight: 700; }
@@ -1533,7 +1533,7 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
 .lkbig.many .lkbp, .lkbig.many .lkbp img { width: 66px; } .lkbig.many .lkbp img { height: 80px; } .tip.rich .lkbig.many .lkbp span { font-size: 12px; } .lkbig.many .lkbf { gap: 8px; }
 .lkrun { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); cursor: help; } .lkrun > .lkic { width: 18px; height: 18px; margin-right: 2px; } .lkrun > .lkic.crew { width: 28px; height: 28px; margin-right: 4px; } .lkone { display: flex; flex-direction: column; width: 34px; background: #000; border: 2px solid #000; } .lkone .portrait { display: block; flex: none; width: 100% !important; height: 34px !important; margin: 0; border: 0 !important; border-radius: 0; } .lkone b { font: 800 15px/18px var(--display); text-align: center; color: var(--fine); } .lkone.up { border-color: var(--accent); } .lkone.up b { background: var(--accent); color: #000; }
-.lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk .lkic { display: none; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
+.lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk > .lkic { display: none; } .mx:not(.bd) .mxlk .lkpairon { padding: 0 2px; line-height: 10px; } .mx:not(.bd) .mxlk .lkpairon .lkic { width: 10px; height: 10px; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
 .lgp small { display: block; margin-top: 2px; color: var(--muted); font: 400 12px/1.2 var(--body); } .lgnone { color: var(--muted); }
 .bxway.on { background: var(--c, #e9ecf1); color: #000; font-weight: 700; box-shadow: none; } .bxway.on :is(span, svg, .ai) { color: #000 !important; } .bxway.on.s-corps { --c: var(--corps); } .bxway.on.s-esprit { --c: var(--esprit); } .bxway.on.s-ame { --c: var(--ame); } .bxway em { margin-left: 4px; padding: 2px 5px; background: #000; color: #fff; font: 700 10.5px/1 var(--body); text-transform: uppercase; letter-spacing: .03em; }
 .lkfaces { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; cursor: help; } .lkfaces .portrait { flex: none; width: 28px !important; height: 34px !important; margin: 0; border-radius: 2px; }
@@ -2065,6 +2065,8 @@ function supCards(r) {
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
 function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Joue après ' + l.who.map(function (p) { return p.name; }).join(', ') + ' : +' + l.v)) + '>' + lkIcon(LINKS[l.k]) + '+' + l.v + '</span>' : ''; }
 function pairActiveBadge(pal, withPortrait) { return '<span class="lkpairon" aria-label="Lien activé"' + tip(tipLines('Lien activé', pal.nom, 'Avec ' + pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + (withPortrait ? portrait({ n: pal.n }) : '') + '</span>'; }
+/* Ce qu'un lien donnerait à cet agent sur cette case : la chaîne du petit lien, puis le bonus de crew. Toujours dans le même coin, avec les mêmes dessins qu'en haut de la colonne. */
+function cellLinks(l, pal) { return l || pal ? '<i class="mxlk" aria-label="Avec un lien">' + (pal ? pairActiveBadge(pal, false) : '') + (l ? lkIcon(LINKS[l.k]) + '+' + l.v : '') + '</i>' : ''; }
 function slotLinks(l, pal) { return l || pal ? '<span class="lkslot">' + linkBadge(l) + (pal ? pairActiveBadge(pal, false) : '') + '</span>' : ''; }
 function linkPill(l) { return l ? '<span class="lkpill">' + lkIcon(LINKS[l.k]) + linkFaces(l) + '+' + l.v + '</span>' : ''; }
 function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
@@ -2251,8 +2253,9 @@ function linkHelp(G, a, m, ni) {
   return best;
 }
 /* Le petit lien de cet agent, si quelqu'un d'autre de ce lien est sur la mission : ils ne prennent alors aucune fatigue. */
-function pairHelp(G, a, m) {
-  var on = agentsIn(G, m).map(function (id) { return agentById(G, id); }).filter(function (o) { return o && o.id !== a.id; }), out = null;
+function pairHelp(G, a, m, ni) { // ni : si on plaçait a sur cette case. Celui qu'il y remplace ne compte plus, sauf s'il tient une autre case.
+  var ids = ni === undefined ? agentsIn(G, m) : m.nodes.map(function (x, k) { return k === ni ? '' : G.assign[key(m.id, k)]; }).filter(Boolean);
+  var on = ids.map(function (id) { return agentById(G, id); }).filter(function (o) { return o && o.id !== a.id; }), out = null;
   linksOf(a.name).forEach(function (x) { var o = !x.crew && !out && on.filter(function (y) { return x.who.indexOf(y.name) >= 0; })[0]; if (o) out = { id: o.id, n: o.n, name: o.name, nom: x.nom }; });
   return out;
 }
@@ -3651,6 +3654,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.73', date: '1er janvier 2027', items: ['Tableau d\'une mission : la chaîne turquoise du petit lien est aussi dans les cases de la rangée de l\'agent, comme le bonus de crew. Elle dit où il ne prendrait pas de fatigue.'] },
   { v: '0.4.72', date: '1er janvier 2027', items: ['Un tag légendaire gagné pendant un test : la grande carte du héros claque par-dessus la case, la même qu\'à la fin de la phase. Au jet suivant, elle laisse place à la petite plaque dans la pile de l\'agent.'] },
   { v: '0.4.71', date: '1er janvier 2027', items: ['Commentateurs : 116 nouvelles phrases, tirées des deux dernières parties. Mendoza, Givre, Lt. Dixon, Thiago Moura, Prince Faisal, Blanche, Edith Varga et Prof. Brandt ont maintenant les leurs.'] },
   { v: '0.4.70', date: '1er janvier 2027', items: ['Plus difficile : la grande mission de l\'acte 2 passe de difficulté 2 à 3.', 'Soutien reçu : l\'icône est jaune et à côté du pourcentage, plus sur le visage.', 'Petit lien actif : la chaîne est turquoise partout. Le jaune reste à la crew.', 'Téléphone : la plaque d\'un tag gagné ne touche plus le résultat.'] },
@@ -4913,7 +4917,7 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
       var cls = 'mxc' + (c.on ? ' on' : (G.assign[key(m.id, i)] ? ' taken' : '')) + (c.why && !c.on ? ' no' : '') + (!c.on && !c.why && best[i] !== null && !a.injured && !(r.at && r.at !== m.id) && c.bd.raw === best[i] ? ' best' : '') + (selNi === i ? ' col' : '') + (wait ? ' ask' : '');
       var gh = !c.on && ghost[i];
       return '<button class="' + cls + '"' + (gh ? gh.style : '') + ' data-act="cell" data-id="' + a.id + '" data-ni="' + i + '"' +
-        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + (linkPart(c.bd) ? '<i class="mxlk" aria-label="Avec un lien">' + lkIcon(LINKS[linkPart(c.bd).k]) + '+' + linkPart(c.bd).v + '</i>' : '') + '</button>';
+        tip(c.unk ? (c.why && !c.on ? c.why : tipLines(a.name + ' : case cachée', 'De ' + c.blind.lo + ' % à ' + c.blind.hi + ' % selon l\'action')) : tipLines(a.name + ' : ' + ACTION_BY_ID[shown[i].action].label, c.why && !c.on ? c.why : breakdownText(c.bd))) + '>' + (gh ? gh.img : '') + (c.unk ? '<small class="rng"' + oddTone((c.blind.lo + c.blind.hi) / 2) + '>' + blindText(c.blind) + '</small>' : '<span' + oddTone(chance(c.bd.target) * 100) + '>' + Math.round(chance(c.bd.target) * 100) + '</span>') + (markBoost(c.bd) ? '<i class="mxstar" aria-label="Avec une marque de légende">' + STAR + '</i>' : '') + cellLinks(linkPart(c.bd), G.cfg.fatigueOn && pairHelp(G, a, m, i)) + '</button>';
     }).join('');
     // Il a déjà joué cette mission et l'a ratée : une bande à la place de ses chiffres, qui ne servent plus.
     var done = !held && !a.injured && triedIt(G, m, a);
