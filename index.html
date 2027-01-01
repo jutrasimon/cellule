@@ -2129,7 +2129,7 @@ function slotsUsed(a) { return a.elements.reduce(function (n, id) { return n + E
 function whyNot(G, a, elId) {
   var e = ELEMENT_BY_ID[elId]; if (e.heal) return a.injured ? '' : 'N\'est pas blessé'; if (e.rest || e.hire) return 'Ne se donne pas à un agent';
   var have = build(a).keys;
-  if (!e.fx.some(function (f) { return !have[fxKey(f)]; })) return 'A déjà ces tags';
+  if (!e.fx.some(function (f) { return !f.flag || !have[fxKey(f)]; })) return 'A déjà ces tags'; // un savoir-faire ou une stat monte toujours d'un niveau (Simon, 1er janv.) ; un trait, on l'a ou non
   if (slotsUsed(a) + e.cost > slotsOf(a)) return 'Pas assez de place';
   return '';
 }
@@ -3639,6 +3639,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.63', date: '1er janvier 2027', items: ['Corrigé : un agent qui a déjà Discours peut reprendre Discours et passer à Discours 2. Pareil pour tous les savoir-faire et les stats, en récompense comme chez une recrue. Un trait, lui, ne se prend qu\'une fois.'] },
   { v: '0.4.62', date: '1er janvier 2027', items: ['Révélation, étiquettes sous un agent : « Crew +1 », « Avec Desmond : pas de fatigue », « Endurant : fatigue sans effet ». Elles remplacent les visages minuscules et « Fatigue 0 ».', 'Grande mission ratée : le texte rouge devient un encadré, avec un titre et ce qu\'il faut faire.', 'Rangée de ton équipe : « Libre » est en blanc ; le jaune reste aux agents placés sur la mission ouverte. Plus de « z0 » chez un Endurant.'] },
   { v: '0.4.61', date: '1er janvier 2027', items: ['Fin de partie, tableau par agent : le rang à gauche, l\'en-tête qui reste visible en défilant, la crew et son nombre, les emplacements libres, les points de soutien.', 'Détail des jets : l\'acte, et une étoile pour les grandes missions.', 'Nouvelle section « Crews et liens » : jets sauvés par le bonus de crew, fatigues évitées par les petits liens.', 'Valeur d\'un agent recalculée : une grande mission, un jet hors de son savoir-faire et des actions variées comptent plus ; un soutien à +2 compte double. Le chiffre est en proportion du meilleur, jamais deux pareils. Les points sont détaillés quand on ouvre l\'agent.', 'Notes de version : ce qui est nouveau depuis ta dernière visite est marqué, et un nombre le dit à côté de la version.', 'Commentateur : quand toute une équipe reçoit une marque, il ne nomme plus un seul agent.'] },
   { v: '0.4.60', date: '1er janvier 2027', items: ['Tableau d\'une grande mission : plus de défilement pour quelques pixels. Les colonnes se serrent un peu, et le contenu de chaque case y reste.', 'Étapes : images de la même taille, titres sur la même ligne. La pastille du joueur est au bas du portrait, et une fourchette comme 28–83 ne déborde plus.'] },
