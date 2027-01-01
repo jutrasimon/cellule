@@ -720,7 +720,7 @@ html.dlgopen { overflow: hidden; }
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
 .portrait.face { position: relative; } /* Une image réduite de plus de deux fois par le navigateur se dentelle : sous 32 px de large, la petite version (img/f/f.css, fait par facecss.py). */
-@media (min-width: 561px) { :is(.lg, .crewb, .slot, .sqwho, .lkmini, .lkpair, .lkpill, .lkfaces, .supbtn, .wsw, .wslot, .mxheld, .mbc, .mbf, .step.past, .agrow summary) .portrait.face { --fi: image-set(var(--fs, var(--fl)) 1x, var(--fm, var(--fl)) 2x); } :is(.bxs .slot, .lkbar, .mxwho .lkmini) .portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); } }
+@media (min-width: 561px) { :is(.lg, .crewb, .slot, .sqwho, .lkmini, .lkpair, .lkpill, .lkfaces, .supbtn, .wsw, .wslot, .mxheld, .mbc, .mbf, .step.past, .agrow summary) .portrait.face { --fi: image-set(var(--fs, var(--fl)) 1x, var(--fm, var(--fl)) 2x); } :is(.bxs .slot, .mxwho .lkmini) .portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); } .lkbar .portrait.face { --fi: image-set(var(--fk, var(--fl)) 1x, var(--fl) 2x); } }
 .sqwho .portrait.face { position: absolute; } /* la pastille reste accrochée au coin de sa case (la règle du dessus la décrochait) */
 .pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
@@ -1504,7 +1504,7 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .lkpill { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12.5px; font-weight: 600; } .lkpill .portrait { width: 20px; height: 24px; border-radius: 2px; }
 .lkwin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; padding: 9px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; } .lkwin i { color: var(--muted); } .lkwin .lkt { font-weight: 700; }
 .bdlk { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; background: #000; color: var(--accent); font: 800 30px/1 var(--display); } .bdlk .portrait { width: 44px; height: 50px; border-radius: 0; } .bdlk .lkic { width: 28px; height: 28px; }
-html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius: 0; box-shadow: var(--sh); } html.bdmode :is(.lkpair, .lkmini) .portrait { border: 1.5px solid #000; } html.bdmode .lkb { border-radius: 0; }
+html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius: 0; box-shadow: var(--sh); } html.bdmode :is(.lkpair, .lkmini) .portrait { border: 1.5px solid #000; } html.bdmode .lkb { border-radius: 0; } .plv { margin-left: 4px; font-weight: 800; }
 :is(.lkmini, .lkpair, .lkpill, .bdlk) .portrait { display: block; flex: none; margin: 0; }
 .lkmini .portrait { width: 24px !important; height: 28px !important; } .lkpair .portrait { width: 28px !important; height: 34px !important; } .lkpill .portrait { width: 22px !important; height: 26px !important; border-radius: 2px; } .bdlk .portrait { width: 46px !important; height: 54px !important; border: 0 !important; }
 .lkmini em { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1 var(--body); } .lkpair > span:not(.lkline) { flex: none; }
@@ -1789,7 +1789,7 @@ var FLAGS = {
   brasdroit: { label: 'Bras droit', desc: 'Donne +1 de plus quand il soutient' }
 };
 
-/* Tout est un tag, sauf les trois stats. Un tag, on l'a ou on ne l'a pas.
+/* Tout est un tag, sauf les trois stats. Savoir-faire et stat s'additionnent (niveau) ; un trait, on l'a ou on ne l'a pas.
    Trois familles : savoir-faire (un par action), stat (Corps +1, Esprit +1, Âme +1), trait.
    Un élément est l'objet nommé qui donne un ou plusieurs tags. */
 var ELEMENTS = [
@@ -1980,8 +1980,8 @@ function build(a) {
   a.elements.forEach(function (id) {
     ELEMENT_BY_ID[id].fx.forEach(function (f) {
       b.keys[fxKey(f)] = true;
-      if (f.skill) b.skills[f.skill] = true;
-      else if (f.stat) b.stat[f.stat] = 1;
+      if (f.skill) b.skills[f.skill] = (b.skills[f.skill] || 0) + 1; // deux fois le même tag : les bonus s'additionnent (Simon, 31 déc.)
+      else if (f.stat) b.stat[f.stat] += 1;
       else b.flags[f.flag] = true;
     });
   });
@@ -2261,7 +2261,7 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   var c = G.cfg, b = build(a), parts = [];
   parts.push({ label: STAT_LABEL[action.stat], v: a.stats[action.stat] + b.stat[action.stat], k: action.stat });
   if (c.baseBonus) parts.push({ label: 'base', v: c.baseBonus });
-  if (b.skills[action.id]) parts.push({ label: action.tag, v: c.tagBonus, k: action.stat });
+  var lv = b.skills[action.id]; if (lv) parts.push({ label: action.tag + (lv > 1 ? ' ' + lv : ''), v: c.tagBonus * lv, k: action.stat });
   if (b.flags.veteran) parts.push({ label: 'Vétéran', v: c.vetBonus });
   if (isFallback && b.flags.debrouillard) parts.push({ label: 'Débrouillard', v: c.fallbackBonus });
   if (c.fatigueOn && a.fatigue && fatigueCost(c, b, fatiguePoints(a))) parts.push({ label: b.flags.endurant ? 'Fatigué, Endurant' : 'Fatigué', v: -fatigueCost(c, b, fatiguePoints(a)) });
@@ -3305,14 +3305,14 @@ var TIP = {
     return tipLines(STAT_LABEL[k], STAT_WHAT[k], 'Actions : ' + acts);
   },
   action: function (id) { var a = ACTION_BY_ID[id]; return tipLines(a.label, 'Action de ' + STAT_LABEL[a.stat], a.what, 'Tag ' + a.tag + ' : +' + (G ? G.cfg : cfg).tagBonus); },
-  skill: function (id) { var a = ACTION_BY_ID[id]; return tipLines(a.label, 'Savoir-faire', '+' + (G ? G.cfg : cfg).tagBonus + ' aux tests de ' + a.label); },
-  statTag: function (k) {
+  skill: function (id, n) { var a = ACTION_BY_ID[id]; return tipLines(a.label + (n > 1 ? ' ' + n : ''), 'Savoir-faire', '+' + (G ? G.cfg : cfg).tagBonus * (n || 1) + ' aux tests de ' + a.label); },
+  statTag: function (k, n) {
     var acts = ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) { return a.label; }).join(' et ');
-    return tipLines(STAT_LABEL[k] + ' +1', '+1 en ' + acts);
+    return tipLines(STAT_LABEL[k] + ' +' + (n || 1), '+' + (n || 1) + ' en ' + acts);
   },
   flag: function (f) { var p = flagText(f).split(' : '); return tipLines(p[0], p[1].charAt(0).toUpperCase() + p[1].slice(1)); },
   key: function (key) { var p = key.split(':'); if (p[0] === 'lien') { var x = linkByKey(key); return tipLines(x.nom, linkTxt(x)); } return p[0] === 'skill' ? TIP.skill(p[1]) : (p[0] === 'stat' ? TIP.statTag(p[1]) : (p[0] === 'state' ? (p[1] === 'injured' ? TIP.injured() : TIP.fatigue()) : TIP.flag(p[1]))); },
-  fx: function (f) { return f.skill ? TIP.skill(f.skill) : (f.stat ? TIP.statTag(f.stat) : TIP.flag(f.flag)); },
+  fx: function (f, n) { return f.skill ? TIP.skill(f.skill, n) : (f.stat ? TIP.statTag(f.stat, n) : TIP.flag(f.flag)); },
   fatigue: function (cost) { return tipLines('Fatigué', cost === 0 ? 'Pas d\'effet pour l\'instant' : '−' + (cost === undefined ? (G ? G.cfg : cfg).fatigueMalus : cost) + ' à tous les tests', 'Chaque point de fatigue s\'ajoute', 'Une ronde à la base retire tout'); },
   injured: function () { return tipLines('Blessé', 'Ne part plus en mission', 'Revient au début du prochain acte'); },
   secours: function () { return tipLines('Secours', 'Après un échec, le même agent tente une autre action', 'Secours raté : l\'agent est blessé, la mission est à refaire'); },
@@ -3355,7 +3355,7 @@ function pillHtml(k, label, opts) {
   opts = opts || {};
   var cls = 'pill' + (k ? ' t-' + k : '') + (opts.cls ? ' ' + opts.cls : '') + (opts.off ? ' off' : '') + (opts.on ? ' pick' : '');
   // opts.count : un nombre d'agents, écrit dans la pastille même, après un trait fin. La pastille reste un seul objet compact.
-  var body = (opts.icon ? aIcon(opts.icon) : opts.svg || '') + '<span class="pl">' + esc(label) + '</span>' + (opts.count != null ? '<span class="pcount">' + agentsN(opts.count) + '</span>' : '');
+  var body = (opts.icon ? aIcon(opts.icon) : opts.svg || '') + '<span class="pl">' + esc(label) + '</span>' + (opts.lv > 1 ? '<b class="plv">' + opts.lv + '</b>' : '') + (opts.count != null ? '<span class="pcount">' + agentsN(opts.count) + '</span>' : '');
   if (opts.act) return '<button class="' + cls + '" data-act="' + opts.act + '" data-id="' + esc(opts.id) + '" aria-pressed="' + (opts.on ? 'true' : 'false') + '"' + (opts.disabled ? ' disabled' : '') + tip(opts.tip) + '>' + body + '</button>';
   return '<span class="' + cls + '"' + tip(opts.tip) + '>' + body + '</span>';
 }
@@ -3372,10 +3372,16 @@ function tagInfo(key) {
   return { k: '', label: FLAGS[p[1]].label, icon: p[1] };
 }
 
-function fxPill(f) {
+/* Les tags d'un agent, chacun une fois, avec son niveau (n). Un trait n'a pas de niveau. */
+function fxOf(a) {
+  var l = [], by = {};
+  a.elements.forEach(function (id) { ELEMENT_BY_ID[id].fx.forEach(function (f) { var k = fxKey(f); if (by[k]) { if (!f.flag) by[k].n++; } else l.push(by[k] = { f: f, k: k, n: 1 }); }); });
+  return l;
+}
+function fxPill(f, n) {
   var dr = directOf(f); if (dr) return pillHtml('', dr.name, { cls: 'heal', tip: tipLines(dr.name, dr.what, 'Ne prend aucun emplacement') });
-  if (f.skill) return pillHtml(ACTION_BY_ID[f.skill].stat, ACTION_BY_ID[f.skill].tag, { tip: TIP.fx(f), icon: f.skill });
-  if (f.stat) return sPill(f.stat, STAT_LETTER[f.stat] + ' +1', false, TIP.fx(f)); // la lettre de la stat, comme sur la carte : C, E, Â
+  if (f.skill) return pillHtml(ACTION_BY_ID[f.skill].stat, ACTION_BY_ID[f.skill].tag, { tip: TIP.fx(f, n), icon: f.skill, lv: n });
+  if (f.stat) return sPill(f.stat, STAT_LETTER[f.stat] + ' +' + (n || 1), false, TIP.fx(f, n)); // la lettre de la stat, comme sur la carte : C, E, Â
   return pillHtml('', FLAGS[f.flag].label, { tip: TIP.fx(f), icon: f.flag });
 }
 /* Un élément se montre par les tags qu'il donne, partout de la même façon. Le nom de l'objet et la phrase d'effet
@@ -3419,7 +3425,8 @@ function statsHtml(a, was) { // was : l'agent avant la récompense choisie ; une
 function tagsHtml(a, noState, was) { // noState : l'état est déjà sur le portrait (z, +)
   var out = '';
   var fresh = function (h) { return h.replace('class="pill', 'class="pill newtag'); };
-  a.elements.forEach(function (id, i) { ELEMENT_BY_ID[id].fx.forEach(function (f) { out += was && i >= was.elements.length ? fresh(fxPill(f)) : fxPill(f); }); });
+  var old = {}; if (was) fxOf(was).forEach(function (x) { old[x.k] = x.n; });
+  fxOf(a).forEach(function (x) { var h = fxPill(x.f, x.n); out += was && old[x.k] !== x.n ? fresh(h) : h; }); // un tag nouveau, ou qui monte d'un niveau, est marqué
   marksOf(a).forEach(function (id) { out += was && !hasMark(was, id) ? fresh(markPill(id)) : markPill(id); });
   if (!noState) out += statePills(a);
   return '<div class="pills' + (out.split('class="pill').length > 5 ? ' lots' : '') + '">' + out + '</div>'; // lots : là où la place manque, les icônes seules
@@ -3454,10 +3461,9 @@ function ownerTag(a) {
 function portrait(a, size) {
   if (!a.n) return '';
   var f = (a.n < 10 ? '0' : '') + a.n + '.webp', src = 'img/' + f, tag = ownerTag(a);
-  // Une grande image réduite d'un coup par le navigateur se dentelle : on lui donne une version proche de la taille affichée, selon l'écran (1x, 2x, 3x).
-  var set = size === 'lg' ? '' : ' srcset="img/m/' + f + ' 1x, ' + src + ' 2x"', bg = 'url(img/f/' + f + ')';
+  var bg = 'url(img/f/' + f + ')';
   // petit portrait : img/f, un visage cadré par personnage (face.py) ; ailleurs, le personnage entier
-  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt=""' + (galOpen ? ' loading="lazy"' : ' decoding="sync"') + ' draggable="false">' + (tag ? tag + '</span>' : '')
+  return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '" alt=""' + (galOpen ? ' loading="lazy"' : ' decoding="sync"') + ' draggable="false">' + (tag ? tag + '</span>' : '')
     : '<span class="portrait face f' + f.slice(0, 2) + '" style="--fl:' + bg + '">' + tag + '</span>';
 }
 /* L'agent tel qu'il sera une fois la récompense donnée. Les mêmes règles que giveReward : la carte d'aperçu est la vraie carte d'après, pas un dessin à part. */
@@ -3594,6 +3600,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.52', date: '31 décembre 2026', items: ['Deux fois le même tag : les bonus s\'additionnent, et le tag s\'écrit une seule fois avec son niveau. « Négociation 2 » donne +4 au lieu de +2. Avant, le deuxième ne comptait pas.', 'Grands portraits des cartes : ils ne sont plus flous, la bonne taille d\'image est choisie selon la carte.'] },
   { v: '0.4.51', date: '31 décembre 2026', items: ['Résolution : le tampon de verdict passe devant toutes les cases.', 'Recrue : le bouton de fiche grandit avec la carte.'] },
   { v: '0.4.50', date: '31 décembre 2026', items: ['Petits portraits : dessinés à la bonne taille, ils ne sont plus crénelés.', 'Tableau d\'une mission : le visage du petit lien est plus grand, pleine hauteur, comme sur les cartes.', 'À côté du bouton Prêt : les agents des autres joueurs aussi, avec combien ils en ont de libres.', 'Une mission prête a une étiquette blanche, sans contour vert. Le vert reste à la difficulté. Même blanc pour un joueur prêt.'] },
   { v: '0.4.49', date: '31 décembre 2026', items: ['Petits portraits : un seul fichier par visage au lieu de deux. Rien ne change à l\'écran.'] },
@@ -4377,7 +4384,7 @@ function rulesHtml() {
     '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.baseBonus + ' de base, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
     (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
     (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
-    '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Un tag, on l\'a ou on ne l\'a pas. Les éléments sont les objets qui donnent les tags.</p>' +
+    '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Deux fois le même tag de savoir-faire ou de stat : les bonus s\'additionnent, et le tag porte son niveau (Négociation 2). Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' par le talent seul, ' + pct(c.maxTarget) + ' avec les points, le soutien' + (c.crewOver !== 0 ? ', la crew' : '') + ', le Duo ou le bonus d\'un préparatif' : pct(c.maxTarget)) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
     '<p>La fatigue se compte en points, et chaque point coûte ' + c.fatigueMalus + ' à tous les tests. Un point quand un test réussit de justesse (le dé tombe sur la cible ou un de moins) ou rate, secours compris, et un de plus pour chaque jet de secours. Elle tombe tout de suite, pendant la mission, et elle s\'empile. Une ronde à la base la retire toute.</p>' +
@@ -6525,7 +6532,7 @@ function morphAttrs(a, b) {
     if (n === 'checked') a.checked = true;
   }
   l = a.attributes;
-  for (i = l.length - 1; i >= 0; i--) { n = l[i].name; if (!b.hasAttribute(n) && !(n === 'open' && a.nodeName === 'DETAILS')) { a.removeAttribute(n); if (n === 'checked') a.checked = false; } }
+  for (i = l.length - 1; i >= 0; i--) { n = l[i].name; if (!b.hasAttribute(n) && !(n === 'open' && a.nodeName === 'DETAILS') && !(n === 'srcset' && a.nodeName === 'IMG')) { a.removeAttribute(n); if (n === 'checked') a.checked = false; } }
 }
 function morphKids(a, b) {
   var cur = a.firstChild, nw = b.firstChild, next, k, f;
@@ -6547,6 +6554,13 @@ function morphUnder(a, b) {
   if (isU(y) && x && !isU(x)) { var w = document.createElement('div'); w.className = 'under'; a.insertBefore(w, a.firstChild); while (w.nextSibling) w.appendChild(w.nextSibling); }
   else if (isU(x) && y && !isU(y)) { while (a.lastChild !== x) a.removeChild(a.lastChild); while (x.firstChild) a.insertBefore(x.firstChild, x); a.removeChild(x); }
   x = a.firstElementChild; y = b.firstElementChild; if (isU(x) && isU(y)) morphUnder(x, y);
+}
+/* Un portrait de carte s'étire avec sa carte : trop petite, l'image est floue ; trop grande, elle se dentelle. On mesure, puis on prend la bonne : 180, 360 ou 630 px. */
+var PIC_W = [[180, 'img/m/'], [360, 'img/'], [630, 'img/hd/']];
+function fitPics() {
+  var l = document.querySelectorAll('img.portrait'), d = window.devicePixelRatio || 1, todo = [], i;
+  for (i = 0; i < l.length; i++) { var w = Math.max(l[i].clientWidth, l[i].clientHeight * .75) * d; if (w) todo.push([l[i], (PIC_W.filter(function (x) { return x[0] >= w * .95; })[0] || PIC_W[2])[1]]); }
+  todo.forEach(function (t) { var s = t[1] + t[0].getAttribute('src').split('/').pop(); if (t[0].getAttribute('srcset') !== s) t[0].setAttribute('srcset', s); });
 }
 function paint(out) {
   var app = document.getElementById('app'), view = [galOpen, galPick, galTab, G.phase, G.round, !!G.peek, G.sheet === true].join('|');
@@ -6585,7 +6599,7 @@ function render() {
   if (out !== lastHtml) { paint(out); lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
-  bdCam(); markPop();
+  fitPics(); bdCam(); markPop();
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2) mxr2.scrollLeft = mxOpen === (G && G.open) ? mxScroll : 0; // même mission : on reste où on était
   var pb2 = document.getElementById('popbody'); if (pb2) pb2.scrollTop = mxOpen === (G && G.open) ? pbScroll : 0;
@@ -7556,7 +7570,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointercancel', onTipUp);
   document.addEventListener('scroll', function (e) { if (!tipEl || e.target !== tipEl) hideTip(); }, true);
   document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
-  window.addEventListener('resize', mxShade); window.addEventListener('resize', supPlace); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
+  window.addEventListener('resize', mxShade); window.addEventListener('resize', fitPics); window.addEventListener('resize', supPlace); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
   var wideWas = window.innerWidth >= 900; window.addEventListener('resize', function () { var w = window.innerWidth >= 900; if (w !== wideWas) { wideWas = w; if (G && G.open) render(); } }); // la planche d'attribution n'existe qu'en large
   window.addEventListener('resize', function () { if (G && G.phase === 'resolve') { render(); bdCam(true); } });
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
