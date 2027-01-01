@@ -852,6 +852,11 @@ th { color: var(--muted); font-weight: 500; }
 .chart { padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .chart h3 { font-size: var(--fs-2); }
 .chbox { position: relative; height: 260px; }
+.rgrid { margin-top: 14px; } .rgbox { overflow-x: auto; } .rgbox table { width: 1px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; } .rgbox :is(th, td) { width: 54px; padding: 0; border: 0; background: none; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.rgbox tr > :first-child { position: sticky; left: 0; z-index: 1; width: 190px; padding-right: 10px; background: var(--panel); text-align: left; } .rgwho { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 14px; } .rgwho > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rgwho .portrait { flex: none; width: 28px; height: 32px; margin: 0; }
+.rgbox td i { display: grid; place-items: center; height: 32px; font: 700 15px/1 var(--mono); } .rgbox .act { padding-left: 14px; width: 68px; } .rgbox .day { color: var(--accent); } .rgbox .day svg { width: 11px; height: 11px; margin-right: 2px; } .rgbox .tot { width: 66px; font-family: var(--mono); font-size: 15px; color: var(--ink); } .rgbox thead .tot { font-family: inherit; font-size: 13px; color: var(--muted); } .rgbox tfoot :is(th, td) { padding-top: 6px; }
+.rgbox .n0 { background: #1d2127; color: #6d7681; } .rgbox .n1 { background: #49515b; color: #fff; } .rgbox .n2 { background: #87919b; color: #000; } .rgbox .n3 { background: #c3cad1; color: #000; } .rgbox .n4 { background: #fff; color: #000; }
+@media (max-width: 720px) { .rgbox :is(th, td) { width: 26px; } .rgbox .act { width: 34px; padding-left: 8px; } .rgbox tr > :first-child { width: 46px; padding-right: 6px; } .rgwho > span:last-child { display: none; } .rgbox .tot { width: 42px; } .rgbox td i { height: 30px; } }
 .agtable { display: flex; flex-direction: column; }
 .aghead, .agrow summary { display: grid; grid-template-columns: 30px minmax(120px, 1fr) repeat(6, minmax(52px, 96px)); gap: 0 10px; align-items: center; }
 .agsort { all: unset; cursor: pointer; text-align: left; } .agsort:hover, .agsort.on { color: var(--ink); } .agsort.on { font-weight: 700; }
@@ -2728,7 +2733,7 @@ function startRun(G) {
   G.roster = G.candidates.filter(function (a) { return G.picked[a.id]; });
   G.candidates = [];
   G.round = 1; G.phase = 'plan';
-  G.roster.forEach(function (a) { jot(a, { t: 'join' }); });
+  G.roster.forEach(function (a) { jot(a, { t: 'join', start: true }); });
   spawnMissions(G);
   G.roundStart = Date.now();
 }
@@ -3640,6 +3645,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.69', date: '1er janvier 2027', items: ['Écran de fin : nouvelle grille « Jets par agent ». Une ligne par agent, une colonne par ronde, le nombre de jets dans chaque case.'] },
   { v: '0.4.68', date: '1er janvier 2027', items: ['Écran de fin : la valeur d\'un agent montre tout son calcul, ligne par ligne (combien de fois, et ce que ça vaut), au survol du chiffre et en ouvrant l\'agent.'] },
   { v: '0.4.67', date: '1er janvier 2027', items: ['Écran de fin : un soutien vaut 1 point au lieu de 0,5 dans la valeur d\'un agent.'] },
   { v: '0.4.66', date: '1er janvier 2027', items: ['Choix d\'un soutien : « Fatigué » et « Libre » ne sont plus écrits sous les noms, ça ne change rien au soutien.'] },
@@ -6279,6 +6285,23 @@ function agentStats(G) {
 function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length; }).sort(function (x, y) { return x.rank - y.rank; })[0]; }
 function rankText(x, N) { return (x.rank === 1 ? '1er' : x.rank + 'e') + ' sur ' + N; }
 /* Le chiffre de valeur : toujours la même boîte noire ; en jaune pour le meilleur de toute la partie. */
+/* Les jets par agent et par ronde (Simon, 1er janv.) : une ligne par agent, une colonne par ronde, la case s'éclaircit avec le nombre de jets, secours compris.
+   Une case vide : l'agent n'était pas encore là. Un point : il était là et n'a rien lancé. */
+function rollGrid(stats, rs) {
+  var list = stats.slice().sort(function (p, q) { return q.tests.length - p.tests.length || p.rank - q.rank; });
+  var head = rs.map(function (x) { var day = isDay(G, x.round); return '<th class="' + (isActStart(G, x.round) && x.round > 1 ? 'act' : '') + (day ? ' day' : '') + '"' + tip(tipLines('Ronde ' + x.round, day ? 'Grande mission' : '')) + '>' + (day ? STAR : '') + x.round + '</th>'; }).join('');
+  var line = function (x) {
+    var join = (x.a.log || []).filter(function (e) { return e.t === 'join'; })[0], from = !join || join.start ? 0 : join.r + 1;
+    return '<tr><th scope="row"><span class="rgwho">' + portrait(x.a) + '<span>' + esc(x.a.name) + '</span></span></th>' + rs.map(function (o) {
+      var t = x.tests.filter(function (y) { return y.round === o.round; }), n = t.length, ok = t.filter(function (y) { return y.outcome !== 'fail'; }).length, fb = t.filter(function (y) { return y.fallback; }).length;
+      var cls = n ? 'n' + Math.min(4, n) : o.round < from ? 'out' : 'n0';
+      return '<td class="' + (isActStart(G, o.round) && o.round > 1 ? 'act' : '') + '"><i class="' + cls + '"' + tip(cls === 'out' ? '' : tipLines(x.a.name + ', ronde ' + o.round, n ? plural(n, 'jet', 'jets') + ', ' + plural(ok, 'réussi', 'réussis') : 'Aucun jet', fb ? 'Dont ' + fb + ' au secours' : '')) + '>' + (n || (cls === 'n0' ? '·' : '')) + '</i></td>';
+    }).join('') + '<td class="tot">' + x.tests.length + '</td></tr>';
+  };
+  var all = function (o) { return stats.reduce(function (k, x) { return k + x.tests.filter(function (y) { return !o || y.round === o.round; }).length; }, 0); };
+  return '<div class="chart rgrid"><h3>Jets par agent</h3><div class="rgbox"><table><thead><tr><th>Ronde</th>' + head + '<th class="tot">Total</th></tr></thead><tbody>' + list.map(line).join('') + '</tbody><tfoot><tr><th scope="row">Total</th>' +
+    rs.map(function (o) { return '<td class="' + (isActStart(G, o.round) && o.round > 1 ? 'act' : '') + '">' + all(o) + '</td>'; }).join('') + '<td class="tot">' + all() + '</td></tr></tfoot></table></div></div>';
+}
 function num2(v) { return String(Math.round(Math.abs(v) * 100) / 100).replace('.', ','); }
 function ptSign(v) { return (v < 0 ? '−' : '') + num2(v); }
 function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines.apply(null, ['Valeur ' + x.pc + ' : ' + num2(x.val) + ' points'].concat(x.pts.map(function (y) { return y[0] + ' : ' + ptSign(y[1]) + ' (' + y[2] + ')'; })))) + '>' + x.pc + '</b>'; }
@@ -6428,7 +6451,7 @@ function viewEnd() {
     playerStatsHtml(agentStats(G)) +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
-      '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
+      '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' + rollGrid(agentStats(G), rs) : '') +
     '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » est sur 100, en proportion du meilleur de la partie ; ses points sont détaillés quand tu ouvres l\'agent.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     crewBilan() + '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
