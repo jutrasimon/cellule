@@ -1410,7 +1410,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .barbtns { display: flex; gap: 6px; }
 .modebtn { display: inline-flex; align-items: center; gap: 7px; height: 32px; white-space: nowrap; } .modebtn svg, .modeico svg { width: 15px; height: 15px; }
 .hud .hudrow { align-items: center; } .hudrow > .modebtn { margin-left: auto; } .hudrow > .modebtn + .netchip { margin-left: 0; } .hud .hudrow > .netchip, .hud .hudrow > .menu { height: 32px; } .verchip { height: 26px; }
-.tabs { align-items: flex-end; } .projbtn { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 7px auto; }
+.tabs { align-items: flex-end; } .projbtn { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 7px auto; } @media (max-width: 420px) { .tabs .projbtn { padding-left: 8px; padding-right: 8px; gap: 4px; font-size: 12px; } }
 .folds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; } .folds.open { grid-template-columns: minmax(0, 1fr); } @media (max-width: 760px) { .folds { grid-template-columns: minmax(0, 1fr); } }
 .setup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; } .sgroup { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; min-width: 0; } .sgroup + .sgroup { border-left: 1px solid var(--line); }
 .setup .dfield { flex: none; display: grid; gap: 6px; } .dlab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink); } .dlab small { font-size: 11.5px; font-weight: 400; color: var(--fine); }
@@ -3600,6 +3600,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.53', date: '31 décembre 2026', items: ['Chance de la mission : « secours compris » est écrit à côté du chiffre. C\'est pourquoi elle peut dépasser la chance d\'une case seule.', 'Prof. Brandt : son petit portrait est resserré sur son visage.', 'Téléphone, en solo : le bouton Projection ne dépasse plus de l\'écran.'] },
   { v: '0.4.52', date: '31 décembre 2026', items: ['Deux fois le même tag : les bonus s\'additionnent, et le tag s\'écrit une seule fois avec son niveau. « Négociation 2 » donne +4 au lieu de +2. Avant, le deuxième ne comptait pas.', 'Grands portraits des cartes : ils ne sont plus flous, la bonne taille d\'image est choisie selon la carte.'] },
   { v: '0.4.51', date: '31 décembre 2026', items: ['Résolution : le tampon de verdict passe devant toutes les cases.', 'Recrue : le bouton de fiche grandit avec la carte.'] },
   { v: '0.4.50', date: '31 décembre 2026', items: ['Petits portraits : dessinés à la bonne taille, ils ne sont plus crénelés.', 'Tableau d\'une mission : le visage du petit lien est plus grand, pleine hauteur, comme sur les cartes.', 'À côté du bouton Prêt : les agents des autres joueurs aussi, avec combien ils en ont de libres.', 'Une mission prête a une étiquette blanche, sans contour vert. Le vert reste à la difficulté. Même blanc pour un joueur prêt.'] },
@@ -4743,7 +4744,7 @@ function oddsText(m) {
 function oddsHtml(m) {
   var c = oddsText(m), blind = m.nodes.some(function (nd) { return nd.hidden; });
   if (!c) return '<div class="mxodds off"></div>';
-  return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute' + (blind ? '\nÉtape inconnue : du pire au meilleur cas' : ''))) + '><b>' + c + '</b><span>de réussir la mission</span></div>';
+  return '<div class="mxodds"' + tip(tipLines('Chance de réussir toute la mission', 'Avec les secours, et la fatigue que chaque jet ajoute' + (blind ? '\nÉtape inconnue : du pire au meilleur cas' : ''))) + '><b>' + c + '</b><span>de réussir, secours compris</span></div>';
 }
 /* Sur téléphone, plus de trois colonnes ne tiennent pas : on remplit une étape à la fois. Même calcul, mêmes gestes que le tableau, une seule colonne montrée.
    stepAt : l'étape regardée, gardée quand tout est rempli et que plus rien n'est choisi. */
