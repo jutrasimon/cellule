@@ -1503,7 +1503,9 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .lkpair .lkt { margin-left: 8px; } .lkpair .lkt b { font-family: var(--mono); }
 .lkpair.on { color: var(--ink); } .lkpair.on .portrait { box-shadow: 0 0 0 2px var(--accent); } .lkpair.on .lkline { background: var(--accent); } .lkpair.on .lkline > * { background: var(--accent); color: #000; } .lkpair.on .lkt b { color: var(--accent); }
 .lkb { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: #000; font: 700 11px/14px var(--mono); } .lkb .lkic { width: 11px; height: 11px; } .lkb .lkic.crew { width: 14px; height: 14px; stroke-width: 2; }
-.slot.filled { position: relative; } .slot .lkb { position: absolute; right: 3px; bottom: 3px; z-index: 1; }
+.slot.filled { position: relative; } .slot .lkslot { position: absolute; right: 3px; bottom: 3px; z-index: 1; display: flex; align-items: stretch; gap: 3px; }
+.lkpairon { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border: 1px solid #0c1018; background: #80e4ed; color: #0c1018; font: 800 11px/14px var(--mono); }
+.lkpairon .lkic { width: 12px; height: 12px; } .mbf .lkpairon { padding: 2px 4px; }
 .mxlk { position: absolute; left: 4px; top: 4px; display: flex; color: var(--accent); } .mxlk .lkic { width: 12px; height: 12px; } .mxc { position: relative; } .mxc.on .mxlk { color: #000; }
 .lkpill { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12.5px; font-weight: 600; } .lkpill .portrait { width: 20px; height: 24px; border-radius: 2px; }
 .lkwin { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; padding: 9px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; } .lkwin i { color: var(--muted); } .lkwin .lkt { font-weight: 700; }
@@ -2023,7 +2025,8 @@ function supCards(r) {
 }
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
 function linkBadge(l) { return l ? '<span class="lkb"' + tip(tipLines(l.nom, 'Joue après ' + l.who.map(function (p) { return p.name; }).join(', ') + ' : +' + l.v)) + '>' + lkIcon(LINKS[l.k]) + '+' + l.v + '</span>' : ''; }
-function slotLinks(l, pal) { return !pal ? linkBadge(l) : '<span class="lkb"' + tip(tipLines(pal.nom, 'Avec ' + pal.name + ' : pas de fatigue', l ? l.nom + ' : +' + l.v : '')) + '>' + (l ? lkIcon(LINKS[l.k]) + '+' + l.v + ' ' : '') + LINK_ICON + '<s>z</s></span>'; }
+function pairActiveBadge(pal, withPortrait) { return '<span class="lkpairon" aria-label="Lien activé"' + tip(tipLines('Lien activé', pal.nom, 'Avec ' + pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + (withPortrait ? portrait({ n: pal.n }) : '') + '</span>'; }
+function slotLinks(l, pal) { return l || pal ? '<span class="lkslot">' + linkBadge(l) + (pal ? pairActiveBadge(pal, false) : '') + '</span>' : ''; }
 function linkPill(l) { return l ? '<span class="lkpill">' + lkIcon(LINKS[l.k]) + linkFaces(l) + '+' + l.v + '</span>' : ''; }
 function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
@@ -3604,6 +3607,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.56', date: '31 décembre 2026', items: ['Le lien activé a son propre badge, séparé de celui de la crew.'] },
   { v: '0.4.55', date: '31 décembre 2026', items: ['Résolution : les tags gagnés sont sous la planche pour laisser le résultat du jet visible.'] },
   { v: '0.4.54', date: '31 décembre 2026', items: ['Cartes de préparatif : une icône sur le portrait indique quel agent reçoit du soutien.'] },
   { v: '0.4.53', date: '31 décembre 2026', items: ['Chance de la mission : « secours compris » est écrit à côté du chiffre. C\'est pourquoi elle peut dépasser la chance d\'une case seule.', 'Prof. Brandt : son petit portrait est resserré sur son visage.', 'Téléphone, en solo : le bouton Projection ne dépasse plus de l\'écran.'] },
@@ -5809,7 +5813,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var say = landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
   var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue ' + fatNum(fatigueCost(G.cfg, build(a), fNow)) + '</span>' : '') +
-    (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
+    (landed && rec.spared === 'lien' ? '<span class="mbf ok">' + pairActiveBadge(rec.pal, true) + '</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
   return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '</b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
