@@ -1165,7 +1165,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .cph .state { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; line-height: 13px; background: #000; color: #fff; font-size: 11px; font-weight: 700; } .cph .state.ok, .cph .state.want { color: var(--accent); } .cph .state.bad { color: #ff8d98; }
 .cpf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 6px 7px; } .cslots { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
 .cslot { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: 36px 15px; flex: 1 1 0; min-width: 0; max-width: 58px; background: #e6e9ec; } .cslot .sq { width: 20px; height: 36px; border: 0; border-radius: 0; background: #0c1018; } .cslot .sq .ai { width: 14px; height: 14px; } .cslot .sq.unk { --c: #c9d2da; } .cslot .portrait { position: static; width: 100%; height: 36px; border-radius: 0; } .cslot .owntag { left: 0; right: auto; top: auto; bottom: 0; width: 20px; height: 15px; margin: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9.5px; } /* la pastille du joueur est sous l'agent, jamais sur son visage */
-.cslot .csupport { position: absolute; top: 1px; right: 1px; z-index: 2; display: grid; place-items: center; width: 16px; height: 16px; box-sizing: border-box; border: 1px solid #0c1018; background: #5ee39a; color: #0c1018; pointer-events: none; }
+.cslot .csupport { grid-column: 1; grid-row: 2; display: grid; place-items: center; background: #0c1018; color: var(--accent); pointer-events: none; }
 .cslot .csupport svg { width: 13px; height: 13px; }
 .cslot .pc { grid-column: 2; font: 700 11.5px/15px var(--mono); text-align: center; white-space: nowrap; } .cslot.void { background: none; box-shadow: inset 0 0 0 1.5px #aab3bb; } .cslot.void .sq { height: 51px; grid-row: 1 / 3; } .cslot.want { background: var(--accent); box-shadow: inset 0 0 0 2px #000; }
 .cpm { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; font-weight: 700; color: #2c343b; } .cpm .bad { color: #a3101f; }
@@ -1363,7 +1363,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .mkp { display: grid; justify-items: end; gap: 1px; padding: 6px 14px 8px; background: var(--accent); color: #000; border: 4px solid #000; font: 900 42px/.95 var(--display); text-transform: uppercase; white-space: nowrap; }
 .mkp small { display: flex; align-items: center; gap: 5px; font-size: 24px; font-weight: 800; } .mkp small svg { width: 18px; height: 18px; } .mkp b { display: flex; align-items: center; gap: 8px; font-weight: 900; } .mkp .ai { width: 32px; height: 32px; margin: 0; }
 .bdps.sm .mkp { padding-inline: 10px; font-size: 37px; } .bdps.sm .mkp .ai { display: none; }
-.mbwho .mkp { padding: 3px 12px 4px; border-width: 3px; border-right: 0; font-size: 21px; } .mbwho .mkp small { font-size: 13px; } .mbwho .mkp small svg { width: 11px; height: 11px; } .mbwho .mkp b { gap: 5px; } .mbwho .mkp .ai { width: 17px; height: 17px; }
+.mbwho .mkp { padding: 3px 12px 4px; border-width: 3px; border-right: 0; font-size: 21px; } .mbwho .mkp small { font-size: 13px; } .mbwho .mkp small svg { width: 11px; height: 11px; } .mbwho .mkp b { gap: 5px; } .mbwho .mkp .ai { display: none; }
 @media (prefers-reduced-motion: no-preference) { .mkp.new { animation: markwin .5s cubic-bezier(.2, 1.5, .4, 1) .2s both; transform-origin: 100% 100%; } }
 /* La bande d'un préparatif : tout est vu de plus loin, donc les petits textes sont plus gros. */
 .bdstage.bdstrip { height: auto; } .bdcard.soon .bdstage { filter: brightness(.45); } .bdspot { position: absolute; pointer-events: none; }
@@ -1511,7 +1511,8 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .mx.bd .mxwho .lkpals:has(.lkmate + .lkmate) .portrait.face { background-position: 50% 45%; } /* Un visage de lien, partout le même : fond sombre uni, en gris si la personne n'est pas dans la cellule. */ :is(.lkmate, .lkpair, .lkpairon, .lkpill, .lkrun, .lkone, .bdlk, .mbc) .portrait { background-color: #222a33; } :is(.lkmini, .lkfaces) .lkmate:not(.in) .portrait, .lkpair > :not(.here) .portrait, .lkbp:not(.in) img { filter: grayscale(1) brightness(1.05); }
 .lkb { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: #000; font: 700 11px/14px var(--mono); } .lkb .lkic { width: 11px; height: 11px; } .lkb .lkic.crew { width: 14px; height: 14px; stroke-width: 2; }
 .slot.filled { position: relative; } .slot .lkslot { position: absolute; right: 3px; bottom: 3px; z-index: 1; display: flex; align-items: stretch; gap: 3px; }
-.lkpairon { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border: 1px solid #0c1018; background: #80e4ed; color: #0c1018; font: 800 11px/14px var(--mono); }
+.lkpairon { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border: 1px solid #0c1018; background: var(--link); color: #0c1018; font: 800 11px/14px var(--mono); }
+:root { --link: #80e4ed; } /* un petit lien actif : toujours cette couleur, jamais le jaune de la crew */ .lkrun > .lkic:not(.crew), .bdz.spare > .lkic, .mbf.two > .lkic { color: var(--link); } .lkrun .lknof { background: var(--link); }
 .lkpairon .lkic { width: 12px; height: 12px; } .mbf .lkpairon { padding: 2px 4px; }
 .mxlk { position: absolute; left: 4px; top: 4px; display: flex; color: var(--accent); } .mxlk .lkic { width: 12px; height: 12px; } .mxc { position: relative; } .mxc.on .mxlk { color: #000; }
 .lkpill { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12.5px; font-weight: 600; } .lkpill .portrait { width: 20px; height: 24px; border-radius: 2px; }
@@ -1757,7 +1758,7 @@ var DEFAULTS = {
   bigForks: 3,       // étapes qui offrent une deuxième voie
   bigSeen: 2,        // cases connues à l'annonce : l'objectif, puis l'entrée
   nodeBonus: 1,      // bonus qu'un préparatif pose sur une case
-  bigDiff: 1,        // difficulté de la grande mission du premier acte ; un cran de plus à chaque acte
+  bigDiff: 1,        // difficulté de la grande mission du premier acte ; 1, puis 3, puis 4 (Simon, 1er janv. : « il faut augmenter la difficulté du jeu »)
   bigMin: 3,         // agents exigés par une grande mission, avant les préparatifs
   bigMax: 6,         // agents au plus sur une grande mission, à tous les actes (Simon, 28 déc. : 3 à 6)
   fullChance: 0.1,   // part des missions de 4 cases et plus qui acceptent autant d'agents que de cases
@@ -2523,7 +2524,7 @@ function makeBig(G, act) {
   nodes.forEach(function (nd, i) { if (!forked[i]) setAct(nd, pickAct(G, fits[i] || ACTIONS.map(function (a) { return a.id; }), 'big')); });
   // Ce qu'on sait à l'annonce : l'objectif d'abord, puis l'entrée, puis la suite dans l'ordre.
   [n - 1].concat(order.slice(0, n - 1)).slice(0, c.bigSeen + (isShortAct(G, act) ? 2 : 0)).forEach(function (i) { nodes[i].hidden = false; });
-  var m = { id: 'm' + (G.nextId++), title: freePlace(G), diff: Math.min(MAX_DIFF, c.bigDiff + act + (act === 2 ? 1 : 0)), nodes: nodes,
+  var m = { id: 'm' + (G.nextId++), title: freePlace(G), diff: Math.min(MAX_DIFF, c.bigDiff + act + (act ? 1 : 0)), nodes: nodes,
     minAgents: Math.min(n, c.bigMin), maxAgents: Math.max(Math.min(n, c.bigMin), Math.min(c.bigMax || 6, n)), expires: dayOf(G, act) - G.round + 1, born: G.round,
     big: true, plan: plan.id, act: act, day: dayOf(G, act), last: last, pts: n * c.bigPoints, mods: [], taken: {} };
   // Le paquet d'effets de l'acte : chaque préparatif en tire un. La plupart dévoilent ou préparent une case.
@@ -3645,6 +3646,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.70', date: '1er janvier 2027', items: ['Plus difficile : la grande mission de l\'acte 2 passe de difficulté 2 à 3.', 'Soutien reçu : l\'icône est jaune et à côté du pourcentage, plus sur le visage.', 'Petit lien actif : la chaîne est turquoise partout. Le jaune reste à la crew.', 'Téléphone : la plaque d\'un tag gagné ne touche plus le résultat.'] },
   { v: '0.4.69', date: '1er janvier 2027', items: ['Écran de fin : nouvelle grille « Jets par agent ». Une ligne par agent, une colonne par ronde, le nombre de jets dans chaque case.'] },
   { v: '0.4.68', date: '1er janvier 2027', items: ['Écran de fin : la valeur d\'un agent montre tout son calcul, ligne par ligne (combien de fois, et ce que ça vaut), au survol du chiffre et en ouvrant l\'agent.'] },
   { v: '0.4.67', date: '1er janvier 2027', items: ['Écran de fin : un soutien vaut 1 point au lieu de 0,5 dans la valeur d\'un agent.'] },
