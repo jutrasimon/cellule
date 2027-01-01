@@ -1777,7 +1777,7 @@ var DEFAULTS = {
   draftTimes: 2,     // candidats offerts au draft : ce nombre de fois la taille de l'équipe (Simon, 29 déc.)
   slots: 4,          // emplacements par agent
   tagBonus: 2,       // bonus d'un tag de savoir-faire sur son action
-  tuning: 14,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
+  tuning: 15,         // numéro des réglages d'équilibrage : on l'augmente quand une valeur décidée change, et les réglages enregistrés avant sont remis à neuf
   crewOver: 1,       // le bonus de crew dépasse le plafond naturel, jusqu'à maxTarget (Simon, 30 déc.) ; 0 : il s'arrête au plafond comme le reste
   support: 1,        // un agent libre peut soutenir un jet : +1, mais il ne se repose pas
   points: 0,         // points bonus que chaque joueur pose sur les cases, à chaque ronde (0 : règle éteinte)
@@ -1787,7 +1787,7 @@ var DEFAULTS = {
   fatigueMalus: 1,   // malus par point de fatigue. Les points s'empilent ; une ronde à la base les retire tous
   fatigueOn: true,   // la fatigue est-elle en jeu
   minTarget: 5,      // cible plancher : jamais moins de 28 %
-  natCap: 10,        // plafond naturel : la cible la plus haute sans points bonus (11 = 97 %, 10 = 92 %, 9 = 83 %, 8 = 72 %)
+  natCap: 9,         // plafond naturel, 83 % depuis le 1er janv. (Simon) : la cible la plus haute sans points bonus (11 = 97 %, 10 = 92 %, 9 = 83 %, 8 = 72 %)
   maxTarget: 11,     // cible plafond : jamais plus de 97 %
   limitChance: 0.25, // part des missions dont le maximum d'agents est serré
   speed: 1,          // vitesse de la résolution, de 1 à 10
@@ -3654,6 +3654,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.74', date: '1er janvier 2027', items: ['Plus difficile : par défaut, le talent seul s\'arrête à 83 % au lieu de 92 %. La crew, le soutien, le Duo et le bonus d\'un préparatif montent encore jusqu\'à 97 %. Une partie commencée garde son réglage.'] },
   { v: '0.4.73', date: '1er janvier 2027', items: ['Tableau d\'une mission : la chaîne turquoise du petit lien est aussi dans les cases de la rangée de l\'agent, comme le bonus de crew. Elle dit où il ne prendrait pas de fatigue.'] },
   { v: '0.4.72', date: '1er janvier 2027', items: ['Un tag légendaire gagné pendant un test : la grande carte du héros claque par-dessus la case, la même qu\'à la fin de la phase. Au jet suivant, elle laisse place à la petite plaque dans la pile de l\'agent.'] },
   { v: '0.4.71', date: '1er janvier 2027', items: ['Commentateurs : 116 nouvelles phrases, tirées des deux dernières parties. Mendoza, Givre, Lt. Dixon, Thiago Moura, Prince Faisal, Blanche, Edith Varga et Prof. Brandt ont maintenant les leurs.'] },
