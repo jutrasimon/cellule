@@ -3607,6 +3607,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.58', date: '1er janvier 2027', items: ['Assigner un agent qui donne du soutien demande confirmation avant de retirer son soutien.'] },
   { v: '0.4.57', date: '31 décembre 2026', items: ['Les grandes missions suivantes restent cachées jusqu’à leur entrée en scène.'] },
   { v: '0.4.56', date: '31 décembre 2026', items: ['Le lien activé a son propre badge, séparé de celui de la crew.'] },
   { v: '0.4.55', date: '31 décembre 2026', items: ['Résolution : les tags gagnés sont sous la planche pour laisser le résultat du jet visible.'] },
@@ -4833,8 +4834,13 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
     var cells = r.cells.map(function (c, i) {
       if (step && i !== selNi) return '';
       var wait = G.confirm === cellKey(a.id, m.id, i);
-      if (wait) ask = '<div class="mxask"><span><b>' + esc(a.name) + '</b> est sur <b>' + esc(missionById(G, r.at).title) + '</b>. Le déplacer sur la case ' + (i + 1) + ' ?</span>' +
+      if (wait) {
+        var from = missionById(G, r.at), supportKey = supportOf(G, a.id), supportMission = supportKey && missionById(G, supportKey.split(':')[0]);
+        var source = supportMission ? ' donne du soutien sur <b>' + esc(supportMission.title) + '</b>. Retirer son soutien et l’assigner à la case ' + (i + 1) + ' ?' :
+          (from ? ' est sur <b>' + esc(from.title) + '</b>.' : '') + ' Le déplacer sur la case ' + (i + 1) + ' ?';
+        ask = '<div class="mxask"><span><b>' + esc(a.name) + '</b>' + source + '</span>' +
         '<span class="mxaskbtns"><button class="btn small" data-act="moveYes">Déplacer</button><button class="btn ghost small" data-act="moveNo">Annuler</button></span></div>';
+      }
       // Étape à deux voies, aucune choisie : pas de chance à montrer, elle dépend de la voie. La cellule le dit et ne place personne.
       // Deux voies, aucune prise : la case montre les deux chances. Toucher l'une prend cette voie et place l'agent, d'un seul geste.
       if (c.open) return '<span class="mx2' + (selNi === i ? ' col' : '') + '">' + [m.nodes[i], m.nodes[i].alt].map(function (w, wi) {
@@ -4863,7 +4869,7 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
     '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic && !pop ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
-function moveKey(agentId) { return 'move:' + agentId + ':' + G.sel.mid + ':' + G.sel.ni; }
+var pendingMoveRoute = null; // un choix de voie attend lui aussi la confirmation du déplacement
 
 /* Fin de ronde : un bouton principal seulement quand une mission est prête.
    Passer sans envoyer personne est une action secondaire, discrète, en deux touches. */
@@ -7324,14 +7330,26 @@ function copyOut(text) {
    Un geste existe partout ou nulle part, et le glissement se battait au doigt contre le défilement de la liste. */
 var swallowClick = false; // le toucher qui a servi à lire une bulle ne déclenche rien
 /* Placer un agent sur une case : limite d'agents, et confirmation s'il quitte une autre mission. */
-function dropAgent(aid, mid, ni) {
+function dropAgent(aid, mid, ni, way) {
   var m = missionById(G, mid);
   if (!m) return;
-  G.confirm = null; G.notice = null;
+  G.confirm = null; G.notice = null; pendingMoveRoute = null;
   G.sel = { type: 'slot', mid: mid, ni: ni };
-  var from = missionOfAgent(G, aid);
-  if (from && from !== mid && !whyNotAssign(G, m, ni, aid)) { G.confirm = moveKey(aid); return; }
-  var why = op('assign', { mid: mid, ni: ni, aid: aid });
+  var why = whyNotAssign(G, m, ni, aid), from = missionOfAgent(G, aid);
+  if (why) { notify(why); return; }
+  if (supportOf(G, aid) || (from && from !== mid)) {
+    G.confirm = cellKey(aid, mid, ni);
+    if (way != null) pendingMoveRoute = { confirmation: G.confirm, way: way };
+    return;
+  }
+  finishAgentPlacement(aid, mid, ni, way);
+}
+function finishAgentPlacement(aid, mid, ni, way) {
+  var m = missionById(G, mid); if (!m || G.phase !== 'plan') return;
+  var why = whyNotAssign(G, m, ni, aid);
+  if (!why && way != null && m.nodes[ni] && m.nodes[ni].alt && !routePicked(G, m, ni))
+    why = op('route', way === '1' ? { mid: mid, i: ni } : { mid: mid, i: ni, keep: true });
+  if (!why) why = op('assign', { mid: mid, ni: ni, aid: aid });
   if (why) { notify(why); return; }
   var nx = nextEmpty(G, m, ni);
   G.sel = nx >= 0 ? { type: 'slot', mid: mid, ni: nx } : null;
@@ -7485,13 +7503,7 @@ function onClick(e) {
   else if (act === 'agent') {
     // Une case est choisie : on y place l'agent, puis on passe à la case vide suivante de la mission.
     if (G.phase === 'plan' && G.sel && G.sel.type === 'slot') {
-      var sm = missionById(G, G.sel.mid), from = missionOfAgent(G, id);
-      var must = from && from !== G.sel.mid && sm && !whyNotAssign(G, sm, G.sel.ni, id) && G.confirm !== moveKey(id);
-      if (must) { G.confirm = moveKey(id); render(); return; } // première touche : on demande de confirmer le déplacement
-      G.confirm = null;
-      var w1 = op('assign', { mid: G.sel.mid, ni: G.sel.ni, aid: id });
-      if (w1) notify(w1);
-      else { var nx = sm ? nextEmpty(G, sm, G.sel.ni) : -1; G.sel = nx >= 0 ? { type: 'slot', mid: sm.id, ni: nx } : null; }
+      if (G.confirm !== cellKey(id, G.sel.mid, G.sel.ni)) dropAgent(id, G.sel.mid, G.sel.ni);
     }
     else if (G.phase === 'reward' && G.rewardPick) {
       // L'élément est choisi, l'agent aussi : c'est déjà deux gestes voulus, on donne tout de suite.
@@ -7525,24 +7537,27 @@ function onClick(e) {
     // S'il y est déjà, il la quitte. S'il vient d'une autre mission, une deuxième touche confirme.
     // Après un placement, la case vide suivante devient la case choisie.
     var cmid = G.open, cni = act === 'cell' ? parseInt(el.getAttribute('data-ni'), 10) : (G.sel && G.sel.mid === cmid ? G.sel.ni : -1);
-    var cmm = missionById(G, cmid); if (cni >= 0 && cmm && cmm.nodes[cni] && cmm.nodes[cni].alt && !routePicked(G, cmm, cni)) { var cway = el.getAttribute('data-way'); if (cway === null || whyNotAssign(G, cmm, cni, id)) cni = -1; else op('route', cway === '1' ? { mid: cmid, i: cni } : { mid: cmid, i: cni, keep: true }); } // deux voies, aucune choisie : la moitié touchée dit laquelle
+    var cmm = missionById(G, cmid), cway = null;
+    if (cni >= 0 && cmm && cmm.nodes[cni] && cmm.nodes[cni].alt && !routePicked(G, cmm, cni)) {
+      cway = el.getAttribute('data-way');
+      if (cway === null || whyNotAssign(G, cmm, cni, id)) cni = -1;
+    }
     if (cni >= 0) {
       var ck = key(cmid, cni), mk = cellKey(id, cmid, cni), was = G.confirm;
       G.confirm = null; G.notice = null;
       if (G.assign[ck] === id) { op('unassign', { mid: cmid, ni: cni }); G.sel = { type: 'slot', mid: cmid, ni: cni }; }
-      else if (was === mk) G.confirm = mk; // la question est déjà posée : seuls ses boutons y répondent
-      else { dropAgent(id, cmid, cni); if (G.confirm) G.confirm = mk; }
+      else if (was === mk) G.confirm = mk; // seuls les boutons de confirmation répondent
+      else dropAgent(id, cmid, cni, cway);
     }
   }
   else if (act === 'moveYes' || act === 'moveNo') {
-    // Réponse à « le déplacer ? » : la clé en attente dit quel agent, quelle mission, quelle case.
-    var mp = String(G.confirm || '').split(':');
-    G.confirm = null;
+    var mp = String(G.confirm || '').split(':'), pw = pendingMoveRoute;
+    pendingMoveRoute = null;
     if (act === 'moveYes' && mp[0] === 'move') {
-      var mw = op('assign', { mid: mp[2], ni: parseInt(mp[3], 10), aid: mp[1] }), mm = missionById(G, mp[2]);
-      if (mw) notify(mw);
-      else { var mnx = mm ? nextEmpty(G, mm, parseInt(mp[3], 10)) : -1; G.sel = mnx >= 0 ? { type: 'slot', mid: mp[2], ni: mnx } : null; }
-    }
+      var way = pw && pw.confirmation === G.confirm ? pw.way : null;
+      G.confirm = null;
+      finishAgentPlacement(mp[1], mp[2], parseInt(mp[3], 10), way);
+    } else G.confirm = null;
   }
   else if (act === 'auto') { autoAssign(G, id); G.sel = null; }
   else if (act === 'open') { introOn = false; var om = missionById(G, id); G.fromBigs = !G.bigView && bigsOf(G).length > 1; /* ouverte de la vue d'ensemble : le retour y ramène */ if (om && om.forBig) G.bigView = om.forBig; openMission(id); if (!wallOn) toTop(); }
