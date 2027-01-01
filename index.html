@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=Permanent+Marker&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="img/f/f.css">
 <style>
 /* Un seul monde visuel, de nuit : tableau d'opérations clandestin.
    Colonne unique sur téléphone, effectif collé en bas. Deux colonnes sur grand écran.
@@ -81,7 +82,7 @@ p { margin: 0; }
 .pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); flex: none; }
 .pdot.on { background: var(--good); }
 .pchip.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
-.pchip.done { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+.pchip.done { color: #fff; border-color: #eef1f4; } .pchip.done:not(.off) b { padding: 3px 6px; background: #eef1f4; color: #000; }
 .pchip.me { font-weight: 600; }
 .wait { display: flex; flex-direction: column; gap: 10px; }
 .missions.bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
@@ -253,7 +254,7 @@ button.pill.off:not(:disabled) { opacity: .85; } /* l'équipe ne l'a pas, mais u
 .abody { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 /* Portrait : cadré sur le visage dans les cartes, entier dans la fiche */
 .portrait { flex: 0 0 auto; width: 40px; height: 52px; object-fit: cover; object-position: 50% 6%; border-radius: 4px; background: var(--slate, #2a3644); pointer-events: none; }
-.portrait.face { background-repeat: no-repeat; background-size: cover; background-position: 50% 0; }
+.portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); background-image: var(--fi); background-repeat: no-repeat; background-size: cover; background-position: 50% 0; }
 .portrait.md, .portrait.lg { background: #2b3743 var(--trame) center / cover no-repeat; }
 .portrait.md { width: 72px; height: 96px; }
 .portrait.lg { width: 132px; height: 176px; object-position: 50% 0; }
@@ -717,7 +718,8 @@ html.dlgopen { overflow: hidden; }
 /* Le récit : du texte d'ambiance, donc secondaire. Italique, plus petit, retrait sous la ligne du test ; le nom de l'agent ressort. */
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
-.portrait.face { position: relative; }
+.portrait.face { position: relative; } /* Une image réduite de plus de deux fois par le navigateur se dentelle : sous 32 px de large, la petite version (img/f/f.css, fait par facecss.py). */
+@media (min-width: 561px) { :is(.lg, .crewb, .slot, .sqwho, .lkmini, .lkpair, .lkpill, .lkfaces, .supbtn, .wsw, .wslot, .mxheld, .mbc, .mbf, .step.past, .agrow summary) .portrait.face { --fi: image-set(var(--fs, var(--fl)) 1x, var(--fm, var(--fl)) 2x); } :is(.bxs .slot, .lkbar, .mxwho .lkmini) .portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); } }
 .sqwho .portrait.face { position: absolute; } /* la pastille reste accrochée au coin de sa case (la règle du dessus la décrochait) */
 .pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
@@ -1152,7 +1154,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .cst.flip, .cst.pop { box-shadow: 0 0 0 2px var(--accent); }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; }
 .cprep { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; border: 3px solid #000; background: #fff; text-align: left; font: inherit; color: #000; cursor: pointer; } .cprep.look { cursor: default; } .cprep.look:hover { outline: 0; }
-.cprep.ready { box-shadow: 0 0 0 4px var(--accent); } .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
+ .cprep > img { position: absolute; left: 0; top: 0; width: 100%; height: 44px; object-fit: cover; object-position: 50% 45%; }
 .cph { position: relative; display: flex; align-items: flex-start; justify-content: space-between; height: 44px; } .cph > b { align-self: flex-end; min-width: 0; padding: 5px 10px 3px 7px; background: #fff; font: 900 18px/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cph .state { position: absolute; right: 0; top: 0; padding: 2px 7px 3px; line-height: 13px; background: #000; color: #fff; font-size: 11px; font-weight: 700; } .cph .state.ok, .cph .state.want { color: var(--accent); } .cph .state.bad { color: #ff8d98; }
 .cpf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 6px 7px; } .cslots { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
@@ -1540,9 +1542,9 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 .btn.go { border-radius: 10px; box-shadow: 0 5px 0 #8f7312; } html.bdmode .btn.go, .bdpop .popfoot .btn.go { border: 3px solid #000; border-radius: 0; box-shadow: 6px 7px 0 #000; }
 .btn.go.ghost { box-shadow: 0 4px 0 #000; } html.bdmode .btn.go.ghost { box-shadow: 5px 6px 0 #000; } .btn.go:not(.set):hover { transform: translateY(-3px) rotate(-.6deg); } html.bdmode .btn.go:not(.set):hover { box-shadow: 8px 11px 0 #000; } .btn.go:not(.ghost, .set):hover { background: #ffe27a !important; }
 .btn.go:active:not([disabled]), html.bdmode .btn.go:active:not([disabled]) { transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; transition-duration: .03s; }
-.btn.go.set, html.bdmode .btn.go.set, .bdpop .popfoot .btn.go.set { background: #5fd596; color: #04170c; transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; }
-.crewln { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-right: auto; } .crewb { padding: 0; border: 0; background: none; cursor: pointer; } .crewb .portrait { width: 34px; height: 42px; } .crewn { display: inline-flex; align-items: baseline; gap: 5px; margin-right: 4px; font: 700 16px/1 var(--display); text-transform: uppercase; color: var(--muted); } .crewn b { font-size: 26px; font-weight: 900; color: var(--ink); }
-@media (max-width: 760px) { .crewln { flex: 1 1 100%; order: 9; flex-wrap: nowrap; gap: 5px; } .crewb { flex: 0 1 30px; min-width: 0; } .crewb .apic { display: block; } .crewb .portrait { width: 100%; height: 37px; } .crewb .bdg.tired { font-size: 10px; right: -2px; } .crewn { flex: none; font-size: 13px; } .crewn b { font-size: 22px; } }
+.btn.go.set, html.bdmode .btn.go.set, .bdpop .popfoot .btn.go.set { background: #eef1f4; color: #000; transform: translate(4px, 5px); box-shadow: 1px 1px 0 #000; }
+.crewln { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-right: auto; } .crewg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .crewb { padding: 0; border: 0; background: none; cursor: pointer; } .crewb .portrait { width: 34px; height: 42px; } .crewn { display: inline-flex; align-items: baseline; gap: 5px; margin-right: 4px; font: 700 16px/1 var(--display); text-transform: uppercase; color: var(--muted); } .crewn b { font-size: 26px; font-weight: 900; color: var(--ink); }
+@media (max-width: 760px) { .crewln { flex: 1 1 100%; order: 9; gap: 14px; } .crewg { flex: 1 1 100%; min-width: 0; gap: 8px 6px; } .crewg .crewn { flex: 0 0 100%; } .crewb { flex: 0 0 30px; min-width: 0; } .crewb .apic { display: block; } .crewb .portrait { width: 100%; height: 37px; } .crewb .bdg.tired { font-size: 10px; right: -2px; } .crewn { flex: none; font-size: 13px; } .crewn b { font-size: 22px; } }
 .gorow { padding: 2px 0 10px; gap: 12px 18px; } .btn.go > * { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .btn.go.hot::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 26%; background: linear-gradient(90deg, transparent, #fffbe6d9, transparent); transform: skewX(-20deg); animation: goshine 3.2s ease-in-out infinite; } @keyframes goshine { 0%, 62% { left: -40%; } 92%, 100% { left: 125%; } }
@@ -1553,8 +1555,8 @@ html.bdmode .tbseg { gap: 3px; height: 30px; padding: 0 6px; } html.bdmode .tbse
 .cast { align-items: flex-end; } .castmic { margin-bottom: -12px; } @media (min-width: 761px) { #caster { bottom: 26px; } }
 .cbig { cursor: default; } .cbig:hover { outline: 0; }
 .cph > b, html.bdmode .cph > b { color: var(--muted); font-size: 16px; font-weight: 700; } html.bdmode .cph .pno, .cph .pno { color: var(--muted); font-size: 13px; } .cprep .gmain { font-size: 20px; } .cprep .gtxt { padding-top: 5px; } .cprep .coupon { min-height: 50px; }
-.state.ok, .cph .state.ok, html.bdmode .bxt .state.ok { color: #5fd596; } .state.miss, .cph .state.miss, .wnote .state.miss, .wpph .state.miss, html.bdmode .bxt .state.miss { padding: 4px 8px 5px; background: var(--accent); color: #000; font-weight: 800; letter-spacing: .02em; }
-.cprep.ready { box-shadow: 0 0 0 3px #5fd596; } html.bdmode .cprep.ready { box-shadow: 0 0 0 3px #5fd596; }
+/* Prêt est blanc partout : le vert est la couleur de « difficulté −1 ». Même étiquette que « Il manque », sans contour autour de la mission. */ :is(.state.miss, .state.ok), .cph :is(.state.miss, .state.ok), .wnote :is(.state.miss, .state.ok), .wpph :is(.state.miss, .state.ok), html.bdmode .bxt :is(.state.miss, .state.ok) { padding: 4px 8px 5px; background: var(--accent); color: #000; font-weight: 800; letter-spacing: .02em; } .state.ok, .cph .state.ok, .wnote .state.ok, .wpph .state.ok, html.bdmode .bxt .state.ok { background: #eef1f4; }
+
 .cslot.need, html.bdmode .cslot.need { background: #3a3210; box-shadow: none; } .cslot:is(.need, .want)::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; } /* le cadre passe devant l'icône : il fait tout le tour */ .cneed { grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; color: var(--accent); font: 900 30px/1 var(--display); }
 @media (prefers-reduced-motion: no-preference) { .cslot.need { animation: needbeat 1.4s ease-in-out infinite; } @keyframes needbeat { 50% { background: #5c4d14; } } }
 .plmate { position: relative; } .plfree { position: absolute; left: 0; right: 0; top: 0; padding: 3px 0 4px; background: var(--accent); color: #000; font: 800 14px/1 var(--display); text-transform: uppercase; text-align: center; } .plmate.free .portrait { outline: 3px solid var(--accent); outline-offset: -1px; }
@@ -1624,7 +1626,7 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .lkcrew { display: inline-flex; align-items: center; gap: 3px; color: var(--fine); } .lkcrew.in { color: var(--accent); } .lkcrew b { min-width: 9px; font: 700 13px/1 var(--mono); }
 .lkfaces .lkmate { display: block; } .lkfaces .lkmate:not(.in) .portrait { filter: grayscale(1) brightness(.6); } .lkfaces .lkmate.in .portrait { box-shadow: 0 0 0 2px var(--accent); } .lkfaces { gap: 6px; }
 .seg.sorts { flex-wrap: wrap; } .pill .lkic, .pill .lkic.crew { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2.5px; color: var(--accent); }
-.mxwho { position: relative; } .mxwho .lkmini { margin-left: auto; gap: 6px; } .mxwho .lkmini .portrait { aspect-ratio: auto !important; } .mxlead.away .lkmini, .mxlead.tried .lkmini { opacity: .45; }
+.mxwho { position: relative; } .mxwho .lkmini { margin-left: auto; gap: 6px; } .mxwho .lkmini .portrait { aspect-ratio: auto !important; } .mxwho .lkpals { align-self: stretch; align-items: stretch; gap: 0; } .mxwho .lkmini:has(.lkpals) { align-self: stretch; } .mx.bd .mxwho .lkmini:has(.lkpals) { margin-right: -8px; } .mxwho .lkmate { display: block; border-left: 2px solid #000; } .mxwho .lkmini .lkmate .portrait { width: 38px !important; height: 100% !important; border: 0 !important; border-radius: 0; } .mxwho .lkmini .lkmate.in .portrait { box-shadow: inset 0 0 0 2px var(--accent); } .mx.bd .mxwho .lkpals { flex-direction: column; } .mx.bd .mxwho .lkmate { flex: 1 1 0; min-height: 0; } .mx.bd .mxwho .lkmate + .lkmate { border-top: 2px solid #000; } .mxlead.away .lkmini, .mxlead.tried .lkmini { opacity: .45; }
 .mx:not(.bd) .mxlh { display: flex; align-items: center; } .mx:not(.bd) .mxodds { height: auto; margin: 0; flex-wrap: wrap; gap: 2px 8px; }
 .cway { display: inline-flex; align-items: center; } .projbtn { height: 36px; box-sizing: border-box; }
 .cbig .cbt, html.bdmode .cbig .cbt { padding-top: 11px; }
@@ -3453,7 +3455,7 @@ function portrait(a, size) {
   var set = size === 'lg' ? '' : ' srcset="img/m/' + f + ' 1x, ' + src + ' 2x"', bg = 'url(img/f/' + f + ')';
   // petit portrait : img/f, un visage cadré par personnage (face.py) ; ailleurs, le personnage entier
   return size ? (tag ? '<span class="pwrap">' : '') + '<img class="portrait ' + size + '" src="' + src + '"' + set + ' alt=""' + (galOpen ? ' loading="lazy"' : ' decoding="sync"') + ' draggable="false">' + (tag ? tag + '</span>' : '')
-    : '<span class="portrait face" style="background-image:' + bg + '">' + tag + '</span>';
+    : '<span class="portrait face f' + f.slice(0, 2) + '" style="--fl:' + bg + '">' + tag + '</span>';
 }
 /* L'agent tel qu'il sera une fois la récompense donnée. Les mêmes règles que giveReward : la carte d'aperçu est la vraie carte d'après, pas un dessin à part. */
 function agentAfter(a, e) {
@@ -3589,6 +3591,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.50', date: '31 décembre 2026', items: ['Petits portraits : dessinés à la bonne taille, ils ne sont plus crénelés.', 'Tableau d\'une mission : le visage du petit lien est plus grand, pleine hauteur, comme sur les cartes.', 'À côté du bouton Prêt : les agents des autres joueurs aussi, avec combien ils en ont de libres.', 'Une mission prête a une étiquette blanche, sans contour vert. Le vert reste à la difficulté. Même blanc pour un joueur prêt.'] },
   { v: '0.4.49', date: '31 décembre 2026', items: ['Petits portraits : un seul fichier par visage au lieu de deux. Rien ne change à l\'écran.'] },
   { v: '0.4.48', date: '31 décembre 2026', items: ['Petits portraits recadrés un par un : tête centrée, plus de bouts de main ou d\'objet qui dépassent. Liens, équipe, missions : le même visage partout.'] },
   { v: '0.4.47', date: '31 décembre 2026', items: ['Fin de partie : chaque agent a une valeur, un seul chiffre qui compile jets, secours, soutiens, missions et grandes missions. 100 : le meilleur de la partie.', 'L\'agent de la partie de chaque joueur vient de cette valeur, avec son rang parmi tous les agents.', 'Image de victoire : la taille des agents suit leur valeur, pareille chez tous les joueurs.', 'Tableau : jets et secours séparés, total, soutiens donnés.', 'Ton équipe : on peut retirer les blessés des moyennes et des tags.', 'Projection : toutes les grandes missions de l\'acte sont affichées, on passe de l\'une à l\'autre en les touchant.', 'Endurant : ses deux premiers points de fatigue n\'ont pas d\'effet.'] },
@@ -4853,9 +4856,11 @@ function launchHtml(inPop) { return launchRow(inPop).replace(/<\/div>$/, ptLeftH
 /* Le rappel de l'équipe, à côté du bouton (Simon, 31 déc.) : les mêmes portraits qu'en haut, en petit, avec le même état ; les libres d'abord. */
 function crewLine() {
   if (G.phase !== 'plan') return '';
-  var l = mine(G.roster), ok = l.filter(function (a) { return !a.injured; }), busy = ok.filter(function (a) { return missionOfAgent(G, a.id) || supportOf(G, a.id); });
-  return '<div class="crewln"><span class="crewn"><b>' + (ok.length - busy.length) + '</b>' + plural2(ok.length - busy.length, 'libre', 'libres') + '</span>' + l.map(function (a) {
-    return '<button class="crewb" data-k="cl' + a.id + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' + tip(tipLines(a.name, a.injured ? 'Blessé' : missionOfAgent(G, a.id) ? 'Part sur ' + missionById(G, missionOfAgent(G, a.id)).title : supportOf(G, a.id) ? 'En soutien' : a.fatigue ? 'Fatigué' : 'Libre')) + '>' + agentPic(a) + '</button>'; }).join('') + '</div>';
+  // Son équipe d'abord, puis celle de chaque autre joueur : même rangée, même dessin, sa pastille sur chaque visage.
+  return '<div class="crewln">' + playersOf(G).map(function (p) { return p.id; }).sort(function (p, q) { return (q === ME) - (p === ME); }).map(function (id) {
+    var l = G.roster.filter(function (a) { return ownerOf(a) === id; }), ok = l.filter(function (a) { return !a.injured && !missionOfAgent(G, a.id) && !supportOf(G, a.id); });
+    return l.length ? '<div class="crewg" data-k="cg' + id + '"><span class="crewn"><b>' + ok.length + '</b>' + plural2(ok.length, 'libre', 'libres') + '</span>' + l.map(function (a) {
+      return '<button class="crewb" data-k="cl' + a.id + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' + tip(tipLines(a.name, a.injured ? 'Blessé' : missionOfAgent(G, a.id) ? 'Part sur ' + missionById(G, missionOfAgent(G, a.id)).title : supportOf(G, a.id) ? 'En soutien' : a.fatigue ? 'Fatigué' : 'Libre')) + '>' + agentPic(a) + '</button>'; }).join('') + '</div>' : ''; }).join('') + '</div>';
 }
 /* Le bouton qui lance : le plus gros de l'écran. Un mot, puis ce que ça engage. hot : tout ce qui est commencé est prêt, il appelle. */
 function goBtn(act, word, sub, cls) { return '<button class="btn go' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><b>' + word + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
