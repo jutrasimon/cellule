@@ -1720,6 +1720,18 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
   .mx.bd .bxs .slot .pct .u { display: none; }  .mx.bd .bxs .slot .who { font-size: 11px; }
 }
 @container case (max-width: 104px) { .mx.bd .bxway { font-size: 11.5px; padding: 0 2px; gap: 2px; } .mx.bd .bxway .ai { width: 12px; height: 12px; margin-right: 2px; } .mx.bd .bxway .nbonus { padding: 0 3px; font-size: 10.5px; height: 17px; margin: 0 0 0 2px; } .mx.bd .bxs .supbtn { font-size: 11.5px; } .mx.bd .bxway:has(.nbonus) { font-size: 10.5px; gap: 1px; } .mx.bd .bxs .slot .pct .rg { font-size: 12.5px; } }
+/* Écran de fin : le rang tout à gauche, l'en-tête reste en haut pendant qu'on défile dans le tableau. */
+.aghead, .agrow summary { grid-template-columns: 46px 84px minmax(170px, 1fr) repeat(8, minmax(50px, 88px)); } .agtable .aghead { position: sticky; top: 0; z-index: 5; margin: -14px -18px 0; padding: 12px 28px 10px 44px; background: #0d0f12; border-bottom: 3px solid #000; }
+.agrank { font: 900 34px/1 var(--display); color: var(--ink); white-space: nowrap; } .agrank small { font-size: 16px; font-weight: 800; color: var(--muted); } .agrank.first, .agrank.first small { color: var(--accent); }
+.agline { display: flex; align-items: center; gap: 16px; margin: 5px 0 8px; } .agwho .agline .plst { margin: 0; } .agline .lkcrew .lkic.crew { width: 20px; height: 20px; } .agline .lkcrew b { font: 900 18px/1 var(--display); }
+.agslots { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 12.5px; color: var(--muted); } .agslots .slotbar { flex: none; } .agslots .slotbar i { width: 11px; } .agstar { margin-right: 6px; color: var(--accent); } .agstar svg { width: 13px; height: 13px; vertical-align: -1.5px; }
+.cbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; } .cbox { min-width: 0; padding: 14px 18px 4px; background: var(--panel); border: 3px solid #000; box-shadow: var(--sh); } .cbox h3 { margin: 0; font: 900 24px/1 var(--display); text-transform: uppercase; } .cbox p { margin: 5px 0 8px; font-size: 13px; color: var(--muted); }
+.cbrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .cbwho { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; } .cbwho .lkic { width: 20px; height: 20px; color: var(--accent); } .cbwho b { font: 800 19px/1.05 var(--display); text-transform: uppercase; } .cbrow .lkfaces { margin: 0; gap: 4px; } .cbrow .lkfaces .portrait { box-shadow: none !important; border-radius: 0; }
+.cbno { display: flex; flex-wrap: wrap; gap: 5px 16px; padding: 10px 0 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); } .cbno > span:first-child { color: var(--fine); } .cbno .cbwho { margin: 0; gap: 5px; } .cbno .cbwho .lkic { width: 15px; height: 15px; color: var(--muted); }
+.agpts { margin: 0; padding: 2px 10px 8px 26px; font-size: 14px; color: var(--muted); } .agpts b { margin-right: 6px; color: var(--ink); } .agtable .agrow:first-of-type summary { padding-top: 14px; }
+.cbf { display: flex; gap: 14px; text-align: center; } .cbf div { width: 66px; } .cbf b { display: block; font: 900 26px/1 var(--display); } .cbf span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.15; color: var(--muted); } .cbf .hot b { color: var(--accent); }
+.note.fresh { margin: 0 -10px; padding: 8px 10px; border-left: 4px solid var(--accent); background: #1e2127; } .note.fresh ul { color: var(--ink); } .notesep { margin: 4px 0; padding-top: 10px; border-top: 2px solid var(--accent); font-size: 13px; color: var(--muted); } .notesep.top { border: 0; padding: 0; color: var(--accent); font-weight: 700; font-size: 15px; } .verchip .vnew { margin-left: 6px; padding: 1px 5px 2px; background: var(--accent); color: #000; font: 800 11px/1 var(--mono); }
+@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 30px 56px minmax(80px, 1fr) 42px 48px; gap: 0 7px; } .agrank { font-size: 22px; } .agrank small { font-size: 11px; } .agtable .aghead { padding: 10px 28px 8px 38px; } .agtable .aghead .rk { font-size: 0; } .agrow summary .portrait.md { width: 56px; height: 74px; } .agline { gap: 9px; margin: 3px 0 5px; } .agwho .agline .plst { gap: 6px; } .agline .lkcrew .lkic.crew { width: 16px; height: 16px; } .agline .lkcrew b { font-size: 16px; } .agwho .pills .pill:not(:has(svg)) .pl { display: inline; } .agpts { padding-left: 20px; } .agslots { flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 12px; } .cbrow { grid-template-columns: minmax(0, 1fr); } .cbf { text-align: left; } .cbox { padding: 12px 14px 2px; } }
 </style>
 </head>
 <body>
@@ -2214,8 +2226,9 @@ function poolOf(names) { return names.map(function (w) { return POOL.filter(func
 /* Les personnes liées à un personnage, dans tout le bassin. */
 function linkMates(a) { return POOL.filter(function (p) { return linkBetween(a.name, p.name); }); }
 /* Le bonus de crew de cet agent sur la case ni : +1 par autre personne de la crew qui joue avant lui dans la mission. Une personne sur deux cases ne compte qu'une fois. */
+var noCrew = false; // vrai le temps de calculer ce qu'aurait été la cible sans la crew
 function linkHelp(G, a, m, ni) {
-  if (!(ni > 0)) return null; var prev = [], best = null;
+  if (noCrew || !(ni > 0)) return null; var prev = [], best = null;
   for (var j = 0; j < ni; j++) { var o = agentById(G, G.assign[key(m.id, j)]); if (o && o.id !== a.id && prev.indexOf(o) < 0) prev.push(o); }
   linksOf(a.name).filter(function (x) { return x.crew; }).forEach(function (x) {
     var l = prev.filter(function (o) { return x.who.indexOf(o.name) >= 0; }), v = l.length;
@@ -2837,6 +2850,9 @@ function rollTest(G, m, ni, agent, action, isFallback) {
     hasTag: !!b.skills[action.id], fatigued: !!agent.fatigue, fatigueBefore: fatiguePoints(agent),
     rawTarget: raw, target: target, detail: breakdownText(bd), roll: roll, dice: [d1, d2], outcome: outcome, agent: agent.name, agentId: agent.id
   };
+  if (m.big) rec.big = true;
+  // Le bonus de crew reçu, et s'il a fait la différence : sans lui, ce même dé ratait.
+  var lk = linkPart(bd); if (lk) { noCrew = true; rec.crew = { nom: lk.nom, v: lk.v, won: outcome !== 'fail' && roll > breakdown(G, agent, action, m, isFallback, m.nodes[ni]).target }; noCrew = false; }
   G.log.push(rec);
   rec.bd = bd; // pour l'affichage seulement
   return rec;
@@ -2861,7 +2877,7 @@ function launch(G) {
   var sent = {}, hurt = {}, earned = {}, kept = {}, duoPend = {};
   G.ready = {}; G.tries = (G.tries || 0) + 1; G.help = {}; G.retrying = false;
   // La fatigue tombe tout de suite, pendant la mission : le test suivant du même agent la paie déjà.
-  function tire(agent, rec) { if (!G.cfg.fatigueOn) return; var pal = now && pairHelp(G, agent, now); if (pal) { rec.spared = 'lien'; rec.pal = pal; return; } // le petit lien : aucune fatigue ensemble
+  function tire(agent, rec) { if (!G.cfg.fatigueOn) return; var pal = now && pairHelp(G, agent, now); if (pal) { rec.spared = 'lien'; rec.pal = pal; rec.palN = (rec.palN || 0) + 1; return; } // le petit lien : aucune fatigue ensemble
     agent.fatigue = fatiguePoints(agent) + 1; rec.fatigueNow = agent.fatigue; }
   var now = null; // la mission qui se joue
   G.retry = false;
@@ -3620,6 +3636,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.61', date: '1er janvier 2027', items: ['Fin de partie, tableau par agent : le rang à gauche, l\'en-tête qui reste visible en défilant, la crew et son nombre, les emplacements libres, les points de soutien.', 'Détail des jets : l\'acte, et une étoile pour les grandes missions.', 'Nouvelle section « Crews et liens » : jets sauvés par le bonus de crew, fatigues évitées par les petits liens.', 'Valeur d\'un agent recalculée : une grande mission, un jet hors de son savoir-faire et des actions variées comptent plus ; un soutien à +2 compte double. Le chiffre est en proportion du meilleur, jamais deux pareils. Les points sont détaillés quand on ouvre l\'agent.', 'Notes de version : ce qui est nouveau depuis ta dernière visite est marqué, et un nombre le dit à côté de la version.', 'Commentateur : quand toute une équipe reçoit une marque, il ne nomme plus un seul agent.'] },
   { v: '0.4.60', date: '1er janvier 2027', items: ['Tableau d\'une grande mission : plus de défilement pour quelques pixels. Les colonnes se serrent un peu, et le contenu de chaque case y reste.', 'Étapes : images de la même taille, titres sur la même ligne. La pastille du joueur est au bas du portrait, et une fourchette comme 28–83 ne déborde plus.'] },
   { v: '0.4.59', date: '1er janvier 2027', items: ['Visages des liens : les 80 revus un par un. Plus grands, recentrés, sur un fond sombre. Ceux que tu n\'as pas restent en gris, mais se distinguent du fond.'] },
   { v: '0.4.58', date: '1er janvier 2027', items: ['Assigner un agent qui donne du soutien demande confirmation avant de retirer son soutien.'] },
@@ -4292,20 +4309,25 @@ var PATCH_NOTES = [
     'Chaque acte est plus dur : un cran de difficulté et une étape de plus.' ] }
 ];
 var VERSION = PATCH_NOTES[0].v;
+/* La dernière version dont on a lu les notes, sur cet appareil. À la toute première visite, rien n'est nouveau. */
+var SEEN_KEY = 'cellule-notes-lues', notesSeen = (function () { try { var v = localStorage.getItem(SEEN_KEY); if (!v) localStorage.setItem(SEEN_KEY, VERSION); return v || VERSION; } catch (e) { return VERSION; } })(), notesFrom = notesSeen;
+function freshNotes(from) { return PATCH_NOTES.filter(function (n) { return cmpVer(n.v, from) > 0; }).length; }
+function openNotes() { notesOpen = true; notesFrom = notesSeen; notesSeen = VERSION; try { localStorage.setItem(SEEN_KEY, VERSION); } catch (e) { /* sans effet */ } }
 var notesOpen = false, newer = '', galOpen = false, endSort = { k: 'val', dir: -1 };
 /* Le numéro dans le coin : toujours là, seul ou à plusieurs. On le touche pour lire les notes.
    S'il existe une version plus récente en ligne, ou si l'hôte n'a pas la même, il le dit et propose de recharger. */
 function verHtml() {
   var warn = newer ? 'Version ' + newer + ' disponible' : (NET.hostVer && NET.hostVer !== VERSION ? 'L\'hôte joue en ' + NET.hostVer : '');
   return (warn ? '<button class="verwarn" data-act="reload">' + esc(warn) + ' · Recharger</button>' : '') +
-    '<button class="verchip" data-act="notes" aria-label="Notes de version">v' + VERSION + '</button>';
+    '<button class="verchip" data-act="notes" aria-label="Notes de version">v' + VERSION + (freshNotes(notesSeen) ? '<i class="vnew"' + tip(plural(freshNotes(notesSeen), 'version que tu n\'as pas lue', 'versions que tu n\'as pas lues')) + '>' + freshNotes(notesSeen) + '</i>' : '') + '</button>';
 }
 function notesHtml() {
   return '<div class="dlgwrap fresh"><div class="dlgback" data-act="notesClose"></div>' +
     '<div class="dlg" role="dialog" aria-modal="true" aria-label="Notes de version" tabindex="-1">' +
     '<div class="dlgbar"><div class="dlgnav"><h3>Notes de version</h3></div><span class="barbtns">' + modeBtn(true) + '<button class="iconbtn" data-act="notesClose" aria-label="Fermer">' + CLOSE_ICON + '</button></span></div>' +
-    '<div class="dlgbody notes">' + PATCH_NOTES.map(function (n, i) {
-      return '<div class="note"><div class="notehead"><b>v' + n.v + '</b>' + (i === 0 ? '<span class="state ok">Actuelle</span>' : '') + '<span class="small">' + esc(n.date) + '</span></div><ul>' +
+    '<div class="dlgbody notes">' + (freshNotes(notesFrom) ? '<div class="notesep top">Depuis ta dernière visite : ' + plural(freshNotes(notesFrom), 'version', 'versions') + '</div>' : '') + PATCH_NOTES.map(function (n, i) {
+      var fr = cmpVer(n.v, notesFrom) > 0, cut = !fr && i && cmpVer(PATCH_NOTES[i - 1].v, notesFrom) > 0;
+      return (cut ? '<div class="notesep">Déjà lu</div>' : '') + '<div class="note' + (fr ? ' fresh' : '') + '"><div class="notehead"><b>v' + n.v + '</b>' + (i === 0 ? '<span class="state ok">Actuelle</span>' : '') + '<span class="small">' + esc(n.date) + '</span></div><ul>' +
         n.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }).join('') + '</div></div></div>';
 }
@@ -6201,41 +6223,43 @@ function roundStats(G) {
 }
 function isDay(G, r) { return r === dayOf(G, actOf(G, r)); }
 function isActStart(G, r) { return r === actOf(G, r) * G.cfg.actLen + 1; }
-/* La valeur d'un agent (Simon, 31 déc.) : un seul chiffre qui dit ce qu'il a apporté à la partie, et récompense l'implication.
-   - Les jets : les réussis, multipliés par la part de réussite. 20 jets à 75 % valent 11,3 ; 5 jets à 100 % en valent 5 ; 20 jets à 12 %, 0,3.
-   - Un secours réussi vaut un demi-point de plus (il sauve la mission) ; un soutien donné à un jet joué, un demi-point.
-   - Une mission réussie, un demi-point ; une grande mission réussie, deux points.
-   Affichée en percentile : la part des autres agents de la partie, tous joueurs confondus, qui valent moins que lui. */
-var VALUE = { save: .5, sup: .5, mission: .5, big: 2 };
+/* La valeur d'un agent : tout ce qu'il a fait dans la partie, en points (Simon, 31 déc. et 1er janv.).
+   - Les jets : chaque jet réussi vaut 1 point, 1,5 dans une grande mission, et 0,25 de plus sans le savoir-faire. Le total est multiplié par sa part de réussite : 20 jets à 75 % battent 5 jets à 100 %.
+   - Un secours réussi : 0,5. Chaque point de soutien donné à un jet joué : 0,5 (l'Ange gardien et le Bras droit en donnent plus). Une mission réussie : 0,5 ; une grande : 2.
+   - La diversité : 0,5 par action différente réussie, après la première.
+   Affichée sur 100, en proportion du meilleur de la partie. Deux agents n'ont jamais le même chiffre, sauf 0 : n'avoir rien réussi. */
+var VALUE = { big: .5, off: .25, save: .5, sup: .5, mission: .5, bigWin: 2, act: .5 };
+function bigTest(t) { return !!t.big || (G.history || []).some(function (h) { return h.big && h.title === t.missionTitle && h.round === t.round; }); }
 function agentStats(G) {
   var by = {}, list = [];
-  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, main: 0, mainOk: 0, fb: 0, fbOk: 0, cost: 0, hurt: 0, sup: 0, missions: {}, won: 0, bigWon: 0 }; list.push(by[a.id]); });
+  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, main: 0, mainOk: 0, fb: 0, fbOk: 0, cost: 0, hurt: 0, sup: 0, supPts: 0, missions: {}, won: 0, bigWon: 0, w: 0, acts: {} }; list.push(by[a.id]); });
   G.log.forEach(function (t) {
-    (t.sup || []).forEach(function (o) { if (by[o.id]) by[o.id].sup++; });
+    (t.sup || []).forEach(function (o) { if (by[o.id]) { by[o.id].sup++; by[o.id].supPts += o.v || 1; } });
     var x = by[t.agentId]; if (!x) return;
     var ok = t.outcome !== 'fail';
     x.tests.push(t); x.missions[t.mission] = true;
-    if (ok) x.good++; if (t.outcome === 'cost') x.cost++; if (tookHurt(t)) x.hurt++;
+    if (ok) { x.good++; x.acts[t.action] = true; x.w += 1 + (bigTest(t) ? VALUE.big : 0) + (t.hasTag ? 0 : VALUE.off); }
+    if (t.outcome === 'cost') x.cost++; if (tookHurt(t)) x.hurt++;
     if (t.fallback) { x.fb++; if (ok) x.fbOk++; } else { x.main++; if (ok) x.mainOk++; }
   });
   list.forEach(function (x) {
     (x.a.log || []).forEach(function (e) { if (e.t === 'mission' && e.ok) { x.won++; if (e.big) x.bigWon++; } });
     var n = x.tests.length;
-    x.val = (n ? x.good * x.good / n : 0) + x.fbOk * VALUE.save + x.sup * VALUE.sup + (x.won - x.bigWon) * VALUE.mission + x.bigWon * VALUE.big;
+    x.pts = [['Jets réussis', n ? x.w * x.good / n : 0], ['Secours réussis', x.fbOk * VALUE.save], ['Soutiens', x.supPts * VALUE.sup], ['Missions', (x.won - x.bigWon) * VALUE.mission], ['Grandes missions', x.bigWon * VALUE.bigWin], ['Actions variées', Math.max(0, Object.keys(x.acts).length - 1) * VALUE.act]];
+    x.val = x.pts.reduce(function (t, y) { return t + y[1]; }, 0);
   });
-  var N = list.length;
-  list.forEach(function (x) {
-    var less = list.filter(function (y) { return y.val < x.val - 1e-9; }).length;
-    x.rank = 1 + list.filter(function (y) { return y.val > x.val + 1e-9; }).length;
-    x.pc = N > 1 ? Math.round(100 * less / (N - 1)) : 100;
-  });
+  // À égalité de points : le plus de grandes missions, puis de jets réussis, puis le moins de jets de justesse. Le même ordre chez tous les joueurs.
+  var o = list.slice().sort(function (x, y) { return y.val - x.val || y.bigWon - x.bigWon || y.good - x.good || x.cost - y.cost || (x.a.n || 0) - (y.a.n || 0); }), top = o.length ? o[0].val : 0;
+  o.forEach(function (x, i) { x.rank = i + 1; x.pc = top && x.val ? Math.max(1, Math.round(100 * x.val / top)) : 0; if (i && x.pc) x.pc = Math.min(x.pc, o[i - 1].pc - 1); });
+  for (var i = o.length - 2; i >= 0; i--) if (o[i].val) o[i].pc = Math.max(o[i].pc, o[i + 1].pc + 1); // beaucoup d'agents au même chiffre tout en bas : on remonte
   return list;
 }
 /* L'agent de la partie d'un joueur : sa plus haute valeur. Il peut être troisième au total. */
-function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length; }).sort(function (x, y) { return y.val - x.val; })[0]; }
+function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length; }).sort(function (x, y) { return x.rank - y.rank; })[0]; }
 function rankText(x, N) { return (x.rank === 1 ? '1er' : x.rank + 'e') + ' sur ' + N; }
+function num1(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
 /* Le chiffre de valeur : toujours la même boîte noire ; en jaune pour le meilleur de toute la partie. */
-function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines('Valeur ' + x.pc, 'Vaut plus que ' + x.pc + ' % des autres agents de la partie', 'Jets réussis, secours, soutiens, missions et grandes missions')) + '>' + x.pc + '</b>'; }
+function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines.apply(null, ['Valeur ' + x.pc + ' : ' + num1(x.val) + ' points'].concat(x.pts.filter(function (y) { return y[1]; }).map(function (y) { return y[0] + ' : ' + num1(y[1]); })))) + '>' + x.pc + '</b>'; }
 var OUT_SHORT = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
 function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
 /* Sa pose de victoire : une image faite pour ça, une par personnage (img/pose/NN-win.webp). */
@@ -6253,6 +6277,34 @@ function playerStatsHtml(list) {
       '<div class="psfacts">' + f('Jets', t.n) + f('Missions', Object.keys(ms).length) + f('Soutiens', t.sup) + f('De justesse', t.cost, 's-warn') + f('Secours', t.fb) + f('Blessures', t.hurt, t.hurt ? 's-bad' : '') + f('Légendes', marks) + '</div>' +
       (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + heroSrc(best.a) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + valBox(best) + rankText(best, list.length) + ' dans la partie</em></div></div>' : '') + '</section>';
   }).join('') + '</div>';
+}
+/* La crew d'un agent et combien ils étaient dans la cellule : le même dessin que sur sa carte. */
+function crewCount(a) {
+  var x = linksOf(a.name).filter(function (y) { return y.crew; })[0]; if (!x) return ''; var n = poolOf(x.who).filter(inCell).length;
+  return '<span class="lkcrew' + (n > 1 ? ' in' : '') + '"' + lkTip([x], a.name) + '>' + lkIcon(x) + '<b>' + n + '</b></span>';
+}
+function slotsLeft(a) { var u = slotsUsed(a), t = slotsOf(a), n = t - u; return '<span class="agslots">' + slotBar(u, t) + '<span>' + (n ? plural(n, 'libre', 'libres') : 'Complet') + '</span></span>'; }
+/* Ce que les crews et les petits liens ont donné : seulement ceux qui avaient au moins deux personnes dans la cellule. */
+function crewBilan() {
+  var on = LINKS.map(function (x) { return { x: x, l: G.roster.filter(function (a) { return x.who.indexOf(a.name) >= 0; }) }; }).filter(function (g) { return g.l.length > 1; }); if (!on.length) return '';
+  on.forEach(function (g) {
+    g.n = g.pts = g.won = g.save = 0; var ms = {}, ids = g.l.map(function (a) { return a.id; });
+    G.log.forEach(function (t) {
+      if (ids.indexOf(t.agentId) < 0) return; var c = t.crew || (linkPart(t.bd) ? { nom: linkPart(t.bd).nom, v: linkPart(t.bd).v } : null);
+      if (g.x.crew && c && c.nom === g.x.nom) { g.n++; g.pts += c.v; if (c.won) g.won++; }
+      if (!g.x.crew && t.spared === 'lien' && t.pal && t.pal.nom === g.x.nom) g.save += t.palN || 1;
+      var k = t.mission; (ms[k] = ms[k] || {})[t.agentId] = true;
+    });
+    g.ms = Object.keys(ms).filter(function (k) { return Object.keys(ms[k]).length > 1; }).length;
+  });
+  // Un groupe qui n'a rien donné n'a pas sa ligne : il est nommé à la fin, en petit.
+  var did = function (g) { return g.x.crew ? g.n : g.save || g.ms; };
+  var who = function (g) { return '<span class="cbwho">' + lkIcon(g.x) + '<b>' + esc(g.x.nom) + '</b></span><span class="lkfaces">' + g.l.map(function (a) { return '<span class="lkmate in"' + tip(a.name) + '>' + portrait({ n: a.n }) + '</span>'; }).join('') + '</span>'; };
+  var f = function (v, k, hot) { return '<div class="' + (hot && v ? 'hot' : '') + '"><b>' + v + '</b><span>' + k + '</span></div>'; };
+  var box = function (h, sub, l, row) { return l.length ? '<section class="cbox"><h3>' + h + '</h3><p>' + sub + '</p>' + l.filter(did).map(function (g) { return '<div class="cbrow"><div>' + who(g) + '</div><div class="cbf">' + row(g) + '</div></div>'; }).join('') + (l.every(did) ? '' : '<div class="cbno"><span>' + (l.some(did) ? 'Sans effet' : 'Jamais ensemble sur une mission') + '</span>' + l.filter(function (g) { return !did(g); }).map(function (g) { return '<span class="cbwho">' + lkIcon(g.x) + esc(g.x.nom) + '</span>'; }).join('') + '</div>') + '</section>' : ''; };
+  var C = on.filter(function (g) { return g.x.crew; }).sort(function (p, q) { return q.won - p.won || q.pts - p.pts || q.l.length - p.l.length; }), P = on.filter(function (g) { return !g.x.crew; }).sort(function (p, q) { return q.save - p.save || q.ms - p.ms; });
+  return '<h2>Crews et liens</h2><div class="cbs">' + box('Crews', 'Un jet sauvé aurait raté sans le bonus de crew.', C, function (g) { return f(g.won, g.won > 1 ? 'jets sauvés' : 'jet sauvé', true) + f(g.n, g.n > 1 ? 'jets aidés' : 'jet aidé') + f('+' + g.pts, 'bonus en tout'); }) +
+    box('Petits liens', 'Ensemble sur une mission, ils ne prennent aucune fatigue.', P, function (g) { return f(g.save, g.save > 1 ? 'fatigues évitées' : 'fatigue évitée', true) + f(g.ms, g.ms > 1 ? 'missions ensemble' : 'mission ensemble'); }) + '</div>';
 }
 /* Les silhouettes des poses de victoire : une grille de 32 sur 24, puis le centre de la tête et son sommet, en % de l'image. Sert à placer l'équipe sans cacher un visage. */
 var WIN_MASK = {"1":["AAAAAAAAAAAAAQAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAA8AAAAfAAAAf8AAAP/gAAD/8AAB//AAAf/wAAH/+AAB//gAAf/4AAH/+AAB//gAAP/gAAB/4AAAf+AAAH/gA",50,12],"2":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAP4AAAH/gAAD/8AAB//gAAf/4AAP//AAD//wAA//8AAP//gAH//4AB//+AAf//gAH//4AD//8AA//8A",53,11],"3":["AAAAAAAAAAAAAYAAAAPgAAAH4QABh/OAA8fzgAPH8cAHh/ngBwf44A8f/vAP///wD///8A////AP///wD///8AA//sAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4A",50,11],"4":["AAAAAAAAAAAAAYAAAAfgAAAP8AADj/HAB4/zwAeP4cAOB+DgHgfg8B4H/PAeD/54Hv//eD////g////4H///+A////gAf//gAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,12],"5":["AAAAAAAAAAAAAMAAAAHgAAAD8AAAM/AAAHPwAABz8AAAceAAAGDgAABn+AAAb/wAAP/+AAD//wAA//8AAOfzgAAH8YAAB+OAAAfjAAAH/gAAD/wAAA/4AAAP8AAAH/gA",52,12],"6":["AAAAAAAAAAAAAIAAAAPgAAAH8AAAB/AAAAf4AAAH+AAAB/gAAAfwAAAD8AAAA/gAAA/+AAAf/wAAH/4AAD/+AAA//gAAf/4AAH/+AAD//AAA//wAAP/4AAA/+AAAH/gA",52,12],"7":["AAAAAAAAAAAAAYAAAAfgAAAP8AAAD/AAAA/wAAAP+AAAD/gAAA/4AAAP8AABA/AAAf/8AAH//gAB//4AAP/+AAB//gAA//wAAP/8AAD//AAA//gAAH/4AAA/+AAAH/gA",50,11],"8":["AAAAAAAAAAAADAAAAB8AAAAfgAAAf4AAAf+AAAPfgAAPn4AAHx+AAD4fgAA8f+AAf//4AH///AD///wAf//+AD///gAB//4AAP//AAD//wAA//8AAP//AAD//wAA//8A",42,12],"9":["AAAAAAAAAAAAAcAAAAPgAADD44AD4+PAB+fj4AeH4GAOA+BwDgPgeB4///gf///4H////B////wP///4A///wAA//gAAP/4AAD/+AAA//AAAP/wAAD/8AAA//AAAP/wA",50,11],"10":["AAAAAAAAAAAABgAAAB+AAAA/gAAAP4AAAD+AAAB/gAAA/4AAAd+AAAH/gAADz8YAA5//AAd//wAP//8AD///AB///wAf//8AP///AD///wA///8APv//AAD//wAA//8A",42,11],"11":["AAAAAAAAAAAAAAAAAAfgAAAH/AAAD/wAAA/8AAAP/gAAH/wAAJ/8AAOP30ABj/3AA4/9gAHP/8AB3/+AAN//gADf/4AA//8AAP//AAD/9wAAZ/cAAAfjAAAP8AAAD/AA",53,13],"12":["AAAAAAAAAAAAAg4AAA+eAAAfngAAf88AAf/HAAH/w4AB/8OAA7/DwAc//8APf//AD///wB///8Af//8AH//8AB//+AAAf/gAAH/wAAB/8AAAf/AAAH/8AAB//gAAf/4A",47,12],"13":["AAAAAAAAAAAAAIAAAAPggAAH4MAAB/DgAAfg4AAD4OAAA+BwAAP4cAAD/HgAB/94AA//+AAf//wAH//8AD///AA///gAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/4A",51,12],"14":["AAAAAAAAAAAAAwAAAAfAAAAPwAAA/8AAAf/AAAHvwAABz8AAA4fAAAOH8AAHP/wAB//+AA///wAP//8AD///gAf//4ABP/+AAD//wAA//8AAP//AAB//wAA//4AAP/wA",46,11],"15":["AAAAAAAAAAAAAAAAAADwAAAB8AAAA/AAAAPwAAAD8AAAA+AAAAPgAAAB8AAAA/gAAAf8AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAP/4AAD/8AAA//AAAP/gA",55,12],"16":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB/AAAAfwAAAH8AAAB/gAAAf4AAAP/AAAf/+AAP//gAD//4AB///AA///wAP//+AH///gD///4A////APv//wDz//8AA//uAAf/4A",50,11],"17":["AAAAAAAAAAAAAEAAAAHgAAAD8AABw/GAA8fzwAOD8eAGA/BgBgPwcA4D8HAP///4D///+B////gH///wAB/8AAAf+AAAH/gAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",53,12],"18":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAA/gAAAPwAAAB8AAAAfgAAAH+AAAH/4AAv//AAP//wAD//8AAf//AAD//wAB//4AAf/+AAH//gAB//4AAP/8AAAf/AAAP/wA",48,12],"19":["EAAAGHAAABh8AABcfAPgfDwH8HgcD/hwHA/8cBwf/HAeH/xwHh/8cB4P/HAPB/jwD4Px8A/7//AH///gA///wAH//4AAf/8AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",51,14],"20":["AAAAAAAADgAAAQ8AAAfHAAAHw4AAD+OAAA/DgAAPw8AAB8PAAAf/wAAP/4AAH/8AAD/+AAB/+AAA//gAAf/wAAH/8AAB//AAA//wAAP/8AAB//AAAf/wAAAP8AAAH/gA",49,12],"21":["AAAAAAAAAAAAAIAAAAHgCx4D4A8eA+AfDwPgPAeD4HgDw/n4Af//8AD//+AAf//AAD//AAAf/AAAP/wAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAC/4AAAf8AAAH/AA",52,12],"22":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB8AAAAfgAADf+AAB//wAAf/+AAH//gAB//4AAf//AAH//wAB//8AAf//AADf/wAAH/4AAB/4AAAf+AAAH/gA",48,12],"23":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAD4AAAA+AAAAPgAAAD4AAAB/AAAB/8AAA//gAAP/8AAH//AAB//wAAf/+AAP//gAD//4AA//+AAH//gAAP/4AAD/+AAA//gAAf/4A",45,12],"24":["AAAAAAAAAAAAAYAAAAfAAAAP4AAAf+AAAPPgAAHj4AAB/+AAAP/wAAB/+AAAP/gAAB/8AAA//AAAL/wAAC/8AABP/AAA7/4AAP/+AAH//gAB//4AAf/+AAD//gAAP/4A",48,12],"25":["AAAAAAYAAOAGAYDgBwPAYAcD4OADg+DgA4PBwAPjw8AB///AAP//gAB//wAAP/4AAB/8AAAP+AAAD/gAAA/4AAAP+AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",51,12],"26":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB+AAAAfgAAAH8AAAA+AAAAPAAAAD8AAAD/wAAB/+AAA//wAAf/8AAP//gAHv+8ABz/nAAc/zwADv84AAf/8AAD/+AAAf/AAAH/gA",50,11],"27":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAB/wAAAH4AAAB8AAAAfgAAAP8AAAH/wAAD/+AAB//gAAf/4AAH/+AAB//wAA//8AAP//AAD//wAA//8AAP//AAB//gAAH/gA",49,12],"28":["AAAAAAMAAAADhgAAB5+AAAcfwAAGD8AADg/AAA4fgAAcD4AAHA+AAB8HgAAf/8AAD//wAAH/+AAAP/gAAH/4AAB/+AAAf/gAAD/8AAA/3AAAP5wAAD+cAAA/3AAAP8wA",45,11],"29":["AAAAAAAAAAAABwAAAB+AAAA/wwAA/8eAA//HgAP/w8AD38PAA5+BwAcPweAPD+HgDw/+8B4///Ae///wP///+D////g////4P///+B8//PAAP/wAAD/8AAA//AAAP/wA",44,11],"30":["AAAAAAAAAAAAAYAAAAPgAABn4AAA9/AAAPfwAAHH8AABh/AAA4fwAAeH+AAH//wAB//+AAP//gAB//4AAB/+AAAf/AAAH/wAAB/4AAAf+AAAD/gAAB/4AAAf8AAAH/gA",49,11],"31":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAPgAAAD+AAAD/wAAB/8AAAf/AAAP/wAAD/4AAB/+AAAf/AAAH/wAAAP4AAAD/AAAA/wAAAP8AAAH/gA",51,12],"32":["AAAAAAAAAAAAAQAAAAPAAAAHwAAAB+AAAAfgAAAHwAAAA8AAAAfgAAAf+AAAP/wAAH/8AAB//gAAf/4AAP//AAD//wAA//8AAf//gAD//wAA//8AAD/8AAAf+AAAH/gA",49,12],"33":["AAAAAAAAAAAAAwAAAA/AAAAP4AAAH+AAAB/gAAAf8AAAH/AAAB/wAAAf+AAAH/gAAB/+AAB//wAAf/8AAP//gAD//4AB//+AAf//gAP//8AD///AB///wAf//8AD///A",48,11],"34":["AAAAAAAAAAAABgAAAB8AAAA/wAAAP8AAAD8AAAD/AAAB34AAAd+AAAH/4AADv/gAB//8AAf//AAH//4AD//+AA///wAP//8AD///AAJ//4AAf/+AAH//gAB//wAA//4A",42,11],"35":["AAAAAAAAAAAAAEAAAAHwAAAB8AAAAfDgAAHw4AAB8PAAAPAwAADwMAAB/jgAB/+4AA//+AAP//wAD//8AA/+/AAP/DgAD/wAAA/8AAAf+AAAH/gAAD/4AAA//AAAN/wA",55,12],"36":["AAAAAAAAA4AAAQPAAAfDwAAP4cAAD+DwAA/g8AAP4PAAD+DwAA/wcAEP/PADj//wA5//8AM//+AHP/+ABz/8AAf/+AAH//gAA//4AAP/+AAD//gAAd/4AAAf+AAAP/wA",48,12],"37":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAB+AAAAfgAAAH4AAAB8AAAAPgAAAD4AAAD/wAAH//AAB//wAAf/8AAH//AAD//wAA//8AAP//AAH//gAB//4AAP/+AAAf/AAAH/wA",50,12],"38":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAA/gAAAPwAAAB8AAAAfgAAAP+AAAf/4AAP//AAH//4AB//+AA///4Af//+AH///gD///4Af//8ADn/gAAB/4AAAf+AAAH/gA",48,12],"39":["AAAAAAAAACAAAYDgAAfg4AAH8OAAD/DwAA/44AAP+OAAD/jwAA/4+AAP+HAAD/5wAA//+AAf//gAH//4AB//+AA///AAP/4AAD/8AAA//AAAP/wAAD/8AAA//AAAf/wA",50,11],"40":["AAAAAAAAAAAAAwAAAAeAAAAPwAAAD8AAAA/gAAAf4AAAP8AAAH/gAAB/8AAAf/wAAH//AAD//wAB//8AAf//AAH//wAD//8AA///AAP//gAD//4AAb/8AAA//AAAP/wA",47,11],"41":["AAAAAAAAAAAABgAAAA+AAAAPwAAAH8AAAB/AAAAfwAAAH8AAAB/AAAA/8AAAf/wAAP//AAD//wAB//8AAf//AAP//wAD//+AB///gAf//4AH//+AA///gAB//wAAf/wA",46,11],"42":["BgAA4A8AAeAfAAHwHgPA8BwH4HAcB+AwHAfgODwH4Hg8B/B4Pwfw+D////g////4H///8Af//+AD//+AAH/+AAB//gAAf/4AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",49,13],"43":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAD+AAAA/gAAAP4QABj+OAA8fnwAeH4eAPB/ngDj/+8A5///AP///wH///+B////gP///4D7/9+AA//AAAP/wAAD/8AAA//AAAP/wA",49,12],"44":["AAAAAAAAAAAAAIAAAAPgAAAD8AAAB/AAAA/+AAAH/wAAB/8AAAPzgAAD+cAAA/jgAwf/8AMf//gDH//4Az//8AN//8ADf/wAA//8AAP/+AAD7/gAAc/4AACP+AAAH/gA",52,12],"45":["AAAAAAAAAAAAAEAAAAPgAAAH8AAAB+AAAAfgAAAH4AAAB+AAAAPgAAAD8AAAB/wAAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAP/8AAD//AAA//gAAH/4AAAf+AAAH/gA",51,12],"46":["AAAAAAAAAAAAAYAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB+AAAAP4AAAP/AAAH/8AAD//AAB//wAAf/+AAP//gAH//4AB//+AA///AAP//wAB//8AAP//AAA//AAAP/wA",49,11],"47":["AAAAAADgAAAB4YAAAefAAAHH4AADh+AAA4fgAAMH4AAHA+AABwPwAAf/+AAH//wAA//8AAB//gAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAD/cAAA/wAAAP8AAAD/AA",49,11],"48":["AAAAAAAAAAAAAIAAAAPgAAAD4AAAA+AAAAPgAAADwAAAA+AAAAf4AAAP/AAAD/wAAB/8AAAf/gAAH/4AAD/2AAAf5wAAH+YAAB/+AAA//AAAP/gAAD/4AAAf+AAAD/gA",51,12],"49":["AAAAAAAAAAAAAAAAAOfAAAH3wAAD58AAA4fAAAIHwAAAB8AAAw/wAAOP+AADn/wAAZ/8AAH//AAB//4AAP/+AAD//gAAb/4AAB/+AAAf/gAAH/4AAB/8AAAf/AAAP/gA",47,12],"50":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPwAAAP/AAAH/wAAD/+AAB//wAA//+AAf//wAHP88AB7/PAAP/3gAA//gAAH/gAAB/4AAAf+AAAH/gA",50,12],"51":["AAAAAAAAAAAHAYHgB4fh4A+H8fAPD/DwHg/wMBwP8DgcD/A4PAfwPDwH4Dx8B/Q+fH///n////5////+P////B////gH///gAP//AAB//gAAf/4AAH/+AAB//gAAf/4A",50,12],"52":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAP4AAAD+AAAAfgAAAH8AAAD/wAAD/+AAA//wAAf/8AAH//AAD//wAA//8AAf//AAH//wAB//8AAf/8AAD//AAAP/wA",49,12],"53":["AAAAAAAAAAAAAQAAAA/AAAAP4AAAD+AAAA/wAAAP4AAAD+AAAA/wAAAH8AACA/AAAwf4AAcf/gAHP/8AB3//AAd//wAH//+AB///gAf//4AH///AB///wAP//8ABv//A",48,12],"54":["AAAAAAAAAAAAAQAAAAfAAAAPwAAAD+AAAA/gAABP4AAA58AAAOfAAAHnwAABz+AAAf/4AAP//AAD//4AA//+AAf//wAH//+AB///wAf//8AHv//AAR/7wAAf+IAAH/gA",48,11],"55":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAH4AAAB8AABgfAgAIH4IAHH/nAB3//wAd//8AG///AB///wAf//8AP///gD///4A///+APn/3gBx/44AAf+AAAH/gA",48,12],"56":["AAAAAAAAAAAAAAAAAAFAAAAD4AAAB/AAAAfgAAAH8AAAB+AAAAfgAAADwAAAM8wAAHfuAAB//gAAf/4AAH/+AAB//gAA//8AAP//AAH//4AB//+AAf//gAD//wAAX/oA",51,15],"57":["AAAB4AAAAeAAAAHwAAAB8AADwHAAA+BwAAPgMAAD4HgAA+B4AAPgeAAB//gAA//4AA//4AIf/8AHP/+ABz/+AAe//gADv/4AA//+AAH//AAB//wAAP/8AAB//gAAH/4A",51,17],"58":["AAAAAAAAAAAAAMAAAAPgAAAH8AAAB/gAAAf4AAAH+AAAH/wAADf4AAA78AAAe/AAAHH4AAB3/wAAf/+AAP//gAD//4AA//+AAP//gAD//4AA//+AAP//gAD//wAA//8A",52,11],"59":["IAAABDAAAAw0AAAsPAPAPDwH4DwYB+A4GAfgODwH4Dw8A8A8PAPAPDw3/Hwf///4H///+B////gP///wA///wAA//AAAP/wAAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,14],"60":["AAAAAAAAAAAAAYAAAAfAAADn4AAA5+AAAYfAAAGHwAABg+AAA5/4AAP//AAD//wAA//8AAAf/gAAH/4AAB/+AAAf/wAAH/4AAB/8AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"61":["AAAAYAAAAcAAAAHAAAABgAAAAYAAAYEAAAfjAAAP8wAAD/cAAB//AAAf/gAAH/4AAB/+AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/wA",50,24],"62":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAeAAAAHgAAAA8AAAA/wAAAf+AAAH/wAAD/8AAB//gAAf/4AAP/+AAD//wAA//8AAP/+AAB//gAAf/wAAD/4AAAf+AAAH/gA",48,11],"63":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAAfAAAHHxwAD58+AA+PPgAHn94AD3/+AA///gAH//wAB//+AA///gAP//4AD///AA///wAP//8AD///AAb/8gAA//AAAP/wA",48,12],"64":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAB+AAAA/8AAA//gAAf/4AAH//AAD//4AB///AA///wAP//+AB///AAf//gAD//wAAP/4AAD/8AAA//AAAP/wA",50,12],"65":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPgAAAD8AAAD/wAAB/+AAA//gAAP/4AAD/+AAB//gAA//wAAP/8AAD//AAA//wAAB/4AAAf+AAAP/wA",51,12],"66":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/gAAAP4AAAD+AAAA/BwAAHwcAAD/HAAD/8wAB//eAA///gAf//wAP//8AH///AB9/3wAef84AD3+AAA//gAAH/8AAB//AAAD/wA",54,11],"68":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAD8AAAAfAAAAHgAAAB8AAAAPwAAAP+AAB3/wAAd/8AAH//gAB//4AAf//AAH//wAA//8AAP//AABP9gAAD/AAAA/wAAAf+AAAH/gA",47,12],"69":["AAAAAAAAAAAAAIAAAAHgAAAD4AAAA+AAAAPoAAIH+AAHB/gAB4P4AA+P/vAPn//4B5//8Ac///AP///wD///4A///+AP///gD///8A////AP///wD///8A////AP///w",52,12],"70":["AAAAAAAAAAAAAAAAAAPxwAAH+cAAD/zAAA/84AAP/GAAD/xgAAf48AAD8PAAA//wAAf/8AAP/8AAD/+AAA/+AAAf/AAAH/wAAB/8AAAf/AAAH/4AAD/+AAA//AAAP/wA",53,12],"71":["AAAAAAAAAAAAAQAAAAeAAAAPwAAAH8AAAB/AAAAPwAAAD8AAAB/AAAAf8AAAP/gAAH/8AAD//AAA//4AAf/+AAH//gAD//4AB///AAf//wAD//8AAX//AAB//gAAf/4A",46,12],"72":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/gAAAP4AAAP/AAAD/4AAB/+AAAf/gAAP/8AAH//AAB//gAAf/gAAH/4AAAP+AAAD/gAAA/4AAAf+AAAH/gA",50,12],"73":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/AAAAfwAAAP+AAAH/wAAB/8AAAf/AAAP/4AAD/+AAB//AAAf/wAAH/8AAB//AAAP/gAAB/4AAAf+AAAH/gA",49,11],"74":["AAAAAAAAAAAAAIAAAAfAAAAPwAAAD8AAAA/AAAAPgAAAB8AAAA/wAAAf+AAAH/gAAD/4AAA//AAAP/wAAH/4AAB/+AAAf/gAAD/4AAA/+AAAH/gAAB/4AAAf+AAAH/gA",48,12],"75":["AAAAAAAAAAAAAYAAAAPAAAAHwAAAB+CABwfB4AcHweAPB+HgDg/88A4//nAOf/9wDv//8A////AP///4D///+A////APn/zwBh/4AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"76":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAH4AAAB+AAAAPgAAAD4AAAA/AAAAf8AAAf/gAAH/8AAB//AAA//wAAP/8AAH//AAB//wAAf/+AAH//gAAP/4AAD/+AAA//gAAP/wA",45,12],"77":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAfwAAAf/AAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4AAH/8AAAP/AAAH/wAAD/8AAA//AAAP/wA",50,12],"78":["AAAAEBwAAHAeAADgBwAAwAMDwYABh+GAAcfjgADH4wAA5+cAAH/+AAA//AAAH/gAAA/4AAAP+AAAB/gAAAf4AAAD8AAAA/AAAAPwAAAH8AAAB/AAAA/wAAAP8AAAD/AA",50,16],"79":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAd+AAAPfAAAHnwAABg+AAA4PwAAMP/gAH//4AB///AA///4AH///AAB/74AAf+eAAH/DwAB/x4AAf88AAP/8AAD/+AAA/+AAAH/gA",49,12],"80":["AAAAAAAAAAAAD4AAAB/AAAAf48ADn+fAB9/n4AfP5+APz/PwD4/48B4f//Aef//4Pv//+D////g////8f////H////x////+P////D////wef//8AH/++AB//gAAf/4A",46,9],"81":["AAAAAAAAAAAAAAAAADEAAAA/wAAAf8AAAP/gAAD/4AAB/+AAAf/gAAH/8AAB//AAAf/4AAC//AAAD/wAAA/8AAAP/AAAD/wAAA/8AAAP/AAAD/wAAB/8AAAf+AAAH/gA",45,16]}, winBits = {}, endCache = {};
@@ -6322,21 +6374,22 @@ function viewEnd() {
   // Un agent : une ligne qui s'ouvre sur tous ses tests.
   // Le tableau par agent se trie par ses en-têtes : un toucher trie, un second inverse.
   var AGCOLS = [['name', 'Agent'], ['val', 'Valeur'], ['mainOk', 'Jets'], ['fbOk', 'Secours'], ['good', 'Total'], ['sup', 'Soutiens'], ['missions', 'Missions'], ['cost', 'De justesse'], ['hurt', 'Blessures']];
-  var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
+  var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'val' ? -x.rank : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
   var agList = agentStats(G), BIGCOL = { mainOk: 1, fbOk: 1, sup: 1, missions: 1, cost: 1, hurt: 1 };
   var of = function (ok, n, cls, sub) { return '<span class="agnum ' + (cls || '') + '">' + (n ? '<b>' + ok + '</b>/' + n + (sub ? '<small>' + sub + '</small>' : '') : '–') + '</span>'; };
   if (endSort.k) agList.sort(function (p, q) { var a = agVal(p, endSort.k), b = agVal(q, endSort.k); var c = typeof a === 'string' ? a.localeCompare(b, 'fr') : a - b; return endSort.dir * c; });
-  var agHead = '<span></span>' + AGCOLS.map(function (c) { var on = endSort.k === c[0]; return '<button class="agsort' + (BIGCOL[c[0]] ? ' wide' : '') + (on ? ' on' : '') + '" data-act="agsort" data-id="' + c[0] + '" aria-sort="' + (on ? (endSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (on ? (endSort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }).join('');
+  var agHead = '<button class="agsort rk" data-act="agsort" data-id="val">Rang</button><span></span>' + AGCOLS.map(function (c) { var on = endSort.k === c[0]; return '<button class="agsort' + (BIGCOL[c[0]] ? ' wide' : '') + (on ? ' on' : '') + '" data-act="agsort" data-id="' + c[0] + '" aria-sort="' + (on ? (endSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (on ? (endSort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }).join('');
   var agents = agList.map(function (x) {
     var n = x.tests.length;
     var rows = x.tests.map(function (t) {
-      return '<tr><td>' + t.round + '</td><td>' + esc(t.missionTitle) + '</td><td>' + (t.fallback ? '<span class="fbtag">Secours</span>' : '') + aName(t.action) + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
+      return '<tr><td>' + (actOf(G, t.round) + 1) + '</td><td>' + t.round + '</td><td>' + (bigTest(t) ? '<span class="agstar"' + tip('Grande mission') + '>' + STAR + '</span>' : '') + esc(t.missionTitle) + '</td><td>' + (t.fallback ? '<span class="fbtag">Secours</span>' : '') + aName(t.action) + '</td><td>≤ ' + t.target + '</td><td>' + pct(t.target) + '</td>' +
         '<td class="o-' + t.outcome + '"><b>' + t.roll + '</b></td><td class="o-' + t.outcome + '">' + OUT_SHORT[t.outcome] + (t.hurts ? ', blessé' : '') + '</td></tr>';
     }).join('');
-    return '<details class="agrow"><summary>' + portrait(x.a, 'md') + '<span class="agwho"><span class="agname">' + esc(x.a.name) + '</span>' + miniStats(x.a) + tagsHtml(x.a, true) + '</span>' +
-      '<span class="agnum">' + valBox(x) + '</span>' + of(x.mainOk, x.main, 'wide') + of(x.fbOk, x.fb, 'wide') + of(x.good, n, '', pctOf(x.good, n)) + '<span class="agnum wide"><b>' + x.sup + '</b></span>' +
+    return '<details class="agrow" data-k="ag' + x.a.id + '"><summary><b class="agrank' + (x.rank === 1 ? ' first' : '') + '">' + x.rank + '<small>' + (x.rank === 1 ? 'er' : 'e') + '</small></b>' + portrait(x.a, 'md') + '<span class="agwho"><span class="agname">' + esc(x.a.name) + '</span><span class="agline">' + miniStats(x.a) + crewCount(x.a) + '</span>' + tagsHtml(x.a, true) + slotsLeft(x.a) + '</span>' +
+      '<span class="agnum">' + valBox(x) + '</span>' + of(x.mainOk, x.main, 'wide') + of(x.fbOk, x.fb, 'wide') + of(x.good, n, '', pctOf(x.good, n)) + '<span class="agnum wide">' + (x.sup ? '<b>' + x.sup + '</b><small>' + plural(x.supPts, 'point', 'points') + '</small>' : '–') + '</span>' +
       '<span class="agnum wide">' + Object.keys(x.missions).length + '</span><span class="agnum wide">' + x.cost + '</span><span class="agnum wide">' + x.hurt + '</span></summary>' +
-      '<p class="agmore">' + ['Jets : ' + x.mainOk + ' sur ' + x.main, 'Secours : ' + x.fbOk + ' sur ' + x.fb, 'Soutiens : ' + x.sup, 'Missions : ' + Object.keys(x.missions).length, 'De justesse : ' + x.cost, 'Blessures : ' + x.hurt].join(' · ') + '</p>' + (n ? '<div class="tablebox"><table><tr><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
+      '<p class="agpts"><b>' + num1(x.val) + ' points</b> ' + x.pts.filter(function (y) { return y[1]; }).map(function (y) { return y[0] + ' ' + num1(y[1]); }).join(' · ') + '</p>' +
+      '<p class="agmore">' + ['Jets : ' + x.mainOk + ' sur ' + x.main, 'Secours : ' + x.fbOk + ' sur ' + x.fb, 'Soutiens : ' + x.sup + (x.sup ? ' (' + plural(x.supPts, 'point', 'points') + ')' : ''), 'Missions : ' + Object.keys(x.missions).length, 'De justesse : ' + x.cost, 'Blessures : ' + x.hurt].join(' · ') + '</p>' + (n ? '<div class="tablebox"><table><tr><th>Acte</th><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
   }).join('');
   var actions = Object.keys(s.byAction).map(function (k) {
     var x = s.byAction[k];
@@ -6354,8 +6407,8 @@ function viewEnd() {
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
-    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » compare chaque agent à tous ceux de la partie : 100 pour le meilleur.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
-    '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
+    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » est sur 100, en proportion du meilleur de la partie ; ses points sont détaillés quand tu ouvres l\'agent.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
+    crewBilan() + '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
     (copyMsg ? '<p class="small">' + esc(copyMsg) + '</p>' : '') + box + settingsHtml() + '<p class="small">Graine ' + G.seed + '</p></div>';
@@ -6515,7 +6568,7 @@ function goPath(hash) {
   var q = String(hash || '').replace(/^#\/?/, '').split('/'), id = q[1] || '', m;
   galOpen = false; galPick = 0; galZoom = -1; notesOpen = false; G.sheet = false; G.peek = false; G.open = null; G.sel = null; G.bigView = null;
   if (q[0] === 'agents' || q[0] === 'liens') { galOpen = true; galTab = q[0]; var p = id && bySlug(POOL, 'name', id); if (p) galPick = p.n; }
-  else if (q[0] === 'nouveautes') notesOpen = true;
+  else if (q[0] === 'nouveautes') openNotes();
   else if (q[0] === 'effectif') { var a = id && bySlug((G.roster || []).concat(G.candidates || [], allRecruits(G)), 'name', id); if (a) { G.sheet = a.id; dlgOrder = []; } else if (G.roster && G.roster.length && G.phase !== 'draft' && G.phase !== 'end') G.sheet = true; }
   else if (q[0] === 'missions') {
     if (G.phase === 'plan') { m = id && bySlug(G.missions, 'title', id); if (m && m.big) G.bigView = m.id; else if (m) { G.fromBigs = bigsOf(G).length > 1; openMission(m.id); } }
@@ -6971,7 +7024,8 @@ function casterTick() {
     var x = G.newMarks[G.newMarks.length - 1];
     var xa = x && x.mark === 'duo' && G.roster.filter(function (a) { return a.name === x.agent; })[0], xb = xa && xa.duo && agentById(G, xa.duo);
     if (xb) castSay(2, 'duoWon', { a: xa.name, b: xb.name });
-    else if (x) castSay(2, 'mark', { a: x.agent, m: MARK_BY_ID[x.mark].nom });
+    else if (x) castSay(2, 'mark', { a: G.newMarks.filter(function (y) { return y.mark === x.mark; }).length > 1 ? '' : x.agent, // toute une équipe la reçoit : personne n'est nommé
+      m: MARK_BY_ID[x.mark].nom });
   }
 }
 function casterMissionStart(r) {
@@ -7283,7 +7337,7 @@ function netLeave() {
 }
 /* Les boutons du réseau. Ils marchent même sans partie à l'écran (un invité qui n'a encore rien reçu). */
 function netClick(act) {
-  if (act === 'notes') { notesOpen = true; menuOpen = false; render(); return true; }
+  if (act === 'notes') { openNotes(); menuOpen = false; render(); return true; }
   if (act === 'agsort') { var sk = arguments[1]; endSort = endSort.k === sk ? { k: sk, dir: -endSort.dir } : { k: sk, dir: sk === 'name' ? 1 : -1 }; render(); return true; }
   if (act.indexOf('gal') === 0 && act !== 'gallery' && act !== 'galClose') return galClick(act, arguments[1]);
   if (act === 'gallery') { galOpen = true; galPick = 0; galZoom = -1; galSaid = false; menuOpen = false; render(); toTop(); return true; }
