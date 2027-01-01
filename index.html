@@ -3640,6 +3640,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.67', date: '1er janvier 2027', items: ['Écran de fin : un soutien vaut 1 point au lieu de 0,5 dans la valeur d\'un agent.'] },
   { v: '0.4.66', date: '1er janvier 2027', items: ['Choix d\'un soutien : « Fatigué » et « Libre » ne sont plus écrits sous les noms, ça ne change rien au soutien.'] },
   { v: '0.4.65', date: '1er janvier 2027', items: ['Un tag légendaire gagné pendant un test s\'affiche sur la case, empilé avec la crew, le nom et la fatigue de l\'agent. Il n\'est plus sous la planche.'] },
   { v: '0.4.64', date: '1er janvier 2027', items: ['Corrigé : dans le titre d\'une mission, la difficulté s\'affichait comme une petite barre blanche. Les quatre ronds sont revenus.'] },
@@ -6238,10 +6239,10 @@ function isDay(G, r) { return r === dayOf(G, actOf(G, r)); }
 function isActStart(G, r) { return r === actOf(G, r) * G.cfg.actLen + 1; }
 /* La valeur d'un agent : tout ce qu'il a fait dans la partie, en points (Simon, 31 déc. et 1er janv.).
    - Les jets : chaque jet réussi vaut 1 point, 1,5 dans une grande mission, et 0,25 de plus sans le savoir-faire. Le total est multiplié par sa part de réussite : 20 jets à 75 % battent 5 jets à 100 %.
-   - Un secours réussi : 0,5. Chaque point de soutien donné à un jet joué : 0,5 (l'Ange gardien et le Bras droit en donnent plus). Une mission réussie : 0,5 ; une grande : 2.
+   - Un secours réussi : 0,5. Chaque point de soutien donné à un jet joué : 1 (Simon, 1er janv. ; l'Ange gardien et le Bras droit en donnent plus). Une mission réussie : 0,5 ; une grande : 2.
    - La diversité : 0,5 par action différente réussie, après la première.
    Affichée sur 100, en proportion du meilleur de la partie. Deux agents n'ont jamais le même chiffre, sauf 0 : n'avoir rien réussi. */
-var VALUE = { big: .5, off: .25, save: .5, sup: .5, mission: .5, bigWin: 2, act: .5 };
+var VALUE = { big: .5, off: .25, save: .5, sup: 1, mission: .5, bigWin: 2, act: .5 };
 function bigTest(t) { return !!t.big || (G.history || []).some(function (h) { return h.big && h.title === t.missionTitle && h.round === t.round; }); }
 function agentStats(G) {
   var by = {}, list = [];
