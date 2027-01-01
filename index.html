@@ -851,7 +851,7 @@ th { color: var(--muted); font-weight: 500; }
 .chart { padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .chart h3 { font-size: var(--fs-2); }
 .chbox { position: relative; height: 260px; }
-.rgrid { margin-top: 14px; } .rgbox { overflow-x: auto; } .rgbox table { width: 1px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; } .rgbox :is(th, td) { width: 54px; padding: 0; border: 0; background: none; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.rgrid { margin-top: 14px; } .rgbox { overflow-x: auto; } .rgbox table { width: 1px; min-width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; } .rgbox :is(th, td) { width: 54px; padding: 0; border: 0; background: none; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
 .rgbox tr > :first-child { position: sticky; left: 0; z-index: 1; width: 190px; padding-right: 10px; background: var(--panel); text-align: left; } .rgwho { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 14px; } .rgwho > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rgwho .portrait { flex: none; width: 28px; height: 32px; margin: 0; }
 .rgbox td i { display: grid; place-items: center; height: 32px; font: 700 15px/1 var(--mono); } .rgbox .act { padding-left: 14px; width: 68px; } .rgbox .day { color: var(--accent); } .rgbox .day svg { width: 11px; height: 11px; margin-right: 2px; } .rgbox .tot { width: 66px; font-family: var(--mono); font-size: 15px; color: var(--ink); } .rgbox thead .tot { font-family: inherit; font-size: 13px; color: var(--muted); } .rgbox tfoot :is(th, td) { padding-top: 6px; }
 .rgbox .n0 { background: #1d2127; color: #6d7681; } .rgbox .n1 { background: #49515b; color: #fff; } .rgbox .n2 { background: #87919b; color: #000; } .rgbox .n3 { background: #c3cad1; color: #000; } .rgbox .n4 { background: #fff; color: #000; }
@@ -1221,6 +1221,17 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .unkact { font-style: italic; opacity: .85; }
 .pno { font: 700 .72em/1 var(--mono); font-style: normal; letter-spacing: -.03em; margin-right: 7px; padding: 0 .32em; vertical-align: .08em; background: #000; color: var(--accent); }
 .mxtags .pills.lots .pl, .bdps .pills.lots .pl { display: none; } .mxtags .pills.lots .pill .ai, .mxtags .pills.lots .pill svg { margin-right: 0; }
+#phasepop { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; pointer-events: none; animation: ppout 2.1s both; } #phasepop > div { display: grid; justify-items: center; gap: 6px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 20px clamp(18px, 5vw, 46px) 22px; background: #0d0f12; border: 4px solid #000; box-shadow: 0 0 0 3px var(--accent), 10px 12px 0 3px #000; text-align: center; } #phasepop b { font: 900 clamp(40px, 8vw, 72px)/.95 var(--display); text-transform: uppercase; color: #fff; } #phasepop span { font-size: clamp(15px, 2.4vw, 20px); color: var(--accent); font-weight: 600; }
+@keyframes ppout { 0% { opacity: 0; } 9% { opacity: 1; } 68% { opacity: 1; } 100% { opacity: 0; } } @media (prefers-reduced-motion: no-preference) { #phasepop > div { animation: ppin .28s cubic-bezier(.2, 1.4, .4, 1) both; } @keyframes ppin { from { transform: scale(1.35) rotate(-3deg); } } }
+.near .ffx { color: var(--muted); } .nearbar { display: block; width: 92px; height: 8px; background: #000; border: 1px solid var(--line); } .nearbar i { display: block; height: 100%; background: #aab3bb; }
+.bdg.soft { width: auto; padding: 0 4px 0 2px; white-space: nowrap; display: inline-flex; align-items: center; gap: 1px; background: #cfd6dc; color: #0c1018; } .bdg.soft .ai { width: 11px; height: 11px; margin: 0; }
+.rwrecs { display: flex; gap: 4px; } .rwrecs .portrait { width: 46px !important; height: 56px !important; margin: 0; border: 2px solid #000; }
+.rwdone { display: grid; gap: 14px; } .rwdone h3 { margin: 0; } .rwgot { display: flex; flex-wrap: wrap; gap: 12px 34px; } .rwgot > div { display: flex; align-items: center; gap: 14px; } .rwgot > div > span { display: grid; gap: 8px; justify-items: start; } .rwgot b { font: 900 26px/1 var(--display); text-transform: uppercase; } .rwgo { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; }
+.endwhy { margin: 0; padding: 14px 18px; background: #0d0f12; border: 3px solid #000; font-size: 18px; font-weight: 600; color: #fff; }
+.top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px; margin-bottom: 6px; } .top3 .psbest { display: block; height: auto; padding-top: 196px; border: 3px solid #000; } .top3 .psbest.t1 { padding-top: 240px; } .top3 .psbest img { left: 50%; right: auto; translate: -50% 0; top: 8px; bottom: auto; height: 300px; } .top3 .psbest.t1 img { height: 360px; }
+.top3 .psbest > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 14px 14px; background: #0d0f12; border-top: 3px solid #000; } .top3 .psbest div span { grid-row: 2; } .top3 .psbest div b:not(.agval) { margin: 0; overflow-wrap: anywhere; } .top3 .psbest em { grid-row: 1 / 3; grid-column: 2; margin: 0; } .top3 .psbest em .agval { margin: 0; }
+.top3 .psbest strong { position: absolute; z-index: 1; left: 0; top: 0; min-width: 44px; padding: 6px 10px 8px; background: #000; color: #fff; text-align: center; font: 900 34px/1 var(--display); } .top3 .t1 strong { background: var(--accent); color: #000; }
+@media (max-width: 760px) { .top3 { grid-template-columns: 1fr; } .top3 .psbest, .top3 .psbest.t1 { padding-top: 150px; } .top3 .psbest img, .top3 .psbest.t1 img { height: 250px; } }
 .markpop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(8, 11, 17, .74); cursor: pointer; animation: mpin .2s ease-out; } @keyframes mpin { from { opacity: 0; } } .markpop > div { position: relative; width: min(620px, 92vw); padding-top: 300px; } .markpop img { position: absolute; left: 50%; bottom: 84px; height: 380px; translate: -50% 0; } .markpop .markwin { position: relative; border: 6px solid #000; border-radius: 0; box-shadow: 10px 10px 0 #000; padding: 16px 24px 18px; rotate: -2deg; } .markpop.two img:nth-of-type(1) { left: 27%; } .markpop.two img:nth-of-type(2) { left: 73%; } .markpop .mwk { font-size: 17px; } .markpop .mwn { font-size: 64px; } .markpop .mww { font-size: 22px; } .markpop .mwf { font-size: 17px; }
 .endpanel { position: relative; height: 540px; overflow: hidden; border: 5px solid #000; isolation: isolate; background: #2c343b; } .epbg { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(1.3); animation: epbg 22s ease-out both; } @keyframes epbg { from { scale: 1.09; translate: -1.2% 0; } } .eptint { position: absolute; inset: 0; mix-blend-mode: multiply; background: #35b56c; } .lose .eptint { background: #c4203a; }
 .epcrew { position: absolute; left: 4%; right: 4%; bottom: -2%; display: flex; height: 66%; animation: epcrew 22s ease-out both; transform-origin: 50% 100%; } @keyframes epcrew { from { scale: .95; } } .epcrew span { position: relative; flex: 1 1 0; min-width: 0; } .epcrew img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; max-width: none; }
@@ -1966,7 +1977,7 @@ var CASES = {
    Deux temps par plan sont facultatifs (opt) : on les saute quand la grande mission a 8 ou 7 étapes. Un plan ne sert qu'une fois par partie. */
 var PLANS = [
   { id: 'releve', opt: [2, 4], steps: ['Entrer avec la relève', 'Passer le poste de garde', 'Couper les lignes', 'Prendre l\'officier de quart', 'Tenir le personnel', 'Ouvrir la salle forte', 'Charger le butin', 'Bloquer les renforts', 'Filer avant l\'alerte'] },
-  { id: 'toits', opt: [1, 4], steps: ['Franchir le mur d\'enceinte', 'Endormir les chiens', 'Monter par les toits', 'Aveugler les projecteurs', 'Descendre dans la cour', 'Forcer la porte blindée', 'Vider les coffres', 'Brouiller la piste', 'Disparaître avant l\'aube'] },
+  { id: 'toits', opt: [1, 4], steps: ['Franchir le mur d\'enceinte', 'Endormir les chiens', 'Monter par les toits', 'Éteindre les projecteurs', 'Descendre dans la cour', 'Forcer la porte blindée', 'Vider les coffres', 'Brouiller la piste', 'Disparaître avant l\'aube'] },
   { id: 'faux-ordres', opt: [3, 5], steps: ['Retrouver le contact', 'Enfiler les uniformes', 'Présenter les faux ordres', 'Détourner l\'inspection', 'Atteindre l\'étage interdit', 'Faire parler le responsable', 'Copier les registres', 'Semer le doute', 'Sortir par la grande porte'] },
   { id: 'soulevement', opt: [1, 6], steps: ['Lancer la diversion', 'Vider les rues', 'Bloquer le pont', 'Entrer par les caves', 'Faire sauter la grille', 'Libérer les nôtres', 'Armer les volontaires', 'Tenir la place', 'Lever le drapeau'] }
 ];
@@ -2051,7 +2062,7 @@ var CREW_ICONS = {
   'Lab crew': '<path d="M7 2.3h6M8.3 2.3v5.4L3.7 15.4c-.7 1.2 0 2.3 1.3 2.3h10c1.3 0 2-1.1 1.3-2.3L11.7 7.7V2.3M6 12h8"/>',
   'Équipe d\'intervention': '<circle cx="10" cy="10" r="7.8"/><path d="m13.5 6.5-2 5-5 2 2-5z"/>',
   'Route de la soie': '<path d="M4 2.8h12M4 17.2h12M6 2.8v14.4M14 2.8v14.4M6 8.2l8-2.6M6 11.6l8-2.6M6 15l8-2.6"/>',
-  'Dangereux': '<path d="M10 2a7 7 0 0 0-4.3 12.5V17.8h8.6v-3.3A7 7 0 0 0 10 2zM8.7 17.8v-2M11.3 17.8v-2"/><path d="M7.3 9.5h.01M12.7 9.5h.01" stroke-width="3.6"/>'
+  'Monstres': '<path d="M10 2a7 7 0 0 0-4.3 12.5V17.8h8.6v-3.3A7 7 0 0 0 10 2zM8.7 17.8v-2M11.3 17.8v-2"/><path d="M7.3 9.5h.01M12.7 9.5h.01" stroke-width="3.6"/>'
 };
 function lkIcon(x) { return x && x.crew && CREW_ICONS[x.nom] ? '<svg class="lkic crew" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CREW_ICONS[x.nom] + '</svg>' : LINK_ICON; }
 /* Qui soutient ce test : le visage, le nom, ce qu'il donne. */
@@ -2116,15 +2127,17 @@ function linkChainHtml(g) {
   return '<span class="lkrun"' + lkTip([g.x], g.l[0].a.name) + '>' + lkIcon(g.x) + g.l.map(function (e) { return '<span class="lkone' + (e.v ? ' up' : '') + '">' + portrait({ n: e.a.n }) + (g.x.crew ? '<b>' + (e.v ? '+' + e.v : '0') + '</b>' : '') + '</span>'; }).join('') + (g.x.crew ? '' : '<b class="lknof">Pas de fatigue</b>') + '</span>';
 }
 /* Où en est la paire la plus proche du Duo, pour cet agent. Rien une fois la marque donnée. */
+/* Un tag qu'on n'a pas encore : une barre, jamais la pastille du tag, sinon on le croit gagné. */
+function nearRow(what, n, need, unit) { return '<div class="frow near"><div class="ftag"><span class="nearbar"><i style="width:' + Math.round(100 * n / need) + '%"></i></span></div><div class="ffx">Pas encore : ' + esc(what) + ', ' + n + ' ' + unit + ' sur ' + need + '</div></div>'; }
 function duoNear(a) {
   if (G.marksClosed && G.marksClosed.duo) return ''; var best = null;
   for (var k in G.duoN || {}) { var p = k.split('|'), i = p.indexOf(a.id), o = i >= 0 && agentById(G, p[1 - i]); if (o && G.duoN[k] && (!best || G.duoN[k] > best.n)) best = { o: o, n: G.duoN[k] }; }
-  return best ? '<div class="frow"><div class="ftag">' + markPill('duo') + '</div><div class="ffx">En vue avec <b>' + esc(best.o.name) + '</b> : ' + Math.min(best.n, G.cfg.duoCases || 10) + ' cases jouées ensemble sur ' + (G.cfg.duoCases || 10) + '.</div></div>' : '';
+  var need = G.cfg.duoCases || 10; return best ? nearRow('Duo avec ' + best.o.name, Math.min(best.n, need), need, 'cases jouées ensemble') : '';
 }
 /* Où en est l'agent vers l'Ange gardien. Rien tant qu'il n'a pas soutenu, ni une fois la marque donnée. */
 function angeNear(a) {
   var n = a.tally && a.tally.sup || 0, need = G.cfg.supNeed || 5;
-  return !n || (G.marksClosed && G.marksClosed.ange) || hasMark(a, 'ange') ? '' : '<div class="frow"><div class="ftag">' + markPill('ange') + '</div><div class="ffx">En vue : ' + plural(Math.min(n, need), 'soutien donné', 'soutiens donnés') + ' sur ' + need + '.</div></div>';
+  return !n || (G.marksClosed && G.marksClosed.ange) || hasMark(a, 'ange') ? '' : nearRow('Ange gardien', Math.min(n, need), need, n > 1 ? 'soutiens donnés' : 'soutien donné');
 }
 function linkRow(m) { var l = linkRuns(m.nodes.map(function (nd, i) { return agentById(G, G.assign[key(m.id, i)]); }).filter(Boolean)); return l.length ? '<div class="lkrow">' + l.map(linkChainHtml).join('') + '</div>' : ''; }
 /* La mission a réussi avec des gens liés : le lien, et la phrase du commentateur sur eux quand il y en a une. */
@@ -2188,7 +2201,7 @@ var LINKS = [
   { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
   { who: ['Vénus', 'La Diva', 'Simone Clarke'], nom: 'Sœurs' },
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
-  { who: ['Piston', 'Prototype'], nom: 'Cyborgs' },
+  { who: ['Piston', 'Prototype', 'Edith Varga'], nom: 'Cyborgs' },
   { who: ['Hobbs', 'Stan', 'Vieux Lazlo'], nom: 'Vieux dudes' },
   { who: ['Hiroko Ōta', 'Doc Linh', 'Col. Aliya'], nom: 'Trois générations' },
   { who: ['Terrier', 'Tyler Voss', 'Bidouille'], nom: 'Pi Kappa Octet' }, // la fraternité ; nom de Claude
@@ -2228,7 +2241,7 @@ var LINKS = [
   { crew: true, nom: 'Lab crew', who: ['Agnès Roy', 'Fouine', 'Hobbs', 'Bidouille', 'Prof. Brandt', 'Monsieur Paul', 'Shirin Tavakoli', 'Prototype', 'Ortega', 'Dre Volta'] },
   { crew: true, nom: 'Équipe d\'intervention', who: ['Apnée', 'Atlas', 'Delta', 'Desmond', 'Lt. Dixon', 'Fjord', 'Frelon', 'Bélier', 'Imani Okoro', 'Major'] },
   { crew: true, nom: 'Route de la soie', who: ['Lâmina', 'Sifu Wen', 'Dix-Tonnes', 'Doc Linh', 'Madame Li', 'Hiroko Ōta', 'Col. Aliya', 'Bà Huong', 'Orchidée', 'Rin'] },
-  { crew: true, nom: 'Dangereux', who: ['Zéro', 'Givre', 'Le Chiro', 'Mendoza', 'Miaou', 'Rhino', 'Thiago Moura', 'Finch', 'Lazare', 'Blanche'] }
+  { crew: true, nom: 'Monstres', who: ['Zéro', 'Givre', 'Le Chiro', 'Mendoza', 'Miaou', 'Rhino', 'Thiago Moura', 'Finch', 'Lazare', 'Blanche'] }
 ];
 function linksOf(name) { return LINKS.filter(function (x) { return x.who.indexOf(name) >= 0; }); }
 /* Les liens actifs dans un groupe d'agents : un seul par groupe de gens. Des frères dans un trio déjà montré ne reviennent pas une deuxième fois. */
@@ -2393,7 +2406,7 @@ function recruitsOf(G, pid) { return (G.recruits && G.recruits[pid || ME]) || nu
 function allRecruits(G) { var out = []; if (G.recruits) for (var k in G.recruits) if (G.recruits[k]) out = out.concat(G.recruits[k]); for (var q in (G.rewards || {})) (G.rewards[q] || []).forEach(function (rw) { if (rw.recs) out = out.concat(rw.recs); }); return out; }
 /* Un joueur a-t-il fini ce que la phase attend de lui ? */
 function doneOf(G, pid) {
-  if (G.phase === 'reward') return !rewardsOf(G, pid).length;
+  if (G.phase === 'reward') return !rewardsOf(G, pid).length && !rwOpen(G, pid);
   if (G.phase === 'recruit') return !recruitsOf(G, pid);
   return !!(G.ready && G.ready[pid]);
 }
@@ -2991,7 +3004,7 @@ function launch(G) {
       if (m.big) {
         var left = G.roster.filter(function (a) { return !a.injured && !hurt[a.id] && !triedIt(G, m, a); }).length;
         if (left >= minOf(m)) { G.retry = true; res.retry = true; }
-        else { G.won = false; G.score -= pointsOf(m); }
+        else { G.won = false; G.score -= pointsOf(m); G.lostWhy = { why: 'team', t: m.title, left: left, need: minOf(m) }; }
       }
     }
     G.results.push(res);
@@ -3026,7 +3039,7 @@ function launch(G) {
   G.counts.expired += lapsed.length;
   G.expiredNow = out.filter(function (m) { return m.big; }).map(function (m) { return { title: m.title, pts: pointsOf(m) }; });
   G.expiredNow.forEach(function (x) { G.score -= x.pts; });
-  out.forEach(function (m) { if (m.big) G.won = false; });
+  out.forEach(function (m) { if (m.big) { G.won = false; G.lostWhy = G.lostWhy || { why: 'late', t: m.title }; } });
   G.missions = G.missions.filter(function (m) { return m.expires > 1 || (m.big && kept[m.id]); });
   // Victoire : au jour J du dernier acte, quand il ne reste plus aucune grande mission à réussir.
   var actNow = actOf(G, G.round);
@@ -3068,7 +3081,7 @@ function afterResolve(G) {
   G.round++;
   spawnMissions(G);
   // Chaque joueur reçoit sa propre récompense, avec ses propres offres, et choisit de son côté.
-  G.rewards = {};
+  G.rewards = {}; G.rwUndo = {}; G.rwDone = {};
   playersOf(G).forEach(function (p) { G.rewards[p.id] = !won || isRecruitRound(G, G.round - 1) ? [] : isDoubleRound(G, G.round - 1) ? [{ offer: offerElements(G, p.id, 6), picks: 2, taken: [] }] : [{ offer: offerElements(G, p.id) }]; });
   // Renfort : ses trois candidats sont tirés avec l'offre, pour que tous les écrans voient les mêmes.
   playersOf(G).forEach(function (p) { G.rewards[p.id].forEach(function (rw) { if (rw.offer.indexOf(HIRE.id) >= 0) rw.recs = drawRecruits(G, p.id); }); });
@@ -3077,13 +3090,27 @@ function afterResolve(G) {
   endRound(G); // d'abord la recrue (si cette ronde en donne une), puis la récompense : on peut l'offrir au nouveau venu
 }
 
+/* Annuler sa récompense (Simon, 1er janv.) : tant que tout le monde n'a pas touché Continuer, chacun peut revenir sur la sienne.
+   On garde une copie de ses agents d'avant le premier choix. Rien n'est retiré au sort : on retrouve la même offre. */
+function rwSave(G) {
+  G.rwUndo = G.rwUndo || {}; if (G.rwUndo[ME]) return G.rwUndo[ME];
+  return G.rwUndo[ME] = { rw: JSON.parse(JSON.stringify(rewardsOf(G))), got: [], ag: G.roster.filter(function (x) { return ownerOf(x) === ME; }).map(function (x) { return JSON.parse(JSON.stringify({ id: x.id, elements: x.elements, marks: x.marks || null, injured: !!x.injured, fatigue: x.fatigue || 0, log: x.log || null })); }) };
+}
+function rwBack(G) {
+  var u = G.rwUndo && G.rwUndo[ME]; if (G.phase !== 'reward' || !u) return; var by = {}; u.ag.forEach(function (x) { by[x.id] = x; });
+  G.roster = G.roster.filter(function (x) { return ownerOf(x) !== ME || by[x.id]; });
+  G.roster.forEach(function (x) { var o = by[x.id]; if (!o) return; x.elements = o.elements; x.injured = o.injured; x.fatigue = o.fatigue; if (o.marks) x.marks = o.marks; else delete x.marks; if (o.log) x.log = o.log; });
+  G.complGiven = G.roster.some(function (x) { return hasMark(x, 'complet') && !G.marksClosed.complet; });
+  G.rewards[ME] = u.rw; delete G.rwUndo[ME]; if (G.rwDone) delete G.rwDone[ME];
+}
 function giveReward(G, elementId, agentId) {
   var a = agentById(G, agentId), rw = rewardsOf(G)[0], sp = ELEMENT_BY_ID[elementId];
   if (!rw || !sp || rw.offer.indexOf(elementId) < 0 || rwTaken(rw, elementId)) return false;
-  if (sp.rest) { G.roster.forEach(function (x) { if (ownerOf(x) === ME) x.fatigue = 0; }); nextReward(G, elementId); return true; }
+  var u = rwSave(G);
+  if (sp.rest) { G.roster.forEach(function (x) { if (ownerOf(x) === ME) x.fatigue = 0; }); u.got.push({ el: elementId }); nextReward(G, elementId); return true; }
   if (sp.hire) {
     var rec = (rw.recs || []).filter(function (x) { return x.id === agentId; })[0]; if (!rec) return false;
-    G.roster.push(rec); jot(rec, { t: 'join', by: 'renfort' }); nextReward(G, elementId); return true;
+    G.roster.push(rec); jot(rec, { t: 'join', by: 'renfort' }); u.got.push({ el: elementId, aid: rec.id }); nextReward(G, elementId); return true;
   }
   if (!a || ownerOf(a) !== ME || !rw || rw.offer.indexOf(elementId) < 0 || !canTake(G, a, elementId)) return false;
   if (ELEMENT_BY_ID[elementId].heal) { a.injured = false; jot(a, { t: 'heal' }); }
@@ -3092,7 +3119,7 @@ function giveReward(G, elementId, agentId) {
     // Suréquipé : le premier agent dont tous les emplacements sont pris. Donnée tout de suite ; ceux qui se remplissent pendant la même phase de récompense l'ont aussi.
     if (!G.marksClosed.complet && !hasMark(a, 'complet') && slotsUsed(a) >= G.cfg.slots) { a.marks = marksOf(a).concat(['complet']); jot(a, { t: 'mark', k: 'complet' }); G.complGiven = true; }
   }
-  nextReward(G, elementId);
+  u.got.push({ el: elementId, aid: a.id }); nextReward(G, elementId);
   return true;
 }
 /* La récompense de ME est réglée. Quand tous les joueurs ont réglé les leurs, la ronde continue. */
@@ -3102,7 +3129,11 @@ function nextReward(G, took) { // took : ce qui vient d'être pris ; rien quand 
   if (took && l[0] && l[0].picks > 1) { l[0].picks--; l[0].taken.push(took); return; }
   if (l.length) l.shift();
   // L'offre choisie à l'écran (rewardPick) appartient à celui qui regarde : la récompense d'un autre joueur n'y touche pas. Elle est remise à zéro par le geste du joueur lui-même.
-  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length; })) { if (G.complGiven) { G.marksClosed.complet = G.round; G.complGiven = false; } nextRound(G); }
+  rwGate(G);
+}
+function rwOpen(G, pid) { return !!(G.rwUndo && G.rwUndo[pid]) && !(G.rwDone && G.rwDone[pid]); } // a choisi, n'a pas encore touché Continuer
+function rwGate(G) {
+  if (G.phase === 'reward' && playersOf(G).every(function (p) { return !rewardsOf(G, p.id).length && !rwOpen(G, p.id); })) { if (G.complGiven) { G.marksClosed.complet = G.round; G.complGiven = false; } G.rwUndo = {}; G.rwDone = {}; nextRound(G); }
 }
 function removeElement(G, agentId, elementId) {
   var a = agentById(G, agentId);
@@ -3217,7 +3248,9 @@ var OPS = {
   unready: function (G) { if (G.ready) delete G.ready[ME]; },
   cont: function (G) { if (G.phase !== 'resolve') return; G.ready[ME] = true; if (allReady(G)) afterResolve(G); },
   give: function (G, a) { if (G.phase === 'reward') giveReward(G, a.el, a.aid); },
-  skipReward: function (G) { if (G.phase === 'reward' && rewardsOf(G).length) nextReward(G); },
+  skipReward: function (G) { if (G.phase === 'reward' && rewardsOf(G).length) { rwSave(G); nextReward(G); } },
+  rewardGo: function (G) { if (G.phase !== 'reward' || rewardsOf(G).length) return; (G.rwDone = G.rwDone || {})[ME] = true; rwGate(G); },
+  rewardBack: function (G) { rwBack(G); },
   remove: function (G, a) { removeElement(G, a.aid, a.el); },
   lateRecruit: function (G) { lateRecruit(G); },
   recruit: function (G, a) { if (G.phase === 'recruit') recruitAgent(G, a.id); }
@@ -3657,6 +3690,16 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.78', date: '1er janvier 2027', items: [
+    'Récompense : tu peux annuler ton choix tant que tout le monde n\'a pas touché Continuer. Renfort montre ses trois recrues avant de choisir.',
+    'Une annonce au début de chaque phase : elle s\'efface seule et ne bloque rien.',
+    'Les Dangereux s\'appellent les Monstres. Edith Varga rejoint les Cyborgs, avec Piston et Prototype.',
+    'Le préparatif qui baisse la difficulté est numéroté 1.0 ou 2.0 au lieu d\'une étoile.',
+    'Fin de partie : les trois meilleurs de la cellule, les Duos dans « Crews et liens », la grille des jets sous les agents en pleine largeur, les graphiques tout en bas. Sur l\'image, les plus gros sont toujours devant.',
+    'Défaite : l\'écran dit pourquoi (plus assez d\'agents pour une relève, ou une grande mission pas lancée le jour J).',
+    'Un tag qui évite la fatigue est nommé (Virtuose, Sang-froid). Endurant : 1/2 ou 2/2 sur le portrait, avant que la fatigue compte. Sur une fiche, un tag pas encore gagné est une barre de progression.',
+    'Commentateurs : 57 nouvelles phrases, tirées de votre dernière partie.',
+    'Corrigé : l\'annonce Suréquipé ne revient plus quand on recharge la page.' ] },
   { v: '0.4.77', date: '1er janvier 2027', items: ['Grande mission retentée : un vrai bandeau « Nouvelle tentative » avec le visage de ceux qui n\'y retournent pas, et plus d\'espace vide au-dessus du tableau.', 'Téléphone : « Prête » se lit sur la photo d\'une grande mission.'] },
   { v: '0.4.76', date: '1er janvier 2027', items: ['Tableau d\'une mission à plusieurs colonnes : le chiffre et les icônes de lien et de crew ne se touchent plus. Le chiffre en haut, les deux icônes dessous, de la même taille.'] },
   { v: '0.4.75', date: '1er janvier 2027', items: ['Grande mission ratée : à la tentative suivante, les actions des étapes déjà jouées restent visibles. Une étape jamais atteinte reste inconnue.', 'La ligne « Nouvelle tentative » est en blanc au lieu de rouge.'] },
@@ -5162,7 +5205,7 @@ function missionNo(m) {
 // Les signes posés sur un portrait, partout pareils : « + » blessé, « z » fatigué (en haut à droite), numéro de sa mission s'il est placé (en bas).
 function badgesHtml(a) {
   var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null;
-  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? (function () { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); return !c ? '' : '<span class="bdg tired" aria-label="Fatigué, moins ' + c + '">z' + fatNum(c) + '</span>'; })() : '')) +
+  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? (function () { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); return !c ? '<span class="bdg soft" aria-label="Endurant, ' + fatiguePoints(a) + ' sur 2 avant d\'être fatigué"' + tip(tipLines('Endurant', plural(fatiguePoints(a), 'point', 'points') + ' de fatigue sans effet, sur 2')) + '>' + aIcon('endurant') + fatiguePoints(a) + '/2</span>' : '<span class="bdg tired" aria-label="Fatigué, moins ' + c + '">z' + fatNum(c) + '</span>'; })() : '')) +
     (am ? '<span class="plno' + (G.open === at ? ' cur' : '') + '">' + missionNo(am) + '</span>' : '');
 }
 /* Un agent dessiné avec son état, partout pareil : la photo, puis ses signes.
@@ -5238,7 +5281,7 @@ function prepOrder(m) {
 function prepNo(p) {
   var bs = bigsOf(G), b = bigFor(G, p); if (!b) return '';
   var o = prepOrder(b), at = p.fx && p.fx.sid ? stepNo(b, p.fx.sid) : 0, same = at ? o.at[p.fx.sid] || [] : o.general, k = same.indexOf(p); if (k < 0) return '';
-  return '<i class="pno">' + (bs.length > 1 ? (bs.indexOf(b) + 1) + '.' : '') + (at || '★') + (same.length > 1 ? 'ABCDEFGH'.charAt(k) : '') + '</i>';
+  return '<i class="pno">' + (bs.length > 1 ? (bs.indexOf(b) + 1) + '.' : '') + (at || '0') + (same.length > 1 ? 'ABCDEFGH'.charAt(k) : '') + '</i>';
 }
 /* Un préparatif réussi reste dans le plan, à sa place : on voit ce qui a été fait. Il est éteint, coché, et ne s'ouvre pas. */
 function doneCard(h, now) { // now : le numéro actuel de son étape, qui change quand un préparatif en retire une autre
@@ -5545,6 +5588,11 @@ function bdSlap(rec, b, pg) {
   var w = pg.sub ? pg.w * .46 : b.w * .94, k = w / 560, h = (190 * n + 16 * (n - 1)) * k, x = Math.max(50, Math.min(pg.w - w - 50, b.x + (b.w - w) / 2)), y = Math.max(16, Math.min(pg.h - h - 24, b.y + b.h * .62 - h / 2));
   return '<div class="bdslap" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;transform:scale(' + k.toFixed(3) + ')">' + markSlap(rec) + '</div>';
 }
+/* Un tag légendaire qui épargne l'agent : son nom, puis ce qu'il évite. Même dessin que le petit lien. */
+function spareTag(id, cls) {
+  var k = id && MARK_BY_ID[id]; if (!k) return '';
+  return '<span class="' + cls + '"' + tip(tipLines(k.nom, k.effet(G.cfg))) + '>' + (id.indexOf('virtuose:') === 0 ? aIcon(id.split(':')[1]) : STAR) + '<span><small>' + esc(k.nom.split(' : ')[0]) + '</small>' + (id === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span></span>';
+}
 function markPlates(rec) {
   return testMarks(rec).map(function (id) {
     var k = MARK_BY_ID[id], w = String(k.nom).split(' : '), big = w.pop(), ic = id.indexOf('virtuose:') === 0 ? id.split(':')[1] : '';
@@ -5661,7 +5709,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var tags = ''; // pas les tags qu'il avait déjà : seulement ce que ce test change (fatigue, blessure), et le tag gagné a son bandeau
   if (!pend) {
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueTag(a, fNow, gained) : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
+    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueTag(a, fNow, gained) : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + spareTag(landed && rec.spared, 'bdz spare') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
   o += '<div class="bdps' + (b.w < 820 ? ' sm' : '') + '" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (landed && !live ? markPlates(rec) : '') + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + 'Crew <b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
@@ -5909,7 +5957,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var say = landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
   var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow && fatigueCost(G.cfg, build(a), fNow) ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue ' + fatNum(fatigueCost(G.cfg, build(a), fNow)) + '</span>' : fNow && gained ? '<span class="mbf ok">' + aIcon('endurant') + 'Fatigue sans effet</span>' : '') +
-    (landed && rec.spared === 'lien' ? '<span class="mbf ok two">' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
+    (landed && rec.spared === 'lien' ? '<span class="mbf ok two">' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + spareTag(landed && rec.spared, 'mbf ok two');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
   return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '</b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
@@ -6069,16 +6117,22 @@ function rewardCard(id, first, i) {
   if (rwTaken(rewardsOf(G)[0] || {}, id)) return '<div class="rwcard took"><div class="rwmain">' + elTags(e, 'xl') + '</div><div class="rwmeta"><b class="rwtook">Prise</b></div></div>';
   return '<button class="rwcard' + (sel ? ' sel' : (G.rewardPick ? ' dim' : ' ask')) + (rar === 'Épique' ? ' rare' : '') + (directOf(e) ? ' heal' : '') + (first ? ' deal' : '') + '" style="--i:' + i + '" data-act="pickElement" data-id="' + id + '" aria-pressed="' + sel + '"' + tip(tipLines.apply(null, [elLabel(e)].concat(elEffects(e)))) + '>' +
     '<div class="rwmain">' + elTags(e, 'xl') + (sel && !directOf(e) ? '<span class="rwfx">' + elEffects(e).map(esc).join('<br>') + '</span>' : '') + '</div>' +
-    '<div class="rwmeta">' + (directOf(e) ? '<span class="rwheal">' + directOf(e).meta + '</span>' : '') + (rar ? '<span class="rwrar">' + rar + '</span>' : '') + gaps +
+    '<div class="rwmeta">' + (directOf(e) ? '<span class="rwheal">' + directOf(e).meta + '</span>' : '') + (rar ? '<span class="rwrar">' + rar + '</span>' : '') + gaps + (e.hire ? '<span class="rwrecs"' + tip('Les trois recrues proposées. Tu peux les voir, puis changer d\'idée.') + '>' + ((rewardsOf(G)[0] || {}).recs || []).map(function (a) { return portrait({ n: a.n }); }).join('') + '</span>' : '') +
     slotBar(e.cost, e.cost) + '</div></button>';
+}
+/* Ce qu'on vient de choisir, avec Annuler et Continuer. */
+function rwRecap() {
+  var u = G.rwUndo && G.rwUndo[ME]; if (!u) return ''; var go = rwOpen(G, ME);
+  return '<div class="card rwdone"><h3>' + (u.got.length ? 'Ta récompense' : 'Tu as passé ta récompense') + '</h3>' + (u.got.length ? '<div class="rwgot">' + u.got.map(function (g) { var e = ELEMENT_BY_ID[g.el], a = g.aid && agentById(G, g.aid); return '<div>' + (a ? portrait(a, 'md') : '') + '<span>' + elTags(e, 'xl') + '<b>' + (a ? esc(a.name) : 'Toute ton équipe') + '</b></span></div>'; }).join('') + '</div>' : '') +
+    '<div class="rwgo"><button class="btn ghost" data-act="rewardBack">' + (u.got.length ? 'Annuler mon choix' : 'Revenir au choix') + '</button>' + (go ? '<button class="btn" data-act="rewardGo">Continuer</button>' : '') + '</div></div>';
 }
 function viewReward() {
   var rw = rewardsOf(G)[0], first = !G.rewardSeen, pick = G.rewardPick ? ELEMENT_BY_ID[G.rewardPick] : null;
-  if (!rw) return '<div class="wrap">' + topHtml('Récompense', true) + waitHtml() + '</div>';
+  if (!rw) return '<div class="wrap">' + topHtml('Récompense', true) + rwRecap() + (rwOpen(G, ME) ? '' : waitHtml()) + '</div>';
   G.rewardSeen = true;
   var dbl = !!rw.taken, cards = rw.offer.map(function (id, i) { return rewardCard(id, first, i); }).join('');
   var list = (dbl ? '<div class="rwtop" id="rwtop"><h2>Double récompense</h2><span>' + (rw.taken.length ? 'Encore une' : 'Choisis-en 2') + '</span></div>' : '') + '<div class="rwlist' + (dbl ? ' dbl' : '') + '">' + cards + '</div>';
-  var skip = '<div class="row acts"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? (dbl && rw.taken.length ? 'Confirmer : pas de deuxième' : 'Confirmer : aucune récompense') : dbl && rw.taken.length ? 'Passer la deuxième' : 'Passer la récompense') + '</button></div>';
+  var skip = '<div class="row acts"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? (dbl && rw.taken.length ? 'Confirmer : pas de deuxième' : 'Confirmer : aucune récompense') : dbl && rw.taken.length ? 'Passer la deuxième' : 'Passer la récompense') + '</button>' + (dbl && rw.taken.length ? '<button class="btn ghost small" data-act="rewardBack">Annuler mon premier choix</button>' : '') + '</div>';
   if (pick && pick.rest) {
     var tired = mine(G.roster).filter(function (a) { return a.fatigue && !a.injured; });
     return '<div class="wrap">' + topHtml('Récompense', true) + list + '<div class="rwnow" id="pickgrid"><p><b>Repos</b> : ' + plural(tired.length, 'agent récupère', 'agents récupèrent') + '.</p><button class="btn" data-act="takeRest">Reposer toute l\'équipe</button></div>' +
@@ -6279,7 +6333,7 @@ function isActStart(G, r) { return r === actOf(G, r) * G.cfg.actLen + 1; }
 /* La valeur d'un agent : tout ce qu'il a fait dans la partie, en points (Simon, 31 déc. et 1er janv.).
    - Les jets : chaque jet réussi vaut 1 point, 1,5 dans une grande mission, et 0,25 de plus sans le savoir-faire. Le total est multiplié par sa part de réussite : 20 jets à 75 % battent 5 jets à 100 %.
    - Un secours réussi : 0,5. Chaque point de soutien donné à un jet joué : 1 (Simon, 1er janv. ; l'Ange gardien et le Bras droit en donnent plus). Une mission réussie : 0,5 ; une grande : 2.
-   - Autres actions réussies : 0,5 par action différente (Combat, Analyse…), après la première.
+   - Polyvalence : 0,5 par action différente (Combat, Analyse…), après la première.
    Affichée sur 100, en proportion du meilleur de la partie. Deux agents n'ont jamais le même chiffre, sauf 0 : n'avoir rien réussi. */
 var VALUE = { big: .5, off: .25, save: .5, sup: 1, mission: .5, bigWin: 2, act: .5 };
 function bigTest(t) { return !!t.big || (G.history || []).some(function (h) { return h.big && h.title === t.missionTitle && h.round === t.round; }); }
@@ -6303,7 +6357,7 @@ function agentStats(G) {
     x.pts = [by1(x.good, 'Jets réussis', 1), by1(x.inBig, 'Réussis en grande mission', VALUE.big), by1(x.noTag, 'Réussis sans le savoir-faire', VALUE.off)];
     var w = x.pts.reduce(function (t, y) { return t + y[1]; }, 0), miss = n - x.good;
     x.pts.push(['Jets ratés', miss ? w * x.good / n - w : 0, miss + ' sur ' + n + ', −' + Math.round(100 * miss / n) + ' %'],
-      by1(x.fbOk, 'Secours réussis', VALUE.save), by1(x.supPts, 'Points de soutien', VALUE.sup), by1(x.won - x.bigWon, 'Missions réussies', VALUE.mission), by1(x.bigWon, 'Grandes missions réussies', VALUE.bigWin), by1(more, 'Autres actions réussies', VALUE.act));
+      by1(x.fbOk, 'Secours réussis', VALUE.save), by1(x.supPts, 'Points de soutien', VALUE.sup), by1(x.won - x.bigWon, 'Missions réussies', VALUE.mission), by1(x.bigWon, 'Grandes missions réussies', VALUE.bigWin), ['Polyvalence : ' + (more + 1) + ' sortes d\'actions réussies', more * VALUE.act, more + ' après la première × ' + num2(VALUE.act)]);
     x.pts = x.pts.filter(function (y) { return y[1]; });
     x.val = x.pts.reduce(function (t, y) { return t + y[1]; }, 0);
   });
@@ -6342,6 +6396,13 @@ function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
 /* Sa pose de victoire : une image faite pour ça, une par personnage (img/pose/NN-win.webp). */
 function heroSrc(a) { return POSES ? 'img/pose/' + (a.n < 10 ? '0' : '') + a.n + '-win.webp' : hdSrc(a); }
 /* Le bilan de chaque joueur : ses agents mis ensemble, et son meilleur. « Chance » est la moyenne visée : au-dessus, il a eu de la chance ; en dessous, non. */
+/* Les trois meilleurs de toute la cellule, peu importe à qui ils sont. Le meilleur de chaque joueur reste dans « Par joueur ». */
+function top3Html(list) {
+  var l = list.filter(function (x) { return x.tests.length; }).sort(function (x, y) { return x.rank - y.rank; }).slice(0, 3); if (l.length < 3) return '';
+  return '<h2>Les trois meilleurs</h2><div class="top3">' + l.map(function (x, i) {
+    return '<div class="psbest t' + (i + 1) + '" style="--pc:' + (multi(G) ? playerColor(G, x.a.owner) : "#4a5663") + '">' + (x.a.n ? '<img alt="" src="' + heroSrc(x.a) + '">' : '') + '<strong>' + (i + 1) + '</strong><div><span>' + (multi(G) ? esc(playerName(G, x.a.owner)) + ', ' : '') + plural(x.good, 'jet réussi', 'jets réussis') + ' sur ' + x.tests.length + '</span><b>' + esc(x.a.name) + '</b><em>' + valBox(x) + '</em></div></div>';
+  }).join('') + '</div>';
+}
 function playerStatsHtml(list) {
   if (!multi(G)) return '';
   return '<h2>Par joueur</h2><div class="pscards">' + playersOf(G).map(function (p) {
@@ -6363,12 +6424,18 @@ function crewCount(a) {
 function slotsLeft(a) { var u = slotsUsed(a), t = slotsOf(a), n = t - u; return '<span class="agslots">' + slotBar(u, t) + '<span>' + (n ? plural(n, 'libre', 'libres') : 'Complet') + '</span></span>'; }
 /* Ce que les crews et les petits liens ont donné : seulement ceux qui avaient au moins deux personnes dans la cellule. */
 function crewBilan() {
-  var on = LINKS.map(function (x) { return { x: x, l: G.roster.filter(function (a) { return x.who.indexOf(a.name) >= 0; }) }; }).filter(function (g) { return g.l.length > 1; }); if (!on.length) return '';
+  var on = LINKS.map(function (x) { return { x: x, l: G.roster.filter(function (a) { return x.who.indexOf(a.name) >= 0; }) }; }).filter(function (g) { return g.l.length > 1; }); if (!on.length && !G.roster.some(function (a) { return a.duo; })) return '';
+  var D = []; G.roster.forEach(function (a) { var o = a.duo && agentById(G, a.duo); if (o && !D.some(function (d) { return d.l.indexOf(a) >= 0; })) D.push({ l: [a, o], n: 0, won: 0, ms: 0 }); });
+  D.forEach(function (d) { // ce que le Duo a donné : ses jets à +1, ceux qui passent juste à cause de lui, et les missions faites à deux
+    var ids = d.l.map(function (a) { return a.id; }), ms = {};
+    G.log.forEach(function (t) { if (ids.indexOf(t.agentId) < 0) return; (ms[t.mission] = ms[t.mission] || {})[t.agentId] = true; var p = t.bd && t.bd.parts || []; if (!p.some(function (x) { return x.label === 'Duo'; })) return; d.n++; if (t.outcome !== 'fail' && t.roll === t.target && !p.some(function (x) { return /^pla(fond|ncher)/.test(x.label); })) d.won++; });
+    d.ms = Object.keys(ms).filter(function (k) { return Object.keys(ms[k]).length > 1; }).length;
+  });
   on.forEach(function (g) {
     g.n = g.pts = g.won = g.save = 0; var ms = {}, ids = g.l.map(function (a) { return a.id; });
     G.log.forEach(function (t) {
       if (ids.indexOf(t.agentId) < 0) return; var c = t.crew || (linkPart(t.bd) ? { nom: linkPart(t.bd).nom, v: linkPart(t.bd).v } : null);
-      if (g.x.crew && c && c.nom === g.x.nom) { g.n++; g.pts += c.v; if (c.won) g.won++; }
+      if (g.x.crew && c && (c.nom === 'Dangereux' ? 'Monstres' : c.nom) === g.x.nom) { g.n++; g.pts += c.v; if (c.won) g.won++; }
       if (!g.x.crew && t.spared === 'lien' && t.pal && t.pal.nom === g.x.nom) g.save += t.palN || 1;
       var k = t.mission; (ms[k] = ms[k] || {})[t.agentId] = true;
     });
@@ -6380,8 +6447,9 @@ function crewBilan() {
   var f = function (v, k, hot) { return '<div class="' + (hot && v ? 'hot' : '') + '"><b>' + v + '</b><span>' + k + '</span></div>'; };
   var box = function (h, sub, l, row) { return l.length ? '<section class="cbox"><h3>' + h + '</h3><p>' + sub + '</p>' + l.filter(did).map(function (g) { return '<div class="cbrow"><div>' + who(g) + '</div><div class="cbfig">' + row(g) + '</div></div>'; }).join('') + (l.every(did) ? '' : '<div class="cbno"><span>' + (l.some(did) ? 'Sans effet' : 'Jamais ensemble sur une mission') + '</span>' + l.filter(function (g) { return !did(g); }).map(function (g) { return '<span class="cbwho">' + lkIcon(g.x) + esc(g.x.nom) + '</span>'; }).join('') + '</div>') + '</section>' : ''; };
   var C = on.filter(function (g) { return g.x.crew; }).sort(function (p, q) { return q.won - p.won || q.pts - p.pts || q.l.length - p.l.length; }), P = on.filter(function (g) { return !g.x.crew; }).sort(function (p, q) { return q.save - p.save || q.ms - p.ms; });
-  return '<h2>Crews et liens</h2><div class="cbs">' + box('Crews', 'Un jet sauvé aurait raté sans le bonus de crew.', C, function (g) { return f(g.won, g.won > 1 ? 'jets sauvés' : 'jet sauvé', true) + f(g.n, g.n > 1 ? 'jets aidés' : 'jet aidé') + f('+' + g.pts, 'bonus en tout'); }) +
-    box('Petits liens', 'Ensemble sur une mission, ils ne prennent aucune fatigue.', P, function (g) { return f(g.save, g.save > 1 ? 'fatigues évitées' : 'fatigue évitée', true) + f(g.ms, g.ms > 1 ? 'missions ensemble' : 'mission ensemble'); }) + '</div>';
+  return '<h2>Crews et liens</h2><div class="cbs">' + box('Crews', 'Réussi grâce à la crew : sans son bonus, le jet aurait raté.', C, function (g) { return f(g.won, g.won > 1 ? 'réussis grâce à la crew' : 'réussi grâce à la crew', true) + f(g.n, g.n > 1 ? 'jets aidés' : 'jet aidé') + f('+' + g.pts, 'bonus en tout'); }) +
+    box('Petits liens', 'Ensemble sur une mission, ils ne prennent aucune fatigue.', P, function (g) { return f(g.save, g.save > 1 ? 'fatigues évitées' : 'fatigue évitée', true) + f(g.ms, g.ms > 1 ? 'missions ensemble' : 'mission ensemble'); }) +
+    (D.length ? '<section class="cbox"><h3>Duos</h3><p>Ensemble sur une mission, +1 à chacun des deux.</p>' + D.map(function (d) { return '<div class="cbrow"><div><span class="cbwho">' + aIcon('duo') + '<b>' + d.l.map(function (a) { return esc(a.name); }).join(' et ') + '</b></span><span class="lkfaces">' + d.l.map(function (a) { return '<span class="lkmate in">' + portrait({ n: a.n }) + '</span>'; }).join('') + '</span></div><div class="cbfig">' + f(d.won, d.won > 1 ? 'réussis grâce au Duo' : 'réussi grâce au Duo', true) + f(d.n, d.n > 1 ? 'jets aidés' : 'jet aidé') + f(d.ms, d.ms > 1 ? 'missions ensemble' : 'mission ensemble') + '</div></div>'; }).join('') + '</section>' : '') + '</div>';
 }
 /* Les silhouettes des poses de victoire : une grille de 32 sur 24, puis le centre de la tête et son sommet, en % de l'image. Sert à placer l'équipe sans cacher un visage. */
 var WIN_MASK = {"1":["AAAAAAAAAAAAAQAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAA8AAAAfAAAAf8AAAP/gAAD/8AAB//AAAf/wAAH/+AAB//gAAf/4AAH/+AAB//gAAP/gAAB/4AAAf+AAAH/gA",50,12],"2":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAP4AAAH/gAAD/8AAB//gAAf/4AAP//AAD//wAA//8AAP//gAH//4AB//+AAf//gAH//4AD//8AA//8A",53,11],"3":["AAAAAAAAAAAAAYAAAAPgAAAH4QABh/OAA8fzgAPH8cAHh/ngBwf44A8f/vAP///wD///8A////AP///wD///8AA//sAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4A",50,11],"4":["AAAAAAAAAAAAAYAAAAfgAAAP8AADj/HAB4/zwAeP4cAOB+DgHgfg8B4H/PAeD/54Hv//eD////g////4H///+A////gAf//gAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,12],"5":["AAAAAAAAAAAAAMAAAAHgAAAD8AAAM/AAAHPwAABz8AAAceAAAGDgAABn+AAAb/wAAP/+AAD//wAA//8AAOfzgAAH8YAAB+OAAAfjAAAH/gAAD/wAAA/4AAAP8AAAH/gA",52,12],"6":["AAAAAAAAAAAAAIAAAAPgAAAH8AAAB/AAAAf4AAAH+AAAB/gAAAfwAAAD8AAAA/gAAA/+AAAf/wAAH/4AAD/+AAA//gAAf/4AAH/+AAD//AAA//wAAP/4AAA/+AAAH/gA",52,12],"7":["AAAAAAAAAAAAAYAAAAfgAAAP8AAAD/AAAA/wAAAP+AAAD/gAAA/4AAAP8AABA/AAAf/8AAH//gAB//4AAP/+AAB//gAA//wAAP/8AAD//AAA//gAAH/4AAA/+AAAH/gA",50,11],"8":["AAAAAAAAAAAADAAAAB8AAAAfgAAAf4AAAf+AAAPfgAAPn4AAHx+AAD4fgAA8f+AAf//4AH///AD///wAf//+AD///gAB//4AAP//AAD//wAA//8AAP//AAD//wAA//8A",42,12],"9":["AAAAAAAAAAAAAcAAAAPgAADD44AD4+PAB+fj4AeH4GAOA+BwDgPgeB4///gf///4H////B////wP///4A///wAA//gAAP/4AAD/+AAA//AAAP/wAAD/8AAA//AAAP/wA",50,11],"10":["AAAAAAAAAAAABgAAAB+AAAA/gAAAP4AAAD+AAAB/gAAA/4AAAd+AAAH/gAADz8YAA5//AAd//wAP//8AD///AB///wAf//8AP///AD///wA///8APv//AAD//wAA//8A",42,11],"11":["AAAAAAAAAAAAAAAAAAfgAAAH/AAAD/wAAA/8AAAP/gAAH/wAAJ/8AAOP30ABj/3AA4/9gAHP/8AB3/+AAN//gADf/4AA//8AAP//AAD/9wAAZ/cAAAfjAAAP8AAAD/AA",53,13],"12":["AAAAAAAAAAAAAg4AAA+eAAAfngAAf88AAf/HAAH/w4AB/8OAA7/DwAc//8APf//AD///wB///8Af//8AH//8AB//+AAAf/gAAH/wAAB/8AAAf/AAAH/8AAB//gAAf/4A",47,12],"13":["AAAAAAAAAAAAAIAAAAPggAAH4MAAB/DgAAfg4AAD4OAAA+BwAAP4cAAD/HgAB/94AA//+AAf//wAH//8AD///AA///gAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/4A",51,12],"14":["AAAAAAAAAAAAAwAAAAfAAAAPwAAA/8AAAf/AAAHvwAABz8AAA4fAAAOH8AAHP/wAB//+AA///wAP//8AD///gAf//4ABP/+AAD//wAA//8AAP//AAB//wAA//4AAP/wA",46,11],"15":["AAAAAAAAAAAAAAAAAADwAAAB8AAAA/AAAAPwAAAD8AAAA+AAAAPgAAAB8AAAA/gAAAf8AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAP/4AAD/8AAA//AAAP/gA",55,12],"16":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB/AAAAfwAAAH8AAAB/gAAAf4AAAP/AAAf/+AAP//gAD//4AB///AA///wAP//+AH///gD///4A////APv//wDz//8AA//uAAf/4A",50,11],"17":["AAAAAAAAAAAAAEAAAAHgAAAD8AABw/GAA8fzwAOD8eAGA/BgBgPwcA4D8HAP///4D///+B////gH///wAB/8AAAf+AAAH/gAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",53,12],"18":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAA/gAAAPwAAAB8AAAAfgAAAH+AAAH/4AAv//AAP//wAD//8AAf//AAD//wAB//4AAf/+AAH//gAB//4AAP/8AAAf/AAAP/wA",48,12],"19":["EAAAGHAAABh8AABcfAPgfDwH8HgcD/hwHA/8cBwf/HAeH/xwHh/8cB4P/HAPB/jwD4Px8A/7//AH///gA///wAH//4AAf/8AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",51,14],"20":["AAAAAAAADgAAAQ8AAAfHAAAHw4AAD+OAAA/DgAAPw8AAB8PAAAf/wAAP/4AAH/8AAD/+AAB/+AAA//gAAf/wAAH/8AAB//AAA//wAAP/8AAB//AAAf/wAAAP8AAAH/gA",49,12],"21":["AAAAAAAAAAAAAIAAAAHgCx4D4A8eA+AfDwPgPAeD4HgDw/n4Af//8AD//+AAf//AAD//AAAf/AAAP/wAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAC/4AAAf8AAAH/AA",52,12],"22":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB8AAAAfgAADf+AAB//wAAf/+AAH//gAB//4AAf//AAH//wAB//8AAf//AADf/wAAH/4AAB/4AAAf+AAAH/gA",48,12],"23":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAD4AAAA+AAAAPgAAAD4AAAB/AAAB/8AAA//gAAP/8AAH//AAB//wAAf/+AAP//gAD//4AA//+AAH//gAAP/4AAD/+AAA//gAAf/4A",45,12],"24":["AAAAAAAAAAAAAYAAAAfAAAAP4AAAf+AAAPPgAAHj4AAB/+AAAP/wAAB/+AAAP/gAAB/8AAA//AAAL/wAAC/8AABP/AAA7/4AAP/+AAH//gAB//4AAf/+AAD//gAAP/4A",48,12],"25":["AAAAAAYAAOAGAYDgBwPAYAcD4OADg+DgA4PBwAPjw8AB///AAP//gAB//wAAP/4AAB/8AAAP+AAAD/gAAA/4AAAP+AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAH/gA",51,12],"26":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB+AAAAfgAAAH8AAAA+AAAAPAAAAD8AAAD/wAAB/+AAA//wAAf/8AAP//gAHv+8ABz/nAAc/zwADv84AAf/8AAD/+AAAf/AAAH/gA",50,11],"27":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAD+AAAB/wAAAH4AAAB8AAAAfgAAAP8AAAH/wAAD/+AAB//gAAf/4AAH/+AAB//wAA//8AAP//AAD//wAA//8AAP//AAB//gAAH/gA",49,12],"28":["AAAAAAMAAAADhgAAB5+AAAcfwAAGD8AADg/AAA4fgAAcD4AAHA+AAB8HgAAf/8AAD//wAAH/+AAAP/gAAH/4AAB/+AAAf/gAAD/8AAA/3AAAP5wAAD+cAAA/3AAAP8wA",45,11],"29":["AAAAAAAAAAAABwAAAB+AAAA/wwAA/8eAA//HgAP/w8AD38PAA5+BwAcPweAPD+HgDw/+8B4///Ae///wP///+D////g////4P///+B8//PAAP/wAAD/8AAA//AAAP/wA",44,11],"30":["AAAAAAAAAAAAAYAAAAPgAABn4AAA9/AAAPfwAAHH8AABh/AAA4fwAAeH+AAH//wAB//+AAP//gAB//4AAB/+AAAf/AAAH/wAAB/4AAAf+AAAD/gAAB/4AAAf8AAAH/gA",49,11],"31":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAPgAAAD+AAAD/wAAB/8AAAf/AAAP/wAAD/4AAB/+AAAf/AAAH/wAAAP4AAAD/AAAA/wAAAP8AAAH/gA",51,12],"32":["AAAAAAAAAAAAAQAAAAPAAAAHwAAAB+AAAAfgAAAHwAAAA8AAAAfgAAAf+AAAP/wAAH/8AAB//gAAf/4AAP//AAD//wAA//8AAf//gAD//wAA//8AAD/8AAAf+AAAH/gA",49,12],"33":["AAAAAAAAAAAAAwAAAA/AAAAP4AAAH+AAAB/gAAAf8AAAH/AAAB/wAAAf+AAAH/gAAB/+AAB//wAAf/8AAP//gAD//4AB//+AAf//gAP//8AD///AB///wAf//8AD///A",48,11],"34":["AAAAAAAAAAAABgAAAB8AAAA/wAAAP8AAAD8AAAD/AAAB34AAAd+AAAH/4AADv/gAB//8AAf//AAH//4AD//+AA///wAP//8AD///AAJ//4AAf/+AAH//gAB//wAA//4A",42,11],"35":["AAAAAAAAAAAAAEAAAAHwAAAB8AAAAfDgAAHw4AAB8PAAAPAwAADwMAAB/jgAB/+4AA//+AAP//wAD//8AA/+/AAP/DgAD/wAAA/8AAAf+AAAH/gAAD/4AAA//AAAN/wA",55,12],"36":["AAAAAAAAA4AAAQPAAAfDwAAP4cAAD+DwAA/g8AAP4PAAD+DwAA/wcAEP/PADj//wA5//8AM//+AHP/+ABz/8AAf/+AAH//gAA//4AAP/+AAD//gAAd/4AAAf+AAAP/wA",48,12],"37":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAB+AAAAfgAAAH4AAAB8AAAAPgAAAD4AAAD/wAAH//AAB//wAAf/8AAH//AAD//wAA//8AAP//AAH//gAB//4AAP/+AAAf/AAAH/wA",50,12],"38":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAA/gAAAPwAAAB8AAAAfgAAAP+AAAf/4AAP//AAH//4AB//+AA///4Af//+AH///gD///4Af//8ADn/gAAB/4AAAf+AAAH/gA",48,12],"39":["AAAAAAAAACAAAYDgAAfg4AAH8OAAD/DwAA/44AAP+OAAD/jwAA/4+AAP+HAAD/5wAA//+AAf//gAH//4AB//+AA///AAP/4AAD/8AAA//AAAP/wAAD/8AAA//AAAf/wA",50,11],"40":["AAAAAAAAAAAAAwAAAAeAAAAPwAAAD8AAAA/gAAAf4AAAP8AAAH/gAAB/8AAAf/wAAH//AAD//wAB//8AAf//AAH//wAD//8AA///AAP//gAD//4AAb/8AAA//AAAP/wA",47,11],"41":["AAAAAAAAAAAABgAAAA+AAAAPwAAAH8AAAB/AAAAfwAAAH8AAAB/AAAA/8AAAf/wAAP//AAD//wAB//8AAf//AAP//wAD//+AB///gAf//4AH//+AA///gAB//wAAf/wA",46,11],"42":["BgAA4A8AAeAfAAHwHgPA8BwH4HAcB+AwHAfgODwH4Hg8B/B4Pwfw+D////g////4H///8Af//+AD//+AAH/+AAB//gAAf/4AAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",49,13],"43":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAD+AAAA/gAAAP4QABj+OAA8fnwAeH4eAPB/ngDj/+8A5///AP///wH///+B////gP///4D7/9+AA//AAAP/wAAD/8AAA//AAAP/wA",49,12],"44":["AAAAAAAAAAAAAIAAAAPgAAAD8AAAB/AAAA/+AAAH/wAAB/8AAAPzgAAD+cAAA/jgAwf/8AMf//gDH//4Az//8AN//8ADf/wAA//8AAP/+AAD7/gAAc/4AACP+AAAH/gA",52,12],"45":["AAAAAAAAAAAAAEAAAAPgAAAH8AAAB+AAAAfgAAAH4AAAB+AAAAPgAAAD8AAAB/wAAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAP/8AAD//AAA//gAAH/4AAAf+AAAH/gA",51,12],"46":["AAAAAAAAAAAAAYAAAAfAAAAHwAAAB8AAAAfAAAAHwAAAB+AAAAP4AAAP/AAAH/8AAD//AAB//wAAf/+AAP//gAH//4AB//+AA///AAP//wAB//8AAP//AAA//AAAP/wA",49,11],"47":["AAAAAADgAAAB4YAAAefAAAHH4AADh+AAA4fgAAMH4AAHA+AABwPwAAf/+AAH//wAA//8AAB//gAAD/4AAA/+AAAP/wAAD/8AAA//AAAP/wAAD/cAAA/wAAAP8AAAD/AA",49,11],"48":["AAAAAAAAAAAAAIAAAAPgAAAD4AAAA+AAAAPgAAADwAAAA+AAAAf4AAAP/AAAD/wAAB/8AAAf/gAAH/4AAD/2AAAf5wAAH+YAAB/+AAA//AAAP/gAAD/4AAAf+AAAD/gA",51,12],"49":["AAAAAAAAAAAAAAAAAOfAAAH3wAAD58AAA4fAAAIHwAAAB8AAAw/wAAOP+AADn/wAAZ/8AAH//AAB//4AAP/+AAD//gAAb/4AAB/+AAAf/gAAH/4AAB/8AAAf/AAAP/gA",47,12],"50":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPwAAAP/AAAH/wAAD/+AAB//wAA//+AAf//wAHP88AB7/PAAP/3gAA//gAAH/gAAB/4AAAf+AAAH/gA",50,12],"51":["AAAAAAAAAAAHAYHgB4fh4A+H8fAPD/DwHg/wMBwP8DgcD/A4PAfwPDwH4Dx8B/Q+fH///n////5////+P////B////gH///gAP//AAB//gAAf/4AAH/+AAB//gAAf/4A",50,12],"52":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAP4AAAD+AAAAfgAAAH8AAAD/wAAD/+AAA//wAAf/8AAH//AAD//wAA//8AAf//AAH//wAB//8AAf/8AAD//AAAP/wA",49,12],"53":["AAAAAAAAAAAAAQAAAA/AAAAP4AAAD+AAAA/wAAAP4AAAD+AAAA/wAAAH8AACA/AAAwf4AAcf/gAHP/8AB3//AAd//wAH//+AB///gAf//4AH///AB///wAP//8ABv//A",48,12],"54":["AAAAAAAAAAAAAQAAAAfAAAAPwAAAD+AAAA/gAABP4AAA58AAAOfAAAHnwAABz+AAAf/4AAP//AAD//4AA//+AAf//wAH//+AB///wAf//8AHv//AAR/7wAAf+IAAH/gA",48,11],"55":["AAAAAAAAAAAAAQAAAAfAAAAH4AAAD+AAAA/gAAAH4AAAB8AABgfAgAIH4IAHH/nAB3//wAd//8AG///AB///wAf//8AP///gD///4A///+APn/3gBx/44AAf+AAAH/gA",48,12],"56":["AAAAAAAAAAAAAAAAAAFAAAAD4AAAB/AAAAfgAAAH8AAAB+AAAAfgAAADwAAAM8wAAHfuAAB//gAAf/4AAH/+AAB//gAA//8AAP//AAH//4AB//+AAf//gAD//wAAX/oA",51,15],"57":["AAAB4AAAAeAAAAHwAAAB8AADwHAAA+BwAAPgMAAD4HgAA+B4AAPgeAAB//gAA//4AA//4AIf/8AHP/+ABz/+AAe//gADv/4AA//+AAH//AAB//wAAP/8AAB//gAAH/4A",51,17],"58":["AAAAAAAAAAAAAMAAAAPgAAAH8AAAB/gAAAf4AAAH+AAAH/wAADf4AAA78AAAe/AAAHH4AAB3/wAAf/+AAP//gAD//4AA//+AAP//gAD//4AA//+AAP//gAD//wAA//8A",52,11],"59":["IAAABDAAAAw0AAAsPAPAPDwH4DwYB+A4GAfgODwH4Dw8A8A8PAPAPDw3/Hwf///4H///+B////gP///wA///wAA//AAAP/wAAD/8AAA//AAAP/wAAD/8AAA//AAAP/wA",50,14],"60":["AAAAAAAAAAAAAYAAAAfAAADn4AAA5+AAAYfAAAGHwAABg+AAA5/4AAP//AAD//wAA//8AAAf/gAAH/4AAB/+AAAf/wAAH/4AAB/8AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"61":["AAAAYAAAAcAAAAHAAAABgAAAAYAAAYEAAAfjAAAP8wAAD/cAAB//AAAf/gAAH/4AAB/+AAAP/gAAD/4AAB/+AAAf/gAAP/4AAD/+AAB//gAAf/4AAH/+AAB//gAAf/wA",50,24],"62":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAB8AAAAeAAAAHgAAAA8AAAA/wAAAf+AAAH/wAAD/8AAB//gAAf/4AAP/+AAD//wAA//8AAP/+AAB//gAAf/wAAD/4AAAf+AAAH/gA",48,11],"63":["AAAAAAAAAAAAAQAAAAfAAAAHwAAAB8AAAAfAAAHHxwAD58+AA+PPgAHn94AD3/+AA///gAH//wAB//+AA///gAP//4AD///AA///wAP//8AD///AAb/8gAA//AAAP/wA",48,12],"64":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAB+AAAAfgAAAHwAAAB+AAAA/8AAA//gAAf/4AAH//AAD//4AB///AA///wAP//+AB///AAf//gAD//wAAP/4AAD/8AAA//AAAP/wA",50,12],"65":["AAAAAAAAAAAAAIAAAAPgAAAH4AAAB+AAAAfgAAAH4AAAA8AAAAPgAAAD8AAAD/wAAB/+AAA//gAAP/4AAD/+AAB//gAA//wAAP/8AAD//AAA//wAAB/4AAAf+AAAP/wA",51,12],"66":["AAAAAAAAAAAAAMAAAAHwAAAD8AAAA/gAAAP4AAAD+AAAA/BwAAHwcAAD/HAAD/8wAB//eAA///gAf//wAP//8AH///AB9/3wAef84AD3+AAA//gAAH/8AAB//AAAD/wA",54,11],"68":["AAAAAAAAAAAAAwAAAAfAAAAHwAAAD8AAAAfAAAAHgAAAB8AAAAPwAAAP+AAB3/wAAd/8AAH//gAB//4AAf//AAH//wAA//8AAP//AABP9gAAD/AAAA/wAAAf+AAAH/gA",47,12],"69":["AAAAAAAAAAAAAIAAAAHgAAAD4AAAA+AAAAPoAAIH+AAHB/gAB4P4AA+P/vAPn//4B5//8Ac///AP///wD///4A///+AP///gD///8A////AP///wD///8A////AP///w",52,12],"70":["AAAAAAAAAAAAAAAAAAPxwAAH+cAAD/zAAA/84AAP/GAAD/xgAAf48AAD8PAAA//wAAf/8AAP/8AAD/+AAA/+AAAf/AAAH/wAAB/8AAAf/AAAH/4AAD/+AAA//AAAP/wA",53,12],"71":["AAAAAAAAAAAAAQAAAAeAAAAPwAAAH8AAAB/AAAAPwAAAD8AAAB/AAAAf8AAAP/gAAH/8AAD//AAA//4AAf/+AAH//gAD//4AB///AAf//wAD//8AAX//AAB//gAAf/4A",46,12],"72":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/gAAAP4AAAP/AAAD/4AAB/+AAAf/gAAP/8AAH//AAB//gAAf/gAAH/4AAAP+AAAD/gAAA/4AAAf+AAAH/gA",50,12],"73":["AAAAAAAAAAAAAYAAAAfAAAAH4AAAB+AAAAfgAAAH8AAAA/AAAAfwAAAP+AAAH/wAAB/8AAAf/AAAP/4AAD/+AAB//AAAf/wAAH/8AAB//AAAP/gAAB/4AAAf+AAAH/gA",49,11],"74":["AAAAAAAAAAAAAIAAAAfAAAAPwAAAD8AAAA/AAAAPgAAAB8AAAA/wAAAf+AAAH/gAAD/4AAA//AAAP/wAAH/4AAB/+AAAf/gAAD/4AAA/+AAAH/gAAB/4AAAf+AAAH/gA",48,12],"75":["AAAAAAAAAAAAAYAAAAPAAAAHwAAAB+CABwfB4AcHweAPB+HgDg/88A4//nAOf/9wDv//8A////AP///4D///+A////APn/zwBh/4AAAf+AAAH/gAAB/4AAAf+AAAH/gA",49,12],"76":["AAAAAAAAAAAAAgAAAA+AAAAPgAAAH4AAAB+AAAAPgAAAD4AAAA/AAAAf8AAAf/gAAH/8AAB//AAA//wAAP/8AAH//AAB//wAAf/+AAH//gAAP/4AAD/+AAA//gAAP/wA",45,12],"77":["AAAAAAAAAAAAAYAAAAPgAAAH4AAAB/AAAAfwAAAH8AAAB+AAAAfwAAAf/AAAP/4AAD/+AAA//gAAf/4AAH/+AAB//gAAf/4AAH/8AAAP/AAAH/wAAD/8AAA//AAAP/wA",50,12],"78":["AAAAEBwAAHAeAADgBwAAwAMDwYABh+GAAcfjgADH4wAA5+cAAH/+AAA//AAAH/gAAA/4AAAP+AAAB/gAAAf4AAAD8AAAA/AAAAPwAAAH8AAAB/AAAA/wAAAP8AAAD/AA",50,16],"79":["AAAAAAAAAAAAAYAAAAPAAAAH4AAAd+AAAPfAAAHnwAABg+AAA4PwAAMP/gAH//4AB///AA///4AH///AAB/74AAf+eAAH/DwAB/x4AAf88AAP/8AAD/+AAA/+AAAH/gA",49,12],"80":["AAAAAAAAAAAAD4AAAB/AAAAf48ADn+fAB9/n4AfP5+APz/PwD4/48B4f//Aef//4Pv//+D////g////8f////H////x////+P////D////wef//8AH/++AB//gAAf/4A",46,9],"81":["AAAAAAAAAAAAAAAAADEAAAA/wAAAf8AAAP/gAAD/4AAB/+AAAf/gAAH/8AAB//AAAf/4AAC//AAAD/wAAA/8AAAP/AAAD/wAAA/8AAAP/AAAD/wAAB/8AAAf+AAAH/gA",45,16]}, winBits = {}, endCache = {};
@@ -6417,7 +6485,8 @@ function placeCrew(crew, W, H, words, win) {
     var T = 40 * Math.pow(1 - i / its, 2), q = p[Math.floor(R() * N)], o = p[Math.floor(R() * N)], old = [q.x, q.up, q.z, o.x, o.up, o.z], g = R(), s = .25 + .75 * (1 - i / its);
     if (g < .5) { q.x = Math.max(W * .04, Math.min(W * .96, q.x + (R() - .5) * W * .4 * s)); if (R() < .5) q.up = Math.max(0, Math.min(H * .42, q.up + (R() - .5) * H * .3 * s)); }
     else if (g < .7) q.up = R() < .35 ? 0 : Math.max(0, Math.min(H * .42, q.up + (R() - .5) * H * .3 * s));
-    else if (g < .85) { q.z = old[5]; o.z = old[2]; } else { q.x = old[3]; o.x = old[0]; }
+    else { // l'ordre ne change jamais : les plus gros restent devant (Simon, 1er janv.)
+      q.x = old[3]; o.x = old[0]; }
     var nx = cost(); if (nx.c <= cur.c || R() < Math.exp((cur.c - nx.c) / Math.max(.01, T))) { cur = nx; if (nx.c < best.c) { best = nx; save(); } }
     else { q.x = old[0]; q.up = old[1]; q.z = old[2]; if (o !== q) { o.x = old[3]; o.up = old[4]; o.z = old[5]; } }
   }
@@ -6442,9 +6511,14 @@ function endPanel() {
     return '<img alt="' + esc(a.name) + '" style="' + v(at[0][i], '') + ';' + v(at[1][i], 'm') + ';--d:' + Math.min(.8, i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, 'Valeur ' + vs[a.id].pc, rankText(vs[a.id], G.roster.length) + ' dans la partie')) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
   }).join('');
   return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><i class="epray"></i><div class="epcrew">' + folk + '</div>' +
-    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b><span>' + (win ? 'Coup final réussi' : G.won === false ? 'Grande mission ratée, ronde ' + Math.min(G.round, G.cfg.rounds) : 'Partie arrêtée avant le coup final') + '</span></div></div>';
+    '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b><span>' + (win ? 'Coup final réussi' : G.won === false ? (!G.lostWhy ? 'Grande mission ratée' : G.lostWhy.why === 'late' ? 'Jour J manqué' : 'Plus de relève') : 'Partie arrêtée avant le coup final') + '</span></div></div>';
 }
-function endLine() { return G.won === true ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.' : 'La partie s\'est arrêtée avant le coup final.'; }
+/* Pourquoi la partie est perdue (Simon, 1er janv. : « la défaite est un peu bizarre »). Deux façons : plus assez de monde pour une relève, ou une grande mission pas lancée le jour J. */
+function lostText() {
+  var w = G.lostWhy; if (!w) return 'Une grande mission a échoué à la ronde ' + Math.min(G.round, G.cfg.rounds) + '.';
+  return w.t + (w.why === 'late' ? ' : pas lancée le jour J. Une grande mission qui attend est perdue.' : ' : ratée, et plus assez d\'agents pour une relève (' + w.left + ' sur ' + w.need + ').');
+}
+function endLine() { return G.won === true ? 'Le coup final a réussi. La cellule a gagné.' : G.won === false ? lostText() : 'La partie s\'est arrêtée avant le coup final.'; }
 function viewEnd() {
   var s = summary(G), rs = roundStats(G), hurt = rs.reduce(function (n, x) { return n + x.hurt; }, 0);
   var fact = function (k, v) { return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
@@ -6475,17 +6549,17 @@ function viewEnd() {
   var box = exportText ? '<textarea id="export-box" readonly>' + esc(exportText) + '</textarea>' : '';
   var end = endPanel();
   if (rs.length > 1) afterRender = function () { drawEndCharts(rs); };
-  return '<div class="wrap">' + topHtml('Fin de la run') + end +
+  return '<div class="wrap">' + topHtml('Fin de la run') + end + (G.won === false && wallOn ? '<p class="endwhy">' + esc(lostText()) + '</p>' : '') +
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
       fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + fact('Plafond naturel', pct(natCapOf(G.cfg))) + (natCapOf(G.cfg) < G.cfg.maxTarget ? fact('Crew au-dessus', G.cfg.crewOver !== 0 ? 'Oui' : 'Non') : '') + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
-    playerStatsHtml(agentStats(G)) +
+    top3Html(agentStats(G)) + playerStatsHtml(agentStats(G)) +
+    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » est sur 100, en proportion du meilleur de la partie ; ses points sont détaillés quand tu ouvres l\'agent.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
+    (rs.length > 1 ? rollGrid(agentStats(G), rs) : '') + crewBilan() + '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
-      '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' + rollGrid(agentStats(G), rs) : '') +
-    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » est sur 100, en proportion du meilleur de la partie ; ses points sont détaillés quand tu ouvres l\'agent.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
-    crewBilan() + '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
+      '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
     (copyMsg ? '<p class="small">' + esc(copyMsg) + '</p>' : '') + box + settingsHtml() + '<p class="small">Graine ' + G.seed + '</p></div>';
@@ -6587,9 +6661,12 @@ function markPop() {
   if (typeof document === 'undefined' || !G || !G.roster) return;
   var id = G.seed + '', all = {}; G.roster.forEach(function (a) { marksOf(a).forEach(function (k) { all[a.id + ':' + k] = a; }); });
   var old = markSeen; markSeen = { id: id, all: all };
+  // Ce qui a déjà été annoncé reste connu après un rechargement : la page relit d'abord une copie d'avant la marque, puis reçoit la partie à jour.
+  var told = {}; try { var sv = JSON.parse(localStorage.getItem('cellule-marques-vues') || 'null'); if (sv && sv.id === id) told = sv.k; } catch (e) { /* stockage refusé */ }
+  var keep = function () { Object.keys(all).forEach(function (x) { told[x] = 1; }); try { localStorage.setItem('cellule-marques-vues', JSON.stringify({ id: id, k: told })); } catch (e) { /* stockage refusé */ } };
   if (G.phase === 'resolve') return duoPop();
-  if (!old || old.id !== id || G.phase === 'end') return;
-  var k = Object.keys(all).filter(function (x) { return !old.all[x] && x.split(':')[1] === 'complet'; })[0]; if (!k) return;
+  if (!old || old.id !== id || G.phase === 'end') return keep();
+  var k = Object.keys(all).filter(function (x) { return !old.all[x] && !told[x] && x.split(':')[1] === 'complet'; })[0]; keep(); if (!k) return;
   bigPop([all[k]], 'complet');
 }
 /* Le Duo se gagne à la fin d'une mission, sous la planche ou après toutes les autres : personne ne le voyait. Il s'annonce au verdict de la mission qui l'a donné, chez tous les joueurs. */
@@ -6598,6 +6675,24 @@ function duoPop() {
   var it = timeline()[G.reveal], r = it && it.type === 'verdict' ? G.results[it.ri] : null; if (!r) return;
   var d = verdictMarks(r).filter(function (v) { return v.id === 'duo'; })[0], id = G.seed + ':' + G.round + ':' + (G.tries || 0) + ':' + it.ri; if (!d || duoSeen === id) return;
   duoSeen = id; var a1 = G.roster.filter(function (a) { return a.name === d.who[0]; })[0]; if (a1) bigPop([a1, agentById(G, a1.duo)].filter(Boolean), 'duo'); // l'autre peut n'avoir rien joué : sa case venait après l'échec
+}
+/* Au début de chaque phase, deux mots au milieu de l'écran, qui s'effacent seuls (Simon, 1er janv.). Ça ne bloque aucun geste et ça ne déplace rien. */
+var phaseSeen = null;
+function phaseText() {
+  var r = G.round, day = isDay(G, r), rw = rewardsOf(G)[0];
+  if (G.phase === 'reward') return rw ? [rw.taken ? 'Double récompense' : 'Récompense', rw.taken ? 'Choisis-en deux' : 'Choisis-en une'] : null;
+  if (G.phase === 'recruit') return ['Nouvelle recrue', 'Choisis-en une'];
+  if (G.phase !== 'plan') return null;
+  if (G.retrying) return ['Nouvelle tentative', 'Avec une équipe de relève'];
+  return ['Ronde ' + r, day ? 'Jour J : la grande mission part' : isDay(G, r + 1) ? 'Dernière ronde avant la grande mission' : isActStart(G, r) && actCount(G) > 1 ? 'Acte ' + (actOf(G, r) + 1) + ', préparatifs' : 'Préparatifs'];
+}
+function phasePop() {
+  if (typeof document === 'undefined' || !G) return;
+  var k = [G.seed, G.phase, G.round, G.retrying ? 1 : 0, G.tries || 0].join(':'), was = phaseSeen; if (k === was) return; phaseSeen = k;
+  var old = document.getElementById('phasepop'); if (old) old.parentNode.removeChild(old);
+  var t = was && was.split(':')[0] === String(G.seed) && !introShown() && phaseText(); if (!t) return; // au chargement de la page, rien ne vient de changer
+  var h = document.createElement('div'); h.id = 'phasepop'; h.setAttribute('role', 'status'); h.innerHTML = '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>';
+  document.body.appendChild(h); setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 2100);
 }
 function bigPop(who, mark) {
   var h = document.createElement('div'); h.className = 'markpop' + (who.length > 1 ? ' two' : ''); h.innerHTML = '<div>' + who.map(function (a) { return a.n ? '<img alt="" src="' + heroSrc(a) + '">' : ''; }).join('') + markWin(mark, who.map(function (a) { return a.name; }), true).replace(/<span class="mwp">.*?<\/span>(?=<span class="mw)/g, '') + '</div>';
@@ -6777,7 +6872,7 @@ function render() {
   if (out !== lastHtml) { paint(out); lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
-  fitPics(); headFit(); bdCam(); markPop();
+  fitPics(); headFit(); bdCam(); markPop(); phasePop();
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2) mxr2.scrollLeft = mxOpen === (G && G.open) ? mxScroll : 0; // même mission : on reste où on était
   var pb2 = document.getElementById('popbody'); if (pb2) pb2.scrollTop = mxOpen === (G && G.open) ? pbScroll : 0;
@@ -6803,17 +6898,17 @@ var CASTER_KEY = 'cellule-commentateur';
 var casterOn = (function () { try { return localStorage.getItem(CASTER_KEY) !== '0'; } catch (e) { return true; } })();
 var casterSaid = {}, casterScope = '', casterPhase = '', casterAssign = null, casterAt = 0, casterPri = 0, casterTimer = null;
 var CAST = {
-  easy: ['Easy peasy.', 'Aucun stress.', 'No stress, {A}.', '{A}, tranquille.', 'Facile, {A}.', 'Facile, facile, {A}. Bon travail.', 'Plac! Easy peasy.', 'Flac. C\'est fait.', '{A}, les mains dans les poches.', 'Ah, facile!', 'Bravo, {A}. Beau travail.', '~Sans problème.', '~Un jeu d\'enfant.', '~{A}, avec aisance.', '~Au calme.', '~{A}, toujours au poste.', '[max]~97 %. Tu peux pas aller plus loin.', '[max]~97, c\'est beaucoup, vous savez.', 'Ah, c\'est facile, ça. Clac!'],
-  good: ['Oh yes!', 'Bien joué, bien joué.', 'Paf paf paf! Oh yes!', 'Ah oui, bam bam!', 'Plac, plac, plac, plac!', 'Nice. Parfait, bien fait.', 'C\'est bon, c\'est bon, c\'est bon!', 'Oh, bam! {A}!', 'Yeah baby, yeah, yeah!', 'Ah, bam! Magnifique.', 'Bam baby, bam!', '{A} l\'a eu! {A} l\'a eu!', 'Ah oui, {A} va le chercher!', '~OK, OK, OK. {A} fait le travail.', '~{A} fait sa job.', '~Parfait, {A}.', '~All right, all right.', '~{A} est en confiance.', '~{A}, on aime ça.', '~À {P}, c\'est que c\'est bon.', 'Clac! Ça se boit bien.', 'Clac, clac, clac, clac!', 'That\'s more like it.', '~Tout fonctionne à merveille.'],
-  hero: ['Oh, {A}! À {P}! Wow!', 'Quel héros!', '{P}! {A} vient le chercher, man!', 'Waouh, waouh, waouh!', 'Oh my God!', '{A} pète des gueules comme jamais!', 'Legendary, {A}!', '{A} à {P}, la fête!', 'Oh, {A}, ça se l\'est claqué, man!', 'Oh, la pression, la pression! Ah oui!', '~À {P}, {A} l\'a eu.', '~{P}... Si {A} était pas là, on crevait.', 'Wow, wow, wow! On n\'y croyait plus!', 'Oh, le gros rôle!'],
+  easy: ['Easy peasy.', 'Aucun stress.', 'No stress, {A}.', '{A}, tranquille.', 'Facile, {A}.', 'Facile, facile, {A}. Bon travail.', 'Plac! Easy peasy.', 'Flac. C\'est fait.', '{A}, les mains dans les poches.', 'Ah, facile!', 'Bravo, {A}. Beau travail.', '~Sans problème.', '~Un jeu d\'enfant.', '~{A}, avec aisance.', '~Au calme.', '~{A}, toujours au poste.', '[max]~97 %. Tu peux pas aller plus loin.', '[max]~97, c\'est beaucoup, vous savez.', 'Ah, c\'est facile, ça. Clac!', 'No stress, no stress.'],
+  good: ['Oh yes!', 'Bien joué, bien joué.', 'Paf paf paf! Oh yes!', 'Ah oui, bam bam!', 'Plac, plac, plac, plac!', 'Nice. Parfait, bien fait.', 'C\'est bon, c\'est bon, c\'est bon!', 'Oh, bam! {A}!', 'Yeah baby, yeah, yeah!', 'Ah, bam! Magnifique.', 'Bam baby, bam!', '{A} l\'a eu! {A} l\'a eu!', 'Ah oui, {A} va le chercher!', '~OK, OK, OK. {A} fait le travail.', '~{A} fait sa job.', '~Parfait, {A}.', '~All right, all right.', '~{A} est en confiance.', '~{A}, on aime ça.', '~À {P}, c\'est que c\'est bon.', 'Clac! Ça se boit bien.', 'Clac, clac, clac, clac!', 'That\'s more like it.', '~Tout fonctionne à merveille.', 'Ça, c\'est clean.', 'Très, très clean!', 'Boom boom boom!'],
+  hero: ['Oh, {A}! À {P}! Wow!', 'Quel héros!', '{P}! {A} vient le chercher, man!', 'Waouh, waouh, waouh!', 'Oh my God!', '{A} pète des gueules comme jamais!', 'Legendary, {A}!', '{A} à {P}, la fête!', 'Oh, {A}, ça se l\'est claqué, man!', 'Oh, la pression, la pression! Ah oui!', '~À {P}, {A} l\'a eu.', '~{P}... Si {A} était pas là, on crevait.', 'Wow, wow, wow! On n\'y croyait plus!', 'Oh, le gros rôle!', 'Je n\'y croyais plus! {A}!'],
   snake: ['Double un! Flac, flac, flac!', 'Double un! Magnifique.', '~Les dés sont du côté de la cellule ce soir!'],
   edge: ['Oh, de justesse! De justesse!', 'Ouf, ouf, ouf. OK, OK, OK.', 'Oh, de justesse, {A} l\'a eu!', 'Oh oui, de justesse. Magnifique.', 'Ouf, oui! Oui, oui, oui!', 'OK, c\'est bon, de justesse. J\'ai eu peur.', 'Waouh, waouh, waouh!', '~De justesse, c\'est ce qu\'il fallait.', '~{A}, de justesse, au millimètre. Ça passe.', '~Limite. Limite, limite.', '~C\'était tight.', '~{A} s\'en sort.', '[fatigue]~De justesse, ça se prend un de fatigue.', '[fatigue]~{A} se fatigue un petit peu.', 'Oh non, j\'ai parlé trop vite. De justesse!', '~{A} a un peu sué de la face, mais c\'est correct.'],
-  miss: ['Oh non, {A}!', 'Shit, shit, shit!', 'Ah non, pourquoi {A}?', 'Oh là là là là!', 'C\'est pas vrai. Oh, come on!', 'Oh shit, {A}.', 'Ah non, {A}! Qu\'as-tu fait, {A}?', 'Mais voyons donc. Mais voyons donc!', 'Uh-oh.', '~Ça, c\'est pas nice.', '~Je le savais! J\'avais dit : {X}!', '~Là, {A} commence à chier.', '~Aïe aïe aïe. Difficile, difficile.', '~{A} choke. Come on.', '~Ça se gâte, ça se gâte.', '~{P}. C\'est un peu risqué, c\'est un peu risqué.', '~Il suffit d\'un rôle raté.', '~C\'est mieux de perdre plus tôt, le plus tôt possible.'],
+  miss: ['Oh non, {A}!', 'Shit, shit, shit!', 'Ah non, pourquoi {A}?', 'Oh là là là là!', 'C\'est pas vrai. Oh, come on!', 'Oh shit, {A}.', 'Ah non, {A}! Qu\'as-tu fait, {A}?', 'Mais voyons donc. Mais voyons donc!', 'Uh-oh.', '~Ça, c\'est pas nice.', '~Je le savais! J\'avais dit : {X}!', '~Là, {A} commence à chier.', '~Aïe aïe aïe. Difficile, difficile.', '~{A} choke. Come on.', '~Ça se gâte, ça se gâte.', '~{P}. C\'est un peu risqué, c\'est un peu risqué.', '~Il suffit d\'un rôle raté.', '~C\'est mieux de perdre plus tôt, le plus tôt possible.', '~{A}, quel désastre.'],
   missLow: ['Oh non, {A}!', 'C\'est quand même dramatique, malgré tout.', '~C\'était prévu. C\'était prévu, c\'était prévu.', '~Ah, {P}. C\'est des gros risques.', '~{P}, c\'est pas beaucoup.', '~{P}. C\'était très, très risqué, là.'],
-  upset: ['Oh là là. {P}, et pourtant!', '{A} a raté sur un {P}. Un {P}!', 'Oh! Ça, c\'était pas prévu!', '{A}, c\'est pas supposé rater, ça! Allez, reprends-toi!', 'Oh non, {A}! À {P}!', '~Ouais, ça, c\'était pas prévu.', '~Un {P}, ça peut se transformer vite en merde.', '~{A} avait {P} de chances de réussir.', '~À {P}. C\'est triste. C\'est vraiment dommage.', '~{A} a raté un rôle important.', '[talent]~En plus, {A} a raté sur sa force!', '~Personne aurait misé là-dessus.'],
+  upset: ['Oh là là. {P}, et pourtant!', '{A} a raté sur un {P}. Un {P}!', 'Oh! Ça, c\'était pas prévu!', '{A}, c\'est pas supposé rater, ça! Allez, reprends-toi!', 'Oh non, {A}! À {P}!', '~Ouais, ça, c\'était pas prévu.', '~Un {P}, ça peut se transformer vite en merde.', '~{A} avait {P} de chances de réussir.', '~À {P}. C\'est triste. C\'est vraiment dommage.', '~{A} a raté un rôle important.', '[talent]~En plus, {A} a raté sur sa force!', '~Personne aurait misé là-dessus.', 'À {P}! Ouf, ouf, ouf, ouf, ouf!', 'Oh non, à {P}!'],
   backBack: ['~Waouh, deux échecs à {P} back à back.', '~Deux échecs back à back. Ça fait mal.', 'Oh non. Oh non. C\'est grave, man, c\'est grave!'],
   boxcars: ['Double six. Oh là là, quelle catastrophe!', 'Double six! Oh my goodness!', '~Double six. Rien n\'aurait pu aller plus mal.'],
-  saved: ['{A} vient rattraper le coup, man!', 'Allez, {A}, t\'es là pour ça!', 'Oh, la pression, la pression! Ah oui!', 'Oh! {A} se rattrape! Oh oui!', '{A} réussit à se sauver quand même!', '~Ça, c\'est bien débrouillé.', '~{A} vient compléter le truc.', '~Bon. Ça va nous sauver le coup.', '~{A} s\'en sort bien quand même.', '[tres]~Un rôle de secours, et {A} est à {F} de fatigue.'],
+  saved: ['{A} vient rattraper le coup, man!', 'Allez, {A}, t\'es là pour ça!', 'Oh, la pression, la pression! Ah oui!', 'Oh! {A} se rattrape! Oh oui!', '{A} réussit à se sauver quand même!', '~Ça, c\'est bien débrouillé.', '~{A} vient compléter le truc.', '~Bon. Ça va nous sauver le coup.', '~{A} s\'en sort bien quand même.', '[tres]~Un rôle de secours, et {A} est à {F} de fatigue.', '~Le désastre a été évité.'],
   savedAgain: ['Tout est sur toi, {A}! Tout est sur toi!', 'Quelle machine, {A}!', '{A} choke pas, {A} choke pas, {A} choke pas!', '~{A} a tout tenu, man.', '~{A} fait tout le travail.'],
   streak: ['{A}! Tac tac tac! Ah ouais!', 'Deux {X} back à back, man! {A}!', '~Deux de suite. C\'est {A} qui se les claque.', '~{A} fait tout le travail.'],
   triple: ['Oh, {A}! Triple {X}!', '~Triple {X}. C\'est fou, quel perso, man.'],
@@ -6825,7 +6920,7 @@ var CAST = {
   standUp: ['{A}. Une légende au goût amer.', '~Au moins, {A} peut plus se blesser.'],
   team: ['C\'est le gros team. Allez!', 'Plac, plac, gros team!', 'Oh, ça, c\'est un beau team, là!', 'Tout le team au rendez-vous.', 'Grosse équipe. Grosse équipe!', 'Ah, quelle bonne team, quelle bonne team!', 'Oh yes! Ah oui, ça, c\'est une belle équipe.', '~C\'est des spécialistes.', '~C\'est un team de choix, là.', '~Ça, c\'est dans les gros teams, là.', '~C\'est un gros team qui s\'en va au combat.'],
   teamHot: ['Allez, allez! Cette équipe-là vient de réussir l\'autre mission!', '~Cette équipe-là vient de réussir l\'autre mission. Ils peuvent le faire.'],
-  tense: ['Oh, ça va être une mission tendue!', 'Allez, les gars, on n\'a pas le choix!', '~{Q} de chances de réussir, ça.', '~Est-ce qu\'ils vont réussir? Je sais pas trop.', '~{Q}. Ça va être intense.'],
+  tense: ['Oh, ça va être une mission tendue!', 'Allez, les gars, on n\'a pas le choix!', '~{Q} de chances de réussir, ça.', '~Est-ce qu\'ils vont réussir? Je sais pas trop.', '~{Q}. Ça va être intense.', '~Mission tough, mission tough.', '~Ça tient avec la peau du cul.'],
   duo: ['{A} et {B}. On connaît leur dynamique.', 'Oh oui, {A} et {B}, quelle belle équipe!', 'Allez, {A} et {B}! Allez, allez!', '~{A} et {B}. Ça, c\'est une belle team.', '~{A} et {B}. En plus, c\'est un bon duo.', '~{A} et {B}. Beau duo, ça.', '[lies]~Quand ils sont ensemble, il y a quelque chose de spécial.'],
   solo: ['{A} y va solo, man. Les mains dans les poches.', 'Ready for solo, {A}.', 'Allez, {A}, grosse pression.', 'C\'est ton moment, {A}! C\'est ton moment!', '{A}, on compte sur toi.', 'Allez, {A}! C\'est à toi! Tu dois en faire {N} de suite.', '~{A} en solo. Aucun stress.', '~{A} va se claquer ça solo. No stress.', '~{A}, c\'est toi pour cette mission. On te fait confiance.', '~C\'est risqué, {A} en solo.'],
   longAgo: ['Oh, {A}! Ça fait longtemps qu\'on a pas vu {A} sur le terrain!', '~{A}. Ça fait longtemps, sur le terrain.'],
@@ -6836,27 +6931,27 @@ var CAST = {
   star: ['{A}, c\'est trop fort. C\'est trop fort!', 'Oh, {A}! Quelle brute!', 'C\'est fou, quel perso, man! {A}!', 'Quel personnage légendaire, {A}!', '~{A} domine le game.', '~{A}, c\'est mon top perso.', '~{A}, c\'est tellement pro, man.', '~{A}, trop fort pour la ligue.'],
   missTired: ['Oh, {A} rate à cause de la fatigue. Oh non.', '~Raté. C\'est la fatigue, ça.', '~C\'est normal qu\'ils soient fatigués. Ces gens-là travaillent fort.', '~Avec la fatigue, ils sont moins performants.'],
   missAgain: ['{A} me rend nerveux, man. Nerveux comme tout.', '~Ça fait plusieurs fois que {A} chie ça dans la pelle.'],
-  bigGo: ['Jour J. C\'est maintenant ou jamais.', 'Oh man, ça stresse. Oh, la grosse mission.', 'Open fire!', 'Bonne chance, les gars.', 'C\'est là, c\'est là que ça se passe. The big mission!', 'Shit, ça va être intense!', '[buffe]On est stackés, là. On est buffés comme jamais!', '~C\'est sérieux, là. C\'est sérieux, les gars.', '~Ça va être tough, ça va être tough.', '~Il va y avoir des moments importants, là. On va voir qui assure.', '~{Q} de chances de réussite.', '[backed]~On a du soutien en masse. On a du soutien.', 'C\'est parti, c\'est là que ça se passe, la grosse mission!', '[buffe]~On est stackés comme jamais, là.', '~Tout peut arriver. Il suffit d\'un rôle raté.'],
-  lastChance: ['C\'est le team de la dernière chance.', 'Là, c\'est vraiment à la dernière chance!', 'On n\'a pas le choix. Allez, allez!', '~On est là. On est au mieux qu\'on peut.', '~On va voir si eux, ils vont pouvoir faire la job.', '~{Q} de chances de réussite. On n\'a pas le choix.'],
+  bigGo: ['Jour J. C\'est maintenant ou jamais.', 'Oh man, ça stresse. Oh, la grosse mission.', 'Open fire!', 'Bonne chance, les gars.', 'C\'est là, c\'est là que ça se passe. The big mission!', 'Shit, ça va être intense!', '[buffe]On est stackés, là. On est buffés comme jamais!', '~C\'est sérieux, là. C\'est sérieux, les gars.', '~Ça va être tough, ça va être tough.', '~Il va y avoir des moments importants, là. On va voir qui assure.', '~{Q} de chances de réussite.', '[backed]~On a du soutien en masse. On a du soutien.', 'C\'est parti, c\'est là que ça se passe, la grosse mission!', '[buffe]~On est stackés comme jamais, là.', '~Tout peut arriver. Il suffit d\'un rôle raté.', 'OK, c\'est là que ça se passe.', '~Il y a du gros risque, ici.'],
+  lastChance: ['C\'est le team de la dernière chance.', 'Là, c\'est vraiment à la dernière chance!', 'On n\'a pas le choix. Allez, allez!', '~On est là. On est au mieux qu\'on peut.', '~On va voir si eux, ils vont pouvoir faire la job.', '~{Q} de chances de réussite. On n\'a pas le choix.', 'Oh shit, là, c\'est vraiment, vraiment la dernière chance.'],
   won: ['Flac, flac, flac. OK.', 'Flac. C\'est fait.', 'Nice, nice. Parfait, bien fait.', 'Ils l\'ont fait, ils l\'ont fait!', 'Tout le monde l\'a eu!', 'Allez! Oh waouh, quelle belle mission!', '[propre]Réussi comme des pros!', '~Parfait, ça.', '~OK, OK, ils font le travail.', '~Parfait, ça a bien été.', '[propre]~Bon, tout réussi, bien propre.', '[tough]~Un peu nerveux, mais ça s\'est fait.', '[facile]~Ça, ça réduit la difficulté.', '[prep]~Ça, ça va nous donner un bonus pour la grande mission.', '[tough]~C\'est réussi. Ça a coûté cher, mais c\'est réussi.'],
-  lost: ['Ah non. Ça fait mal.', 'Merde, merde.', 'Shit, c\'est moche, man.', 'Oh non. Ç\'a pas marché.', '~Oh là là, je suis pas bien.', '~C\'est vraiment dommage.', '~Dommage. Ça, c\'est grave.', '~C\'était un truc vraiment important, en plus.'],
+  lost: ['Ah non. Ça fait mal.', 'Merde, merde.', 'Shit, c\'est moche, man.', 'Oh non. Ç\'a pas marché.', '~Oh là là, je suis pas bien.', '~C\'est vraiment dommage.', '~Dommage. Ça, c\'est grave.', '~C\'était un truc vraiment important, en plus.', '~Ça va coûter cher.'],
   bigWon: ['On les détruit! On les détruit!', 'Oh, bam bam bam, ils ont éclaté ça!', 'Wow. Tout le monde l\'a eu!', 'Ils l\'ont fait, ils l\'ont fait!', 'Waouh! Magnifique!', 'Le A-team s\'est pointé!', '~Ça a été une grosse mission, mais ils l\'ont eue.', '~On était forts, on était forts.', '~Ce team-là, fallait juste bien l\'assembler.', 'Bam bam, ils l\'ont éclaté! Oh oui!', '~On avait quand même des bons rôles.'],
   bigLost: ['Oh non. Le team s\'effondre.', 'Oh là là, quelle catastrophe!', 'Oh non. Une si grosse mission.', '~Notre team s\'est désagrégé.', '~C\'est catastrophique. C\'est dramatique.', '[retry]~On va voir si eux, ils vont pouvoir faire la job.'],
   mark: ['{M}! Nice, {A}!', '{A} va se le chercher, man : {M}!', 'Check ça! {A} va chercher le tag légendaire : {M}!', '{M}! Bam baby, bam!', 'Oh, plac! {M}!', '~{M}. Ça, c\'est puissant, là. C\'est puissant.', '~{A} avait besoin de se prouver. {M}.', '~{M}. C\'est quand même fort, c\'est quand même fort.', '{M}, ce skill légendaire, dude!'],
   duoWon: ['{A} et {B}! Duo! Quelle belle équipe!', '~{A} et {B}, un Duo. Ça crée un lien supplémentaire entre les deux.', '{A} et {B}. Quel duo, man!', '~{A} et {B}. Ça prend une série télé sur eux, là.'],
   placeHigh: ['{A} à {P}. Nice.', '{P}. Parfait, parfait.', '{A} à {P}! C\'est fait pour ça!', '~{P}. Ça, c\'est du solide.', '~{A} à {P}. Ben oui, ben oui.', '~{P}. C\'est très bon.', '[max]~{P}. Tu peux pas aller plus loin.'],
   placeMid: ['{P}. On va tenter le coup.', '{A} va se le tenter, à {P}.', '~{P}. Ça peut valoir la peine.', '~{A} à {P}. C\'est un peu risqué, un peu risqué.', '~{P}. On répartit le risque.', '~{P}. Correct.', '~{P}, c\'est une belle stat.'],
-  placeLow: ['Prenons le gamble!', '{A} à {P}. Une mission suicide.', '{P}... Ah là là, j\'ai mal, j\'ai peur.', '{P}. I feel lucky.', '{A} doit se sacrifier pour le team.', '{P}. Faut prendre des risques.', '~{P}... Ça vaut-tu la peine?', '~{A} à {P}? C\'est des gros risques.', '~{P}. C\'est très, très risqué, là.', '~C\'est là qu\'on va savoir si {A} peut gérer.', '~{P}. Personne va se rappeler de ça.', '~{P}. C\'est pas fameux.', '~{A} a besoin de buff.', '~On est mieux d\'aller supporter {A}.', '[min]~{P}. Le minimum, c\'est {P}.', '~{P}. Faut tenter des shit risqués.'],
+  placeLow: ['Prenons le gamble!', '{A} à {P}. Une mission suicide.', '{P}... Ah là là, j\'ai mal, j\'ai peur.', '{P}. I feel lucky.', '{A} doit se sacrifier pour le team.', '{P}. Faut prendre des risques.', '~{P}... Ça vaut-tu la peine?', '~{A} à {P}? C\'est des gros risques.', '~{P}. C\'est très, très risqué, là.', '~C\'est là qu\'on va savoir si {A} peut gérer.', '~{P}. Personne va se rappeler de ça.', '~{P}. C\'est pas fameux.', '~{A} a besoin de buff.', '~On est mieux d\'aller supporter {A}.', '[min]~{P}. Le minimum, c\'est {P}.', '~{P}. Faut tenter des shit risqués.', '~{P}. Ça, c\'est des pourcentages de merde.', '~{P}. Il faut le tenter.'],
   placeTired: ['{A} peut pas se reposer, man.', '{A} peut pas s\'empêcher d\'aller faire des missions.', '~{A}, faudrait un tour de repos.', '~Avec la fatigue, ils sont moins performants.', '~C\'est normal qu\'ils soient fatigués. Ces gens-là travaillent fort.', '[bon]~Théoriquement, la fatigue va pas trop l\'affecter.'],
   placeMany: ['Tout est sur toi, {A}. Tout est sur toi.', 'On met toute la pression sur {A}?', '~Tous nos œufs sur {A}. C\'est risqué.', '~Un agent plusieurs fois dans une mission, ça, c\'est un risque.'],
   planLast: ['Bon, c\'est le dernier tour!', '~OK, fait que là, c\'est notre dernier tour.', '~C\'est le dernier tour avant la grande mission.'],
   planHurt: ['{N} blessés, c\'est grave!', '~{N} blessés, man, dans l\'équipe.'],
   reward: ['Oh oui. Ça, je veux ça, c\'est sûr.', 'Oh là là, c\'est fort!', 'Des bonus! On buff qui?', '~T\'es sur un gros choix, là.', '~Gros choix, gros choix.', '[double]Oh, ça, c\'est fort!', '~On peut améliorer des stats quelque part.', 'Des gros choix. Je sais pas quoi pogner.'],
-  recruit: ['Qui je pogne?', 'Un nouveau perso. Cool, cool, cool.', '~Qu\'est-ce qu\'on a de besoin?', '~Ça nous prend des spécialistes.', '~C\'est quoi qui nous manque, là?', '~On risque d\'avoir des bonnes recrues.'],
+  recruit: ['Qui je pogne?', 'Un nouveau perso. Cool, cool, cool.', '~Qu\'est-ce qu\'on a de besoin?', '~Ça nous prend des spécialistes.', '~C\'est quoi qui nous manque, là?', '~On risque d\'avoir des bonnes recrues.', 'OK, on veut un bouton reroll.'],
   dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Ouais, là, je stresse.', 'C\'est l\'heure, là.', '~On place les 97, les 92.', '~Ça va être tough, ça va être tough.', '~On est dans la shit. Mais peut-être pas tant.'],
   dayRetry: ['Là, c\'est le team de la dernière chance.', '~On retente. Ça va être tough.', '~On a besoin de tout le monde, on a besoin de tout le monde.'],
   win: ['Yes, yes, yes! Le coup final a réussi!', 'On a gagné!', 'On les détruit!', '~Ben, on a éclaté ça, en fait!', '~Easy peasy. On était forts, on était forts.', 'Magnifique, magnifique! Incroyable!'],
-  lose: ['Oh non. Le team s\'effondre.', '~Notre team s\'est désagrégé. C\'est dead, là.', '~Je pense que c\'est la fin.', '~On n\'a pas réussi, mais c\'est bon.']
+  lose: ['Oh non. Le team s\'effondre.', '~Notre team s\'est désagrégé. C\'est dead, là.', '~Je pense que c\'est la fin.', '~On n\'a pas réussi, mais c\'est bon.', '~On s\'est fait défoncer.', '~Mais c\'était un bon niveau, je trouve.']
 };
 /* De vraies réponses du tac au tac : la première, puis l'autre voix. */
 var CAST_ECHO = {
@@ -6913,20 +7008,20 @@ var CAST_WHO = {
   'Nobel': { miss: ['~Nobel, {P}. Ça, c\'est dramatique.'], clutch: ['Ouf, de justesse, Nobel!'], ok: ['Ah, Nobel, magnifique, beau travail.', 'Nobel se claque ça tout seul, comme un grand.', '~Nobel, c\'est tellement un gars pro, man.', 'Il est trop fort, ce gars-là. Il est trop fort.', 'Nobel, tranquille.', 'Oh shit, Nobel, quelle est cette brute!', 'Facile, facile, Nobel.'], fall: ['[combat]Oh non! Nobel, avec son pauvre parapluie, il s\'est fait éclater!', '~Nobel, c\'est le genre de gars que tu veux pas voir blessé.', 'Oh non, Nobel! C\'était le dude le plus héroïque.'], high: ['~Nobel. No shit, right?'], go: ['~Toujours dans des endroits nobles, Nobel.', '~Nobel, il peut venir faire le travail. Ben oui.', '[piratage]Allez, Nobel, pirate-moi cette shit!'] },
   'Imani Okoro': { ok: ['Paf paf paf! Oh yes, Imani Okoro!', 'Oh oui, Imani Okoro, bam!', 'Imani Okoro, bien fait.'], clutch: ['Imani Okoro. Oh, de justesse!'], miss: ['Imani. Là, elle commence à chier.'], fall: ['Oh non, Imani! Alors qu\'elle était si puissante!', 'Oh non, Imani. Notre meilleure.'], go: ['Imani, you\'re all alone. You can do it.', 'Allez, Imani, tu es là pour un combo.'], high: ['~Imani Okoro à {P}. Elle est buffée.'] },
   'Sénatrice Demir': { fall: ['Ah non, Demir! Qu\'as-tu fait, Demir?'], ok: ['[discours]~Demir, elle fait des discours fous.', 'Oh yes! Elle est tellement buffée, Demir.', '~La sénatrice, man. Au calme.'], clutch: ['Oh, Demir! De justesse, elle l\'a eu!'], miss: ['C\'est la sénatrice qui rate, là.'], go: ['~Demir, je l\'aime bien.', 'Allez, Demir! C\'est elle, le fer de lance de cette mission.', 'Oh, Demir! Allez, Demir!'], low: ['~Demir est là pour l\'équipe.'], streak: ['Demir continue, schlag!'] },
-  'Tyler Voss': { clutch: ['À {P}, Tyler Voss l\'a eu!'], miss: ['Oh, Tyler Voss. {P}, et pourtant!'], fall: ['Ah, Tyler Voss, man.'], go: ['Tyler Voss vient se reprendre.', 'C\'est toi le dude pour cette mission, Tyler Voss. On te fait confiance.', 'Oh, Tyler Voss is in the place, baby!', 'C\'est evil Tyler Voss!'], low: ['~Il tente quand même, Tyler Voss. Il veut faire ses preuves.'], ok: ['Tyler Voss, le tech bro!', 'Oh, Tyler Voss. Facile.'], newGo: ['~Tyler Voss. C\'est Mark Zuckerberg mélangé avec Elon Musk.'] },
+  'Tyler Voss': { clutch: ['À {P}, Tyler Voss l\'a eu!'], miss: ['Oh, Tyler Voss. {P}, et pourtant!', 'Oh non, Tyler Voss. C\'est la honte.', '~Tyler Voss, il rate ses missions, man, puis il est comme : je m\'en fous.'], fall: ['Ah, Tyler Voss, man.'], go: ['Tyler Voss vient se reprendre.', 'C\'est toi le dude pour cette mission, Tyler Voss. On te fait confiance.', 'Oh, Tyler Voss is in the place, baby!', 'C\'est evil Tyler Voss!'], low: ['~Il tente quand même, Tyler Voss. Il veut faire ses preuves.'], ok: ['Tyler Voss, le tech bro!', 'Oh, Tyler Voss. Facile.'], newGo: ['~Tyler Voss. C\'est Mark Zuckerberg mélangé avec Elon Musk.'], solo: ['Allez, Tyler Voss, homme solitaire!'] },
   'Chrome': { ok: ['Oh, la grosse mission de Chrome!'], fall: ['Ah, dommage pour Chrome. Chrome reste derrière.', 'Oh non, Chrome. Ouf, ouf, ouf.'], place: ['~Chrome. Je sais pas pourquoi, je lui fais moins confiance.'], go: ['Oh, Chrome. Lui, il me rend nerveux.'] },
   'Stan': { ok: ['[piratage]Oh, Stan, il continue de pirater, man, avec aisance.', 'Stan, the big dude!'], miss: ['Oh, Stan, il me rend nerveux, man. Nerveux comme tout.'], go: ['Allez, Stan! C\'est ta chance de te faire voir.', 'Le vieux Stan.'], low: ['Stan à {P}. Ouais, là, je stresse.'], high: ['~Stan, il va être vraiment le vétéran maximal.'] },
   'Colombe': { ok: ['Allez, Colombe! Ah ah!', 'Colombe, bam! Elle est buffée comme tout.', 'La Colombe. Puissante, puissante!'], fall: ['Colombe. Ma pauvre Colombe.'], low: ['~Colombe à {P}. Elle doit faire ses preuves.'], go: ['~Allez, Colombe. C\'est elle-même qui pilote la mission.'] },
-  'Frelon': { ok: ['Frelon, tranquille.'], fall: ['Oh non, Frelon!'], go: ['Allez, Frelon, grosse pression.'] },
+  'Frelon': { ok: ['Frelon, tranquille.'], fall: ['Oh non, Frelon!'], go: ['Allez, Frelon, grosse pression.', 'Allez, allez, allez, allez, Frelon!'] },
   'Prototype': { ok: ['~Prototype fait son travail. Magnifique.'], clutch: ['Prototype à {P}, la fête!'], fall: ['Prototype à terre, man. Ça, c\'est grave.'], go: ['Prototype, de retour sur le terrain.', 'Proto time!'], high: ['~Prototype, c\'est Prototype.'] },
   'Don Calò': { ok: ['Oh, Don Calò, il est de retour!', '[negociation]Don Calò, docteur de la négo.', 'Don Calò, man. Don Calò!', '~Don Calò. Ce gars-là, il gravit les échelons, finalement.'], clutch: ['Oh, Don Calò! Il s\'est fatigué, mais il l\'a fait!', '~Il était un peu shaky la dernière fois. Mais là, c\'est Don Calò.'], go: ['Don Calò, c\'est mon dude de discussion.', '~Don Calò. Il est rendu plus tranquille. On dirait qu\'il stresse moins.', 'Don Calò, l\'homme de la situation.'] },
-  'Lena Marsh': { ok: ['Lena Marsh, parfait.'], clutch: ['~Oh, Lena Marsh. Un peu nerveuse, mais quand même, ça s\'est fait.'], go: ['~Oh, Lena Marsh. Je l\'aime bien, elle.'] },
+  'Lena Marsh': { ok: ['Lena Marsh, parfait.'], clutch: ['~Oh, Lena Marsh. Un peu nerveuse, mais quand même, ça s\'est fait.'], go: ['~Oh, Lena Marsh. Je l\'aime bien, elle.', '~Lena Marsh, ça va être tough.'], miss: ['~Lena Marsh, quel désastre.'] },
   'Terrier': { ok: ['Terrier, man, no stress.', 'Facile, Terrier.'], go: ['~Allons-y avec Terrier. Il a un bon track record.'] },
   'Baronne Voronova': { fall: ['Oh non, Voronova! Oh shit, oh shit!'], ok: ['Oh, la Baronne Voronova!'], go: ['~La Baronne, pour closer.'] },
   'Bonnet': { high: ['~Bonnet, c\'est un des persos que j\'aime bien.'], newGo: ['~Bonnet, c\'est sa première mission. Faut qu\'il réussisse tout.'], solo: ['~Bonnet, il s\'en va se claquer ça solo. No stress.'], ok: ['Oh, c\'est lui, c\'est Bonnet! Gros rôle! Parfait.', 'Oh, Bonnet! Bonnet!', 'Bonnet! Oh là là là là!'], miss: ['Oh non, Bonnet! Bonnet!'], go: ['OK, j\'envoie Bonnet.'] },
-  'Major': { fall: ['Oh non, Major!'], low: ['~Major à {P}. C\'est pas magnifique.'] },
+  'Major': { fall: ['Oh non, Major!'], low: ['~Major à {P}. C\'est pas magnifique.'], newGo: ['~Major, c\'est sa grande entrée.'] },
   'Facundo': { ok: ['Oh, Facundo! Il est fou, man. Check ça!'], fall: ['Blessé, le pauvre Facundo, man.'], low: ['~Facundo. C\'est là qu\'on va savoir s\'il peut gérer.'], go: ['C\'est ton moment, Facundo! C\'est ton moment!'] },
-  'La Diva': { ok: ['La Diva est trop forte.', '~La Diva. Elle est vraiment performante.', 'La Diva, no stress.', 'La Diva. Elle est tellement puissante!'], go: ['Oh oui, allez, allez, la Diva des morts!'], tired: ['La Diva, elle peut pas se reposer, man.', '~La Diva est fatiguée au max. Elle s\'en fout complètement.', '~La Diva, elle peut pas s\'empêcher d\'aller faire des missions.'] },
+  'La Diva': { ok: ['La Diva est trop forte.', '~La Diva. Elle est vraiment performante.', 'La Diva, no stress.', 'La Diva. Elle est tellement puissante!'], go: ['Oh oui, allez, allez, la Diva des morts!'], tired: ['La Diva, elle peut pas se reposer, man.', '~La Diva est fatiguée au max. Elle s\'en fout complètement.', '~La Diva, elle peut pas s\'empêcher d\'aller faire des missions.'], high: ['~La Diva, {P}. La troisième sœur.'] },
   'Fouine': { low: ['La Fouine, il va y aller pour l\'équipe.'], high: ['~La Fouine, il est fait pour ça.'], ok: ['[discretion]La Fouine, discrétion... Ah, il l\'a eu! Il l\'a eu!', 'La Fouine, parfait.', 'Oh, la Fouine, la Fouine! Yes, easy peasy!'], clutch: ['Oh, la Fouine! De justesse!'], go: ['Allez, la Fouine, t\'es là pour ça.', 'Allez, la Fouine, une double!', '~La Fouine. Je l\'aime bien, lui.'] },
   'Bélier': { ok: ['Bélier, easy. Paf!', 'Oh, Bélier! Quelle brute!'], clutch: ['Oh, Bélier! Il a slidé, man!', '[negociation]~Il a appris comment négocier un peu plus, Bélier.'], go: ['Allez, Bélier, tu peux rien rater.'], tired: ['~Bélier, il est fatigué, mais ça le dérange pas pour combattre.'], fall: ['~Bélier s\'effondre. Si près du but!'], miss: ['~Bélier, c\'est un gars qui est supposé être vraiment pro.'], longAgo: ['Ah, Bélier, on l\'a pas vu souvent.'] },
   'Apnée': { clutch: ['Apnée. Oh, de justesse!', 'Apnée passe quand même!'], low: ['Apnée à {P}. C\'est un peu risqué, un peu risqué.'], go: ['~Apnée, c\'est genre la Gouttière aquatique.'] },
@@ -6947,38 +7042,41 @@ var CAST_WHO = {
   'Doc Linh': { ok: ['Oh, Doc Linh! Easy peasy.', '[foule]Doc Linh qui retient la foule, genre calmez-vous.', 'Bravo. Doc, parfait.'], miss: ['Oh oh. Doc, Doc, Doc, Doc.'], fall: ['Oh non, Doc Linh! Oh oh oh oh oh non!', 'Oh non, Doc Linh, elle est blessée.', 'La pauvre Doc.'] },
   'Ortega': { ok: ['Ortega, baby!'], clutch: ['Oh, Ortega! De justesse!'], miss: ['Oh non, Ortega! Oh non!'], low: ['~Ortega, c\'est le gars qui peut se permettre de tout rater.'] },
   'David Awashish': { ok: ['David Awashish is in the place!'], miss: ['Oh non, Awashish!'], go: ['Allez, Awashish!', '~Awashish. Je l\'aime bien, ce gars-là.'], low: ['Awashish à {P}. Il va se le tenter.'] },
-  'Rhino': { ok: ['Oh, Rhino, Rhino! Ah, bam! Magnifique.', '~Est-ce qu\'il est puissant, Rhino? Ben oui.', '[negociation]La négo à la Rhino, c\'est ça.', '[discours]~Les gens étaient quand même impressionnés par ce gros colosse qui parle.'], miss: ['Rhino, ça va pas. Ça chie.'], fall: ['Oh non, Rhino! Un colosse s\'effondre.'] },
-  'Zoltan': { tired: ['~Zoltan, il faut qu\'il se repose.'], longAgo: ['Oh, Zoltan! Ça fait longtemps qu\'on l\'a pas vu sur le terrain!'], clutch: ['Ah oui, Zoltan! Il est allé le chercher!'], ok: ['[discours]Oh oui, il est éloquent comme tout, Zoltan!', '[drapeau]Allez, Zoltan, lève ton drapeau!', 'C\'est Zoltan à son maximum!', '[discretion]Oh, Zoltan, l\'arrivée discrète, sans discours.', '[combat]Combat de Zoltan! Bam bam!'], go: ['~Zoltan. C\'est le genre de gars qu\'on voit pas souvent.', '[discours]Allez, crie, Zoltan, crie!'], star: ['~Zoltan. Qui aurait cru ça? La superstar.'] },
-  'Smoking': { go: ['~Smoking, c\'est un gars d\'expérience.'] },
-  'Vénus': { ok: ['~Vénus, elle domine le game.', 'Vénus est trop forte pour la ligue.', 'Vénus, man.'], miss: ['Oh, Vénus! C\'était une mission risquée.'], go: ['Allez, Vénus, allez, allez, allez!', 'Vénus est là pour l\'équipe.'], high: ['~Vénus. Ben oui, c\'est clair, c\'est elle qui s\'en va faire ça.'] },
+  'Rhino': { ok: ['Oh, Rhino, Rhino! Ah, bam! Magnifique.', '~Est-ce qu\'il est puissant, Rhino? Ben oui.', '[negociation]La négo à la Rhino, c\'est ça.', '[discours]~Les gens étaient quand même impressionnés par ce gros colosse qui parle.', '[combat]Allez, Rhino, paf!'], miss: ['Rhino, ça va pas. Ça chie.'], fall: ['Oh non, Rhino! Un colosse s\'effondre.'], streak: ['[combat]Oh, Rhino, another fight!'], tired: ['~Rhino, il commence à être fatigué.'] },
+  'Zoltan': { tired: ['~Zoltan, il faut qu\'il se repose.'], longAgo: ['Oh, Zoltan! Ça fait longtemps qu\'on l\'a pas vu sur le terrain!'], clutch: ['Ah oui, Zoltan! Il est allé le chercher!'], ok: ['[discours]Oh oui, il est éloquent comme tout, Zoltan!', '[drapeau]Allez, Zoltan, lève ton drapeau!', 'C\'est Zoltan à son maximum!', '[discretion]Oh, Zoltan, l\'arrivée discrète, sans discours.', '[combat]Combat de Zoltan! Bam bam!'], go: ['~Zoltan. C\'est le genre de gars qu\'on voit pas souvent.', '[discours]Allez, crie, Zoltan, crie!', 'Zoltan is in the place, baby!'], star: ['~Zoltan. Qui aurait cru ça? La superstar.'], miss: ['Zoltan, oh là là là là. Effondrement total.'] },
+  'Smoking': { go: ['~Smoking, c\'est un gars d\'expérience.'], ok: ['Smoking, A tier material!'], miss: ['Oh shit, Smoking, no!', '~Smoking. C\'est pas un A tier material.'] },
+  'Vénus': { ok: ['~Vénus, elle domine le game.', 'Vénus est trop forte pour la ligue.', 'Vénus, man.', '[piratage]~Vénus, elle fait un piratage. Qu\'est-ce qui se passe?'], miss: ['Oh, Vénus! C\'était une mission risquée.'], go: ['Allez, Vénus, allez, allez, allez!', 'Vénus est là pour l\'équipe.'], high: ['~Vénus. Ben oui, c\'est clair, c\'est elle qui s\'en va faire ça.'], star: ['~Vénus, elle a vraiment dominé, là.'] },
   'Bidouille': { clutch: ['Bidouille! Oh, de justesse, c\'est ce qu\'il fallait.'], go: ['~Ah oui, Bidouille, il est cool.'] },
   'Desmond': { ok: ['Oh, bam bam bam! Desmond!'], clutch: ['Oh, Desmond! Il s\'est rattrapé!'], go: ['Allez, Desmond, je crois en toi.', '[piratage]Allez, Desmond, le piratage!'], high: ['~Desmond, il est stacké, le gars. C\'est un journaliste d\'expérience.'] },
   'Révérend Amos': { ok: ['~Révérend Amos. Il a fait son travail.', 'Waouh, waouh, waouh! Révérend Amos!', 'Oh, Amos le Révérend! Ce gars-là, il est pro.', 'Là, c\'est Amos. Bien réussi.'], go: ['Allez, Révérend Amos!'], clutch: ['~Et Amos, man, il est là pour l\'équipe.'], miss: ['Oh non, Amos! Il choke, il choke!'], longAgo: ['~Amos le Révérend, on l\'a pas souvent vu.'] },
   'Le Chiro': { ok: ['No stress, Le Chiro.'], clutch: ['Le Chiro, de justesse.'], low: ['~Le Chiro. Faut qu\'il prouve que c\'est pas un B-team, là.'] },
-  'Delta': { ok: ['Facile, facile, Delta. Bon travail.', 'Bravo Delta, beau travail!', 'C\'est fou, quel perso, man! Delta!', 'Delta. Quel personnage légendaire!', '[piratage]~Les piratages, c\'est elle qui se les claque, Delta.'], clutch: ['Oh, bam! Elle l\'a eu! Delta est allée le chercher!'], high: ['Je t\'aime, Delta.'], newGo: ['Oh, Delta! Delta qui tente sa première mission.'], star: ['~Delta, c\'est sûr que c\'est ton MVP.'] },
+  'Delta': { ok: ['Facile, facile, Delta. Bon travail.', 'Bravo Delta, beau travail!', 'C\'est fou, quel perso, man! Delta!', 'Delta. Quel personnage légendaire!', '[piratage]~Les piratages, c\'est elle qui se les claque, Delta.', 'Oh, Delta! Delta, c\'est une vraie championne.'], clutch: ['Oh, bam! Elle l\'a eu! Delta est allée le chercher!'], high: ['Je t\'aime, Delta.'], newGo: ['Oh, Delta! Delta qui tente sa première mission.'], star: ['~Delta, c\'est sûr que c\'est ton MVP.'], streak: ['[piratage]Ah oui, Delta arrête pas ses piratages!'] },
   'Madame Li': { ok: ['Madame Li. Joueuse de poker professionnelle!', '~Madame Li, toujours au poste.'], miss: ['Oh non, Madame Li! Elle est pas supposée rater!', '~Oh non. Madame Li a raté un rôle important.'], go: ['Allez, Madame Li! Joueuse de poker professionnelle.'], backGo: ['Allez, Madame Li, reprends-toi!'] },
   'Rin': { ok: ['[negociation]Rin qui fait de la négo, man, c\'est fait!'], go: ['Oh oui, allez, Rin, schlag!'], newGo: ['Allez, allez! C\'est la nouvelle dans l\'équipe, Rin!'] },
   'Kelvin': { high: ['[analyse]~Kelvin, c\'est probablement un des top analystes du jeu.'], go: ['Allez, oui, Kelvin!'], ok: ['[analyse]~Kelvin. Un des top analystes du jeu.', 'Kelvin au rendez-vous.'] },
-  'Col. Aliya': { go: ['Allez, Aliya, t\'es là! T\'es la grosse de l\'équipe!'], ok: ['Aliya! Street cred maximal! Bam!'], clutch: ['~Aliya, man. Si elle était pas là, on crevait.'] },
+  'Col. Aliya': { go: ['Allez, Aliya, t\'es là! T\'es la grosse de l\'équipe!', 'Oh oh, mission importante. Allez, Colonel Aliya!'], ok: ['Aliya! Street cred maximal! Bam!', 'Oui, bravo Aliya!'], clutch: ['~Aliya, man. Si elle était pas là, on crevait.'] },
   'Orchidée': { newGo: ['~Orchidée, c\'est la nouvelle recrue. Fresh.'], backOk: ['Oh oui, Orchidée s\'est reprise, man!'], fall: ['Oh non! Orchidée, la nouvelle, man!'], low: ['~Orchidée, elle a besoin de buff.'] },
   'Lazare': { ok: ['Lazare! Il choke pas, il choke pas, il choke pas!', '[combat]Lazare, un gros combat facile.', '[combat]Bien fait pour toi, Lazare! Combat, combat, il est heureux.'], miss: ['~Lazare, il choke. Come on.', 'Ah, il est nerveux, Lazare.'], go: ['[combat]Allez, Lazare, un dernier grand combat!'] },
-  'Finch': { go: ['Oh yes, c\'est ton dude, Finch!'] },
+  'Finch': { go: ['Oh yes, c\'est ton dude, Finch!'], miss: ['Oh shit, Finch!'], clutch: ['[analyse]~Finch, il a failli rater son analyse.'] },
   'Atlas': { high: ['~Atlas, un bon perso, ça. Je l\'aime bien.'] },
   'Miaou': { high: ['[combat]~Miaou, un des plus grands combattants du jeu.'] },
   'Chrono': { newGo: ['~Chrono, on l\'a jamais joué.'] },
   'Vaurien': { newGo: ['~Vaurien. On l\'a jamais vu, je pense.'] },
   'Lâmina': { ok: ['Ah oui, Lâmina! Flac!'], miss: ['Oh non, Lâmina!'] },
   'Dix-Tonnes': { place: ['~C\'est Dix-Tonnes, c\'est abordable.'] },
-  'Mendoza': { ok: ['[combat]Mendoza, un combat! Clac!', '[combat]Mendoza. Clac, une petite punch!', '~Mendoza, elle est pas stressée, là.', '[combat,sansfaute]~Mendoza. Elle a jamais perdu un combat à date.'], clutch: ['Wow, wow, wow! On n\'y croyait plus, Mendoza!'], go: ['[combat]Mendoza, gros fight!'], newGo: ['~Mendoza, on la connaît pas encore.'] },
+  'Mendoza': { ok: ['[combat]Mendoza, un combat! Clac!', '[combat]Mendoza. Clac, une petite punch!', '~Mendoza, elle est pas stressée, là.', '[combat,sansfaute]~Mendoza. Elle a jamais perdu un combat à date.'], clutch: ['Wow, wow, wow! On n\'y croyait plus, Mendoza!'], go: ['[combat]Mendoza, gros fight!'], newGo: ['~Mendoza, on la connaît pas encore.'], high: ['~{P} avec Mendoza, c\'est dans la poche.'] },
   'Givre': { go: ['Oh, Givre! Ça, c\'est sa bonne mission.'], low: ['~Oh, Givre. Ça va être tough pour elle.'], newGo: ['~Givre, je pense pas qu\'on l\'ait déjà jouée.'] },
   'Prince Faisal': { ok: ['Oh oui, le Prince!'], streak: ['[negociation]Et le Prince, en double négo!'], high: ['~Le Prince à {P}.'] },
   'Thiago Moura': { go: ['Allez, Moura! Thiago Moura!'], miss: ['Thiago Moura! Oh shit.'], fall: ['~Thiago Moura. Il arrive dans l\'équipe, puis il crève.'], low: ['~Thiago Moura à {P}. C\'est quand même téméraire.'], tired: ['~Thiago Moura. Il est sur le point de crever, le pauvre gars, man.'] },
   'Blanche': { ok: ['Blanche, elle réussit!'], go: ['Allez, Blanche!'], newGo: ['~Blanche, on l\'a jamais jouée.'] },
   'Edith Varga': { newGo: ['~Edith Varga. On va l\'essayer, on l\'a jamais jouée.'] },
   'Lt. Dixon': { ok: ['Oh, c\'est Dixon, man, le lieutenant! Bien joué.'], clutch: ['Dixon, le héros!', '~Dixon, il a un peu sué de la face, mais c\'est correct.'], newGo: ['~Lieutenant Dixon, on l\'a jamais vu presque, lui.'], go: ['~Dixon. Il est nerveux, il est là.'] },
-  'Prof. Brandt': { low: ['~Brandt. Ouais, ouais, B-team.'], ok: ['Oh, Brandt. Ah oui, magnifique!'] }
+  'Prof. Brandt': { low: ['~Brandt. Ouais, ouais, B-team.'], ok: ['Oh, Brandt. Ah oui, magnifique!'] },
+  'Simone Clarke': { go: ['Allez, Simone Clarke!'], miss: ['Simone Clarke. Oh non.'], clutch: ['Ah oui, Simone Clarke! Je n\'y croyais plus.'] },
+  'Niko Pappas': { newGo: ['~Niko Pappas, on l\'a jamais vu, je pense.'] },
+  'Maître Leclair': { newGo: ['~Maître Leclair, oui. On l\'a jamais joué.'] }
 };
-var CAST_PAIR = { 'Delta|Lâmina': ['~Delta et Lâmina qui font tout le travail.'], 'Doc Linh|Sifu Wen': ['Sifu Wen avec Doc Linh. Ah, quelle bonne team, quelle bonne team!'], 'Doc Linh|Madame Li': ['~Doc Linh et son amie Madame Li.'], 'Nobel|Rhino': ['Oh, Nobel! Avec son ami Rhino!'], 'Nobel|Prof. Brandt': ['Oh, Brandt et Nobel!'], 'Dre Volta|Lazare': ['~Lazare travaille avec Dre Volta. Ils ont un lien privilégié.'], 'Desmond|Sénatrice Demir': ['~Demir et Desmond. Il y a une romance, hors micro.'], 'Hobbs|Vieux Lazlo': ['Oh, les vieux gars, man! Hobbs et le vieux Lazlo.'], 'Stan|Vieux Lazlo': ['Stan et le vieux Lazlo. C\'est son frère, Stan.'], 'Hobbs|Stan': ['Hobbs et Stan. Team de vieux dudes.'], 'Ortega|Zéro': ['Zéro et Ortega. C\'est peut-être même le même dude, en fait.'], 'Agnès Roy|Edith Varga': ['Edith Varga, c\'est la sœur d\'Agnès. C\'est connu.'], 'Piston|Prototype': ['Piston et Prototype. C\'est le team de cyborgs!', 'Ah, ça, c\'est deux cyborgs, en plus.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh. C\'est leur team de détectives.'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams, là!'], 'Fouine|Zéro': ['Oh oui, la Fouine et Zéro, quelle belle équipe!', 'Dans un univers parallèle, Zéro et la Fouine sont la même personne.'], 'Bonnet|Smoking': ['Bonnet et Smoking, deux amis de longue date. Des vieux routiers.', 'Bonnet et Smoking, on connaît leur dynamique.'], 'Hibou|Zéro': ['Allez, Zéro, Hibou! Ça, c\'est le gros team.'], 'Gouttière|Sir Edmund': ['Edmund avec Gouttière, ça, c\'est une belle team.'], 'Imani Okoro|Stan': ['Oh, Okoro et le vieux Stan! Allez, Stan!'], 'Hibou|Nia Carter': ['Ah ouais, Hibou et Carter sur la mission, man!', '~Hibou et Carter, je pense que ça peut être un bon duo.'], 'Desmond|Fjord': ['~Desmond et Fjord, c\'est des gars de terrain, les deux.'], 'Kelvin|Révérend Amos': ['~Kelvin et Révérend Amos, c\'est deux gars de la haute.'], 'Colombe|Nia Carter': ['Ça, c\'est des féministes à fond, là.'], 'Nia Carter|Sénatrice Demir': ['Demir, ça va buffer Nia Carter comme jamais!'], 'Milo|Zoltan': ['~Zoltan et Milo, ils sont amis.'], 'Hibou|Milo': ['~Milo et Hibou, ils sont dans la même crew.'] };
+var CAST_PAIR = { 'Delta|Lâmina': ['~Delta et Lâmina qui font tout le travail.'], 'Doc Linh|Sifu Wen': ['Sifu Wen avec Doc Linh. Ah, quelle bonne team, quelle bonne team!'], 'Doc Linh|Madame Li': ['~Doc Linh et son amie Madame Li.'], 'Nobel|Rhino': ['Oh, Nobel! Avec son ami Rhino!'], 'Nobel|Prof. Brandt': ['Oh, Brandt et Nobel!'], 'Dre Volta|Lazare': ['~Lazare travaille avec Dre Volta. Ils ont un lien privilégié.'], 'Desmond|Sénatrice Demir': ['~Demir et Desmond. Il y a une romance, hors micro.'], 'Hobbs|Vieux Lazlo': ['Oh, les vieux gars, man! Hobbs et le vieux Lazlo.'], 'Stan|Vieux Lazlo': ['Stan et le vieux Lazlo. C\'est son frère, Stan.'], 'Hobbs|Stan': ['Hobbs et Stan. Team de vieux dudes.'], 'Ortega|Zéro': ['Zéro et Ortega. C\'est peut-être même le même dude, en fait.'], 'Agnès Roy|Edith Varga': ['Edith Varga, c\'est la sœur d\'Agnès. C\'est connu.'], 'Piston|Prototype': ['Piston et Prototype. C\'est le team de cyborgs!', 'Ah, ça, c\'est deux cyborgs, en plus.'], 'Gambit|Gouttière': ['Gouttière et Gambit, ça, c\'est un team d\'exception!'], 'Fouine|Lena Marsh': ['La Fouine et Lena Marsh. C\'est leur team de détectives.'], 'Imani Okoro|Sénatrice Demir': ['Allez, Demir et Okoro! Allez, allez!'], 'Apnée|Piston': ['Piston et Apnée, ça, c\'est dans les gros teams, là!'], 'Fouine|Zéro': ['Oh oui, la Fouine et Zéro, quelle belle équipe!', 'Dans un univers parallèle, Zéro et la Fouine sont la même personne.'], 'Bonnet|Smoking': ['Bonnet et Smoking, deux amis de longue date. Des vieux routiers.', 'Bonnet et Smoking, on connaît leur dynamique.'], 'Hibou|Zéro': ['Allez, Zéro, Hibou! Ça, c\'est le gros team.'], 'Gouttière|Sir Edmund': ['Edmund avec Gouttière, ça, c\'est une belle team.'], 'Imani Okoro|Stan': ['Oh, Okoro et le vieux Stan! Allez, Stan!'], 'Hibou|Nia Carter': ['Ah ouais, Hibou et Carter sur la mission, man!', '~Hibou et Carter, je pense que ça peut être un bon duo.'], 'Desmond|Fjord': ['~Desmond et Fjord, c\'est des gars de terrain, les deux.'], 'Kelvin|Révérend Amos': ['~Kelvin et Révérend Amos, c\'est deux gars de la haute.'], 'Colombe|Nia Carter': ['Ça, c\'est des féministes à fond, là.'], 'Nia Carter|Sénatrice Demir': ['Demir, ça va buffer Nia Carter comme jamais!'], 'Milo|Zoltan': ['~Zoltan et Milo, ils sont amis.'], 'Hibou|Milo': ['~Milo et Hibou, ils sont dans la même crew.'], 'Nia Carter|Simone Clarke': ['~Simone Clarke et Nia Carter, c\'est des féministes. Elles vont bien s\'entendre.'], 'Nia Carter|Rhino': ['~Rhino, son amie Nia Carter. Ils se retrouvent enfin.'], 'Frelon|Rhino': ['Rhino et Frelon. Oh, belle équipe!'], 'Simone Clarke|Vénus': ['~Et en plus, il y a des sœurs là-dedans!'], 'La Diva|Vénus': ['Le team des féministes, man. Elles dominent complètement!'], 'Hibou|Shirin Tavakoli': ['~Hibou et Shirin, ils jouent aux échecs ensemble.'], 'Apnée|Delta': ['~Apnée et Delta, ils sont dans la crew ensemble.'] };
 /* Une grande mission qui tombe à une étape précise. */
 var CAST_STEP = { 'Vider les coffres': ['On n\'a pas vidé les coffres, les gars!'] };
 var CAST_GROUP = { easy: 'ok', good: 'ok', streak: 'ok', triple: 'ok', star: 'ok', newOk: 'ok', backOk: 'ok', snake: 'ok', hero: 'clutch', edge: 'clutch', saved: 'clutch', savedAgain: 'clutch', miss: 'miss', missLow: 'miss', upset: 'miss', missTired: 'miss', missAgain: 'miss', boxcars: 'miss',
@@ -7737,6 +7835,8 @@ function onClick(e) {
   else if (act === 'pickElement') { G.rewardPick = G.rewardPick === id ? null : id; if (G.rewardPick) afterRender = function () { var el = document.getElementById('pickgrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
   else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); G.rewardPick = null; } else G.confirm = 'skipReward'; }
   else if (act === 'takeRest') { op('give', { el: REST.id, aid: '' }); G.rewardPick = null; toDouble(); }
+  else if (act === 'rewardGo') op('rewardGo');
+  else if (act === 'rewardBack') { G.rewardPick = null; G.confirm = null; op('rewardBack'); }
   else if (act === 'lateRecruit') { op('lateRecruit'); }
   else if (act === 'recruit') {
     if (!id && G.confirm !== 'noRecruit') { G.confirm = 'noRecruit'; render(); return; } // refuser une recrue se confirme
