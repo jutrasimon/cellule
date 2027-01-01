@@ -1529,7 +1529,7 @@ html.bdmode .epnote, html.bdmode .epnote span { background: #14161a; color: #fff
 .lkb { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: #000; font: 700 11px/14px var(--mono); } .lkb .lkic { width: 11px; height: 11px; } .lkb .lkic.crew { width: 14px; height: 14px; stroke-width: 2; }
 .slot.filled { position: relative; } .slot .lkslot { position: absolute; right: 3px; bottom: 3px; z-index: 1; display: flex; align-items: stretch; gap: 3px; }
 .lkpairon { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border: 1px solid #0c1018; background: var(--link); color: #0c1018; font: 800 11px/14px var(--mono); }
-:root { --link: #80e4ed; } /* un petit lien actif : toujours cette couleur, jamais le jaune de la crew */ .lkrun > .lkic:not(.crew), .bdz.spare > .lkic, .mbf.two > .lkic { color: var(--link); } .lkrun .lknof { background: var(--link); }
+:root { --link: #80e4ed; } .supag .supx { white-space: nowrap; } .suplk { display: inline-flex; margin-left: 6px; vertical-align: -3px; } .suplk .lkic { width: 17px; height: 17px; color: var(--link); } .bsn small .lkic { width: 20px; height: 20px; margin-right: 5px; vertical-align: -3px; color: var(--link); } .mbc.lk > .lkic { color: var(--link); } /* un petit lien actif : toujours cette couleur, jamais le jaune de la crew */ .lkrun > .lkic:not(.crew), .bdz.spare > .lkic, .mbf.two > .lkic { color: var(--link); } .lkrun .lknof { background: var(--link); }
 .lkpairon .lkic { width: 12px; height: 12px; } .mx .mxlk { gap: 7px; } .mxlk span { display: inline-flex; align-items: center; gap: 2px; } .mxpal { color: var(--link); } .mxc.on .mxpal { color: #000; } .mx.bd .mxpal .lkic { width: 15px; height: 15px; }
 .mx.bd .mxcells > .mxc { container: cellule / inline-size; } @container cellule (max-width: 150px) { .mxc > :not(.mxlk, .mxghost, .mxstar) { position: relative; top: -8px; } .mx.bd .mxlk { right: 0; left: 0; bottom: 4px; justify-content: center; } } @container voies (max-width: 150px) { .mxc.way > :not(.mxghost, .mxstar) { position: relative; top: -8px; } } .mbf .lkpairon { padding: 2px 4px; }
 .mxlk { position: absolute; left: 4px; top: 4px; display: flex; color: var(--accent); } .mxlk .lkic { width: 12px; height: 12px; } .mxc { position: relative; } .mxc.on .mxlk { color: #000; }
@@ -1981,7 +1981,9 @@ var PLANS = [
   { id: 'releve', opt: [2, 4], steps: ['Entrer avec la relève', 'Passer le poste de garde', 'Couper les lignes', 'Prendre l\'officier de quart', 'Tenir le personnel', 'Ouvrir la salle forte', 'Charger le butin', 'Bloquer les renforts', 'Filer avant l\'alerte'] },
   { id: 'toits', opt: [1, 4], steps: ['Franchir le mur d\'enceinte', 'Endormir les chiens', 'Monter par les toits', 'Éteindre les projecteurs', 'Descendre dans la cour', 'Forcer la porte blindée', 'Vider les coffres', 'Brouiller la piste', 'Disparaître avant l\'aube'] },
   { id: 'faux-ordres', opt: [3, 5], steps: ['Retrouver le contact', 'Enfiler les uniformes', 'Présenter les faux ordres', 'Détourner l\'inspection', 'Atteindre l\'étage interdit', 'Faire parler le responsable', 'Copier les registres', 'Semer le doute', 'Sortir par la grande porte'] },
-  { id: 'soulevement', opt: [1, 6], steps: ['Lancer la diversion', 'Vider les rues', 'Bloquer le pont', 'Entrer par les caves', 'Faire sauter la grille', 'Libérer les nôtres', 'Armer les volontaires', 'Tenir la place', 'Lever le drapeau'] }
+  { id: 'soulevement', opt: [1, 6], steps: ['Lancer la diversion', 'Vider les rues', 'Bloquer le pont', 'Entrer par les caves', 'Faire sauter la grille', 'Libérer les nôtres', 'Armer les volontaires', 'Tenir la place', 'Lever le drapeau'] },
+  { id: 'fausse-alerte', opt: [3, 6], steps: ['Déclencher la fausse alerte', 'Arriver en ambulance', 'Évacuer le personnel', 'Isoler les gardes', 'Trouver la clé du chef', 'Vider les archives', 'Charger les caisses', 'Tromper les vrais secours', 'Partir sirène allumée'] },
+  { id: 'taupe', opt: [2, 4], steps: ['Réveiller la taupe', 'Voler un badge', 'Suivre la ronde', 'Couper l\'alarme', 'Retourner un garde', 'Ouvrir le bureau du chef', 'Échanger les dossiers', 'Effacer les caméras', 'Repartir comme si de rien'] }
 ];
 /* Les noms des n étapes d'un plan : on retire d'abord le second temps facultatif, puis le premier. */
 /* Ce que chaque étape d'un plan demande : deux actions qui ont du sens pour elle, dans l'ordre des étapes.
@@ -1991,7 +1993,9 @@ var PLAN_ACTS = {
   releve: ['DN', 'NS', 'PD', 'CN', 'SC', 'PA', 'CA', 'SP', 'DA'],
   toits: ['DC', 'AN', 'CD', 'PS', 'DN', 'CP', 'AP', 'SA', 'NS'],
   'faux-ordres': ['NA', 'DC', 'SN', 'SP', 'DP', 'NC', 'PA', 'SA', 'CD'],
-  soulevement: ['SC', 'SN', 'CP', 'DA', 'PA', 'CD', 'NA', 'PN', 'SD']
+  soulevement: ['SC', 'SN', 'CP', 'DA', 'PA', 'CD', 'NA', 'PN', 'SD'],
+  'fausse-alerte': ['PD', 'SD', 'SN', 'CS', 'AD', 'PA', 'CN', 'NP', 'CA'],
+  taupe: ['NS', 'DN', 'AD', 'PA', 'SC', 'CP', 'DA', 'PC', 'SN']
 };
 var ACT_LETTER = { C: 'combat', D: 'discretion', P: 'piratage', A: 'analyse', S: 'discours', N: 'negociation' };
 function planIdx(plan, n) {
@@ -2069,11 +2073,11 @@ var CREW_ICONS = {
 };
 function lkIcon(x) { return x && x.crew && CREW_ICONS[x.nom] ? '<svg class="lkic crew" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CREW_ICONS[x.nom] + '</svg>' : LINK_ICON; }
 /* Qui soutient ce test : le visage, le nom, ce qu'il donne. */
-function supPills(r, cls) { return (r.sup || []).map(function (x) { return '<span class="' + cls + '"' + tip(tipLines('Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '>' + SUP_ICON + portrait({ n: x.n }) + '<span>' + esc(x.name) + '</span><b>+' + x.v + '</b></span>'; }).join(''); }
+function supPills(r, cls) { return (r.sup || []).map(function (x) { return '<span class="' + cls + (x.lien ? ' lk' : '') + '"' + tip(tipLines(x.lien || 'Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '>' + (x.lien ? LINK_ICON : SUP_ICON) + portrait({ n: x.n }) + '<span>' + esc(x.name) + '</span><b>+' + x.v + '</b></span>'; }).join(''); }
 /* Le soutien, sur la page de BD : une petite case dans la case. Son visage sur sa couleur, son nom, et ce qu'il donne dans un éclat. */
 function supCards(r) {
   return (r.sup || []).map(function (x, i) {
-    return '<div class="bdsup" style="--c:' + agentHex(agentById(G, x.id) || { n: x.n, elements: [] }) + ';--i:' + i + '"' + tip(tipLines('Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '><span class="bsp"><img alt="" src="' + hdSrc(x) + '"></span><span class="bsn"><small>Soutien</small>' + esc(x.name) + '</span><b class="bsv">+' + x.v + '</b></div>';
+    return '<div class="bdsup" style="--c:' + agentHex(agentById(G, x.id) || { n: x.n, elements: [] }) + ';--i:' + i + '"' + tip(tipLines('Soutien', x.name + ' donne +' + x.v + ' à ce jet')) + '><span class="bsp"><img alt="" src="' + hdSrc(x) + '"></span><span class="bsn"><small>' + (x.lien ? LINK_ICON + esc(x.lien) : 'Soutien') + '</small>' + esc(x.name) + '</span><b class="bsv">+' + x.v + '</b></div>';
   }).join('');
 }
 function linkPart(bd) { var p = bd && bd.parts ? bd.parts.filter(function (x) { return x.lien; })[0] : null; return p ? p.lien : null; }
@@ -2086,7 +2090,7 @@ function linkPill(l) { return l ? '<span class="lkpill">' + lkIcon(LINKS[l.k]) +
 function linkFaces(l) { return l.who.slice(-3).map(function (p) { return portrait({ n: p.n }); }).join(''); }
 /* La grande bulle des liens : tous les persos du lien, en gros, puis le bonus. data-lk garde les numéros des liens ; data-tip sert de texte de secours. */
 function lkTip(list, me) { return tip('Liens') + ' data-lk="' + list.map(function (x) { return LINKS.indexOf(x); }).join(',') + '" data-me="' + esc(me || '') + '"'; }
-var CREW_TXT = 'Dans une même mission, le 2e de la crew à jouer a +1, le 3e a +2, le 4e a +3, etc.', PAIR_TXT = 'Ensemble sur une mission, ils ne prennent aucune fatigue.';
+var CREW_TXT = 'Dans une même mission, le 2e de la crew à jouer a +1, le 3e a +2, le 4e a +3, etc.', PAIR_TXT = 'Ensemble sur une mission, ils ne prennent aucune fatigue. Quand l\'un soutient l\'autre, c\'est +2 au lieu de +1.';
 var CREW_RULE = '<b>Crew</b> : ' + CREW_TXT.charAt(0).toLowerCase() + CREW_TXT.slice(1), PAIR_RULE = '<b>Petit lien</b> : ' + PAIR_TXT.charAt(0).toLowerCase() + PAIR_TXT.slice(1);
 function linkTxt(x) { return x.crew ? CREW_TXT : PAIR_TXT; }
 function lkTipHtml(el) {
@@ -2201,7 +2205,7 @@ function floorFor(G, a) { return G.cfg.minTarget + (hasMark(a, 'miracule') ? 1 :
    L'ordre des jets compte (Simon, 29 déc.) : dans une crew, le premier n'a rien, le deuxième +1, le troisième +2, etc. Un petit lien ne touche pas aux chances : ensemble sur une mission, ses agents ne prennent aucune fatigue.
    But de Simon : personne dans deux crews, personne dans deux petits liens (l'onglet Liens montre ceux qui débordent). */
 var LINKS = [
-  { who: ['Agnès Roy', 'Edith Varga'], nom: 'Sœurs' },
+  { who: ['Agnès Roy', 'Monsieur Paul'], nom: 'Officiellement mort' }, // accepté par Simon le 1er janv.
   { who: ['Vénus', 'La Diva', 'Simone Clarke'], nom: 'Sœurs' },
   { who: ['Ortega', 'Zéro'], nom: 'Peut-être le même dude' },
   { who: ['Piston', 'Prototype', 'Edith Varga'], nom: 'Cyborgs' },
@@ -2213,7 +2217,7 @@ var LINKS = [
   { who: ['Colombe', 'Lt. Dixon'], nom: 'Police' }, // nom de Claude
   { who: ['Révérend Amos', 'Apnée', 'Atlas'], nom: 'Family Tree' },
   { who: ['Bélier', 'Major', 'Condor'], nom: 'Frères d\'armes' },
-  { who: ['Sénatrice Demir', 'Desmond'], nom: 'Hors micro' },
+  { prop: true, who: ['Sénatrice Demir', 'Desmond', 'Orchidée'], nom: 'Hors micro' }, // Orchidée ajoutée le 1er janv. : personne d'autre ne bouge
   { who: ['Givre', 'Smoking'], nom: 'Divorcés' },
   { who: ['Gouttière', 'Baronne Voronova'], nom: 'Partners in Crime' },
   { who: ['Milo', 'Zoltan'], nom: 'Confrérie des magiciens' },
@@ -2225,7 +2229,6 @@ var LINKS = [
   { who: ['Chrono', 'Mendoza', 'Thiago Moura'], nom: 'Même gym' },
   { who: ['Bonnet', 'Vaurien'], nom: 'Même cellule' },
   // prop: true = proposition de Claude, à valider par Simon. L'onglet Liens le dit.
-  { prop: true, who: ['Orchidée', 'Monsieur Paul'], nom: 'Elle s\'en souvient' },
   { prop: true, who: ['Maggie', 'Dix-Tonnes', 'Delta'], nom: 'Section locale 77' },
   { prop: true, who: ['Madame Li', 'Odin', 'Fouine'], nom: 'Poker du jeudi' },
   { prop: true, who: ['Samira', 'David Awashish', 'Fjord'], nom: 'Personne derrière' },
@@ -2304,8 +2307,10 @@ function fatNum(cost) { return cost ? '−' + cost : '0'; } // ce que la fatigue
 function natCapOf(c) { return Math.min(c.maxTarget, c.natCap || c.maxTarget); }
 function boostOf(G, k) { var b = G.boost && G.boost[k]; return b && b.aid === G.assign[k] ? b : null; }
 function boostN(G, k) { var b = boostOf(G, k), n = 0; if (b) for (var p in b.by) n += b.by[p]; return n; }
-function supVal(a) { return 1 + (hasMark(a, 'ange') ? 1 : 0) + (build(a).flags.brasdroit ? 1 : 0); }
-function supSum(G, k) { return supportersOf(G, k).reduce(function (n, a) { return n + supVal(a); }, 0); }
+/* Petit lien et soutien (Simon, 1er janv.) : soutenir quelqu'un de son petit lien donne +2 au lieu de +1. k : la case soutenue. */
+function supLink(G, a, k) { var o = k && agentById(G, G.assign[k]); return o && o.id !== a.id && linksOf(a.name).filter(function (x) { return !x.crew && x.who.indexOf(o.name) >= 0; })[0] || null; }
+function supVal(G, a, k) { return 1 + (hasMark(a, 'ange') ? 1 : 0) + (build(a).flags.brasdroit ? 1 : 0) + (supLink(G, a, k) ? 1 : 0); }
+function supSum(G, k) { return supportersOf(G, k).reduce(function (n, a) { return n + supVal(G, a, k); }, 0); }
 function extraN(G, k) { return boostN(G, k) + supSum(G, k); }
 function pointsLeft(G, pid) { var n = G.cfg.points || 0; for (var k in G.boost || {}) { var b = boostOf(G, k); if (b) n -= b.by[pid] || 0; } return Math.max(0, n); }
 /* Le soutien. G.support[agent] = case : un agent libre donne +1 au jet de quelqu'un d'autre. Il ne risque rien, mais il ne se repose pas. S'il part en mission, ou si la case se vide, il redevient libre. */
@@ -2971,7 +2976,7 @@ function launch(G) {
       rec.nodesHeld = nodesHeld(G, m, agent.id);
       // Les soutiens de ce test : gardés pour la révélation, et comptés pour l'Ange gardien. Un test jamais joué ne compte pas, comme pour le Duo.
       var sups = supportersOf(G, key(m.id, i));
-      if (sups.length) rec.sup = sups.map(function (x) { return { id: x.id, n: x.n, name: x.name, v: supVal(x) }; });
+      if (sups.length) rec.sup = sups.map(function (x) { var sl = supLink(G, x, key(m.id, i)); return { id: x.id, n: x.n, name: x.name, v: supVal(G, x, key(m.id, i)), lien: sl ? sl.nom : '' }; });
       sups.forEach(function (x) {
         x.tally = x.tally || { fb: 0, act: {} }; x.tally.sup = (x.tally.sup || 0) + 1;
         if (x.tally.sup < (G.cfg.supNeed || 5) || G.marksClosed.ange || (earned.ange && earned.ange[x.id])) return;
@@ -3596,7 +3601,7 @@ function stateLine(a) {
   if (a.injured) out = '<b class="sx bad"' + tip(TIP.injured()) + '>Blessé</b>';
   else if (tiredNow(a)) { var c = tiredNow(a); out = '<b class="sx tired"' + tip(TIP.fatigue(c)) + '>Fatigué ' + fatNum(c) + '</b>'; }
   if (m) out += '<b class="sx go"' + tip(tipLines('En mission', m.title)) + '>Mission ' + missionNo(m) + '</b>';
-  else if (sup) out += '<b class="sx go"' + tip(tipLines('En soutien', '+' + supVal(a) + ' au jet d\'un autre')) + '>Soutien</b>';
+  else if (sup) out += '<b class="sx go"' + tip(tipLines('En soutien', '+' + supVal(G, a, supportOf(G, a.id)) + ' au jet d\'un autre')) + '>Soutien</b>';
   return '<div class="stline">' + (out || '<b class="sx ok">En forme</b>') + '</div>';
 }
 function agentCard(a, opts) {
@@ -3716,6 +3721,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.80', date: '1er janvier 2027', items: [
+    'Petit lien : quand l\'un soutient l\'autre, le soutien donne +2 au lieu de +1. La chaîne turquoise le montre quand tu choisis qui soutient, et pendant la résolution.',
+    'Deux nouvelles grandes missions, avec leurs dix-huit décors : La fausse alerte et La taupe. Six scénarios en tout : jamais deux fois le même dans une partie à un ou deux joueurs.',
+    'Liens : Agnès Roy et Monsieur Paul sont « Officiellement mort ». Le lien « Sœurs » d\'Agnès et Edith est retiré. Orchidée rejoint la Sénatrice Demir et Desmond dans « Hors micro ».' ] },
   { v: '0.4.79', date: '1er janvier 2027', items: [
     'Reroll : chaque joueur en reçoit un par acte, pour changer ses trois recrues ou ses récompenses. Un reroll pas utilisé se garde : jusqu\'à trois à l\'acte 3.',
     'Double 1 : une carte jaune claque sur la case, et le prochain jet de la même mission a +1, même au-dessus de 83 %.',
@@ -4543,7 +4552,7 @@ function rulesHtml() {
     '<p>Chaque ronde, des missions arrivent. Une mission est une ligne de cases. La page des missions donne la vue d\'ensemble. Tu touches une mission pour l\'ouvrir. Sous ses cases, un tableau donne la chance de chaque agent sur chaque case : touche une cellule pour y placer l\'agent, retouche-la pour le retirer. Tout se résout ensuite seul.</p>' +
     '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
     (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
-    (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
+    (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre, ou +2 s\'ils ont un petit lien. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Deux fois le même tag de savoir-faire ou de stat : les bonus s\'additionnent, et le tag porte son niveau (Négociation 2). Les éléments sont les objets qui donnent les tags.</p>' +
     '<p>La chance de réussir ne descend jamais sous ' + pct(c.minTarget) + ' et ne dépasse jamais ' + (natCapOf(c) < c.maxTarget ? pct(natCapOf(c)) + ' par le talent seul, ' + pct(c.maxTarget) + ' avec les points, le soutien' + (c.crewOver !== 0 ? ', la crew' : '') + ', le Duo ou le bonus d\'un préparatif' : pct(c.maxTarget)) + '.</p>' +
     '<p>Sous la cible de 2 ou plus : réussite. Juste sous la cible : réussite avec conséquence, l\'agent devient fatigué. Au-dessus : échec, et l\'agent tente un secours, une autre action tirée au hasard. Secours raté : l\'agent est blessé et ne part plus en mission jusqu\'à la fin de l\'acte. La mission, elle, reste à faire et se retente de zéro : un préparatif à une ronde suivante, la grande mission le jour J même. Un agent ne retente jamais une mission qu\'il a ratée : il faut une équipe de relève, et s\'il ne reste pas assez d\'agents pour la former, la partie est perdue.</p>' +
@@ -4694,9 +4703,9 @@ function supPlace() {
 }
 function supBox(m) {
   if (!supPick || supPick.split(':')[0] !== String(m.id) || !G.assign[supPick] || readOnly) return '';
-  var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }), full = boostFull(G, m, ni) && !supportersOf(G, supPick).length, cur = supportersOf(G, supPick)[0] || null; // cur : celui qui soutient déjà cette case, à moi ou à un ami
-  return '<div class="supbox" role="dialog" aria-label="Choisir un soutien"><div class="suphead"><span><b>Qui soutient ' + esc(who.name) + ' ?</b><small>+1 à son jet. L\'agent ne risque rien, mais il ne se repose pas.</small></span><button class="iconbtn" data-act="supOpen" data-id="' + supPick + '" aria-label="Fermer">' + CLOSE_ICON + '</button></div><div class="suplist">' +
-    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + (supVal(a) > 1 ? ' <b class="supx">+' + supVal(a) + '</b>' : '') + (on || other || cur ? '<small>' + (on ? 'Soutient : retirer' : other ? 'Déplacer ici' : 'Remplace ' + esc(cur.name)) + '</small>' : '') + '</span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
+  var ni = parseInt(supPick.split(':')[1], 10), who = agentById(G, G.assign[supPick]), l = mine(G.roster).filter(function (a) { return canSupport(G, a); }).sort(function (x, y) { return (supLink(G, y, supPick) ? 1 : 0) - (supLink(G, x, supPick) ? 1 : 0); }), full = boostFull(G, m, ni) && !supportersOf(G, supPick).length, cur = supportersOf(G, supPick)[0] || null; // cur : celui qui soutient déjà cette case, à moi ou à un ami
+  return '<div class="supbox" role="dialog" aria-label="Choisir un soutien"><div class="suphead"><span><b>Qui soutient ' + esc(who.name) + ' ?</b><small>+1 à son jet, +2 s\'ils ont un petit lien. L\'agent ne risque rien, mais il ne se repose pas.</small></span><button class="iconbtn" data-act="supOpen" data-id="' + supPick + '" aria-label="Fermer">' + CLOSE_ICON + '</button></div><div class="suplist">' +
+    (l.length ? l.map(function (a) { var on = supportOf(G, a.id) === supPick, other = supportOf(G, a.id) && !on; return '<button class="supag' + (on ? ' on' : '') + '" data-act="support" data-id="' + a.id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + agentPic(a) + '<span>' + esc(a.name) + (supVal(G, a, supPick) > 1 ? ' <b class="supx">+' + supVal(G, a, supPick) + (supLink(G, a, supPick) ? '<i class="suplk"' + tip(tipLines(supLink(G, a, supPick).nom, 'Petit lien : son soutien donne +1 de plus')) + '>' + LINK_ICON + '</i>' : '') + '</b>' : '') + (on || other || cur ? '<small>' + (on ? 'Soutient : retirer' : other ? 'Déplacer ici' : 'Remplace ' + esc(cur.name)) + '</small>' : '') + '</span></button>'; }).join('') : '<p>Aucun agent libre.</p>') + '</div></div>';
 }
 /* Hors de la planche de BD, les colonnes sont trop étroites : une ligne par case, sous le tableau. */
 function ptList(m) {
@@ -5246,7 +5255,7 @@ function badgesHtml(a) {
 function agentPic(a, size) {
   var inGame = !!(G && G.roster && agentById(G, a.id)), at = inGame ? missionOfAgent(G, a.id) : null;
   var cls = 'apic' + (a.injured ? ' hurt' : '') + (at ? (G.open === at ? ' here' : ' placed') : inGame && supportOf(G, a.id) ? ' placed' : '');
-  return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) + (supportOf(G, a.id) ? '<span class="supb">+' + supVal(a) + '</span>' : '') : '') + '</span>';
+  return '<span class="' + cls + '">' + portrait(a, size) + (inGame ? badgesHtml(a) + (supportOf(G, a.id) ? '<span class="supb">+' + supVal(G, a, supportOf(G, a.id)) + '</span>' : '') : '') + '</span>';
 }
 /* Un portrait qu'on peut toucher pour ouvrir la fiche : partout où un agent de la partie est montré hors d'un bouton. */
 function picBtn(who, size) {
@@ -5264,7 +5273,7 @@ function crewHtml() {
     var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null, here = at && G.open === at;
     // Un agent parti porte le numéro de sa mission : on voit qui part avec qui. Ceux de la mission ouverte sont soulignés en jaune.
     return '<button class="plmate' + (at ? ' away' : '') + (here ? ' here' : '') + (a.injured ? ' hurt' : '') + (some && canSupport(G, a) && !supportOf(G, a.id) ? ' free' : '') + '" data-act="info" data-id="' + a.id + '" aria-label="Fiche de ' + esc(a.name) + '"' +
-      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (supportOf(G, a.id) ? 'En soutien : +' + supVal(a) + ' au jet d\'un autre' : tiredNow(a) ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
+      tip(tipLines(a.name, a.injured ? 'Blessé' : (at ? 'Part sur ' + missionById(G, at).title : (supportOf(G, a.id) ? 'En soutien : +' + supVal(G, a, supportOf(G, a.id)) + ' au jet d\'un autre' : tiredNow(a) ? 'Fatigué : une ronde sans mission efface tout' : 'Libre')))) + '>' + agentPic(a) +
       // Ses trois stats, en très court sous la photo : Corps, Esprit, Âme, chacune dans sa couleur.
       '<span class="plfoot">' + miniStats(a) + crewMark(a) + '</span>' + (some && !at && !a.injured && !supportOf(G, a.id) ? '<span class="plfree">Libre</span>' : '') + '</button>';
   }).join('') +
