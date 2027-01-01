@@ -912,6 +912,8 @@ textarea { width: 100%; min-height: 140px; background: var(--bg); color: var(--i
 .rwtop { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 12px; scroll-margin-top: 80px; } .rwtop h2 { margin: 0; font: 900 34px/1 var(--display); text-transform: uppercase; } .rwtop h2, .rwtop span { white-space: nowrap; } .rwtop span { color: var(--muted); font-weight: 600; font-size: 17px; } @media (max-width: 600px) { .rwtop { justify-content: space-between; } .rwtop { gap: 10px; } .rwtop h2 { font-size: 25px; } .rwtop span { font-size: 15px; } }
 .rwcard.took { cursor: default; opacity: .45; } .rwtook { font: 800 19px/1 var(--display); text-transform: uppercase; }
 @media (min-width: 900px) { .rwlist.dbl { display: grid; grid-template-columns: 1fr 1fr; } }
+.rrrow { display: flex; justify-content: flex-end; margin: -4px 0 14px; } .gridtitle:has(.rrb) { align-items: center; flex-wrap: nowrap; justify-content: space-between; } .rrb { display: inline-flex; align-items: center; gap: 8px; flex: none; } .rrb b { display: grid; place-items: center; min-width: 22px; height: 22px; background: #fff; color: #000; font: 800 15px/1 var(--mono); } .rrb:disabled b { background: #4a5663; color: #fff; }
+.legc.dblc { grid-template-columns: auto minmax(0, 1fr); align-items: center; background: var(--accent); color: #000; box-shadow: 0 0 0 4px #000, 12px 14px 0 4px #000; cursor: default; } .dbld { display: flex; gap: 10px; padding: 0 6px 0 20px; } .dbld svg { width: 76px; height: 76px; } .dbld rect { fill: #fff; stroke: #000; stroke-width: 2; } .dbld circle { fill: #000; } .dblt { display: grid; gap: 8px; padding: 14px 16px 14px 12px; font-weight: 700; font-size: 24px; line-height: 1.15; } .dblt b { font: 400 62px/.95 Bangers, Impact, sans-serif; letter-spacing: .01em; } .mbslap .dblc { min-height: 108px; } .mbslap .dbld { gap: 6px; padding-left: 10px; } .mbslap .dbld svg { width: 44px; height: 44px; } .mbslap .dblt { gap: 4px; padding: 10px; font-size: 15px; } .mbslap .dblt b { font-size: 38px; } .mbslap:has(.dblc + .legc) { gap: 5px; } .mbslap .dblc:has(+ .legc) { min-height: 0; } .mbslap .dblc:has(+ .legc) .dbld svg { width: 24px; height: 24px; } .mbslap .dblc:has(+ .legc) .dblt { display: flex; align-items: center; padding: 5px 8px; font-size: 12px; gap: 8px; } .mbslap .dblc:has(+ .legc) .dblt b { font-size: 22px; white-space: nowrap; } .mbc.dblm > span:not(.portrait) { max-width: none; }
 .gridtitle { margin: 4px 0 8px; font-size: var(--fs-2); line-height: 1.3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; scroll-margin-top: 10px; }
 /* Avant, après : ce que l'offre change pour un agent */
 .gains { display: grid; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -1792,7 +1794,7 @@ var DEFAULTS = {
   crewOver: 1,       // le bonus de crew dépasse le plafond naturel, jusqu'à maxTarget (Simon, 30 déc.) ; 0 : il s'arrête au plafond comme le reste
   support: 1,        // un agent libre peut soutenir un jet : +1, mais il ne se repose pas
   points: 0,         // points bonus que chaque joueur pose sur les cases, à chaque ronde (0 : règle éteinte)
-  baseBonus: 1,      // aisance de base ajoutée à toutes les cibles
+  baseBonus: 1,      // ajouté aux trois stats de tous les agents, et visible dedans (0 : les stats écrites)
   vetBonus: 1,       // bonus du Vétéran
   fallbackBonus: 2,  // bonus du Débrouillard sur un secours
   fatigueMalus: 1,   // malus par point de fatigue. Les points s'empilent ; une ronde à la base les retire tous
@@ -2043,7 +2045,8 @@ function build(a) {
   });
   return b;
 }
-function effStat(a, k) { return a.stats[k] + build(a).stat[k]; }
+/* Le réglage de départ « Stats des agents » (baseBonus) monte les trois stats de tout le monde (Simon, 1er janv.). Il n'est plus un bonus à part : la stat affichée le contient, et la stat écrite du personnage (a.stats) ne change jamais. */
+function effStat(a, k) { return a.stats[k] + build(a).stat[k] + (G && G.cfg && G.cfg.baseBonus || 0); }
 /* Les emplacements : un seul dessin partout. Une rangée de petits carrés : plein = pris, vide = libre, jaune = ce que l'élément choisi prendrait.
    Pour un agent : slotBar(pris, total, ajout). Pour le coût d'un élément : slotBar(coût, coût). */
 function slotBar(used, total, add) {
@@ -2322,8 +2325,7 @@ function boostFull(G, m, i) {
 function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de la case, quand on ne donne pas la case elle-même
   if (at === undefined && nd && m.nodes) m.nodes.forEach(function (x, i) { if (x === nd || x.alt === nd) at = i; });
   var c = G.cfg, b = build(a), parts = [];
-  parts.push({ label: STAT_LABEL[action.stat], v: a.stats[action.stat] + b.stat[action.stat], k: action.stat });
-  if (c.baseBonus) parts.push({ label: 'base', v: c.baseBonus });
+  parts.push({ label: STAT_LABEL[action.stat], v: a.stats[action.stat] + b.stat[action.stat] + (c.baseBonus || 0), k: action.stat });
   var lv = b.skills[action.id]; if (lv) parts.push({ label: action.tag + (lv > 1 ? ' ' + lv : ''), v: c.tagBonus * lv, k: action.stat });
   if (b.flags.veteran) parts.push({ label: 'Vétéran', v: c.vetBonus });
   if (isFallback && b.flags.debrouillard) parts.push({ label: 'Débrouillard', v: c.fallbackBonus });
@@ -2342,7 +2344,8 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   var ni = nd && !isFallback ? m.nodes.indexOf(nd) : -1, bk = ni >= 0 ? key(m.id, ni) : '', own = bk && G.assign[bk] === a.id, bn = own ? boostN(G, bk) : 0, sn = own ? supSum(G, bk) : 0;
   if (bn) parts.push({ label: bn > 1 ? 'points' : 'point', v: bn });
   if (sn) parts.push({ label: 'soutien', v: sn });
-  if (bn + sn) { var t2 = Math.min(c.maxTarget, t + bn + sn); if (t2 < t + bn + sn) parts.push({ label: 'plafond', v: t2 - t - bn - sn }); raw += bn + sn; t = t2; }
+  var xn = bn + sn; if (m.dbl1) { parts.push({ label: 'Double 1', v: 1 }); xn++; } // le jet d'avant, dans cette mission, était un double 1
+  if (xn) { var t2 = Math.min(c.maxTarget, t + xn); if (t2 < t + xn) parts.push({ label: 'plafond', v: t2 - t - xn }); raw += xn; t = t2; }
   return { parts: parts, raw: raw, target: t, k: action.stat, boost: bn };
 }
 /* Une marque de légende (Baptême du feu, Loup solitaire) compte dans ce chiffre : la case porte une petite étoile. */
@@ -2395,6 +2398,23 @@ function upgradeRecruit(G, a, n) {
     if (!e || !canTake(G, a, e.id)) return;
     a.elements.push(e.id);
   }
+}
+/* Le reroll (Simon, 1er janv.) : un par acte et par joueur, et il s'accumule s'il ne sert pas. Entre deux rondes, on est encore dans l'acte de la ronde qui vient de finir. */
+function rrLeft(G, pid) {
+  var between = G.phase === 'reward' || (G.phase === 'recruit' && G.backTo !== 'plan');
+  return Math.max(0, actOf(G, between ? Math.max(1, G.round - 1) : G.round) + 1 - ((G.rrUsed && G.rrUsed[pid || ME]) || 0));
+}
+/* Trois nouveaux personnages ; les anciens retournent sous le paquet. */
+function redraw(G, list) { var out = drawRecruits(G, ME); list.forEach(function (a) { G.pool.unshift(a.n); }); return out; }
+function reroll(G, hire) {
+  if (!rrLeft(G)) return; var rw = rewardsOf(G)[0];
+  if (G.phase === 'recruit' && recruitsOf(G)) {
+    G.recruits[ME] = redraw(G, recruitsOf(G)); var was = G.passed && G.passed[ME]; if (was && was.r === lastRecruitRound(G)) was.list = G.recruits[ME];
+  } else if (G.phase === 'reward' && rw && !(G.rwUndo && G.rwUndo[ME])) { // avant le premier choix seulement : sinon Annuler rendrait l'ancienne offre
+    if (hire) { if (!rw.recs) return; rw.recs = redraw(G, rw.recs); }
+    else { var old = rw.recs; rw.offer = offerElements(G, ME, rw.offer.length, rw.offer); delete rw.recs; if (rw.offer.indexOf(HIRE.id) >= 0) rw.recs = drawRecruits(G, ME); if (old) old.forEach(function (a) { G.pool.unshift(a.n); }); }
+  } else return;
+  (G.rrUsed = G.rrUsed || {})[ME] = (G.rrUsed[ME] || 0) + 1;
 }
 function drawRecruits(G, pid) {
   var draw = function () { var a = makeAgent(G); a.owner = pid; upgradeRecruit(G, a, actOf(G, G.round)); return a; }, at = -1, want = [];
@@ -2876,13 +2896,17 @@ function rollTest(G, m, ni, agent, action, isFallback) {
   var b = build(agent);
   var rec = {
     round: G.round, mission: m.id, missionTitle: m.title, missionNodes: m.nodes.length, diff: m.diff,
-    node: ni + 1, fallback: isFallback, action: action.id, stat: action.stat, statValue: agent.stats[action.stat] + b.stat[action.stat],
+    node: ni + 1, fallback: isFallback, action: action.id, stat: action.stat, statValue: agent.stats[action.stat] + b.stat[action.stat] + (G.cfg.baseBonus || 0),
     hasTag: !!b.skills[action.id], fatigued: !!agent.fatigue, fatigueBefore: fatiguePoints(agent),
     rawTarget: raw, target: target, detail: breakdownText(bd), roll: roll, dice: [d1, d2], outcome: outcome, agent: agent.name, agentId: agent.id
   };
   if (m.big) rec.big = true;
+  if (m.dbl1) rec.dblUp = true; // ce jet profite du double 1 d'avant
+  if (d1 === 1 && d2 === 1) rec.dbl = ni + 1 < m.nodes.length ? 2 : 1; // 2 : il reste un jet pour en profiter
   // Le bonus de crew reçu, et s'il a fait la différence : sans lui, ce même dé ratait.
   var lk = linkPart(bd); if (lk) { noCrew = true; rec.crew = { nom: lk.nom, v: lk.v, won: outcome !== 'fail' && roll > breakdown(G, agent, action, m, isFallback, m.nodes[ni]).target }; noCrew = false; }
+  /* Double 1 (Simon, 1er janv.) : +1 au jet suivant de la même mission, même au-dessus du plafond naturel. Il sert une fois. */
+  if (rec.dbl === 2) m.dbl1 = true; else delete m.dbl1;
   G.log.push(rec);
   rec.bd = bd; // pour l'affichage seulement
   return rec;
@@ -3048,12 +3072,13 @@ function launch(G) {
   G.phase = 'resolve';
 }
 
-function offerElements(G, pid, many) {
+function offerElements(G, pid, many, not) { // not : l'offre qu'un reroll remplace, rien n'en revient
   var pool = ELEMENTS.filter(function (e) { return G.cfg.support || e.id !== 'x_brasdroit'; }), out = [];
   if (pid && G.roster.some(function (a) { return a.owner === pid && a.injured; })) pool.push(HEAL);
   // Repos : seulement s'il y a de quoi effacer, au moins trois points de fatigue dans l'équipe.
   if (pid && G.cfg.fatigueOn && G.roster.reduce(function (n, a) { return n + (a.owner === pid && !a.injured ? fatiguePoints(a) : 0); }, 0) >= 3) pool.push(REST);
   if (pid) pool.push(HIRE);
+  if (not) pool = pool.filter(function (e) { return not.indexOf(e.id) < 0; });
   for (var n = 0; n < (many || 3); n++) {
     var total = pool.reduce(function (s, e) { return s + e.w; }, 0);
     var x = G.rng() * total, idx = 0;
@@ -3251,6 +3276,7 @@ var OPS = {
   skipReward: function (G) { if (G.phase === 'reward' && rewardsOf(G).length) { rwSave(G); nextReward(G); } },
   rewardGo: function (G) { if (G.phase !== 'reward' || rewardsOf(G).length) return; (G.rwDone = G.rwDone || {})[ME] = true; rwGate(G); },
   rewardBack: function (G) { rwBack(G); },
+  reroll: function (G, a) { reroll(G, !!a.hire); },
   remove: function (G, a) { removeElement(G, a.aid, a.el); },
   lateRecruit: function (G) { lateRecruit(G); },
   recruit: function (G, a) { if (G.phase === 'recruit') recruitAgent(G, a.id); }
@@ -3690,6 +3716,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.79', date: '1er janvier 2027', items: [
+    'Reroll : chaque joueur en reçoit un par acte, pour changer ses trois recrues ou ses récompenses. Un reroll pas utilisé se garde : jusqu\'à trois à l\'acte 3.',
+    'Double 1 : une carte jaune claque sur la case, et le prochain jet de la même mission a +1, même au-dessus de 83 %.',
+    'Plus de bonus caché : le réglage de départ « Stats des agents » (0, +1, +2, +3) monte directement les trois stats, visibles dès le recrutement. Les chances restent les mêmes.' ] },
   { v: '0.4.78', date: '1er janvier 2027', items: [
     'Récompense : tu peux annuler ton choix tant que tout le monde n\'a pas touché Continuer. Renfort montre ses trois recrues avant de choisir.',
     'Une annonce au début de chaque phase : elle s\'efface seule et ne bloque rien.',
@@ -4511,7 +4541,7 @@ function rulesHtml() {
   return '<details><summary>Règles du prototype</summary><div class="body">' +
     '<p>Une partie est faite d\'actes de ' + G.cfg.actLen + ' rondes ; le troisième en a une de moins. Chaque acte annonce sa grande mission dès le début : elle part le jour J, à la dernière ronde de l\'acte. Les autres missions sont ses préparatifs. La grande mission est une suite d\'étapes, et certaines ont deux voies : tu en choisis une. À l\'annonce, presque toutes ses cases sont cachées. Un préparatif réussi la construit : il dévoile une étape, rend une étape connue plus facile (+' + c.nodeBonus + '), retire une étape ou baisse la difficulté. Une case restée cachée le jour J se joue à l\'aveugle. Tu ne peux pas tous les faire. Un préparatif laissé de côté ne coûte rien. Chaque acte est plus dur que le précédent : un cran de difficulté et une étape de plus. Ne pas lancer la grande mission le jour J, ou ne plus avoir assez d\'agents valides pour la retenter, met fin à la partie. Réussir celle du dernier acte, c\'est gagner.</p>' +
     '<p>Chaque ronde, des missions arrivent. Une mission est une ligne de cases. La page des missions donne la vue d\'ensemble. Tu touches une mission pour l\'ouvrir. Sous ses cases, un tableau donne la chance de chaque agent sur chaque case : touche une cellule pour y placer l\'agent, retouche-la pour le retirer. Tout se résout ensuite seul.</p>' +
-    '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.baseBonus + ' de base, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
+    '<p>Un test : 2d6 contre la stat de l\'agent, plus ' + c.tagBonus + ' s\'il a le tag de cette action, moins la difficulté de la mission.</p>' +
     (c.points ? '<p>Chaque joueur a ' + plural(c.points, 'point bonus', 'points bonus') + ' par ronde, à poser sur n\'importe quelle case prise, la sienne ou celle d\'un ami. Un point ajoute 1 à la cible de ce jet, sans limite par case, jusqu\'à ' + pct(c.maxTarget) + '. Il ne joue pas sur le secours.</p>' : '') +
     (c.support ? '<p>Soutien : un agent libre peut donner +1 au jet d\'un autre. Il ne risque rien, mais il ne se repose pas. Un seul soutien par case.</p>' : '') +
     '<p>Tout est un tag : un tag de savoir-faire par action, un tag par stat (Corps +1, par exemple), et des traits. Deux fois le même tag de savoir-faire ou de stat : les bonus s\'additionnent, et le tag porte son niveau (Négociation 2). Les éléments sont les objets qui donnent les tags.</p>' +
@@ -4526,6 +4556,8 @@ function rulesHtml() {
       return '<li><b>' + esc(k.nom) + '</b> : ' + esc(k.cond(c)) + '. ' + esc(k.effet(c)) + '.</li>';
     }).join('') + '</ul>' +
     '<p>Une recrue rejoint la cellule deux rondes avant chaque jour J, à choisir parmi trois. Elle arrive avec une amélioration à l\'acte 2, deux à l\'acte 3, si elles entrent dans ses emplacements.</p>' +
+    '<p>Reroll : chaque joueur en reçoit un par acte, pour retirer au sort ses trois recrues ou ses récompenses. Un reroll pas utilisé se garde pour l\'acte suivant.</p>' +
+    '<p>Double 1 : le prochain jet de la même mission a +1, même au-dessus de ' + pct(natCapOf(c)) + '.</p>' +
     '<p>Placement auto remplit les cases vides d\'une mission avec les meilleurs agents libres. Il ne touche pas aux agents que tu as déjà placés.</p>' +
     '</div></details>';
 }
@@ -4582,7 +4614,7 @@ function viewDraft() {
     (solo ? '' : netHtml()) +
     '<div class="card setup"><div class="sgroup">' + (solo ? '<label class="dfield"><span class="dlab">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
     '<div class="dfield"><span class="dlab">Longueur</span><div class="seg">' + rounds + '</div></div>' +
-    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Bonus de base', 'À tous les jets', 'baseBonus', true) + field('Plafond naturel', 'Le talent seul', 'natCap') + field('Crew au-dessus du plafond', 'Son bonus monte jusqu\'à 97 %', 'crewOver') + '</div><div class="sgroup">' +
+    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Stats des agents', 'Ajouté aux trois stats', 'baseBonus', true) + field('Plafond naturel', 'Le talent seul', 'natCap') + field('Crew au-dessus du plafond', 'Son bonus monte jusqu\'à 97 %', 'crewOver') + '</div><div class="sgroup">' +
     field('Points à poser', 'Par joueur, à chaque ronde', 'points') + field('Soutien', '+1, un seul par case', 'support') + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
     '<div class="row acts">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
@@ -5452,7 +5484,6 @@ var TALES = {
     'Le genre de coup que {A} réussit les yeux fermés. Pas ce soir.',
     'Une formalité, sur papier. Le papier avait tort.'
   ],
-  snake: ['Double un. Les dés sont du côté de la cellule ce soir.', 'Double un : la chance a choisi son camp.'],
   boxcars: ['Double six. Rien n\'aurait pu aller plus mal.', 'Double six. La nuit tourne au vinaigre.'],
   edge: ['Au millimètre. Ça passe, mais ça laisse des traces.', 'Sur le fil du rasoir. {A} passe, de peu.', 'Pile la cible. Ça passe, en serrant les dents.']
 };
@@ -5463,7 +5494,7 @@ function taleOf(r, k) {
   mark = testMarks(rec).pop() || mark;
   var odds = chance(rec.target), kind = '';
   if (rec.hurts) kind = mark ? 'fallLegend' : saves >= 2 ? 'fallAfter' : (rec.node === rec.missionNodes ? 'fallLast' : 'fall');
-  else if (rec.roll === 2 && rec.outcome !== 'fail') kind = 'snake';
+  else if (rec.dbl) return ''; // la carte Double 1 le dit déjà
   else if (rec.roll === 12 && rec.outcome === 'fail') kind = 'boxcars';
   else if (rec.fallback && rec.outcome !== 'fail' && saves >= 1) { saves++; kind = 'saveAgain'; }
   else if (rec.fallback && rec.outcome !== 'fail' && odds <= 0.42) kind = 'saveOdds';
@@ -5524,7 +5555,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
     '<div class="duel"><div class="dgoal"><span class="dk">Il faut</span>' + need + '<span class="dodds">' + pct(r.target) + '</span></div>' +
     d2 + '<b class="ddie">' + die + '</b>' +
     (landed ? '<div class="dword">' + OUT_WORD[r.outcome] + '</div>' + (note ? '<div class="dnote">' + note + '</div>' : '') : '') + '</div>' +
-    '</div>' + (landed ? testMarks(r).map(function (id) { return markWin(id, null, fresh); }).join('') + (tale || '') : '');
+    '</div>' + (r.dblUp ? '<p class="tale">' + dblUp(r, 'bdlk sm') + '</p>' : '') + (landed ? dblCard(r).replace(fresh ? '' : ' new', '') + testMarks(r).map(function (id) { return markWin(id, null, fresh); }).join('') + (tale || '') : '');
 }
 
 /* L'éclat : il se passe quelque chose de légendaire. Ce que c'est se révèle à la fin de la ronde. */
@@ -5581,10 +5612,15 @@ function markWin(id, who, fresh, agentName) {
 }
 /* Un tag gagné sur un test. Au moment où il tombe : la grande carte (legCard, la même qu'à la fin de la phase) claque par-dessus la case (Simon, 1er janv.).
    Au jet suivant, elle laisse place à une petite plaque en haut de la pile de l'agent (crew, joueur, nom, fatigue) : les dés et le résultat redeviennent lisibles. */
-function markSlap(rec) { return testMarks(rec).map(function (id) { return legCard(rec.agent, id, true); }).join(''); }
+var DBL_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 1.5h6.2v7.5H1.5V3A1.5 1.5 0 0 1 3 1.5zM10.8 11H18.5v6a1.5 1.5 0 0 1-1.5 1.5h-6.2z"/><circle cx="5.3" cy="5.3" r="1.4" fill="#000"/><circle cx="14.7" cy="14.7" r="1.4" fill="#000"/></svg>';
+/* Un double 1 : la même claque qu'un tag légendaire, puis une petite plaque dans la pile de l'agent. */
+function dblCard(rec) { return rec.dbl ? '<div class="legc dblc new"><span class="dbld">' + dieFace(1) + dieFace(1) + '</span><span class="dblt"><b>Double 1 !</b>' + (rec.dbl === 2 ? '<span>+1 au prochain jet de la mission</span>' : '<span>C\'était le dernier jet de la mission</span>') + '</span></div>' : ''; }
+function dblUp(rec, cls) { return rec.dblUp ? '<span class="' + cls + '"' + tip(tipLines('Double 1', 'Le jet d\'avant était un double 1 : +1 à ce jet')) + '>' + DBL_ICON + '<span>Double 1</span> <b>+1</b></span>' : ''; }
+function slapN(rec) { return testMarks(rec).length + (rec.dbl ? 1 : 0); }
+function markSlap(rec) { return dblCard(rec) + testMarks(rec).map(function (id) { return legCard(rec.agent, id, true); }).join(''); }
 /* Sur la planche, en unités de page. b : la case. Dans une grande mission la caméra est sur la case, la carte en prend la largeur ; une bande de préparatif se voit en entier, la carte déborde sur les voisines. */
 function bdSlap(rec, b, pg) {
-  var n = testMarks(rec).length; if (!n) return '';
+  var n = slapN(rec); if (!n) return '';
   var w = pg.sub ? pg.w * .46 : b.w * .94, k = w / 560, h = (190 * n + 16 * (n - 1)) * k, x = Math.max(50, Math.min(pg.w - w - 50, b.x + (b.w - w) / 2)), y = Math.max(16, Math.min(pg.h - h - 24, b.y + b.h * .62 - h / 2));
   return '<div class="bdslap" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;transform:scale(' + k.toFixed(3) + ')">' + markSlap(rec) + '</div>';
 }
@@ -5594,7 +5630,7 @@ function spareTag(id, cls) {
   return '<span class="' + cls + '"' + tip(tipLines(k.nom, k.effet(G.cfg))) + '>' + (id.indexOf('virtuose:') === 0 ? aIcon(id.split(':')[1]) : STAR) + '<span><small>' + esc(k.nom.split(' : ')[0]) + '</small>' + (id === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span></span>';
 }
 function markPlates(rec) {
-  return testMarks(rec).map(function (id) {
+  return (rec.dbl ? '<span class="mkp"><small>' + (rec.dbl === 2 ? '+1 au jet suivant' : 'Dernier jet') + '</small><b>Double 1</b></span>' : '') + testMarks(rec).map(function (id) {
     var k = MARK_BY_ID[id], w = String(k.nom).split(' : '), big = w.pop(), ic = id.indexOf('virtuose:') === 0 ? id.split(':')[1] : '';
     return '<span class="mkp"' + tip(tipLines(k.nom, k.effet(G.cfg))) + '><small>' + STAR + esc(w.length ? w.join(' ') : 'Tag légendaire') + '</small><b>' + (ic ? aIcon(ic) : '') + esc(big) + '</b></span>';
   }).join('');
@@ -5711,9 +5747,9 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
     tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? fatigueTag(a, fNow, gained) : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + spareTag(landed && rec.spared, 'bdz spare') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
-  o += '<div class="bdps' + (b.w < 820 ? ' sm' : '') + '" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (landed && !live ? markPlates(rec) : '') + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + 'Crew <b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
+  o += '<div class="bdps' + (b.w < 820 ? ' sm' : '') + '" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (landed && !live ? markPlates(rec) : '') + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + 'Crew <b>+' + linkPart(rec.bd).v + '</b></span>' : '') + (pend ? '' : dblUp(rec, 'bdlk')) + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
-    if (testMarks(rec).length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = !!tale;
+    if (slapN(rec)) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = !!tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
     if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (stack ? 69 : 74) : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
     if (stack) o += '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 92) : 'bottom:' + BL) + 'px;width:' + wide + 'px"><div class="bdtale">' + tale + '</div></div>';
@@ -5950,18 +5986,18 @@ function bdStamp(ok, fresh, tb) {
 function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var a = agentById(G, rec.agentId) || { name: rec.agent, elements: [], marks: [], stats: { corps: 0, esprit: 0, ame: 0 } }, act = ACTION_BY_ID[rec.action], fb = !!rec.fallback;
   var pend = phase < 0, landed = phase >= 2, state = pend ? 'pend' : (landed ? 'landed ' + rec.outcome : 'wait'), cls = state + (live ? ' live ph' + phase : '');
-  var mv = pend ? '' : bdTime(k, live, true), mk = landed ? testMarks(rec) : [], lk = !pend && linkPart(rec.bd);
+  var mv = pend ? '' : bdTime(k, live, true), mk = landed ? slapN(rec) : 0, lk = !pend && linkPart(rec.bd);
   var man = !a.n ? '' : !pend && POSES ? '<img class="mbman" decoding="sync" alt="" src="' + poseSrc(a, landed ? rec : trying(rec)) + '" style="' + (live && !phase ? '' : mv) + '">' : '<img class="mbman port" decoding="sync" alt="" src="' + hdSrc(a) + '">';
   var art = '<img class="bdsc" decoding="sync" alt="" src="' + scene + '" style="object-position:' + [50, 12, 88, 34, 66, 24, 76][i % 7] + '% 50%"><i class="bdtint"></i>' + (landed ? '<i class="bdray" style="--at:62%"></i>' : '') + man + (live && landed ? '<i class="bdflash"></i>' : '');
-  var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + 'Crew <b>+' + lk.v + '</b></span>' : '') ;
-  var say = landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
+  var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + 'Crew <b>+' + lk.v + '</b></span>' : '') + dblUp(rec, 'mbc dblm');
+  var say = landed && tale && !mk ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
   var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
   var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow && fatigueCost(G.cfg, build(a), fNow) ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue ' + fatNum(fatigueCost(G.cfg, build(a), fNow)) + '</span>' : fNow && gained ? '<span class="mbf ok">' + aIcon('endurant') + 'Fatigue sans effet</span>' : '') +
     (landed && rec.spared === 'lien' ? '<span class="mbf ok two">' + LINK_ICON + '<span><small>Avec ' + esc(rec.pal.name) + '</small>Pas de fatigue</span></span>' : '') + spareTag(landed && rec.spared, 'mbf ok two');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
   return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '</b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
     '<div class="mbi bdpn ' + state + (live ? ' live ph' + phase : '') + '">' + art + (help ? '<div class="mbleft">' + help + '</div>' : '') + (landed ? '<b class="mbw w' + (OUT_WORD[rec.outcome].length > 8 ? 'l' : 's') + '">' + OUT_WORD[rec.outcome] + '</b>' : '') +
-    '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (landed && !live ? markPlates(rec) : '') + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + (live && landed && mk.length ? '<div class="mbslap">' + markSlap(rec) + '</div>' : '') + '</div>' +
+    '<div class="mbwho"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (landed && !live ? markPlates(rec) : '') + fate + '<span class="mbname"' + (pend ? '' : ' style="background:' + agentHex(a) + '"') + '>' + owner + '<span>' + esc(a.name) + '</span></span></div>' + (skipped ? '<div class="mbskip">Pas jouée</div>' : '') + (live && landed && mk ? '<div class="mbslap">' + markSlap(rec) + '</div>' : '') + '</div>' +
     '<footer class="mbr">' + (pend ? '' : '<b class="mbg s-' + act.stat + '"' + tip(tipLines('Cible ' + rec.target, breakdownText(rec.bd))) + '><i>≤ ' + rec.target + '</i></b><span class="mbpc">' + pct(rec.target) + '</span>' + (phase >= 1 ? '<span class="mbd">' + diceHtml(rec, !landed) + '</span>' : '') + (landed ? '<em>=</em><b class="mbt">' + rec.roll + '</b>' : '')) + '</footer>' +
     (long ? say : '') + '</section>';
 }
@@ -6126,12 +6162,17 @@ function rwRecap() {
   return '<div class="card rwdone"><h3>' + (u.got.length ? 'Ta récompense' : 'Tu as passé ta récompense') + '</h3>' + (u.got.length ? '<div class="rwgot">' + u.got.map(function (g) { var e = ELEMENT_BY_ID[g.el], a = g.aid && agentById(G, g.aid); return '<div>' + (a ? portrait(a, 'md') : '') + '<span>' + elTags(e, 'xl') + '<b>' + (a ? esc(a.name) : 'Toute ton équipe') + '</b></span></div>'; }).join('') + '</div>' : '') +
     '<div class="rwgo"><button class="btn ghost" data-act="rewardBack">' + (u.got.length ? 'Annuler mon choix' : 'Revenir au choix') + '</button>' + (go ? '<button class="btn" data-act="rewardGo">Continuer</button>' : '') + '</div></div>';
 }
+var RR_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 8A7 7 0 0 0 4 6.2M3.5 2.8v3.8h3.8M3.5 12A7 7 0 0 0 16 13.8M16.5 17.2v-3.8h-3.8"/></svg>';
+/* Le bouton de reroll, à côté de ce qu'il change. Le nombre : ce qu'il en reste. */
+function rrBtn(what, hire) {
+  var n = rrLeft(G); return '<button class="btn ghost small rrb" data-act="reroll" data-id="' + (hire ? 'hire' : '') + '"' + (n ? '' : ' disabled') + ' aria-label="Reroll : ' + what + '. Il t\'en reste ' + n + '"' + tip(tipLines('Reroll', what, 'Un de plus à chaque acte. Il se garde si tu ne l\'utilises pas.')) + '>' + RR_ICON + 'Reroll<b>' + n + '</b></button>';
+}
 function viewReward() {
   var rw = rewardsOf(G)[0], first = !G.rewardSeen, pick = G.rewardPick ? ELEMENT_BY_ID[G.rewardPick] : null;
   if (!rw) return '<div class="wrap">' + topHtml('Récompense', true) + rwRecap() + (rwOpen(G, ME) ? '' : waitHtml()) + '</div>';
   G.rewardSeen = true;
   var dbl = !!rw.taken, cards = rw.offer.map(function (id, i) { return rewardCard(id, first, i); }).join('');
-  var list = (dbl ? '<div class="rwtop" id="rwtop"><h2>Double récompense</h2><span>' + (rw.taken.length ? 'Encore une' : 'Choisis-en 2') + '</span></div>' : '') + '<div class="rwlist' + (dbl ? ' dbl' : '') + '">' + cards + '</div>';
+  var list = (dbl ? '<div class="rwtop" id="rwtop"><h2>Double récompense</h2><span>' + (rw.taken.length ? 'Encore une' : 'Choisis-en 2') + '</span></div>' : '') + '<div class="rwlist' + (dbl ? ' dbl' : '') + '">' + cards + '</div>' + (dbl && rw.taken.length ? '' : '<div class="rrrow">' + rrBtn('d\'autres récompenses') + '</div>');
   var skip = '<div class="row acts"><button class="btn ghost small quiet" data-act="skipReward">' + (G.confirm === 'skipReward' ? (dbl && rw.taken.length ? 'Confirmer : pas de deuxième' : 'Confirmer : aucune récompense') : dbl && rw.taken.length ? 'Passer la deuxième' : 'Passer la récompense') + '</button>' + (dbl && rw.taken.length ? '<button class="btn ghost small" data-act="rewardBack">Annuler mon premier choix</button>' : '') + '</div>';
   if (pick && pick.rest) {
     var tired = mine(G.roster).filter(function (a) { return a.fatigue && !a.injured; });
@@ -6139,7 +6180,7 @@ function viewReward() {
       '<div class="grid">' + tired.map(function (a) { return agentCard(a, { act: 'none', rich: true }); }).join('') + '</div>' + skip + '</div>';
   }
   if (pick && pick.hire) return '<div class="wrap">' + topHtml('Récompense', true) + list +
-    pickerHtml(rw.recs || [], { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: '<b>Renfort</b> : qui rejoint la cellule ?' }) + skip + '</div>';
+    pickerHtml(rw.recs || [], { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: '<span class="rrt"><b>Renfort</b> : qui rejoint la cellule ?</span>' + (dbl && rw.taken.length ? '' : rrBtn('trois autres recrues', true)) }) + skip + '</div>';
   return '<div class="wrap">' + topHtml('Récompense', true) +
     list +
     pickerHtml(mine(G.roster), { act: 'agent', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')',
@@ -6155,7 +6196,7 @@ function viewReward() {
 function viewRecruit() {
   if (!recruitsOf(G)) return '<div class="wrap">' + topHtml('Nouvelle recrue', true) + waitHtml() + '</div>';
   return '<div class="wrap">' + topHtml('Nouvelle recrue', true) +
-    pickerHtml(recruitsOf(G), { act: 'recruit', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: 'Une recrue rejoint la cellule. Choisis-en une.' }) +
+    pickerHtml(recruitsOf(G), { act: 'recruit', team: mine(G.roster), teamTitle: 'Ton équipe (' + mine(G.roster).length + ')', gridTitle: '<span class="rrt">Une recrue rejoint la cellule. Choisis-en une.</span>' + rrBtn('trois autres recrues', true) }) +
     '<div class="norec">' + (G.confirm === 'noRecruit' ? '<p><b>Continuer sans recrue ?</b> Ton équipe reste à ' + plural(mine(G.roster).length, 'agent', 'agents') + '.</p><div class="row acts"><button class="btn danger" data-act="recruit" data-id="">Oui, ne recruter personne</button><button class="btn ghost" data-act="moveNo">Non, je choisis une recrue</button></div>'
       : '<p>Touche une carte pour recruter cet agent.</p><div class="row acts"><button class="btn ghost small quiet" data-act="recruit" data-id="">Ne recruter personne</button></div>') + '</div></div>';
 }
@@ -6553,7 +6594,7 @@ function viewEnd() {
     // Chaque chiffre dit de quoi il parle : missions, jets, temps. Le score s'explique sous lui-même.
     '<div class="endsum"><div class="endscore"><span class="k">Score</span><div class="big">' + G.score + '</div><p class="scorehow">Un point par case des missions réussies, moins les préparatifs laissés passer' + (G.won === false ? ' et la grande mission perdue' : '') + '.</p></div><div class="facts">' +
       fact('Missions réussies', G.counts.success) + fact('Missions ratées', G.counts.fail, '', 'Une mission ratée peut être retentée : elle compte à chaque échec.') + fact('Préparatifs laissés passer', G.counts.expired, '', 'Des préparatifs que personne n\'a tentés avant qu\'ils disparaissent.') +
-      fact('Agents au départ', G.cfg.rosterSize) + fact('Bonus de base', '+' + G.cfg.baseBonus) + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + fact('Plafond naturel', pct(natCapOf(G.cfg))) + (natCapOf(G.cfg) < G.cfg.maxTarget ? fact('Crew au-dessus', G.cfg.crewOver !== 0 ? 'Oui' : 'Non') : '') + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
+      fact('Agents au départ', G.cfg.rosterSize) + fact('Stats des agents', G.cfg.baseBonus ? '+' + G.cfg.baseBonus : 'De base') + (G.cfg.points ? fact('Points par ronde', G.cfg.points) : '') + fact('Plafond naturel', pct(natCapOf(G.cfg))) + (natCapOf(G.cfg) < G.cfg.maxTarget ? fact('Crew au-dessus', G.cfg.crewOver !== 0 ? 'Oui' : 'Non') : '') + (playText(G) ? fact('Durée de la partie', playText(G)) : '') + fact('Jets de dés', s.tests) + fact('Secours tentés', s.fallbacks) + fact('Blessures', hurt) + fact('Temps moyen de planification', durText(s.avgPlan) + ' par ronde') + '</div></div>' +
     top3Html(agentStats(G)) + playerStatsHtml(agentStats(G)) +
     '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » est sur 100, en proportion du meilleur de la partie ; ses points sont détaillés quand tu ouvres l\'agent.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     (rs.length > 1 ? rollGrid(agentStats(G), rs) : '') + crewBilan() + '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
@@ -6947,7 +6988,7 @@ var CAST = {
   planLast: ['Bon, c\'est le dernier tour!', '~OK, fait que là, c\'est notre dernier tour.', '~C\'est le dernier tour avant la grande mission.'],
   planHurt: ['{N} blessés, c\'est grave!', '~{N} blessés, man, dans l\'équipe.'],
   reward: ['Oh oui. Ça, je veux ça, c\'est sûr.', 'Oh là là, c\'est fort!', 'Des bonus! On buff qui?', '~T\'es sur un gros choix, là.', '~Gros choix, gros choix.', '[double]Oh, ça, c\'est fort!', '~On peut améliorer des stats quelque part.', 'Des gros choix. Je sais pas quoi pogner.'],
-  recruit: ['Qui je pogne?', 'Un nouveau perso. Cool, cool, cool.', '~Qu\'est-ce qu\'on a de besoin?', '~Ça nous prend des spécialistes.', '~C\'est quoi qui nous manque, là?', '~On risque d\'avoir des bonnes recrues.', 'OK, on veut un bouton reroll.'],
+  recruit: ['Qui je pogne?', 'Un nouveau perso. Cool, cool, cool.', '~Qu\'est-ce qu\'on a de besoin?', '~Ça nous prend des spécialistes.', '~C\'est quoi qui nous manque, là?', '~On risque d\'avoir des bonnes recrues.', '[rr0]OK, on veut un bouton reroll.'],
   dayJ: ['Jour J. C\'est maintenant ou jamais.', 'Ouais, là, je stresse.', 'C\'est l\'heure, là.', '~On place les 97, les 92.', '~Ça va être tough, ça va être tough.', '~On est dans la shit. Mais peut-être pas tant.'],
   dayRetry: ['Là, c\'est le team de la dernière chance.', '~On retente. Ça va être tough.', '~On a besoin de tout le monde, on a besoin de tout le monde.'],
   win: ['Yes, yes, yes! Le coup final a réussi!', 'On a gagné!', 'On les détruit!', '~Ben, on a éclaté ça, en fait!', '~Easy peasy. On était forts, on était forts.', 'Magnifique, magnifique! Incroyable!'],
@@ -7180,7 +7221,7 @@ function casterTick() {
     if (casterPhase && casterPhase !== G.phase) castHide();
     casterPhase = G.phase;
     if (G.phase === 'reward' && rewardsOf(G).length) castSay(1, 'reward', { is: { double: rewardsOf(G)[0].picks > 1 } });
-    else if (G.phase === 'recruit') castSay(1, 'recruit');
+    else if (G.phase === 'recruit') castSay(1, 'recruit', { is: { rr0: !rrLeft(G) } });
     else if (G.phase === 'end') { var top = G.won === true ? casterMvp() : ''; castSay(2, G.won === true ? 'win' : 'lose', { a: top }); }
     else if (G.phase === 'plan') {
       var down = G.roster.filter(function (a) { return a.injured && ownerOf(a) === ME; }).length;
@@ -7306,7 +7347,7 @@ function scheduleReveal() {
   if (it.type === 'test') {
     var rt = G.results[it.ri], pace = bdOk(rt) ? 1.25 : (subOk(rt) ? 1.1 : 1);
     wait = quick() ? B : [0.4 * B, 0.4 * B, 0.55 * B][G.rphase || 0] * pace;
-    if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 1.8 * B; // un tag gagné : on prend le temps de le lire
+    if ((quick() || G.rphase === 2) && testMarks(rt.steps[it.si].rec).length) wait += 1.8 * B; else if ((quick() || G.rphase === 2) && rt.steps[it.si].rec.dbl) wait += 1.2 * B; // un tag gagné : on prend le temps de le lire
   }
   else wait = Math.max(it.type === 'verdict' && wallOn ? 1500 : it.type === 'inter' ? 1300 : (it.type === 'title' ? 1000 : 0), (it.type === 'title' ? 0.7 : it.type === 'verdict' ? 0.7 + (bdOk(G.results[it.ri]) ? 0.4 : 0) + (verdictMarks(G.results[it.ri]).length ? (verdictMarks(G.results[it.ri]).some(function (v) { return v.id === 'duo'; }) ? 3 : 0.9) : 0) : (it.type === 'inter' ? 1 : (it.type === 'marks' ? 1 : 0.5))) * B);
   if (it.type === 'test' && G.rphase === 1) {
@@ -7836,6 +7877,7 @@ function onClick(e) {
   else if (act === 'skipReward') { if (G.confirm === 'skipReward') { G.confirm = null; op('skipReward'); G.rewardPick = null; } else G.confirm = 'skipReward'; }
   else if (act === 'takeRest') { op('give', { el: REST.id, aid: '' }); G.rewardPick = null; toDouble(); }
   else if (act === 'rewardGo') op('rewardGo');
+  else if (act === 'reroll') { G.confirm = null; G.draftFilter = []; G.draftSort = ''; if (id !== 'hire') { G.rewardPick = null; G.rewardSeen = false; } op('reroll', { hire: id === 'hire' }); }
   else if (act === 'rewardBack') { G.rewardPick = null; G.confirm = null; op('rewardBack'); }
   else if (act === 'lateRecruit') { op('lateRecruit'); }
   else if (act === 'recruit') {
