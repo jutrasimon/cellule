@@ -1355,8 +1355,10 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .markwin { display: grid; gap: 3px; justify-items: start; background: var(--accent); color: #14110a; border-radius: 6px; padding: 10px 14px 11px; text-align: left; } .mwk { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; } .mwk svg { width: 13px; height: 13px; }
 .mwn { display: flex; align-items: center; gap: 8px; font: 800 28px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .mwn .ai { width: 24px; height: 24px; margin: 0; } .mww { font-size: 14px; font-weight: 700; } .mwf { font-size: 13px; line-height: 1.35; }
 .bdvm { display: grid; gap: 8px; }
-.bdwin { display: grid; gap: 10px; z-index: 7; } .bdwin .markwin { border: 6px solid #000; border-radius: 0; box-shadow: 9px 9px 0 #000; padding: 12px 20px 14px; gap: 5px; rotate: -2deg; } .bdwin .mwk { font-size: 24px; gap: 9px; } .bdwin .mwk svg { width: 26px; height: 26px; } .bdwin .mwn { font-size: 1em; font-weight: 900; gap: .22em; } .bdwin .mwn .ai { width: .8em; height: .8em; flex: none; } .bdwin .mwf { font-size: 24px; font-weight: 500; line-height: 1.25; }
-.fb .bdwin .markwin { padding: 8px 14px 10px; } .fb .bdwin .mwk { font-size: 20px; } .fb .bdwin .mwf { display: none; }
+.bdtestmarks { display: flex; flex-wrap: wrap; gap: 8px; }
+.bdtestmarks .markwin { max-width: 100%; border: 3px solid #000; border-radius: 0; }
+.bdtestmarks .mwn { flex-wrap: nowrap; } .bdtestmarks .mwf { max-width: 40ch; }
+@media (prefers-reduced-motion: no-preference) { .bdtestmarks .markwin.new { animation: bdmarkin .25s ease-out both; } @keyframes bdmarkin { from { opacity: 0; transform: translateY(6px); } } }
 /* La bande d'un préparatif : tout est vu de plus loin, donc les petits textes sont plus gros. */
 .bdstage.bdstrip { height: auto; } .bdcard.soon .bdstage { filter: brightness(.45); } .bdspot { position: absolute; pointer-events: none; }
 .bdpl { display: block; margin: -4px 0 10px; font: italic 400 26px/1.2 "IBM Plex Sans", sans-serif; text-transform: none; color: #c9d2da; } .bdfor { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; } .bdfor svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
@@ -1516,7 +1518,7 @@ html.bdmode .lkwin { background: #0d0f12; border: 3px solid #000; border-radius:
 .tip.rich { max-width: min(560px, calc(100vw - 16px)); padding: 14px 16px; color: var(--ink); background: var(--panel); border-color: var(--accent); z-index: 70; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); } .tip.rich b { display: inline; margin: 0; }
 .lkbig.many .lkbp, .lkbig.many .lkbp img { width: 66px; } .lkbig.many .lkbp img { height: 80px; } .tip.rich .lkbig.many .lkbp span { font-size: 12px; } .lkbig.many .lkbf { gap: 8px; }
 .lkrun { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); cursor: help; } .lkrun > .lkic { width: 18px; height: 18px; margin-right: 2px; } .lkrun > .lkic.crew { width: 28px; height: 28px; margin-right: 4px; } .lkone { display: flex; flex-direction: column; width: 34px; background: #000; border: 2px solid #000; } .lkone .portrait { display: block; flex: none; width: 100% !important; height: 34px !important; margin: 0; border: 0 !important; border-radius: 0; } .lkone b { font: 800 15px/18px var(--display); text-align: center; color: var(--fine); } .lkone.up { border-color: var(--accent); } .lkone.up b { background: var(--accent); color: #000; }
-.lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } .brief .bdwin .mwf { display: none; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk .lkic { display: none; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
+.lkrow { gap: 8px 18px; } .mxlk { align-items: center; gap: 2px; font: 700 12px/1 var(--mono); font-style: normal; } .lkfs { display: inline-flex; } @media (max-width: 760px) { .mx:not(.bd) .mxlk { left: 3px; top: 2px; font-size: 10px; } .mx:not(.bd) .mxlk .lkic { display: none; } .mx:not(.bd) .mxc:has(.mxlk) > span { position: relative; top: 5px; } } .bdlk .lkfs .portrait + .portrait { margin-left: -14px; } .bdlk b { font: 900 40px/1 "Big Shoulders Display", Impact, sans-serif; }
 .lgp small { display: block; margin-top: 2px; color: var(--muted); font: 400 12px/1.2 var(--body); } .lgnone { color: var(--muted); }
 .bxway.on { background: var(--c, #e9ecf1); color: #000; font-weight: 700; box-shadow: none; } .bxway.on :is(span, svg, .ai) { color: #000 !important; } .bxway.on.s-corps { --c: var(--corps); } .bxway.on.s-esprit { --c: var(--esprit); } .bxway.on.s-ame { --c: var(--ame); } .bxway em { margin-left: 4px; padding: 2px 5px; background: #000; color: #fff; font: 700 10.5px/1 var(--body); text-transform: uppercase; letter-spacing: .03em; }
 .lkfaces { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; cursor: help; } .lkfaces .portrait { flex: none; width: 28px !important; height: 34px !important; margin: 0; border-radius: 2px; }
@@ -3602,6 +3604,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.55', date: '31 décembre 2026', items: ['Résolution : les tags gagnés sont sous la planche pour laisser le résultat du jet visible.'] },
   { v: '0.4.54', date: '31 décembre 2026', items: ['Cartes de préparatif : une icône sur le portrait indique quel agent reçoit du soutien.'] },
   { v: '0.4.53', date: '31 décembre 2026', items: ['Chance de la mission : « secours compris » est écrit à côté du chiffre. C\'est pourquoi elle peut dépasser la chance d\'une case seule.', 'Prof. Brandt : son petit portrait est resserré sur son visage.', 'Téléphone, en solo : le bouton Projection ne dépasse plus de l\'écran.'] },
   { v: '0.4.52', date: '31 décembre 2026', items: ['Deux fois le même tag : les bonus s\'additionnent, et le tag s\'écrit une seule fois avec son niveau. « Négociation 2 » donne +4 au lieu de +2. Avant, le deuxième ne comptait pas.', 'Grands portraits des cartes : ils ne sont plus flous, la bonne taille d\'image est choisie selon la carte.'] },
@@ -5439,10 +5442,20 @@ function legCard(name, id, fresh, extra) {
   return '<div class="legc' + (fresh ? ' new' : '') + '"' + (a ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '><span class="legp">' + (a && a.n ? '<img alt="" src="' + hdSrc(a) + '">' : '') + '</span><span class="legt"><span class="legk">' + STAR + 'Tag légendaire</span><b class="legn">' + esc(k.nom) + '</b><span class="legw">' + esc(name) + '</span><span class="lege">' + esc(k.effet(G.cfg)) + '</span>' + (extra || '') + '</span><span class="legi">' + (ACTION_ICON[ic] ? aIcon(ic) : STAR) + '</span></div>';
 }
 function legCards(list, fresh) { return '<div class="legs">' + list.map(function (x) { return x.who.map(function (n) { return legCard(n, x.id, fresh); }).join(''); }).join('') + '</div>'; }
-function markWin(id, who, fresh) {
+function markWin(id, who, fresh, agentName) {
   var k = MARK_BY_ID[id], ic = id.indexOf('virtuose:') === 0 ? id.split(':')[1] : id;
   return '<div class="markwin' + (fresh ? ' new' : '') + '">' + (who || []).map(function (n) { var a = G.roster.filter(function (x) { return x.name === n; })[0]; return a ? '<span class="mwp">' + portrait({ n: a.n }) + '</span>' : ''; }).join('') + '<span class="mwk">' + STAR + 'Tag légendaire gagné</span><b class="mwn">' + (ACTION_ICON[ic] ? aIcon(ic) : '') + esc(k.nom) + '</b>' +
-    (who && who.length ? '<span class="mww">' + esc(who.join(', ')) + '</span>' : '') + '<span class="mwf">' + esc(k.effet(G.cfg)) + '</span></div>';
+    (who && who.length || agentName ? '<span class="mww">' + esc(agentName || who.join(', ')) + '</span>' : '') + '<span class="mwf">' + esc(k.effet(G.cfg)) + '</span></div>';
+}
+/* Les tags du jet sont hors de la planche : ils ne peuvent pas recouvrir les dés ni le résultat. */
+function bdTestMarks(r, first, pos) {
+  var cards = '';
+  r.steps.forEach(function (st, i) {
+    var at = first + i, fresh = at === pos;
+    if (at > pos || (fresh && (G.rphase || 0) < 2)) return;
+    testMarks(st.rec).forEach(function (id) { cards += markWin(id, null, fresh, st.rec.agent); });
+  });
+  return cards ? '<div class="bdtestmarks" aria-label="Tags gagnés">' + cards + '</div>' : '';
 }
 function bdOk(r) { return !!(wallOn && r.mission.big && r.plan && r.plan.length && r.plan.every(function (p) { return BD_SCENE[p.label]; })); }
 /* Le découpage de la page. Téléphone : une ou deux cases par rangée. Ordinateur : deux ou trois. Les gouttières penchent un coup d'un bord, un coup de l'autre. */
@@ -5558,14 +5571,10 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
-    var mk = testMarks(rec); if (mk.length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = mk.length || tale;
+    if (testMarks(rec).length) tale = ''; var word = OUT_WORD[rec.outcome], mid = (b.w - L - R) * .53; if (fb && pg.tall) tale = ''; /* pas la place : le chiffre passe avant la phrase */ var wide = Math.round(mid * 1.08), stack = !!tale;
     var fs = Math.round(Math.min(fb ? (stack ? 80 : 104) : (stack ? 112 : pg.sub ? 132 : 172), mid * 1.04 / (word.length * .4)));
-    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (mk.length ? 64 : stack ? 69 : 74) : mk.length ? 59 : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
-    if (stack) var resBox = '<div class="bdres' + (col1 && mk.length ? ' brief' : '') + '" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 92) : 'bottom:' + BL) + 'px;width:' + wide + 'px">' +
-      (mk.length ? '<div class="bdwin" style="font-size:' + Math.round(Math.min(fb ? 36 : 62, mid * .86 / (Math.max.apply(0, mk.map(function (id) { return Math.max.apply(0, MARK_BY_ID[id].nom.split(' : ').map(function (w) { return w.length; })); })) * .46))) + 'px">' + mk.map(function (id) { return markWin(id, null, live); }).join('') + '</div>' : '') +
-      (tale && !(fb && mk.length) ? '<div class="bdtale">' + tale + '</div>' : '') + '</div>';
-    // Un tag gagné passe devant tout, même le mot du résultat.
-    if (stack) { if (mk.length) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px">' + resBox + '</div>'; else o += resBox; }
+    if (!(cut && b.w < 800)) pg.front += '<div class="bdover ' + cls + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"><b class="bdout" style="left:' + Math.round(fb ? L + mid * .5 : (cut ? L + 420 : L + mid * .54)) + 'px;top:' + (fb ? (stack ? 21 : 34) : (cut ? 24 : col1 ? (stack ? 69 : 74) : (stack ? (pg.tall ? 61 : 65) : 69))) + '%;font-size:' + (cut ? 120 : fs) + 'px">' + word + '</b></div>'; // par-dessus tout le reste ; le secours couvre le bas de la case : le résultat remonte à côté du dé
+    if (stack) o += '<div class="bdres" style="left:' + L + 'px;' + (fb ? 'top:' + (Tp + 92) : 'bottom:' + BL) + 'px;width:' + wide + 'px"><div class="bdtale">' + tale + '</div></div>';
   }
   if (skipped) o += '<div class="bdskip">Pas jouée</div>';
   return bdFrame(q, inner, o, cls, fb, pg);
@@ -5590,7 +5599,7 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
   var vm = over && r.success ? verdictMarks(r) : [];
   return '<div class="bdcard' + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage"' + (live || vi === pos ? ' id="livestep"' : '') + ' data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="' + (cam ? [cam.x, cam.y, cam.w, cam.h].join(',') : 'all') + '"><div class="bdpage" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
     bdFrame(pg.T, ph ? '<img class="bdsc" decoding="sync" alt="" src="img/plan/' + ph + '.webp"><i class="bdshade"></i>' : '', title, 'bdT' + (onTitle ? ' live ph0' : ''), false, pg) + panels + insets + pg.front + hits + (over ? bdStampLayer(r.success, vi === pos, tb) : '') + '</div>' + (z >= 0 ? '<button class="bdback" data-act="bdZoom" data-id="' + ri + ':-1">Toute la page</button>' : '') + '</div>' +
-    (over ? linkWin(r) : '') + (vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
+    bdTestMarks(r, first, pos) + (over ? linkWin(r) : '') + (vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
 }
 /* La caméra : la page est redessinée à chaque pas, mais le mouvement part toujours d'où elle était. */
 var bdLast = {};
@@ -5837,7 +5846,7 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
   if (over) spot = vi === pos && !low ? tb : null;
   if (over && low) after = '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 400, h: 1000 }) + '</div>' + after;
   return '<div class="bdcard' + (pos < first ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
-    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (over && !low ? bdStampLayer(r.success, vi === pos, tb) : '') + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div>' + '</div>' + after + '</div>';
+    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (over && !low ? bdStampLayer(r.success, vi === pos, tb) : '') + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div>' + '</div>' + bdTestMarks(r, first, pos) + after + '</div>';
 }
 function viewResolve() {
   posePreload();
