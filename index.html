@@ -643,7 +643,8 @@ html.dlgopen { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .dlgwrap.fresh .dlgback, .dlgwrap.fresh .dlg { animation: none; } }
 /* Le gain d'une récompense, au moment où on la donne */
 .acard.got { position: relative; z-index: 4; }
-.acard.got > .agent { animation: gotpop .6s cubic-bezier(.2, 1.6, .4, 1) both; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent); }
+.acard.gotwhole, .acard.got:not(.gotwhole) > .agent { animation: gotpop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.acard.got > .agent { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent); }
 .gainfx { position: absolute; left: 50%; top: 50%; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; color: var(--accent); animation: gainup 1.25s ease-out both; }
 .gainfx.s-corps { color: var(--corps); } .gainfx.s-esprit { color: var(--esprit); } .gainfx.s-ame { color: var(--ame); }
 .gainfx b { font-family: var(--display); font-weight: 800; font-size: 58px; line-height: .9; color: currentColor; text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 22px color-mix(in srgb, currentColor 60%, transparent); }
@@ -657,7 +658,7 @@ html.dlgopen { overflow: hidden; }
 @keyframes gotpop { 0% { transform: scale(1); } 35% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @keyframes gainup { 0% { transform: translate(-50%, -20%) scale(.3); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 32% { transform: translate(-50%, -50%) scale(1); } 75% { transform: translate(-50%, -75%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -120%) scale(1); opacity: 0; } }
 @keyframes gainspark { 0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-90px) scale(.2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tagnew .pill { animation: none; } .acard.got > .agent, .gainfx, .gainburst i { animation-duration: .01s; } .gainfx { opacity: 1; transform: translate(-50%, -50%); } }
+@media (prefers-reduced-motion: reduce) { .tagnew .pill { animation: none; } .acard.gotwhole, .acard.got:not(.gotwhole) > .agent, .gainfx, .gainburst i { animation-duration: .01s; } .gainfx { opacity: 1; transform: translate(-50%, -50%); } }
 .cstep.flip .act, .cstep.flip .ropt { --c: var(--ink); animation: plflip .9s ease-out both; }
 .cstep.pop .nbonus { animation: plpop .8s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .cstep.flip .act, .cstep.flip .ropt, .cstep.pop .nbonus { animation: none; } .plcard { transition: none; } .plcard:hover { transform: none; } }
@@ -1310,6 +1311,8 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bdtitle b { display: block; margin: 10px 0 14px; font-weight: 900; line-height: .92; color: var(--accent); }
 .bdk { display: flex; align-items: center; gap: 10px; font-size: 34px; font-weight: 800; line-height: 1; } .bdk svg { width: 32px; height: 32px; color: var(--accent); }
 .bdd { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; line-height: 1; color: #c9d2da; } .bdd .pip { width: 20px; height: 20px; }
+.bdstamp-layer { position: absolute; z-index: 12; pointer-events: none; }
+.bdstamp-layer > .bdstamp { position: absolute; }
 .bdstamp { left: 50%; top: 76%; translate: -50% -50%; rotate: -9deg; z-index: 4; padding: .13em .27em .2em; border: .09em solid currentColor; outline: .03em solid currentColor; outline-offset: -.17em; font: 900 120px/1 "Big Shoulders Display", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; background: #0c1018d9;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 7.3'/%3E%3C/filter%3E%3Crect width='420' height='300' filter='url(%23a)'/%3E%3C/svg%3E"); } .bdstamp.ok { color: #5ee39a; } .bdstamp.ko { color: #ff4d5e; }
 /* le coup de tampon, au moment du verdict ; caché quand on préfère moins de mouvement */
@@ -3591,6 +3594,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.51', date: '31 décembre 2026', items: ['Résolution : le tampon de verdict passe devant toutes les cases.', 'Recrue : le bouton de fiche grandit avec la carte.'] },
   { v: '0.4.50', date: '31 décembre 2026', items: ['Petits portraits : dessinés à la bonne taille, ils ne sont plus crénelés.', 'Tableau d\'une mission : le visage du petit lien est plus grand, pleine hauteur, comme sur les cartes.', 'À côté du bouton Prêt : les agents des autres joueurs aussi, avec combien ils en ont de libres.', 'Une mission prête a une étiquette blanche, sans contour vert. Le vert reste à la difficulté. Même blanc pour un joueur prêt.'] },
   { v: '0.4.49', date: '31 décembre 2026', items: ['Petits portraits : un seul fichier par visage au lieu de deux. Rien ne change à l\'écran.'] },
   { v: '0.4.48', date: '31 décembre 2026', items: ['Petits portraits recadrés un par un : tête centrée, plus de bouts de main ou d\'objet qui dépassent. Liens, équipe, missions : le même visage partout.'] },
@@ -5570,12 +5574,11 @@ function bdHtml(r, ri, first, vi, pos, after, ti) {
   var z = over && bdZoom && bdZoom.ri === ri ? bdZoom.i : -1; if (z >= 0 && pg.p[z]) cam = bdBox(pg.p[z]);
   var t = String(r.mission.title), words = t.split(/\s+/), longest = words.reduce(function (m, w) { return Math.max(m, w.length); }, 1);
   var strip = tall && n % 2 === 0, fs = strip ? Math.min(150, Math.floor(1240 / (t.length * .43))) : Math.min(112, Math.floor(410 / (longest * .46))); if (strip && fs < 66) fs = 66;
-  var ph = BIG_PHOTO[t], tb = bdBox(pg.T), title = '<div class="bdtitle" style="width:' + (tb.w - (strip ? 90 : 80)) + 'px"><span class="bdk">' + STAR + 'Grande mission</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>' +
-    (over ? bdStamp(r.success, vi === pos, tb) : '');
+  var ph = BIG_PHOTO[t], tb = bdBox(pg.T), title = '<div class="bdtitle" style="width:' + (tb.w - (strip ? 90 : 80)) + 'px"><span class="bdk">' + STAR + 'Grande mission</span><b style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdd">Difficulté <span class="pips">' + pips(r.mission.diff) + '</span></span></div>';
   var hits = over ? pg.p.map(function (q, i) { var b = bdBox(q); return '<button class="bdhit" data-act="bdZoom" data-id="' + ri + ':' + i + '" aria-label="' + (z === i ? 'Revoir toute la page' : 'Voir de près l\'étape ' + (i + 1)) + '" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px"></button>'; }).join('') : '';
   var vm = over && r.success ? verdictMarks(r) : [];
   return '<div class="bdcard' + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage"' + (live || vi === pos ? ' id="livestep"' : '') + ' data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="' + (cam ? [cam.x, cam.y, cam.w, cam.h].join(',') : 'all') + '"><div class="bdpage" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
-    bdFrame(pg.T, ph ? '<img class="bdsc" decoding="sync" alt="" src="img/plan/' + ph + '.webp"><i class="bdshade"></i>' : '', title, 'bdT' + (onTitle ? ' live ph0' : ''), false, pg) + panels + insets + pg.front + hits + '</div>' + (z >= 0 ? '<button class="bdback" data-act="bdZoom" data-id="' + ri + ':-1">Toute la page</button>' : '') + '</div>' +
+    bdFrame(pg.T, ph ? '<img class="bdsc" decoding="sync" alt="" src="img/plan/' + ph + '.webp"><i class="bdshade"></i>' : '', title, 'bdT' + (onTitle ? ' live ph0' : ''), false, pg) + panels + insets + pg.front + hits + (over ? bdStampLayer(r.success, vi === pos, tb) : '') + '</div>' + (z >= 0 ? '<button class="bdback" data-act="bdZoom" data-id="' + ri + ':-1">Toute la page</button>' : '') + '</div>' +
     (over ? linkWin(r) : '') + (vm.length ? '<div class="bdvm">' + legCards(vm, vi === pos) + '</div>' : '') + after + '</div>';
 }
 /* La caméra : la page est redessinée à chaque pas, mais le mouvement part toujours d'où elle était. */
@@ -5764,6 +5767,9 @@ function introClick(act, id) {
    Comme Simon le veut ici, la phrase du récit et l'étiquette (Réussite, De justesse, Raté) restent. */
 function subOk(r) { return !!(wallOn && !r.mission.big && r.plan && r.plan.length && BIG_PHOTO[r.mission.place]); }
 /* Le tampon final de la mission : en travers de la case titre, aussi large qu'elle le permet. Il tombe directement à sa place et la planche tremble : rien ne cache la BD (Simon, 31 déc.). */
+function bdStampLayer(ok, fresh, tb) {
+  return '<div class="bdstamp-layer" style="left:' + tb.x + 'px;top:' + tb.y + 'px;width:' + tb.w + 'px;height:' + tb.h + 'px">' + bdStamp(ok, fresh, tb) + '</div>';
+}
 function bdStamp(ok, fresh, tb) {
   return '<div class="bdstamp ' + (ok ? 'ok' : 'ko') + (fresh ? ' new' : '') + '" style="font-size:' + Math.round(Math.min(190, tb.h * .3, tb.w * .86 / 4.5)) + 'px">' + (ok ? 'Réussie' : 'Échouée') + '</div>';
 }
@@ -5815,12 +5821,11 @@ function bdSubHtml(r, ri, first, vi, pos, after, forBig) {
     if (fb && fi <= pos) { var iq = bdInset(q, tall, true); pg.k = fi; insets += bdShot(fb, '', fi < pos ? 2 : (G.rphase || 0), fi === pos, iq, pg, i, n, false, ft); if (fi === pos) spot = bdBox(iq); }
   });
   var t = String(r.mission.title), tb = bdBox(pg.T), room = tb.w - 92, longest = t.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1), fs = Math.min(tall ? 74 : 96, Math.floor(room / (longest * .47)));
-  var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">' + esc(r.mission.place) + '</span><b class="' + goalKind(r) + '" style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdgoalfx">' + goalGain(r) + '</span></div>' +
-    (over && !low ? bdStamp(r.success, vi === pos, tb) : '');
+  var title = '<div class="bdtitle" style="width:' + room + 'px"><span class="bdk">' + esc(r.mission.place) + '</span><b class="' + goalKind(r) + '" style="font-size:' + fs + 'px">' + esc(t) + '</b><span class="bdgoalfx">' + goalGain(r) + '</span></div>';
   if (over) spot = vi === pos && !low ? tb : null;
   if (over && low) after = '<div class="bdverd"' + (vi === pos ? ' id="livestep"' : '') + '>' + bdStamp(r.success, vi === pos, { w: 400, h: 1000 }) + '</div>' + after;
   return '<div class="bdcard' + (pos < first ? ' soon' : '') + (vi === pos ? ' hit' : '') + '"' + (live ? ' id="livemission" data-ri="' + ri + '"' : '') + '><div class="bdstage bdstrip" style="aspect-ratio:' + pg.w + '/' + pg.h + '" data-ri="' + ri + '" data-pw="' + pg.w + '" data-ph="' + pg.h + '" data-cam="all"><div class="bdpage bdsub' + (tall ? ' tall' : '') + '" style="width:' + pg.w + 'px;height:' + pg.h + 'px">' +
-    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div>' + '</div>' + after + '</div>';
+    bdFrame(pg.T, '<img class="bdsc" decoding="sync" alt="" src="' + pg.scene + '"><i class="bdshade"></i>', title, 'bdT', false, pg) + panels + insets + pg.front + (over && !low ? bdStampLayer(r.success, vi === pos, tb) : '') + (spot ? '<i id="livestep" class="bdspot" style="left:' + spot.x + 'px;top:' + spot.y + 'px;width:' + spot.w + 'px;height:' + spot.h + 'px"></i>' : '') + '</div>' + '</div>' + after + '</div>';
 }
 function viewResolve() {
   posePreload();
@@ -7361,7 +7366,7 @@ function popCard(card, cls, inner, done) {
   var sparks = ''; for (var i = 0; i < 10; i++) sparks += '<i style="--a:' + (i * 36) + 'deg"></i>';
   var fl = document.createElement('div');
   fl.className = cls; fl.innerHTML = '<span class="gainburst">' + sparks + '</span>' + inner;
-  card.classList.add('got'); card.appendChild(fl);
+  card.classList.add('got', 'gotwhole'); card.appendChild(fl);
   setTimeout(function () { celebrating = false; done(); }, 1250);
 }
 function celebrate(card, elementId, done) {
