@@ -864,7 +864,7 @@ th { color: var(--muted); font-weight: 500; }
 .agrow .tablebox { padding: 2px 0 12px 26px; }
 .agrow table td, .agrow table th { border-bottom-color: color-mix(in srgb, var(--line) 50%, transparent); }
 .o-success { color: var(--good); } .o-cost { color: var(--warn); } .o-fail { color: var(--bad); }
-@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 30px minmax(90px, 1fr) repeat(3, 52px); } .aghead span:nth-child(n+6), .agrow summary .agnum:nth-last-child(-n+3) { display: none; } }
+@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 30px minmax(90px, 1fr) repeat(3, 52px); } }
 .big { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; color: var(--accent); }
 details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
 summary { cursor: pointer; font-weight: 600; }
@@ -1217,11 +1217,11 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .epcrew { position: absolute; left: 4%; right: 4%; bottom: -2%; display: flex; height: 66%; animation: epcrew 22s ease-out both; transform-origin: 50% 100%; } @keyframes epcrew { from { scale: .95; } } .epcrew span { position: relative; flex: 1 1 0; min-width: 0; } .epcrew img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; max-width: none; }
 .epsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .epword { position: absolute; left: 24px; top: 26px; } .epnote { position: absolute; left: 22px; bottom: 18px; right: 22px; } .epword b { display: block; rotate: -4deg; transform-origin: 0 100%; font: 400 clamp(70px, 13vw, 168px)/.95 Bangers, Impact, sans-serif; letter-spacing: .02em; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; } .epnote span { display: inline-block; margin-top: 8px; padding: 7px 13px 9px; background: #fff; color: #000; border: 4px solid #000; font-size: 17px; font-weight: 700; }
 .pscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; } .pscard { border: 3px solid #000; background: var(--panel); overflow: hidden; } .pscard header { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--pc); color: #000; } .pscard header i { display: grid; place-items: center; width: 30px; height: 30px; background: #000; color: var(--pc); font: 700 17px/1 var(--mono); font-style: normal; } .pscard header h3 { margin: 0; font: 900 27px/1 var(--display); text-transform: uppercase; color: #000; }
-.psbig { display: flex; align-items: center; gap: 14px; padding: 13px 14px 6px; } .psbig b { font: 900 62px/.9 var(--display); white-space: nowrap; } .psbig span { font-size: 14px; line-height: 1.35; color: var(--muted); } .psfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; padding: 6px 14px 14px; } .psfacts b { display: block; font: 700 21px/1.1 var(--mono); } .psfacts span { font-size: 13px; color: var(--muted); } .psfacts .s-warn { color: var(--warn); } .psfacts .s-bad { color: var(--bad); }
-.psbest { position: relative; display: flex; align-items: flex-end; height: 190px; overflow: hidden; border-top: 3px solid #000; background: color-mix(in srgb, var(--pc) 24%, #0c1018); } .psbest img { position: absolute; right: -18px; bottom: -58px; height: 238px; } .psbest > div { position: relative; padding: 0 14px 12px; } .psbest span { display: block; font-size: 13px; color: #dfe4e8; } .psbest b { display: block; margin: 3px 0 2px; font: 900 27px/1 var(--display); text-transform: uppercase; color: #fff; } .psbest em { font-style: normal; font-size: 14px; color: #dfe4e8; }
+.psbig { display: flex; align-items: center; gap: 14px; padding: 13px 14px 6px; } .psbig b { font: 900 62px/.9 var(--display); white-space: nowrap; } .psbig span { font-size: 14px; line-height: 1.35; color: var(--muted); } .psfacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; padding: 6px 14px 14px; } .psfacts b { display: block; font: 700 21px/1.1 var(--mono); } .psfacts span { font-size: 13px; color: var(--muted); } .psfacts .s-warn { color: var(--warn); } .psfacts .s-bad { color: var(--bad); }
+.psbest { position: relative; display: flex; align-items: flex-end; height: 190px; overflow: hidden; border-top: 3px solid #000; background: color-mix(in srgb, var(--pc) 24%, #0c1018); } .psbest img { position: absolute; right: -18px; bottom: -58px; height: 238px; } .psbest > div { position: relative; padding: 0 14px 12px; } .psbest span { display: block; font-size: 13px; color: #dfe4e8; } .psbest b { display: block; margin: 3px 0 2px; font: 900 27px/1 var(--display); text-transform: uppercase; color: #fff; } .psbest em { display: flex; align-items: center; gap: 10px; margin-top: 7px; font-style: normal; font-size: 15px; color: #dfe4e8; } .psbest em .agval { display: inline-grid; margin: 0; }
 .agrow summary .portrait.md { width: 84px; height: 106px; object-position: 50% 0; border-radius: 0; } .agrow summary .pwrap { line-height: 0; } .agrow .portrait.md + .owntag { min-width: 18px; height: 18px; font-size: 11px; line-height: 18px; right: 3px; bottom: 3px; }
-.aghead, .agrow summary { grid-template-columns: 84px minmax(180px, 1fr) repeat(6, minmax(52px, 96px)); gap: 0 14px; } .agwho { display: block; min-width: 0; } .agwho .agname { display: block; font-size: 22px; line-height: 1.1; } .agwho .plst { justify-content: flex-start; gap: 12px; margin: 5px 0 8px; font-size: 19px; line-height: 22px; height: 22px; } .agwho .pills { flex-wrap: wrap; margin: 0; }
-@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 62px minmax(80px, 1fr) repeat(3, 44px); gap: 0 8px; } .aghead .agsort:nth-child(n+6) { display: none; } .agrow summary { padding-left: 20px; } .aghead { padding-left: 20px; font-size: 12px; } .agrow summary .portrait.md { width: 62px; height: 80px; } .agwho .agname { font-size: 17px; } .agwho .plst { font-size: 15px; gap: 8px; margin: 3px 0 5px; } .agwho .pills .pl { display: none; } .psbest img { height: 200px; bottom: -40px; right: -44px; } }
+.aghead, .agrow summary { grid-template-columns: 84px minmax(150px, 1fr) repeat(8, minmax(50px, 92px)); gap: 0 12px; } .agnum { font-size: 16px; } .agnum b { font-size: 19px; } .agnum small { display: block; font-size: 13px; } .agval { display: inline-grid; place-items: center; min-width: 54px; height: 38px; padding: 0 8px; background: #000; color: #fff !important; font: 900 26px/1 var(--display) !important; } .agval.top { background: var(--accent); color: #000 !important; } .agmore { display: none; } .agwho { display: block; min-width: 0; } .agwho .agname { display: block; font-size: 22px; line-height: 1.1; } .agwho .plst { justify-content: flex-start; gap: 12px; margin: 5px 0 8px; font-size: 19px; line-height: 22px; height: 22px; } .agwho .pills { flex-wrap: wrap; margin: 0; }
+@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 62px minmax(80px, 1fr) 44px 52px; gap: 0 8px; } .agnum { font-size: 14px; } .agnum b { font-size: 16px; } .aghead .agsort.wide, .agrow .agnum.wide { display: none; } .agmore { display: block; margin: 0; padding: 4px 8px 10px 20px; font-size: 14px; color: var(--muted); } .agval { min-width: 42px; height: 32px; font-size: 21px !important; } .agrow summary { padding-left: 20px; } .aghead { padding-left: 20px; font-size: 12px; } .agrow summary .portrait.md { width: 62px; height: 80px; } .agwho .agname { font-size: 17px; } .agwho .plst { font-size: 15px; gap: 8px; margin: 3px 0 5px; } .agwho .pills .pl { display: none; } .psbest img { height: 200px; bottom: -40px; right: -44px; } }
 @media (max-width: 620px) { .endpanel { height: 400px; } .epcrew { height: 50%; bottom: 66px; left: 0; right: 0; } .epword { left: 14px; top: 40px; } .epword b { font-size: 96px; -webkit-text-stroke-width: 12px; } .epnote { left: 0; right: 0; bottom: 0; background: #fff; border-top: 4px solid #000; height: 66px; display: grid; align-items: center; } .epnote span { margin: 0; border: 0; padding: 0 14px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .epbg, .epcrew, .markpop { animation: none; } }
 .rwnow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 26px 0 16px; } .rwnow p { margin: 0; font-size: 17px; }
@@ -1271,7 +1271,9 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .inthumbs { position: absolute; left: calc(384 * var(--u)); top: calc(562 * var(--u)); width: calc(832 * var(--u)); display: flex; gap: calc(8 * var(--u)); }
 .inthumbs button { position: relative; flex: 1 1 0; min-width: 0; height: calc(62 * var(--u)); padding: 0; border: 3px solid #000; background: #000; overflow: hidden; } .inthumbs img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .6; } .inthumbs .on { border-color: var(--accent); } .inthumbs .on img { opacity: 1; }
 .inthumbs i { position: absolute; left: 0; bottom: 0; padding: 2px 6px 3px; background: #000; color: #fff; font: 800 max(12px, calc(18 * var(--u)))/1 var(--display); } .inthumbs i svg { width: .8em; height: .8em; display: block; }
-.incard { position: absolute; left: calc(34 * var(--u)); top: calc(64 * var(--u)); width: calc(312 * var(--u)); } .incard .wpaper > img { display: none; } .incard .wt { font-size: calc(38 * var(--u)); } .incard .facts { gap: 6px calc(20 * var(--u)); }
+.incard { position: absolute; left: calc(34 * var(--u)); top: calc(64 * var(--u)); width: calc(312 * var(--u)); } .incard { display: flex; flex-direction: column; gap: 16px; } .incard .wpaper { width: 100%; }
+.inother { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: calc(132 * var(--u)); padding: 10px 12px 12px; border: 4px solid #000; outline: 2px solid #59636d; background: #0c1018; overflow: hidden; cursor: pointer; } .inother img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; } .inother .wk, .inother b { position: relative; } .inother .wk { margin-left: 0; } .ingo { z-index: 3; } .inother b { display: block; margin-top: 6px; font: 900 max(20px, calc(29 * var(--u)))/1 var(--display); text-transform: uppercase; color: #fff; } .inother:hover, .inother:focus-visible { outline: 3px solid var(--accent); } .inother:hover img { opacity: .5; }
+.incard .wpaper > img { display: none; } .incard .wt { font-size: calc(38 * var(--u)); } .incard .facts { gap: 6px calc(20 * var(--u)); }
 .innotes { position: absolute; right: calc(34 * var(--u)); top: calc(64 * var(--u)); width: calc(312 * var(--u)); display: flex; flex-direction: column; gap: 12px; } .innotes .wnote { transform: rotate(1deg); }
 .inprep { align-self: flex-start; padding: 3px 9px 4px; background: #000; font: 700 max(14px, calc(18 * var(--u)))/1.2 var(--display); }
 .ingo { position: absolute; right: calc(34 * var(--u)); bottom: calc(28 * var(--u)); }
@@ -1437,7 +1439,7 @@ html.bdmode .wrap > h2, html.bdmode .dhead h2 { font-size: 34px; font-weight: 90
 html.bdmode .top { border-bottom: 3px solid #000; } html.bdmode .tab { color: var(--fine); } html.bdmode .tab:hover { color: #fff; } html.bdmode .tab.on { background: var(--panel); color: var(--accent); border-bottom-color: var(--accent); }
 html.bdmode .tlact { background: #14161a; border-color: #000; } html.bdmode .plmate .portrait { border: 2px solid #000; } html.bdmode .plmate.here .portrait { border-color: var(--accent); }
 /* Boutons : plein jaune pour l'action, sombre pour le reste */
-html.bdmode .btn { background: var(--accent); color: #000; border: 2px solid #000; box-shadow: 2px 3px 0 #000; font-weight: 700; } html.bdmode .btn.ghost { background: #2d3138; color: var(--ink); } html.bdmode .btn.ghost:hover:not([disabled]) { background: #3a3f48; }
+html.bdmode .btn { background: var(--accent); color: #000; border: 2px solid #000; box-shadow: 2px 3px 0 #000; font-weight: 700; } html.bdmode .btn.ghost { background: #2d3138; color: var(--ink); } html.bdmode .tmtabs .btn.ghost.on, html.bdmode .tmtabs .btn.ghost.on:hover:not([disabled]) { background: var(--accent); color: #000; } html.bdmode .btn.ghost:hover:not([disabled]) { background: #3a3f48; }
 html.bdmode .btn:active:not([disabled]) { transform: translate(1px, 2px); box-shadow: 1px 1px 0 #000; } html.bdmode .btn[disabled]:not(.on) { background: #2d3138; color: #777e8a; } html.bdmode .btn.ghost.on { background: var(--accent); color: #000; border-color: #000; } html.bdmode .btn.ghost.on small { color: #3a3000; } html.bdmode .btn.ghost.quiet { background: none; border-color: transparent; box-shadow: none; color: var(--muted); }
 html.bdmode .setup .seg .btn { box-shadow: none; margin-left: -2px; } html.bdmode .setup .seg .btn:first-child { margin-left: 0; } html.bdmode .sgroup + .sgroup { border-color: #000; border-width: 3px; }
 html.bdmode .iconbtn { background: #2d3138; color: var(--ink); border: 2px solid #000; } html.bdmode .chev { background: #2d3138; } html.bdmode .chev::before { border-color: var(--accent); }
@@ -1776,7 +1778,7 @@ ACTIONS.forEach(function (a) { ACTION_BY_ID[a.id] = a; });
 
 var STAT_LETTER = { corps: 'C', esprit: 'E', ame: 'Â' };
 var FLAGS = {
-  endurant: { label: 'Endurant', desc: 'La fatigue lui coûte la moitié' },
+  endurant: { label: 'Endurant', desc: 'Ses deux premiers points de fatigue n\'ont pas d\'effet' },
   debrouillard: { label: 'Débrouillard', desc: 'Bonus sur les tests de secours' },
   veteran: { label: 'Vétéran', desc: 'Bonus à tous les tests' },
   brasdroit: { label: 'Bras droit', desc: 'Donne +1 de plus quand il soutient' }
@@ -2221,8 +2223,9 @@ function loupHelps(a, m) { return hasMark(a, 'loup') && m.nodes.length <= 3 && m
 
 /* La fatigue se compte en points. Un point : une réussite de justesse ou un test raté ; un point de plus pour chaque jet de secours. */
 function fatiguePoints(a) { return a.fatigue === true ? 1 : (a.fatigue || 0); }
-/* Ce que la fatigue coûte à un agent, pour n points. Endurant n'en paie que la moitié, arrondie au-dessus. */
-function fatigueCost(c, b, n) { var t = n * c.fatigueMalus; return b.flags.endurant ? Math.ceil(t / 2) : t; }
+/* Ce que la fatigue coûte à un agent, pour n points. Chez un Endurant, les deux premiers points ne comptent pas (Simon, 31 déc.). */
+function fatigueCost(c, b, n) { return Math.max(0, n - (b.flags.endurant ? 2 : 0)) * c.fatigueMalus; }
+function fatNum(cost) { return cost ? '−' + cost : '0'; } // ce que la fatigue coûte, écrit pareil partout
 
 /* Le détail d'une cible : d'où vient chaque point. C'est le seul endroit où une cible se calcule. */
 /* Les points bonus. Chaque joueur en a G.cfg.points par lancement, à poser sur n'importe quelle case prise, la sienne ou celle d'un ami. Aucune limite par case, sauf le plafond de 97 %.
@@ -2256,7 +2259,7 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   if (b.skills[action.id]) parts.push({ label: action.tag, v: c.tagBonus, k: action.stat });
   if (b.flags.veteran) parts.push({ label: 'Vétéran', v: c.vetBonus });
   if (isFallback && b.flags.debrouillard) parts.push({ label: 'Débrouillard', v: c.fallbackBonus });
-  if (c.fatigueOn && a.fatigue) parts.push({ label: b.flags.endurant ? 'Fatigué, Endurant' : 'Fatigué', v: -fatigueCost(c, b, fatiguePoints(a)) });
+  if (c.fatigueOn && a.fatigue && fatigueCost(c, b, fatiguePoints(a))) parts.push({ label: b.flags.endurant ? 'Fatigué, Endurant' : 'Fatigué', v: -fatigueCost(c, b, fatiguePoints(a)) });
   if (m.diff) parts.push({ label: 'difficulté', v: -m.diff });
   if (ancienHelps(a, m)) parts.push({ label: 'Baptême du feu', v: 1 });
   if (loupHelps(a, m)) parts.push({ label: 'Loup solitaire', v: 1 });
@@ -3284,7 +3287,7 @@ function sWrap(k, html, tipText) { return '<span class="s-' + k + '"' + tip(tipT
 function tip(text) { return text ? ' data-tip="' + esc(text) + '"' : ''; }
 function flagText(flag) {
   var c = G ? G.cfg : cfg;
-  if (flag === 'endurant') return 'Endurant : la fatigue lui coûte la moitié, arrondie vers le haut (−1 au lieu de −2)';
+  if (flag === 'endurant') return 'Endurant : ses deux premiers points de fatigue n\'ont pas d\'effet';
   if (flag === 'debrouillard') return 'Débrouillard : +' + c.fallbackBonus + ' sur les tests de secours';
   if (flag === 'brasdroit') return 'Bras droit : quand il soutient, il donne +1 de plus';
   return 'Vétéran : +' + c.vetBonus + ' à tous les tests';
@@ -3305,7 +3308,7 @@ var TIP = {
   flag: function (f) { var p = flagText(f).split(' : '); return tipLines(p[0], p[1].charAt(0).toUpperCase() + p[1].slice(1)); },
   key: function (key) { var p = key.split(':'); if (p[0] === 'lien') { var x = linkByKey(key); return tipLines(x.nom, linkTxt(x)); } return p[0] === 'skill' ? TIP.skill(p[1]) : (p[0] === 'stat' ? TIP.statTag(p[1]) : (p[0] === 'state' ? (p[1] === 'injured' ? TIP.injured() : TIP.fatigue()) : TIP.flag(p[1]))); },
   fx: function (f) { return f.skill ? TIP.skill(f.skill) : (f.stat ? TIP.statTag(f.stat) : TIP.flag(f.flag)); },
-  fatigue: function (cost) { return tipLines('Fatigué', '−' + (cost === undefined ? (G ? G.cfg : cfg).fatigueMalus : cost) + ' à tous les tests', 'Chaque point de fatigue s\'ajoute', 'Une ronde à la base retire tout'); },
+  fatigue: function (cost) { return tipLines('Fatigué', cost === 0 ? 'Pas d\'effet pour l\'instant' : '−' + (cost === undefined ? (G ? G.cfg : cfg).fatigueMalus : cost) + ' à tous les tests', 'Chaque point de fatigue s\'ajoute', 'Une ronde à la base retire tout'); },
   injured: function () { return tipLines('Blessé', 'Ne part plus en mission', 'Revient au début du prochain acte'); },
   secours: function () { return tipLines('Secours', 'Après un échec, le même agent tente une autre action', 'Secours raté : l\'agent est blessé, la mission est à refaire'); },
   free: function () { return tipLines('Libres', 'Cache les agents partis sur une autre mission'); },
@@ -3393,8 +3396,8 @@ function breakdownHtml(bd) {
 
 /* L'état Fatigué s'affiche toujours avec cette pastille : sur un agent comme dans la résolution. */
 function fatiguePill(a, pts) {
-  var n = pts === undefined ? (a ? fatiguePoints(a) : 1) : pts, cost = a ? fatigueCost(G.cfg, build(a), n) : n * G.cfg.fatigueMalus; // un Endurant paie la moitié
-  return '<span class="pill st-fatigue"' + tip(TIP.fatigue(cost)) + '><span class="pl"><b class="zz">z</b>−' + cost + '</span></span>'; // « z » : fatigué, partout le même signe
+  var n = pts === undefined ? (a ? fatiguePoints(a) : 1) : pts, cost = a ? fatigueCost(G.cfg, build(a), n) : n * G.cfg.fatigueMalus;
+  return '<span class="pill st-fatigue"' + tip(TIP.fatigue(cost)) + '><span class="pl"><b class="zz">z</b>' + fatNum(cost) + '</span></span>'; // « z » : fatigué, partout le même signe
 }
 
 /* L'état Blessé : la même pastille d'état que Fatigué. */
@@ -3464,7 +3467,7 @@ function agentAfter(a, e) {
 function stateLine(a) {
   var at = missionOfAgent(G, a.id), m = at ? missionById(G, at) : null, sup = supportOf(G, a.id), out = '';
   if (a.injured) out = '<b class="sx bad"' + tip(TIP.injured()) + '>Blessé</b>';
-  else if (a.fatigue) { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); out = '<b class="sx tired"' + tip(TIP.fatigue(c)) + '>Fatigué −' + c + '</b>'; }
+  else if (a.fatigue) { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); out = '<b class="sx tired"' + tip(TIP.fatigue(c)) + '>Fatigué ' + fatNum(c) + '</b>'; }
   if (m) out += '<b class="sx go"' + tip(tipLines('En mission', m.title)) + '>Mission ' + missionNo(m) + '</b>';
   else if (sup) out += '<b class="sx go"' + tip(tipLines('En soutien', '+' + supVal(a) + ' au jet d\'un autre')) + '>Soutien</b>';
   return '<div class="stline">' + (out || '<b class="sx ok">En forme</b>') + '</div>';
@@ -3510,7 +3513,7 @@ function foldHead(act, open, title, hint) { // hint : du HTML déjà échappé (
   return '<button class="teamhead" data-act="' + act + '" aria-expanded="' + open + '">' + (FOLD_ICON[act] ? '<span class="foldicon">' + FOLD_ICON[act] + '</span>' : '') + '<h3>' + esc(title) + '</h3><span class="teamhint">' + hint + '</span><span class="chev' + (open ? ' on' : '') + '" aria-hidden="true"></span></button>';
 }
 /* À plusieurs, l'équipe se regarde par joueur ou au complet : un onglet par joueur, puis « Tous ». Chacun choisit sa vue, sur son écran. */
-var teamView = '';
+var teamView = '', teamHurt = true; // teamHurt : compter les blessés dans la moyenne et les tags
 function crewOf(pid) { return G.phase === 'draft' ? G.candidates.filter(function (a) { return a.owner === pid && G.picked[a.id]; }) : G.roster.filter(function (a) { return a.owner === pid; }); }
 function teamHtml(agents, title) {
   var all = multi(G) && (title || '').indexOf('Ton équipe') === 0, view = all ? (teamView || ME) : ME, ps = all ? playersOf(G) : [];
@@ -3519,6 +3522,9 @@ function teamHtml(agents, title) {
   else if (view !== ME) { agents = crewOf(view); title = 'Équipe de ' + esc(playerName(G, view)) + ' (' + agents.length + ')'; }
   var tabs = all ? '<div class="seg tmtabs">' + ps.map(function (p) { return '<button class="btn ghost small' + (view === p.id ? ' on' : '') + '" data-act="teamView" data-id="' + p.id + '" aria-pressed="' + (view === p.id) + '"><i class="owntag inline" style="--pc:' + playerColor(G, p.id) + '">' + esc(playerInitial(G, p.id)) + '</i>' + (p.id === ME ? 'Toi' : esc(playerName(G, p.id))) + '</button>'; }).join('') +
     '<button class="btn ghost small' + (view === 'all' ? ' on' : '') + '" data-act="teamView" data-id="all" aria-pressed="' + (view === 'all') + '">Tous</button></div>' : '';
+  var hurtN = agents.filter(function (a) { return a.injured; }).length;
+  if (hurtN && !teamHurt) agents = agents.filter(function (a) { return !a.injured; });
+  var hurtBtn = hurtN ? '<div class="seg tmtabs">' + [[1, 'Avec les blessés (' + hurtN + ')'], [0, 'Sans les blessés']].map(function (o) { return '<button class="btn ghost small' + (teamHurt === !!o[0] ? ' on' : '') + '" data-act="teamHurt" data-id="' + o[0] + '" aria-pressed="' + (teamHurt === !!o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' : '';
   var open = !!G.teamOpen, stats = ['corps', 'esprit', 'ame'];
   var nums = stats.map(function (k) {
     var v = agents.map(function (a) { return effStat(a, k); }), hi = v.length ? Math.max.apply(null, v) : 0, sum = v.reduce(function (n, x) { return n + x; }, 0), avg = v.length ? sum / v.length : 0;
@@ -3538,7 +3544,7 @@ function teamHtml(agents, title) {
   // Un seul flux de tags, même espacement : les savoir-faire (rangés par stat), puis les traits et états présents.
   var cover = stats.map(function (k) { return ACTIONS.filter(function (a) { return a.stat === k; }).map(function (a) { return count('skill:' + a.id); }).join(''); }).join('');
   var others = allTagKeys().filter(function (key) { return key.indexOf('skill:') !== 0 && have[key]; }).map(count).join('');
-  return '<div class="card team">' + head + tabs + '<div class="tsec first">Stats de l\'équipe</div><div class="tbars">' + bars + '</div>' +
+  return '<div class="card team">' + head + tabs + hurtBtn + '<div class="tsec first">Stats de l\'équipe</div><div class="tbars">' + bars + '</div>' +
     '<div class="tsec">Tags de l\'équipe</div><div class="tgrow">' + cover + others + '</div></div>';
 }
 function sortFilterHtml(pool) {
@@ -3583,6 +3589,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.47', date: '31 décembre 2026', items: ['Fin de partie : chaque agent a une valeur, un seul chiffre qui compile jets, secours, soutiens, missions et grandes missions. 100 : le meilleur de la partie.', 'L\'agent de la partie de chaque joueur vient de cette valeur, avec son rang parmi tous les agents.', 'Image de victoire : la taille des agents suit leur valeur, pareille chez tous les joueurs.', 'Tableau : jets et secours séparés, total, soutiens donnés.', 'Ton équipe : on peut retirer les blessés des moyennes et des tags.', 'Projection : toutes les grandes missions de l\'acte sont affichées, on passe de l\'une à l\'autre en les touchant.', 'Endurant : ses deux premiers points de fatigue n\'ont pas d\'effet.'] },
   { v: '0.4.46', date: '31 décembre 2026', items: ['Les préparatifs +1 reviennent à leur difficulté d\'avant : deux ou trois cases, et la même difficulté que les autres préparatifs.'] },
   { v: '0.4.45', date: '31 décembre 2026', items: ['Un jet réussi à 42 % ou moins est toujours commenté, même de justesse ou en secours.'] },
   { v: '0.4.44', date: '31 décembre 2026', items: ['Deux voix pendant le match : le commentateur crie l\'action, l\'analyste donne les chiffres et le contexte. Chacun a son allure.', 'Ils ne parlent plus à chaque jet. Chaque moment a sa chance de déclencher une réplique, et jamais les deux en même temps.', 'De temps en temps, l\'un répond à l\'autre.', 'Nouveaux moments commentés : deux échecs de suite à haute chance, deux ou trois réussites de suite, une équipe qui revient d\'une réussite, un agent qu\'on n\'a pas vu depuis longtemps, une mission tendue, le dernier tour avant la grande mission, un Duo, l\'agent de la partie.', 'Plus de phrases, tirées de nos parties, dont celles du 30 décembre. Celles dont on doutait sont retirées.'] },
@@ -4241,7 +4248,7 @@ var PATCH_NOTES = [
     'Chaque acte est plus dur : un cran de difficulté et une étape de plus.' ] }
 ];
 var VERSION = PATCH_NOTES[0].v;
-var notesOpen = false, newer = '', galOpen = false, endSort = { k: '', dir: -1 };
+var notesOpen = false, newer = '', galOpen = false, endSort = { k: 'val', dir: -1 };
 /* Le numéro dans le coin : toujours là, seul ou à plusieurs. On le touche pour lire les notes.
    S'il existe une version plus récente en ligne, ou si l'hôte n'a pas la même, il le dit et propose de recharger. */
 function verHtml() {
@@ -5041,7 +5048,7 @@ function missionNo(m) {
 // Les signes posés sur un portrait, partout pareils : « + » blessé, « z » fatigué (en haut à droite), numéro de sa mission s'il est placé (en bas).
 function badgesHtml(a) {
   var at = missionOfAgent(G, a.id), am = at ? missionById(G, at) : null;
-  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? (function () { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); return '<span class="bdg tired" aria-label="Fatigué, moins ' + c + '">z−' + c + '</span>'; })() : '')) +
+  return (a.injured ? '<span class="bdg hurt" aria-label="Blessé">×</span>' : (a.fatigue ? (function () { var c = fatigueCost(G.cfg, build(a), fatiguePoints(a)); return '<span class="bdg tired" aria-label="Fatigué, moins ' + c + '">z' + fatNum(c) + '</span>'; })() : '')) +
     (am ? '<span class="plno' + (G.open === at ? ' cur' : '') + '">' + missionNo(am) + '</span>' : '');
 }
 /* Un agent dessiné avec son état, partout pareil : la photo, puis ses signes.
@@ -5329,7 +5336,7 @@ function stepHtml(st, phase, fresh, past, tale, m) {
   var cls = 'step ' + state + (past ? ' past' : ' live') + (r.fallback ? ' fb' : '') + (fresh ? (landed ? ' land' : ' new') : '');
   var die = landed ? String(r.roll) : '?', d2 = phase >= 1 ? diceHtml(r, !landed) : '<span class="d2"></span>';
   var need = '<span class="dneed"' + tip(tipLines('Cible ' + r.target, breakdownText(r.bd))) + '>' + sNum(a.stat, '≤ ' + r.target) + '</span>';
-  // Un Endurant paie la moitié : son tag est montré à côté, sinon « −1 » chez l'un et « −2 » chez l'autre ne s'explique pas.
+  // Le tag Endurant est montré à côté : sans lui, deux coûts différents pour la même fatigue ne s'expliquent pas.
   // La fatigue se voit pendant le test : celle que l'agent porte en arrivant, dès l'annonce ; puis la nouvelle valeur, grossie, si le test en ajoute.
   var fNow = landed && r.fatigueNow ? r.fatigueNow : (r.fatigueBefore || 0);
   var tired = G.cfg.fatigueOn && fNow ? (who && who.elements && build(who).flags.endurant ? plainPill(FLAGS.endurant.label, false, TIP.flag('endurant')) : '') + fatigueGain(who, r, landed) : '';
@@ -5525,7 +5532,7 @@ function bdShot(rec, label, phase, live, q, pg, i, n, skipped, tale) { // tale :
   var tags = ''; // pas les tags qu'il avait déjà : seulement ce que ce test change (fatigue, blessure), et le tag gagné a son bandeau
   if (!pend) {
     var gained = landed && rec.fatigueNow, fNow = gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue(fatigueCost(G.cfg, build(a), fNow))) + '>Fatigue <b>−' + fatigueCost(G.cfg, build(a), fNow) + '</b></span>' : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + 'Pas de fatigue</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
+    tags = (G.cfg.fatigueOn && fNow || landed && (rec.hurts || rec.spared) ? '<div class="bdtags bdfat">' + (G.cfg.fatigueOn && fNow ? '<span class="bdz' + (gained ? ' up' : '') + '"' + tip(TIP.fatigue(fatigueCost(G.cfg, build(a), fNow))) + '>Fatigue <b>' + fatNum(fatigueCost(G.cfg, build(a), fNow)) + '</b></span>' : '') + (landed && rec.spared === 'lien' ? '<span class="bdz spare"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + 'Pas de fatigue</span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<b class="fspare">' + (rec.spared === 'temeraire' ? 'pas de blessure' : 'pas de fatigue') + '</b>' : '') + (landed && rec.hurts ? injuredPill() : '') + '</div>' : '');
   }
   o += '<div class="bdps" style="right:' + R + 'px;bottom:' + BR + 'px;max-width:' + Math.round((b.w - L - R) * (small && !fb ? .47 : .56)) + 'px"' + (a.id ? ' data-act="info" data-id="' + a.id + '" role="button"' : '') + '>' + (pend ? '' : supCards(rec)) + (!pend && linkPart(rec.bd) ? '<span class="bdlk">' + lkIcon(LINKS[linkPart(rec.bd).k]) + '<span class="lkfs">' + linkFaces(linkPart(rec.bd)) + '</span><b>+' + linkPart(rec.bd).v + '</b></span>' : '') + owner + '<span class="bdnm"' + (pend ? '' : ' style="background:' + col + '"') + '>' + (pend ? esc(a.name) : bdName(a.name)) + '</span>' + tags + '</div>';
   if (landed) {
@@ -5725,7 +5732,9 @@ function introHtml() {
     return x.m !== m ? '' : '<button class="' + (k === at ? 'on' : '') + '" data-act="introGo" data-id="' + k + '" aria-label="' + esc(x.i < 0 ? m.title : m.nodes[x.i].label) + '"><img alt="" src="' + (x.i < 0 && ph ? 'img/plan/' + ph + '.webp' : scenePic(m.nodes[Math.max(0, x.i)])) + '"><i>' + (x.i < 0 ? STAR : x.i + 1) + '</i></button>';
   }).join('');
   return '<div class="intro" role="dialog" aria-modal="true" aria-label="Projection du plan"><div class="inroom"><img class="inbg" alt="" src="img/plan/ecran.webp">' +
-    '<div class="incard">' + bigPaper(m, true) + '</div>' +
+    // Toutes les grandes missions de l'acte sont là : celle qu'on regarde en entier, les autres se touchent.
+    '<div class="incard">' + all.filter(function (x) { return x.i < 0; }).map(function (x) {
+      return x.m === m ? bigPaper(m, true) : '<button class="inother" data-act="introGo" data-id="' + all.indexOf(x) + '">' + (BIG_PHOTO[x.m.title] ? '<img alt="" src="img/plan/' + BIG_PHOTO[x.m.title] + '.webp">' : '') + '<span class="wk">' + STAR + (x.m.last ? 'Coup final' : 'Grande mission') + '</span><b>' + esc(x.m.title) + '</b></button>'; }).join('') + '</div>' +
     '<div class="inscreen' + (nd ? '' : ' incover') + '"><img class="inslide" alt="" data-act="introNext" src="' + (!nd && ph ? 'img/plan/' + ph + '.webp' : scenePic(nd || m.nodes[0])) + '"><div class="intitle"><div class="inname"><small>' + (nd ? 'Étape ' + (s.i + 1) + ' sur ' + m.nodes.length : 'Le plan') + '</small>' + (nd ? esc(nd.label) : plural(m.nodes.length, 'étape', 'étapes')) + '</div>' +
     (nd ? '<div class="inways">' + wayChips(m, nd, s.i, 'or') + '</div>' : '') + '</div>' +
     '<button class="inarr prev" data-act="introPrev" aria-label="Diapo précédente"' + (at ? '' : ' disabled') + '>' + CHEV_LEFT + '</button><button class="inarr next" data-act="introNext" aria-label="' + (last ? 'Voir le mur' : 'Diapo suivante') + '">' + CHEV_RIGHT + '</button></div>' +
@@ -5765,7 +5774,7 @@ function mbShot(rec, label, phase, live, i, n, k, scene, skipped, tale) {
   var help = pend ? '' : supPills(rec, 'mbc') + (lk ? '<span class="mbc">' + lkIcon(LINKS[lk.k]) + linkFaces(lk) + '<b>+' + lk.v + '</b></span>' : '') ;
   var say = landed && tale && !mk.length ? '<span class="mbtale">' + tale + '</span>' : '', long = tale && tale.replace(/<[^>]*>/g, '').length > 46; if (!long) help += say;
   var gained = landed && rec.fatigueNow, fNow = pend || !G.cfg.fatigueOn ? 0 : gained ? rec.fatigueNow : (rec.fatigueBefore || 0);
-  var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue −' + fatigueCost(G.cfg, build(a), fNow) + '</span>' : '') +
+  var fate = (landed && rec.hurts ? '<span class="mbf">Blessé</span>' : '') + (fNow ? '<span class="mbf' + (gained ? ' up' : ' was') + '">Fatigue ' + fatNum(fatigueCost(G.cfg, build(a), fNow)) + '</span>' : '') +
     (landed && rec.spared === 'lien' ? '<span class="mbf ok"' + tip(tipLines(rec.pal.nom, 'Avec ' + rec.pal.name + ' : pas de fatigue')) + '>' + LINK_ICON + portrait({ n: rec.pal.n }) + '<s>z</s></span>' : '') + (landed && rec.spared && MARK_BY_ID[rec.spared] ? '<span class="mbf ok">' + (rec.spared === 'temeraire' ? 'Pas de blessure' : 'Pas de fatigue') + '</span>' : '');
   var owner = multi(G) && a.owner ? '<i class="mbo" style="background:' + playerColor(G, a.owner) + '">' + esc(playerInitial(G, a.owner)) + '</i>' : '';
   return '<section data-k="' + i + (fb ? 'f' : '') + '" class="mbp ' + cls + (fb ? ' fb' : '') + (skipped ? ' skip' : '') + '"' + (live ? ' id="livestep"' : '') + '><header class="mbh">' + (fb ? '<b class="mbsos">Secours !</b>' : (n > 1 ? '<b class="mbn">' + (i + 1) + '</b>' : '') + (label ? '<span class="mbl">' + esc(label) + '</span>' : '')) + '<span class="mba s-' + act.stat + '">' + aIcon(act.id) + '<span>' + esc(act.label) + '</span></span></header>' +
@@ -5984,7 +5993,7 @@ function sheetCard(a, big, mine) {
       '<div class="fstats">' + statsHtml(a) + '</div>' +
       '<div class="fslots"><span class="hudk">Emplacements</span>' + slotBar(used, tot, add) + '<span class="fslotk">' + slotsTxt + '</span></div>' +
       (state ? '<div class="fstates">' + state + '</div>' : '') +
-      (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : −' + fatigueCost(G.cfg, build(a), fatiguePoints(a)) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
+      (a.fatigue && !a.injured ? '<p class="fnote">Fatigue : ' + fatNum(fatigueCost(G.cfg, build(a), fatiguePoints(a))) + ' à tous ses tests. Une ronde sans mission l\'efface au complet.</p>' : '') +
       (a.injured ? '<p class="fnote">Blessé : ne part plus en mission jusqu\'à la fin de l\'acte.</p>' : '') + '</div>' +
     '<div class="flist">' + (rows || '<div class="small">Aucun tag.</div>') + linksOf(a.name).map(function (x) { return '<div class="frow"><div class="ftag"><span class="lkpill">' + lkIcon(x) + esc(x.nom) + '</span></div><div class="ffx"><span class="lkfaces"' + lkTip([x], a.name) + '>' + poolOf(x.who).filter(function (p) { return p.name !== a.name; }).sort(function (p, q) { return inCell(q) - inCell(p); }).map(function (p) { return '<span class="lkmate' + (inCell(p) ? ' in' : '') + '">' + portrait({ n: p.n }) + '</span>'; }).join('') + '</span>' + linkTxt(x) + '</div></div>'; }).join('') + duoNear(a) + angeNear(a) + (marks ? '<div class="fmarks">' + marks + '</div>' : '') + '</div></div>';
 }
@@ -6131,19 +6140,41 @@ function roundStats(G) {
 }
 function isDay(G, r) { return r === dayOf(G, actOf(G, r)); }
 function isActStart(G, r) { return r === actOf(G, r) * G.cfg.actLen + 1; }
-/* L'agent de la partie d'un joueur. */
-function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length >= 3 && x.good * 2 >= x.tests.length; }).sort(function (x, y) { return y.good / y.tests.length - x.good / x.tests.length || y.tests.length - x.tests.length; })[0]; }
-/* Tout ce qu'un agent a fait dans la partie. */
+/* La valeur d'un agent (Simon, 31 déc.) : un seul chiffre qui dit ce qu'il a apporté à la partie, et récompense l'implication.
+   - Les jets : les réussis, multipliés par la part de réussite. 20 jets à 75 % valent 11,3 ; 5 jets à 100 % en valent 5 ; 20 jets à 12 %, 0,3.
+   - Un secours réussi vaut un demi-point de plus (il sauve la mission) ; un soutien donné à un jet joué, un demi-point.
+   - Une mission réussie, un demi-point ; une grande mission réussie, deux points.
+   Affichée en percentile : la part des autres agents de la partie, tous joueurs confondus, qui valent moins que lui. */
+var VALUE = { save: .5, sup: .5, mission: .5, big: 2 };
 function agentStats(G) {
   var by = {}, list = [];
-  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, cost: 0, fb: 0, hurt: 0, missions: {} }; list.push(by[a.id]); });
+  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, main: 0, mainOk: 0, fb: 0, fbOk: 0, cost: 0, hurt: 0, sup: 0, missions: {}, won: 0, bigWon: 0 }; list.push(by[a.id]); });
   G.log.forEach(function (t) {
+    (t.sup || []).forEach(function (o) { if (by[o.id]) by[o.id].sup++; });
     var x = by[t.agentId]; if (!x) return;
+    var ok = t.outcome !== 'fail';
     x.tests.push(t); x.missions[t.mission] = true;
-    if (t.outcome !== 'fail') x.good++; if (t.outcome === 'cost') x.cost++; if (t.fallback) x.fb++; if (tookHurt(t)) x.hurt++;
+    if (ok) x.good++; if (t.outcome === 'cost') x.cost++; if (tookHurt(t)) x.hurt++;
+    if (t.fallback) { x.fb++; if (ok) x.fbOk++; } else { x.main++; if (ok) x.mainOk++; }
+  });
+  list.forEach(function (x) {
+    (x.a.log || []).forEach(function (e) { if (e.t === 'mission' && e.ok) { x.won++; if (e.big) x.bigWon++; } });
+    var n = x.tests.length;
+    x.val = (n ? x.good * x.good / n : 0) + x.fbOk * VALUE.save + x.sup * VALUE.sup + (x.won - x.bigWon) * VALUE.mission + x.bigWon * VALUE.big;
+  });
+  var N = list.length;
+  list.forEach(function (x) {
+    var less = list.filter(function (y) { return y.val < x.val - 1e-9; }).length;
+    x.rank = 1 + list.filter(function (y) { return y.val > x.val + 1e-9; }).length;
+    x.pc = N > 1 ? Math.round(100 * less / (N - 1)) : 100;
   });
   return list;
 }
+/* L'agent de la partie d'un joueur : sa plus haute valeur. Il peut être troisième au total. */
+function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length; }).sort(function (x, y) { return y.val - x.val; })[0]; }
+function rankText(x, N) { return (x.rank === 1 ? '1er' : x.rank + 'e') + ' sur ' + N; }
+/* Le chiffre de valeur : toujours la même boîte noire ; en jaune pour le meilleur de toute la partie. */
+function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines('Valeur ' + x.pc, 'Vaut plus que ' + x.pc + ' % des autres agents de la partie', 'Jets réussis, secours, soutiens, missions et grandes missions')) + '>' + x.pc + '</b>'; }
 var OUT_SHORT = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
 function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
 /* Sa pose de victoire : une image faite pour ça, une par personnage (img/pose/NN-win.webp). */
@@ -6152,14 +6183,14 @@ function heroSrc(a) { return POSES ? 'img/pose/' + (a.n < 10 ? '0' : '') + a.n +
 function playerStatsHtml(list) {
   if (!multi(G)) return '';
   return '<h2>Par joueur</h2><div class="pscards">' + playersOf(G).map(function (p) {
-    var l = list.filter(function (x) { return x.a.owner === p.id; }), t = { n: 0, good: 0, cost: 0, fb: 0, hurt: 0, want: 0 }, ms = {}, marks = 0;
-    l.forEach(function (x) { t.n += x.tests.length; t.good += x.good; t.cost += x.cost; t.fb += x.fb; t.hurt += x.hurt; marks += marksOf(x.a).length; x.tests.forEach(function (y) { t.want += chance(y.target); }); Object.keys(x.missions).forEach(function (m) { ms[m] = true; }); });
+    var l = list.filter(function (x) { return x.a.owner === p.id; }), t = { n: 0, good: 0, cost: 0, fb: 0, hurt: 0, want: 0, sup: 0 }, ms = {}, marks = 0;
+    l.forEach(function (x) { t.n += x.tests.length; t.good += x.good; t.cost += x.cost; t.fb += x.fb; t.hurt += x.hurt; t.sup += x.sup; marks += marksOf(x.a).length; x.tests.forEach(function (y) { t.want += chance(y.target); }); Object.keys(x.missions).forEach(function (m) { ms[m] = true; }); });
     var best = bestAgent(list, p.id);
     var f = function (k, v, c) { return '<div><b' + (c ? ' class="' + c + '"' : '') + '>' + v + '</b><span>' + k + '</span></div>'; };
     return '<section class="pscard" style="--pc:' + playerColor(G, p.id) + '"><header><i>' + esc(playerInitial(G, p.id)) + '</i><h3>' + esc(playerName(G, p.id)) + '</h3></header>' +
       '<div class="psbig"><b>' + (pctOf(t.good, t.n) || '–') + '</b><span>de jets réussis<br>chance moyenne : ' + (pctOf(t.want, t.n) || '–') + '</span></div>' +
-      '<div class="psfacts">' + f('Jets', t.n) + f('Missions', Object.keys(ms).length) + f('De justesse', t.cost, 's-warn') + f('Secours', t.fb) + f('Blessures', t.hurt, t.hurt ? 's-bad' : '') + f('Légendes', marks) + '</div>' +
-      (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + heroSrc(best.a) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + best.good + ' sur ' + best.tests.length + '</em></div></div>' : '') + '</section>';
+      '<div class="psfacts">' + f('Jets', t.n) + f('Missions', Object.keys(ms).length) + f('Soutiens', t.sup) + f('De justesse', t.cost, 's-warn') + f('Secours', t.fb) + f('Blessures', t.hurt, t.hurt ? 's-bad' : '') + f('Légendes', marks) + '</div>' +
+      (best ? '<div class="psbest"' + (best.a.n ? '' : ' data-no') + '>' + (best.a.n ? '<img alt="" src="' + heroSrc(best.a) + '">' : '') + '<div><span>Agent de la partie</span><b>' + esc(best.a.name) + '</b><em>' + valBox(best) + rankText(best, list.length) + ' dans la partie</em></div></div>' : '') + '</section>';
   }).join('') + '</div>';
 }
 /* Les silhouettes des poses de victoire : une grille de 32 sur 24, puis le centre de la tête et son sommet, en % de l'image. Sert à placer l'équipe sans cacher un visage. */
@@ -6173,7 +6204,7 @@ function winMask(n, win) {
 /* Place l'équipe dans une case de W sur H. crew : { n, t } où t, de 0 à 1, dit combien de jets. words : les boîtes du titre, en parts de la case.
    On part d'une photo d'équipe et on bouge les gens un à un tant que ça découvre des visages. Même équipe, même image. */
 function placeCrew(crew, W, H, words, win) {
-  var N = crew.length, k = Math.min(1, Math.pow((W > H ? 8 : 6) / N, .5)), seed = N, base = W > H ? [.6, .4] : [.4, .22], R = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  var N = crew.length, k = Math.min(1, Math.pow((W > H ? 8 : 6) / N, .5)), seed = N, base = W > H ? [.52, .52] : [.35, .3], R = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   var p = crew.map(function (c, i) { seed = (seed * 31 + c.n) % 2147483648; var h = (base[0] + base[1] * c.t) * k * H, side = i % 2 ? 1 : -1; return { m: winMask(c.n, win), h: h, w: h * 4 / 3, x: W * (.55 + side * Math.ceil(i / 2) * .8 / N), up: 0, z: N - i, t: c.t }; });
   var hit = function (q, x, y) { var u = Math.floor((x - q.x + q.w * q.m.cx) / q.w * 32), v = Math.floor((y - (H - q.up - q.h)) / q.h * 24); return u >= 0 && u < 32 && v >= 0 && v < 24 && q.m.b[v * 32 + u]; };
   var word = function (x, y) { return words.some(function (o) { return x > o[0] * W && x < o[2] * W && y > o[1] * H && y < o[3] * H; }); };
@@ -6186,7 +6217,7 @@ function placeCrew(crew, W, H, words, win) {
       }
       c += bad * bad * 3 + bad * 12; worst = Math.max(worst, bad);
       if (q.up > 2) for (a = 0; a < 9; a++) { x = q.x + (a - 4) * q.w * .06; y = H - q.up - 2; if (!hit(q, x, y - q.h * .03)) continue; no = false; for (j = 0; j < N && !no; j++) if (p[j].z > q.z && hit(p[j], x, y)) no = true; if (!no) c += 9; } // le bas coupé d'une image ne doit pas se voir
-      c += Math.abs(q.x / W - .55) * (4 + 26 * q.t) + q.up / H * 10 + (q.z < N * .5 ? q.t * 6 : 0);
+      c += Math.abs(q.x / W - .55) * (4 + 26 * q.t + 60 * Math.pow(q.t, 6)) + q.up / H * (10 + 20 * Math.pow(q.t, 6)) + (N - q.z) / N * 14 * q.t * q.t;
     }
     return { c: c, worst: worst };
   };
@@ -6207,18 +6238,18 @@ function endPanel() {
   if (!wallOn) return '<div class="endcall' + (G.won === true ? '' : ' lose') + '"><b>' + (G.won === true ? 'Victoire' : 'Défaite') + '</b><span>' + endLine() + '</span></div>';
   var last = G.log.filter(function (t) { return t.big || BIG_PHOTO[t.missionTitle]; }).pop() || G.log[G.log.length - 1], seen = {}, crew = [];
   if (last) G.log.forEach(function (t) { if (t.mission === last.mission && !seen[t.agentId]) { seen[t.agentId] = true; var a = agentById(G, t.agentId); if (a && a.n) crew.push(a); } });
-  // Toute l'équipe : la taille dit combien de jets chacun a lancés dans la partie. Le plus sollicité est au centre, devant.
+  // Toute l'équipe : la taille dit la valeur de chacun, calculée sur la partie, donc pareille chez tous les joueurs. Le meilleur est au centre, devant.
   var n = {}, ph = last && BIG_PHOTO[last.missionTitle], win = G.won === true, acts = ['discours', 'combat', 'negociation', 'analyse', 'piratage'];
-  G.log.forEach(function (t) { n[t.agentId] = (n[t.agentId] || 0) + 1; });
+  var vs = {}; agentStats(G).forEach(function (x) { vs[x.a.id] = x; n[x.a.id] = Math.round(x.val * 100) / 100; });
   crew = G.roster.filter(function (a) { return a.n; }).sort(function (x, y) { return (n[y.id] || 0) - (n[x.id] || 0); });
-  var hi = crew.length ? n[crew[0].id] || 0 : 1, lo = crew.length ? n[crew[crew.length - 1].id] || 0 : 0, sig = win + crew.map(function (a) { return a.n + '.' + (n[a.id] || 0); }).join();
+  var sig = win + crew.map(function (a) { return a.n + '.' + (n[a.id] || 0); }).join();
   if (!endCache[sig]) {
-    var cs = crew.map(function (a) { return { n: a.n, t: hi > lo ? ((n[a.id] || 0) - lo) / (hi - lo) : .5 }; });
+    var cs = crew.map(function (a) { return { n: a.n, t: vs[a.id].pc / 100 }; });
     endCache[sig] = [placeCrew(cs, 1256, 620, win ? [[.03, .05, .47, .37], [.04, .36, .28, .5]] : [[.03, .05, .44, .37], [.04, .36, .46, .5]], win), placeCrew(cs, 366, 500, [[0, 0, 1, .4]], win)];
   }
   var at = endCache[sig], v = function (o, s) { return '--l' + s + ':' + o.l.toFixed(1) + '%;--b' + s + ':' + o.b.toFixed(1) + '%;--h' + s + ':' + o.h.toFixed(1) + '%;--z' + s + ':' + o.z; };
   var folk = crew.map(function (a, i) {
-    return '<img alt="' + esc(a.name) + '" style="' + v(at[0][i], '') + ';' + v(at[1][i], 'm') + ';--d:' + Math.min(.8, i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, plural(n[a.id] || 0, 'jet lancé', 'jets lancés'))) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
+    return '<img alt="' + esc(a.name) + '" style="' + v(at[0][i], '') + ';' + v(at[1][i], 'm') + ';--d:' + Math.min(.8, i * .07).toFixed(2) + 's"' + tip(tipLines(a.name, 'Valeur ' + vs[a.id].pc, rankText(vs[a.id], G.roster.length) + ' dans la partie')) + ' src="' + (win ? heroSrc(a) : POSES ? poseSrc(a, { action: acts[i % 5], outcome: 'fail' }) : hdSrc(a)) + '">';
   }).join('');
   return '<div class="dhead epsr"><h2>Fin de la run</h2></div><div class="endpanel ' + (win ? 'win' : 'lose') + '">' + (ph ? '<img class="epbg" alt="" src="img/plan/' + ph + '.webp">' : '') + '<i class="eptint"></i><i class="epray"></i><div class="epcrew">' + folk + '</div>' +
     '<div class="epword"><b>' + (win ? 'Victoire' : 'Défaite') + '</b><span>' + (win ? 'Coup final réussi' : G.won === false ? 'Grande mission ratée, ronde ' + Math.min(G.round, G.cfg.rounds) : 'Partie arrêtée avant le coup final') + '</span></div></div>';
@@ -6229,11 +6260,12 @@ function viewEnd() {
   var fact = function (k, v) { return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
   // Un agent : une ligne qui s'ouvre sur tous ses tests.
   // Le tableau par agent se trie par ses en-têtes : un toucher trie, un second inverse.
-  var AGCOLS = [['name', 'Agent'], ['tests', 'Jets'], ['good', 'Réussis'], ['missions', 'Missions'], ['cost', 'De justesse'], ['fb', 'Secours'], ['hurt', 'Blessures']];
-  var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'tests' ? x.tests.length : k === 'good' ? (x.tests.length ? x.good / x.tests.length : -1) : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
-  var agList = agentStats(G);
+  var AGCOLS = [['name', 'Agent'], ['val', 'Valeur'], ['mainOk', 'Jets'], ['fbOk', 'Secours'], ['good', 'Total'], ['sup', 'Soutiens'], ['missions', 'Missions'], ['cost', 'De justesse'], ['hurt', 'Blessures']];
+  var agVal = function (x, k) { return k === 'name' ? x.a.name : k === 'missions' ? Object.keys(x.missions).length : x[k]; };
+  var agList = agentStats(G), BIGCOL = { mainOk: 1, fbOk: 1, sup: 1, missions: 1, cost: 1, hurt: 1 };
+  var of = function (ok, n, cls, sub) { return '<span class="agnum ' + (cls || '') + '">' + (n ? '<b>' + ok + '</b>/' + n + (sub ? '<small>' + sub + '</small>' : '') : '–') + '</span>'; };
   if (endSort.k) agList.sort(function (p, q) { var a = agVal(p, endSort.k), b = agVal(q, endSort.k); var c = typeof a === 'string' ? a.localeCompare(b, 'fr') : a - b; return endSort.dir * c; });
-  var agHead = '<span></span>' + AGCOLS.map(function (c) { var on = endSort.k === c[0]; return '<button class="agsort' + (on ? ' on' : '') + '" data-act="agsort" data-id="' + c[0] + '" aria-sort="' + (on ? (endSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (on ? (endSort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }).join('');
+  var agHead = '<span></span>' + AGCOLS.map(function (c) { var on = endSort.k === c[0]; return '<button class="agsort' + (BIGCOL[c[0]] ? ' wide' : '') + (on ? ' on' : '') + '" data-act="agsort" data-id="' + c[0] + '" aria-sort="' + (on ? (endSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (on ? (endSort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>'; }).join('');
   var agents = agList.map(function (x) {
     var n = x.tests.length;
     var rows = x.tests.map(function (t) {
@@ -6241,9 +6273,9 @@ function viewEnd() {
         '<td class="o-' + t.outcome + '"><b>' + t.roll + '</b></td><td class="o-' + t.outcome + '">' + OUT_SHORT[t.outcome] + (t.hurts ? ', blessé' : '') + '</td></tr>';
     }).join('');
     return '<details class="agrow"><summary>' + portrait(x.a, 'md') + '<span class="agwho"><span class="agname">' + esc(x.a.name) + '</span>' + miniStats(x.a) + tagsHtml(x.a, true) + '</span>' +
-      '<span class="agnum"><b>' + n + '</b></span><span class="agnum"><b>' + pctOf(x.good, n) + '</b></span><span class="agnum">' + Object.keys(x.missions).length + '</span>' +
-      '<span class="agnum">' + x.cost + '</span><span class="agnum">' + x.fb + '</span><span class="agnum">' + x.hurt + '</span></summary>' +
-      (n ? '<div class="tablebox"><table><tr><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
+      '<span class="agnum">' + valBox(x) + '</span>' + of(x.mainOk, x.main, 'wide') + of(x.fbOk, x.fb, 'wide') + of(x.good, n, '', pctOf(x.good, n)) + '<span class="agnum wide"><b>' + x.sup + '</b></span>' +
+      '<span class="agnum wide">' + Object.keys(x.missions).length + '</span><span class="agnum wide">' + x.cost + '</span><span class="agnum wide">' + x.hurt + '</span></summary>' +
+      '<p class="agmore">' + ['Jets : ' + x.mainOk + ' sur ' + x.main, 'Secours : ' + x.fbOk + ' sur ' + x.fb, 'Soutiens : ' + x.sup, 'Missions : ' + Object.keys(x.missions).length, 'De justesse : ' + x.cost, 'Blessures : ' + x.hurt].join(' · ') + '</p>' + (n ? '<div class="tablebox"><table><tr><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
   }).join('');
   var actions = Object.keys(s.byAction).map(function (k) {
     var x = s.byAction[k];
@@ -6261,7 +6293,7 @@ function viewEnd() {
     (rs.length > 1 ? '<h2>Ronde par ronde</h2><div class="charts">' +
       '<div class="chart"><h3>Cases jouées</h3><div class="chbox"><canvas id="ch-missions" role="img" aria-label="Cases réussies, sauvées au secours et perdues, par ronde"></canvas></div></div>' +
       '<div class="chart"><h3>Tests : chance visée et réussite réelle</h3><div class="chbox"><canvas id="ch-tests" role="img" aria-label="Chance moyenne visée et part des tests réussis, par ronde"></canvas></div></div></div>' : '') +
-    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Jets » compte chaque lancer, « Missions » chaque mission jouée.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
+    '<h2>Par agent</h2><p class="small">Touche un agent pour voir tous ses jets. « Valeur » compare chaque agent à tous ceux de la partie : 100 pour le meilleur.</p><div class="agtable"><div class="aghead">' + agHead + '</div>' + agents + '</div>' +
     '<h2>Par action</h2><div class="tablebox"><table><tr><th>Action</th><th>Tests</th><th>Réussis</th><th>Avec conséquence</th><th>Avec le tag</th></tr>' + actions + '</table></div>' +
     '<div class="row"><button class="btn" data-act="copyJson">Copier les données (JSON)</button><button class="btn ghost" data-act="copyCsv">Copier les tests (CSV)</button>' +
     '<button class="btn ghost" data-act="restart">Nouvelle partie</button></div>' +
@@ -6888,12 +6920,8 @@ function casterMissionStart(r) {
 }
 /* La dernière ronde de préparatifs avant la grande mission. */
 function casterLastPlan() { var d = dayOf(G, actOf(G, G.round)); for (var i = G.round + 1; i < d; i++) if (!isRecruitRound(G, i)) return false; return G.round < d; }
-/* L'agent qui a le plus porté la partie : beaucoup de jets réussis vaut mieux que peu de jets parfaits. Nommé seulement si l'écran de fin le montre aussi. */
-function casterMvp() {
-  var l = agentStats(G).filter ? agentStats(G) : [], val = function (x) { return x.tests.length ? x.good * x.good / x.tests.length : 0; };
-  var x = l.slice().sort(function (p, q) { return val(q) - val(p); })[0];
-  return x && x.tests.length >= 5 && bestAgent(l, ownerOf(x.a)) === x ? x.a.name : '';
-}
+/* Le meilleur de toute la partie, le même que sur l'écran de fin. */
+function casterMvp() { var x = agentStats(G).filter(function (y) { return y.rank === 1 && y.tests.length >= 5; })[0]; return x ? x.a.name : ''; }
 function casterTest(r, k) {
   var rec = r.steps[k].rec, odds = chance(rec.target), p = Math.round(odds * 100) + ' %', v = { a: rec.agent, p: p, act: rec.action, x: ACTION_BY_ID[rec.action] ? ACTION_BY_ID[rec.action].label.toLowerCase() : '', step: (r.plan && r.plan[rec.node - 1] || {}).label || '', f: rec.fatigueNow >= 2 ? String(rec.fatigueNow) : '' };
   v.is = { max: rec.target >= G.cfg.maxTarget, fatigue: !!rec.fatigueNow && rec.outcome === 'cost' && !rec.spared, tres: rec.fatigueNow >= 3, prevu: odds <= .42, jourj: !!r.mission.big, talent: !!rec.hasTag };
@@ -7378,6 +7406,7 @@ function onClick(e) {
   else if (act === 'dsort') { G.draftSort = G.draftSort === id ? '' : id; }
   else if (act === 'teamToggle') { G.teamOpen = !G.teamOpen; }
   else if (act === 'teamView') { teamView = id; }
+  else if (act === 'teamHurt') { teamHurt = id === '1'; }
   else if (act === 'whyToggle') { G.whyOpen = !G.whyOpen; }
   else if (act === 'sortToggle') { G.sortOpen = !G.sortOpen; }
   else if (act === 'dfilter') {
