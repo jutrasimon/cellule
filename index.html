@@ -3607,6 +3607,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.57', date: '31 décembre 2026', items: ['Les grandes missions suivantes restent cachées jusqu’à leur entrée en scène.'] },
   { v: '0.4.56', date: '31 décembre 2026', items: ['Le lien activé a son propre badge, séparé de celui de la crew.'] },
   { v: '0.4.55', date: '31 décembre 2026', items: ['Résolution : les tags gagnés sont sous la planche pour laisser le résultat du jet visible.'] },
   { v: '0.4.54', date: '31 décembre 2026', items: ['Cartes de préparatif : une icône sur le portrait indique quel agent reçoit du soutien.'] },
@@ -5880,22 +5881,24 @@ function viewResolve() {
     if (vi <= pos) {
       if (r.mission.big) after = '<div class="fxline ' + (r.success ? 'won' : 'lost') + '"><span>' + (r.success ? (r.mission.last && G.won === true && !G.results.some(function (x, xi) { return xi > ri && x.mission.big; }) ? 'Le coup final a réussi. La cellule a gagné.' : 'Grande mission réussie.') : (r.retry ? 'Ratée. On ne passe pas à la suite sans elle : la cellule la retente tout de suite, avec une équipe de relève. Ceux qui viennent d\'y aller n\'y retournent pas.' : 'La grande mission a échoué. La cellule est défaite.')) + '</span></div>';
     }
-    // Toutes les missions de la ronde sont là dès le début, avec leurs étapes en aperçu : on voit ce qui s'en vient.
-    // La mission qui se joue est mise en avant ; à son premier test, elle entre en scène (l'écran l'amène en haut, elle s'allume).
-    if (bdOk(r)) return bdHtml(r, ri, firstIdx, vi, pos, after, ti) + interHtml(r, ri); // une grande mission se révèle en planche de BD
+    // Les grandes missions à venir ne sont pas dessinées avant le temps de leur titre.
+    // L'index, lui, avance quand même : l'intermède et les commandes de lecture gardent leur place.
+    var inter = interHtml(r, ri);
+    if (r.mission.big && ti > pos) return inter;
+    if (bdOk(r)) return bdHtml(r, ri, firstIdx, vi, pos, after, ti) + inter; // une grande mission se révèle en planche de BD
     if (gain && subOk(r)) { var cp = prepGain(r.mission, r.effect); if (cp) gain = '<div class="bdgain' + (vi === pos ? ' new' : '') + '"><b>Gagné</b>' + cp + (forBig && forBig.title ? '<span>pour ' + STAR + esc(forBig.title) + '</span>' : '') + '</div>'; }
-    if (subOk(r)) return bdSubHtml(r, ri, firstIdx, vi, pos, gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : ''), forBig) + interHtml(r, ri);
+    if (subOk(r)) return bdSubHtml(r, ri, firstIdx, vi, pos, gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : ''), forBig) + inter;
     var onTitle = pos === ti, isLive = (started || onTitle) && vi > pos, entering = isLive && pos === (ti >= 0 ? ti : firstIdx) && !(G.rphase > 0);
     return '<div' + (isLive ? ' id="livemission" data-ri="' + ri + '"' : '') + ' class="mission' + (started || onTitle ? '' : ' soon') + (isLive ? ' live' + (entering ? ' entering' : '') : '') + (vi <= pos ? (r.success ? ' ok' : ' ko') : '') + (r.mission.big ? ' grande' : '') + '"><div class="mhead">' + kickerHtml(r.mission) + (forBig ? '<div class="rfor">' + esc(r.mission.place) + '</div>' : '') + '<div class="head"><h3 class="' + (forBig ? goalKind(r) : '') + '">' + esc(r.mission.title) + '</h3>' + verdict + '</div>' +
-      (r.mission.big ? '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' : goalGain(r)) + after + '</div>' + rows + gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : '') + '</div>' + interHtml(r, ri);
+      (r.mission.big ? '<div class="mdiff"' + tip(TIP.difficulte()) + '><span>Difficulté</span><span class="pips">' + pips(r.mission.diff) + '</span></div>' : goalGain(r)) + after + '</div>' + rows + gain + (vi <= pos && r.success ? linkWin(r) + (verdictMarks(r).length ? legCards(verdictMarks(r), vi === pos) : '') : '') + '</div>' + inter;
     function interHtml(r, ri) {
       var nx = G.results[ri + 1];
       if (!(r.mission.big && nx && nx.mission.big)) return '';
       var ii = idx++;
       if (ii > pos) return '';
       // L'intermède : la première grande mission a sa fin à elle, puis on annonce la suivante.
-      return '<div class="inter' + (ii === pos ? ' new' : '') + (r.success ? ' won' : ' lost') + '"><div class="interk">' + STAR + ' Grande mission ' + (ri + 1) + ' sur ' + G.results.filter(function (x) { return x.mission.big; }).length + '</div>' +
-        '<div class="intert">' + esc(r.mission.title) + (r.success ? ' : réussie!' : ' : ratée.') + '</div><div class="intern">Prochaine : <b>' + esc(nx.mission.title) + '</b></div></div>';
+      return '<div class="inter' + (ii === pos ? ' new' : '') + (r.success ? ' won' : ' lost') + '"><div class="interk">' + STAR + ' Grande mission ' + G.results.slice(0, ri + 1).filter(function (x) { return x.mission.big; }).length + ' sur ' + G.results.filter(function (x) { return x.mission.big; }).length + '</div>' +
+        '<div class="intert">' + esc(r.mission.title) + (r.success ? ' : réussie!' : ' : ratée.') + '</div><div class="intern">La prochaine grande mission va commencer.</div></div>';
     }
   }).join('');
   var head = '';
