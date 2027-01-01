@@ -605,7 +605,6 @@ button.ropt { cursor: pointer; } button.ropt:hover { opacity: 1; border-color: v
 .mx .mxid { flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; } .mx .mxname { font-size: 13px; text-align: left; }
 .mxlead.away .mxname, .mxlead.away .mxtags { opacity: .45; }
 .mxcells.away .mxc { opacity: .35; } /* placé ailleurs ou blessé : toute la ligne s'éteint, chiffres compris */
-html.bdmode .bxfx .retryk { color: var(--ink); }
 .mxlead.tried .portrait { filter: grayscale(1) brightness(.7); } .mxlead.tried :is(.mxname, .mxtags, .plst, .ministats) { opacity: .45; }
 .mxdone { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 18px; border: 2px solid #000; color: var(--muted); background: repeating-linear-gradient(-45deg, #14161a 0 12px, #20242a 12px 24px); font-size: 14px; } .mxdone b { padding: 4px 9px 6px; background: #0c1018; color: #fff; font: 900 21px/1 var(--display); text-transform: uppercase; white-space: nowrap; rotate: -2deg; } @media (max-width: 760px) { .mxdone { padding: 0 8px; } .mxdone b { font-size: 17px; } .mxdone span { display: none; } }
 .apic.here .portrait { outline: 2px solid var(--accent); outline-offset: -1px; } /* placé sur la mission ouverte : même cadre jaune partout */
@@ -720,7 +719,7 @@ html.dlgopen { overflow: hidden; }
 .tale { margin: 2px 0 8px 40px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .lg .lgbit { flex: 1 0 100%; margin: 4px 0 0; }
 .portrait.face { position: relative; } /* Une image réduite de plus de deux fois par le navigateur se dentelle : sous 32 px de large, la petite version (img/f/f.css, fait par facecss.py). */
-@media (min-width: 561px) { :is(.lg, .crewb, .slot, .sqwho, .lkmini, .lkpair, .lkpill, .lkfaces, .supbtn, .wsw, .wslot, .mxheld, .mbc, .mbf, .step.past, .agrow summary) .portrait.face { --fi: image-set(var(--fs, var(--fl)) 1x, var(--fm, var(--fl)) 2x); } :is(.bxs .slot, .mxwho .lkmini) .portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); } .lkbar .portrait.face { --fi: image-set(var(--fk, var(--fl)) 1x, var(--fl) 2x); } }
+@media (min-width: 561px) { :is(.lg, .crewb, .slot, .sqwho, .lkmini, .lkpair, .lkpill, .lkfaces, .supbtn, .wsw, .wslot, .mxheld, .mbc, .mbf, .rtf, .step.past, .agrow summary) .portrait.face { --fi: image-set(var(--fs, var(--fl)) 1x, var(--fm, var(--fl)) 2x); } :is(.bxs .slot, .mxwho .lkmini) .portrait.face { --fi: image-set(var(--fm, var(--fl)) 1x, var(--fl) 2x); } .lkbar .portrait.face { --fi: image-set(var(--fk, var(--fl)) 1x, var(--fl) 2x); } }
 .sqwho .portrait.face { position: absolute; } /* la pastille reste accrochée au coin de sa case (la règle du dessus la décrochait) */
 .pwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
 .owntag { position: absolute; right: 1px; bottom: 1px; z-index: 2; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 4px; background: var(--pc); color: #0d1117; font: 800 10px/15px var(--mono, monospace); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px var(--bg, #0d1117); pointer-events: none; }
@@ -928,7 +927,6 @@ html.bdmode .plall { border-color: #000; } html.bdmode .plall:hover { border-col
 /* Une seule ligne au-dessus du tableau : la chance, ce que les préparatifs ont changé, puis les liens à droite. */
 .modrow { display: flex; flex-wrap: wrap; gap: 8px; } .oddrow .lkrow { margin-left: auto; } .oddrow { justify-content: flex-start; } .oddrow .mxodds.off { display: none; }
 .coupon.mini { grid-template-columns: 38px auto; min-height: 42px; border-width: 2px; } .coupon.mini .gsign { font-size: 24px; border-right-width: 2px; } .coupon.mini .gtxt { gap: 1px; padding: 3px 12px 4px 9px; } .coupon.mini .gtxt small { font-size: 11.5px; } .coupon.mini .gmain { font-size: 17px; white-space: nowrap; }
-html.bdmode .bxfx .retryk { color: var(--ink); }
 /* Colonne étroite : la voie prise se lit à sa couleur pleine, le mot « Actif » n'apparaît que s'il a la place. */
 .bxways { container-type: inline-size; } @container (max-width: 178px) { .bxway em { display: none; } } @container (max-width: 124px) { .bxway:has(.nbonus) .ai { display: none; } .bxway { font-size: 12px; gap: 3px; padding: 0 3px; } .bxway .nbonus { padding: 0 4px; font-size: 11px; } }
 @media (min-width: 761px) and (max-width: 1240px) { .bx .bxs .slot.filled { grid-template-columns: 34px minmax(0, 1fr); gap: 0 5px; } .bx .bxs .slot .portrait { width: 34px; } .bx .bxs .slot .pct, html.bdmode .bx .bxs .slot .pct { font-size: 15px; } }
@@ -1055,7 +1053,8 @@ html.bdmode .bxfx .retryk { color: var(--ink); }
 .sqwant { position: relative; display: inline-flex; }
 .sqwant::after { content: "!"; position: absolute; right: -5px; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); color: #1a1405; font: 700 10px/13px var(--mono); text-align: center; }
 .sqwant .sq { box-shadow: 0 0 0 1.5px var(--accent); }
-.retryk { margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.retryk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 8px 0; padding: 5px 8px 5px 14px; background: #0d0f12; border: 3px solid #000; font-size: 14px; color: var(--muted); } .oddrow .retryk { margin: 0; }
+.retryk > b { margin-right: 6px; font: 900 24px/1 var(--display); text-transform: uppercase; color: #fff; } .rtf { display: flex; flex-wrap: wrap; gap: 4px; } .rtf i { display: block; } .rtf .portrait { display: block; width: 28px !important; height: 32px !important; margin: 0; border: 0 !important; border-radius: 0; background-color: #222a33; filter: grayscale(1) brightness(1.05); }
 .fnote { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
 /* Résolution : le titre de la mission est ce qu'on lit en premier. Jaune pour une grande mission, blanc et gros pour un préparatif. */
 .resolving .mission h3 { font-size: 22px; line-height: 1.05; }
@@ -1177,7 +1176,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .mx:not(.bd) { --hh: 63px; } .mx.forks:not(.bd) { --hh: 88px; } .mxc.taken { overflow: hidden; background: color-mix(in srgb, var(--pc) 13%, var(--panel)); border-color: color-mix(in srgb, var(--pc) 42%, transparent); } .mxc.taken.no { opacity: .55; } .mxghost { position: absolute; left: 50%; top: 0; width: 100%; height: 135%; translate: -50% 0; object-fit: cover; object-position: 50% 12%; opacity: .2; filter: grayscale(1); pointer-events: none; } .mxc > span, .mxc > small { position: relative; }
 @media (min-width: 900px) { .mx:not(.bd) { --hh: 73px; } .mx.forks:not(.bd) { --hh: 99px; } }
 .bx { padding: 10px; background: #fff; color: #000; box-shadow: 5px 7px 0 rgba(0, 0, 0, .55); }
-.bxfx { margin-bottom: 8px; } .bxfx .mods { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; color: #17573a; font-size: 13.5px; font-weight: 600; } .bxfx .mods .s-corps, .bxfx .mods .s-esprit, .bxfx .mods .s-ame { color: inherit; } .bxfx .retryk { margin: 4px 0 0; color: var(--ink); font-weight: 600; } .bxfx .coupon { display: inline-grid; min-width: 262px; }
+.bxfx { margin-bottom: 8px; } .bxfx .mods { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; color: #17573a; font-size: 13.5px; font-weight: 600; } .bxfx .mods .s-corps, .bxfx .mods .s-esprit, .bxfx .mods .s-ame { color: inherit; } .bxfx .coupon { display: inline-grid; min-width: 262px; }
 .mx.bd { --ph: 0px; --wh: 40px; --hh: calc(var(--ph) + var(--wh) + 72px); --rh: 70px; max-width: none; gap: 8px; } .mx.bd.pics { --ph: 104px; --wh: 30px; } .mx.bd.forks { --wh: 60px; } .mx.bd.many { --rh: 56px; }
 .mx.bd .mxleft { flex: 0 0 262px; max-width: 262px; gap: 6px; } /* Pas de défilement pour quelques pixels : les colonnes se serrent de 109 à 90 px. Sous 90, le tableau défile, et elles reprennent leur pleine largeur. */ .mx.bd .mxgrid { width: 100%; min-width: clamp(0px, calc((var(--n) * 90px - 100%) * 999), calc(var(--n) * 109px)); gap: 6px; } .mx.bd .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 220px)); gap: 6px; } .mx.bd.pics .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .mx.bd .mxcells.mxhead { align-items: stretch; }
 .bx .mxrwrap { flex: 1 1 auto; } .bx .mxrwrap::before { background: linear-gradient(90deg, #fff, transparent); } .bx .mxrwrap::after { background: linear-gradient(270deg, #fff, transparent); }
@@ -1715,7 +1714,7 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .mx.step .mxdone { padding: 0 8px; } .mx.step .mxdone > span { display: none; }
 .mx.step .mxid { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; } .mx.step .mxname { flex: 0 0 100%; } .mx.step .mxtags { display: none; } .mx.step .mxid { justify-content: flex-start; } .mx.step .mxid .plst { margin: 0; }
 .stbox .bxs { grid-template-rows: auto auto 62px !important; } .stbox .bxs, html.bdmode .stbox .bxs { border: 0; box-shadow: none; } .stbox .bxs .slot { height: 62px; } .stbox .bxs .supbtn { grid-row: 3; grid-column: 2; border-top: 0; border-left: 2px solid #000; } .stbox .bxs .ptstep { grid-row: 4; grid-column: 1 / -1; }
-.stview .cbig .state { position: absolute; right: 8px; top: 8px; margin: 0; padding: 4px 8px 5px; font-size: 12px; } .stview .cbig .state:not(.miss) { background: #0c1018; } .stbox .bxways { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .stbox .bxway { min-height: 40px; } .stbox .bxway + .bxway { border-top: 0; border-left: 2px solid #000; } .mx.step .mxc .rng { font-size: 14px; }
+.stview .cbig .state { position: absolute; right: 8px; top: 8px; margin: 0; padding: 4px 8px 5px; font-size: 12px; } .stview .cbig .state:not(.miss) { background: #eef1f4; color: #000; } .stbox .bxways { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .stbox .bxway { min-height: 40px; } .stbox .bxway + .bxway { border-top: 0; border-left: 2px solid #000; } .mx.step .mxc .rng { font-size: 14px; }
 @media (max-width: 760px) { .wrap:has(.stview) .footrow { position: sticky; bottom: 0; z-index: 30; margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, #1c1f24 30%); } }
 .stview { display: block; } .stview .hist { margin-top: 16px; }
 /* v0.4.23 : la bande des liens, au bas de la carte. À gauche la crew, à droite le petit lien. */
@@ -3658,6 +3657,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.77', date: '1er janvier 2027', items: ['Grande mission retentée : un vrai bandeau « Nouvelle tentative » avec le visage de ceux qui n\'y retournent pas, et plus d\'espace vide au-dessus du tableau.', 'Téléphone : « Prête » se lit sur la photo d\'une grande mission.'] },
   { v: '0.4.76', date: '1er janvier 2027', items: ['Tableau d\'une mission à plusieurs colonnes : le chiffre et les icônes de lien et de crew ne se touchent plus. Le chiffre en haut, les deux icônes dessous, de la même taille.'] },
   { v: '0.4.75', date: '1er janvier 2027', items: ['Grande mission ratée : à la tentative suivante, les actions des étapes déjà jouées restent visibles. Une étape jamais atteinte reste inconnue.', 'La ligne « Nouvelle tentative » est en blanc au lieu de rouge.'] },
   { v: '0.4.74', date: '1er janvier 2027', items: ['Plus difficile : par défaut, le talent seul s\'arrête à 83 % au lieu de 92 %. La crew, le soutien, le Duo et le bonus d\'un préparatif montent encore jusqu\'à 97 %. Une partie commencée garde son réglage.'] },
@@ -4678,9 +4678,13 @@ function sqHtml(nd, on) { return nd.alt ? '<span class="sqfork">' + sqOne(nd, on
 function kickerHtml(m) {
   if (!m.big) return '';
   var n = actCount(G);
-  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + retryLine();
+  return '<div class="kicker">' + STAR + (m.last ? 'Coup final' : 'Grande mission') + (n > 1 ? ' · Acte ' + (m.act + 1) + '/' + n : '') + '</div>' + retryLine(m);
 }
-function retryLine() { return G.retrying && G.phase === 'plan' ? '<div class="retryk">Nouvelle tentative, avec une équipe de relève : un agent qui l\'a ratée n\'y retourne pas</div>' : ''; }
+/* Une grande mission qu'on retente : un bandeau, et le visage de ceux qui n'y retournent pas. Sur ordinateur, il est sur la ligne de la chance de réussir, au-dessus du tableau. */
+function retryLine(m) {
+  var out = G.retrying && G.phase === 'plan' ? G.roster.filter(function (a) { return triedIt(G, m, a); }) : [];
+  return out.length ? '<div class="retryk"><b>Nouvelle tentative</b><span>N\'y retournent pas</span><span class="rtf">' + out.map(function (a) { return '<i' + tip(tipLines(a.name, a.injured ? 'Blessé' : 'A déjà raté cette mission')) + '>' + portrait({ n: a.n }) + '</i>'; }).join('') + '</span></div>' : '';
+}
 /* L'effet d'un préparatif, écrit pour l'écran : le nom d'une action garde son icône et sa couleur. */
 function fxWhat(fx, m) {
   var big = bigFor(G, m);
@@ -4756,9 +4760,9 @@ function heldByOther(m, i) { var h = agentById(G, G.assign[key(m.id, i)]); retur
 function assignComic(m) { return wallOn && window.innerWidth >= 900 && (!m.big || wallOk(m)); }
 function assignHtml(m) {
   var big = soloBig() === m;
-  if (big && wallOn && bdTall()) return '<div class="mxview stview">' + bigHead(m, stateHtml(m)) + retryLine() + matrixHtml(m) + actSummaryHtml(m.act) + '</div>';
+  if (big && wallOn && bdTall()) return '<div class="mxview stview">' + bigHead(m, stateHtml(m)) + retryLine(m) + matrixHtml(m) + actSummaryHtml(m.act) + '</div>';
   if (!assignComic(m)) return '<div class="mxview"><div class="missions">' + missionHtml(m, { mid: big ? actSummaryHtml(m.act) : '', mx: true }) + '</div>' + matrixHtml(m) + '</div>';
-  var top = m.big ? retryLine() : prepGain(m); // ce que les préparatifs ont changé est sur la ligne du dessus du tableau, avec les liens (modChips)
+  var top = m.big ? '' : prepGain(m); // ce que les préparatifs ont changé est sur la ligne du dessus du tableau, avec les liens (modChips)
   return '<div class="bx">' + (top ? '<div class="bxfx">' + top + '</div>' : '') + matrixHtml(m, true) + '</div>' + (big ? actSummaryHtml(m.act) : '');
 }
 /* La case titre, dans le coin du tableau : la photo du lieu, puis tout ce qui concerne la mission. */
@@ -4939,7 +4943,7 @@ function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif,
   // Deux colonnes : les cartes à gauche ne bougent pas ; à droite, les cases défilent de côté quand elles ne tiennent pas.
   // La position du défilement est gardée d'un toucher à l'autre (voir render).
   // En planche, la chance et les liens sont sur une ligne. Sans la planche, la chance va dans le coin vide du tableau, et les liens sous la grille : rien ne bouge sous le doigt.
-  return (comic && !pop ? '<div class="oddrow">' + oddsHtml(m) + modChips(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
+  return (comic && !pop ? '<div class="oddrow">' + (m.big && !step ? retryLine(m) : '') + oddsHtml(m) + modChips(m) + linkRow(m) + '</div>' : '') + (step ? stepStrip(m, selNi) + '<div class="stbox' + (m.big ? '' : ' prep') + '">' + assignStep(m, selNi, shown[selNi], true) + '</div>' : '') + '<div class="mx' + (step ? ' step' : '') + (G.cfg.points ? ' haspt' : '') + (G.cfg.support ? ' hassup' : '') + (forks ? ' forks' : '') + (comic ? ' bd' + (m.big ? ' pics' : '') + (rows.length > 7 ? ' many' : '') : '') + '" style="--n:' + n + '"><div class="mxleft">' + (comic ? assignTitle(m) : '<div class="mxlh">' + oddsHtml(m) + '</div>') + left.join('') + '</div>' +
     '<div class="mxrwrap"><div class="mxright" id="mxright"><div class="mxgrid"><div class="mxcells mxhead">' + headCells + '</div>' + right.join('') + '</div></div></div></div>' + asks + (step ? oddsHtml(m) : '') + (comic && !pop ? '' : linkRow(m)) + supBox(m) + (comic || step ? '' : ptList(m)) + whyHtml(m, selNi, rows, shown);
 }
 
