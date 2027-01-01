@@ -1174,7 +1174,7 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .bx { padding: 10px; background: #fff; color: #000; box-shadow: 5px 7px 0 rgba(0, 0, 0, .55); }
 .bxfx { margin-bottom: 8px; } .bxfx .mods { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; color: #17573a; font-size: 13.5px; font-weight: 600; } .bxfx .mods .s-corps, .bxfx .mods .s-esprit, .bxfx .mods .s-ame { color: inherit; } .bxfx .retryk { margin: 4px 0 0; color: #a3101f; font-weight: 600; } .bxfx .coupon { display: inline-grid; min-width: 262px; }
 .mx.bd { --ph: 0px; --wh: 40px; --hh: calc(var(--ph) + var(--wh) + 72px); --rh: 70px; max-width: none; gap: 8px; } .mx.bd.pics { --ph: 104px; --wh: 30px; } .mx.bd.forks { --wh: 60px; } .mx.bd.many { --rh: 56px; }
-.mx.bd .mxleft { flex: 0 0 262px; max-width: 262px; gap: 6px; } .mx.bd .mxgrid { width: 100%; min-width: calc(var(--n) * 109px); gap: 6px; } .mx.bd .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 220px)); gap: 6px; } .mx.bd.pics .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .mx.bd .mxcells.mxhead { align-items: stretch; }
+.mx.bd .mxleft { flex: 0 0 262px; max-width: 262px; gap: 6px; } /* Pas de défilement pour quelques pixels : les colonnes se serrent de 109 à 90 px. Sous 90, le tableau défile, et elles reprennent leur pleine largeur. */ .mx.bd .mxgrid { width: 100%; min-width: clamp(0px, calc((var(--n) * 90px - 100%) * 999), calc(var(--n) * 109px)); gap: 6px; } .mx.bd .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 220px)); gap: 6px; } .mx.bd.pics .mxcells { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .mx.bd .mxcells.mxhead { align-items: stretch; }
 .bx .mxrwrap { flex: 1 1 auto; } .bx .mxrwrap::before { background: linear-gradient(90deg, #fff, transparent); } .bx .mxrwrap::after { background: linear-gradient(270deg, #fff, transparent); }
 .bxt { position: relative; display: flex; align-items: flex-end; border: 3px solid #000; background: #59636d; overflow: hidden; } .bxt > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .bxt .wday { position: absolute; right: 9px; top: 9px; padding: 7px 11px 9px; font-size: 12.5px; } .bxt .wday b { margin-top: 4px; font-size: 19px; }
 .bxt .cbt { max-width: 100%; padding: 0 10px 8px; border-left: 0; } .bxt .cbt .wk { max-width: 226px; font-size: 12px; } .bxt .cbt > b { font-size: 23px; } .bxt .cbf { font-size: 13px; gap: 11px; } .bxt .cbf .bad { color: #a3101f; } .bxt .state { color: #2c343b; font-size: 12px; font-weight: 700; } .bxt .state.ok { padding: 2px 6px 3px; background: #000; color: var(--accent); } .bxt .state.bad { color: #a3101f; }
@@ -1708,6 +1708,18 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .lkbar .lkmini { flex: 1 1 auto; gap: 0; align-items: stretch; } .lkbar .lkcrew { gap: 7px; padding: 0 12px; } .lkbar .lkcrew .lkic.crew { width: 25px; height: 25px; } .lkbar .lkcrew b { font: 900 22px/1 var(--display); }
 .lkbar .lkmate { display: block; border-left: 2px solid #000; } .mxwho .lkcrew { display: inline-flex; align-items: center; gap: 3px; } .mxwho .lkcrew b { font: 900 16px/1 var(--display); } .lkpals { display: flex; align-items: center; gap: inherit; } .lkbar .lkpals { margin-left: auto; align-items: stretch; } .lkbar .lkcrew { display: flex; align-items: center; } .lkcrew, .lkpals { cursor: help; }
 .lkbar .lkmini .lkmate .portrait { width: 40px !important; height: 100% !important; border: 0 !important; border-radius: 0; } .lkbar .lkmini .lkmate.in .portrait { box-shadow: inset 0 0 0 3px var(--accent); }
+/* Colonne serrée (neuf étapes) : tout le contenu d'une case reste dans sa case. */
+.mx.bd .bxs { container: case / inline-size; } .slot .pct .u { font-style: normal; }
+/* Les titres d'étape : un bandeau de la même hauteur partout (headFit), la première ligne au même niveau. */
+.mx.bd.pics .mxhead .bxpic span { box-sizing: border-box; height: var(--th, auto); }
+/* La pastille du joueur est au bas du portrait, comme partout : jamais sur le chiffre. Une fourchette s'écrit plus petit ; avec un bonus de crew, le nom tient sur une ligne. */
+.mx.bd .bxs .slot .owntag { left: 33px; right: auto; top: auto; bottom: 4px; } .mx.bd .bxs .slot .pct .rg { font-size: 15px; letter-spacing: -.05em; } .mx.bd .bxs .slot .who:not(:nth-last-child(2)) { -webkit-line-clamp: 1; }
+.mx.bd .mx2 { container: voies / inline-size; } @container voies (max-width: 104px) { .mx.bd .mx2 .mxc.way { padding: 0 1px; gap: 2px; font-size: 14px; } .mx.bd .mx2 .way i { padding: 1px; } .mx.bd .mx2 .way i svg { width: 11px; height: 11px; } }
+@container case (max-width: 124px) {
+  .mx.bd .bxs .slot.filled, html.bdmode .mx.bd .bxs .slot.filled { grid-template-columns: 34px minmax(0, 1fr); gap: 0 5px; } .mx.bd .bxs .slot .portrait { width: 34px; } .mx.bd .bxs .slot .owntag { left: 23px; }
+  .mx.bd .bxs .slot .pct .u { display: none; }  .mx.bd .bxs .slot .who { font-size: 11px; }
+}
+@container case (max-width: 104px) { .mx.bd .bxway { font-size: 11.5px; padding: 0 2px; gap: 2px; } .mx.bd .bxway .ai { width: 12px; height: 12px; margin-right: 2px; } .mx.bd .bxway .nbonus { padding: 0 3px; font-size: 10.5px; height: 17px; margin: 0 0 0 2px; } .mx.bd .bxs .supbtn { font-size: 11.5px; } .mx.bd .bxway:has(.nbonus) { font-size: 10.5px; gap: 1px; } .mx.bd .bxs .slot .pct .rg { font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -3608,6 +3620,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.60', date: '1er janvier 2027', items: ['Tableau d\'une grande mission : plus de défilement pour quelques pixels. Les colonnes se serrent un peu, et le contenu de chaque case y reste.', 'Étapes : images de la même taille, titres sur la même ligne. La pastille du joueur est au bas du portrait, et une fourchette comme 28–83 ne déborde plus.'] },
   { v: '0.4.59', date: '1er janvier 2027', items: ['Visages des liens : les 80 revus un par un. Plus grands, recentrés, sur un fond sombre. Ceux que tu n\'as pas restent en gris, mais se distinguent du fond.'] },
   { v: '0.4.58', date: '1er janvier 2027', items: ['Assigner un agent qui donne du soutien demande confirmation avant de retirer son soutien.'] },
   { v: '0.4.57', date: '31 décembre 2026', items: ['Les grandes missions suivantes restent cachées jusqu’à leur entrée en scène.'] },
@@ -4572,7 +4585,7 @@ function slotHtml(m, i) {
     var a = agentById(G, aid), nd = m.nodes[i], bd = breakdown(G, a, action, m, false, nd);
     // La case d'un autre joueur ne se modifie pas : la toucher ouvre la fiche de son agent.
     return '<button class="slot filled' + (ownerOf(a) !== ME ? ' theirs' : '') + '" ' + (ownerOf(a) !== ME ? 'data-act="info" data-id="' + a.id + '"' : 'data-act="slot" data-mid="' + m.id + '" data-ni="' + i + '"') + tip(nd.hidden ? TIP.cachee() : tipLines(a.name + ' : ' + action.label, breakdownText(bd), multi(G) ? (ownerOf(a) === ME ? 'À toi' : 'À ' + playerName(G, ownerOf(a))) : '')) + '>' +
-      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? blindText(blindRange(a, m, i)) : pct(bd.target)) + '</span>' + slotLinks(linkPart(bd), pairHelp(G, a, m)) + '</button>';
+      portrait(a) + '<span class="who">' + esc(a.name) + '</span><span class="pct">' + (nd.hidden ? '<span class="rg">' + blindText(blindRange(a, m, i)) + '</span>' : pct(bd.target).replace(/\s*%$/, '<i class="u"> %</i>')) + '</span>' + slotLinks(linkPart(bd), pairHelp(G, a, m)) + '</button>';
   }
   var hk = key(m.id, i), asked = G.help && G.help[hk];
   // À plusieurs, une case vide peut appeler à l'aide : tout le monde la voit marquée sur la tuile de la mission.
@@ -6591,6 +6604,12 @@ function fitPics() {
   for (i = 0; i < l.length; i++) { var w = Math.max(l[i].clientWidth, l[i].clientHeight * .75) * d; if (w) todo.push([l[i], (PIC_W.filter(function (x) { return x[0] >= w * .95; })[0] || PIC_W[2])[1]]); }
   todo.forEach(function (t) { var s = t[1] + t[0].getAttribute('src').split('/').pop(); if (t[0].getAttribute('srcset') !== s) t[0].setAttribute('srcset', s); });
 }
+/* Le bandeau de titre le plus haut donne sa hauteur à tous : les images d'étape ont la même taille, les titres partent de la même ligne. */
+function headFit() {
+  var h = document.querySelector('.mx.bd.pics .mxhead'); if (!h) return; h.style.removeProperty('--th');
+  var m = 0, l = h.querySelectorAll('.bxpic span'); for (var i = 0; i < l.length; i++) m = Math.max(m, l[i].offsetHeight);
+  if (m) h.style.setProperty('--th', m + 'px');
+}
 function paint(out) {
   var app = document.getElementById('app'), view = [galOpen, galPick, galTab, G.phase, G.round, !!G.peek, G.sheet === true].join('|');
   if (lastHtml === null || view !== lastView || !app.firstChild) app.innerHTML = out;
@@ -6628,7 +6647,7 @@ function render() {
   if (out !== lastHtml) { paint(out); lastHtml = out; var fe = fid && document.getElementById(fid); if (fe) { fe.focus({ preventScroll: true }); fe.setSelectionRange(fpos, fpos); } }
   if (dlg && dlgFresh) { var dEl = document.querySelector('.dlg'); if (dEl && dEl.focus) { try { dEl.focus({ preventScroll: true }); } catch (e) { /* sans effet */ } } }
   dlgFresh = false;
-  fitPics(); bdCam(); markPop();
+  fitPics(); headFit(); bdCam(); markPop();
   if (G.phase === 'resolve' && !G.sheet && !G.peek && !revealPaused) keepLiveInView();
   var mxr2 = document.getElementById('mxright'); if (mxr2) mxr2.scrollLeft = mxOpen === (G && G.open) ? mxScroll : 0; // même mission : on reste où on était
   var pb2 = document.getElementById('popbody'); if (pb2) pb2.scrollTop = mxOpen === (G && G.open) ? pbScroll : 0;
@@ -7608,7 +7627,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointercancel', onTipUp);
   document.addEventListener('scroll', function (e) { if (!tipEl || e.target !== tipEl) hideTip(); }, true);
   document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'mxright') mxShade(); }, true);
-  window.addEventListener('resize', mxShade); window.addEventListener('resize', fitPics); window.addEventListener('resize', supPlace); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
+  window.addEventListener('resize', mxShade); window.addEventListener('resize', fitPics); window.addEventListener('resize', headFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(headFit); window.addEventListener('resize', supPlace); document.addEventListener('scroll', function (e) { if (!e.target || !e.target.classList || !e.target.classList.contains('supbox')) supPlace(); }, true);
   var wideWas = window.innerWidth >= 900; window.addEventListener('resize', function () { var w = window.innerWidth >= 900; if (w !== wideWas) { wideWas = w; if (G && G.open) render(); } }); // la planche d'attribution n'existe qu'en large
   window.addEventListener('resize', function () { if (G && G.phase === 'resolve') { render(); bdCam(true); } });
   document.addEventListener('contextmenu', function (e) { if (tipTarget(e) && (tipTimer || (tipEl && tipEl.classList.contains('on')))) e.preventDefault(); });
