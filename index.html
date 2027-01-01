@@ -1731,10 +1731,10 @@ html.bdmode .dcard { border: 3px solid #000; border-radius: 0; box-shadow: var(-
 .cbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; } .cbox { min-width: 0; padding: 14px 18px 4px; background: var(--panel); border: 3px solid #000; box-shadow: var(--sh); } .cbox h3 { margin: 0; font: 900 24px/1 var(--display); text-transform: uppercase; } .cbox p { margin: 5px 0 8px; font-size: 13px; color: var(--muted); }
 .cbrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .cbwho { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; } .cbwho .lkic { width: 20px; height: 20px; color: var(--accent); } .cbwho b { font: 800 19px/1.05 var(--display); text-transform: uppercase; } .cbrow .lkfaces { margin: 0; gap: 4px; } .cbrow .lkfaces .portrait { box-shadow: none !important; border-radius: 0; }
 .cbno { display: flex; flex-wrap: wrap; gap: 5px 16px; padding: 10px 0 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); } .cbno > span:first-child { color: var(--fine); } .cbno .cbwho { margin: 0; gap: 5px; } .cbno .cbwho .lkic { width: 15px; height: 15px; color: var(--muted); }
-.agpts { margin: 0; padding: 2px 10px 8px 26px; font-size: 14px; color: var(--muted); } .agpts b { margin-right: 6px; color: var(--ink); } .agtable .agrow:first-of-type summary { padding-top: 14px; }
+.agpts { display: grid; grid-template-columns: max-content max-content max-content; gap: 5px 18px; align-items: baseline; margin: 0; padding: 4px 10px 14px 26px; font-size: 14px; } .agpts i { font-style: normal; font-size: 13px; color: var(--muted); } .agpts b { text-align: right; font-family: var(--mono); } .agpts .tot { align-self: stretch; padding-top: 6px; border-top: 1px solid var(--line); margin-right: -18px; font-weight: 700; } .agpts b.tot { margin-right: 0; } .agtable .agrow:first-of-type summary { padding-top: 14px; }
 .cbfig { display: flex; gap: 14px; text-align: center; } .cbfig div { width: 66px; } .cbfig b { display: block; font: 900 26px/1 var(--display); } .cbfig span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.15; color: var(--muted); } .cbfig .hot b { color: var(--accent); }
 .note.fresh { margin: 0 -10px; padding: 8px 10px; border-left: 4px solid var(--accent); background: #1e2127; } .note.fresh ul { color: var(--ink); } .notesep { margin: 4px 0; padding-top: 10px; border-top: 2px solid var(--accent); font-size: 13px; color: var(--muted); } .notesep.top { border: 0; padding: 0; color: var(--accent); font-weight: 700; font-size: 15px; } .verchip .vnew { margin-left: 6px; padding: 1px 5px 2px; background: var(--accent); color: #000; font: 800 11px/1 var(--mono); }
-@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 30px 56px minmax(80px, 1fr) 42px 48px; gap: 0 7px; } .agrank { font-size: 22px; } .agrank small { font-size: 11px; } .agtable .aghead { padding: 10px 28px 8px 38px; } .agtable .aghead .rk { font-size: 0; } .agrow summary .portrait.md { width: 56px; height: 74px; } .agline { gap: 9px; margin: 3px 0 5px; } .agwho .agline .plst { gap: 6px; } .agline .lkcrew .lkic.crew { width: 16px; height: 16px; } .agline .lkcrew b { font-size: 16px; } .agwho .pills .pill:not(:has(svg)) .pl { display: inline; } .agpts { padding-left: 20px; } .agslots { flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 12px; } .cbrow { grid-template-columns: minmax(0, 1fr); } .cbfig { text-align: left; } .cbox { padding: 12px 14px 2px; } }
+@media (max-width: 720px) { .aghead, .agrow summary { grid-template-columns: 30px 56px minmax(80px, 1fr) 42px 48px; gap: 0 7px; } .agrank { font-size: 22px; } .agrank small { font-size: 11px; } .agtable .aghead { padding: 10px 28px 8px 38px; } .agtable .aghead .rk { font-size: 0; } .agrow summary .portrait.md { width: 56px; height: 74px; } .agline { gap: 9px; margin: 3px 0 5px; } .agwho .agline .plst { gap: 6px; } .agline .lkcrew .lkic.crew { width: 16px; height: 16px; } .agline .lkcrew b { font-size: 16px; } .agwho .pills .pill:not(:has(svg)) .pl { display: inline; } .agpts { grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 5px 10px; padding-left: 12px; font-size: 13px; } .agpts i { font-size: 12px; } .agpts .tot { margin-right: -10px; } .agslots { flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 12px; } .cbrow { grid-template-columns: minmax(0, 1fr); } .cbfig { text-align: left; } .cbox { padding: 12px 14px 2px; } }
 </style>
 </head>
 <body>
@@ -3640,6 +3640,7 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.68', date: '1er janvier 2027', items: ['Écran de fin : la valeur d\'un agent montre tout son calcul, ligne par ligne (combien de fois, et ce que ça vaut), au survol du chiffre et en ouvrant l\'agent.'] },
   { v: '0.4.67', date: '1er janvier 2027', items: ['Écran de fin : un soutien vaut 1 point au lieu de 0,5 dans la valeur d\'un agent.'] },
   { v: '0.4.66', date: '1er janvier 2027', items: ['Choix d\'un soutien : « Fatigué » et « Libre » ne sont plus écrits sous les noms, ça ne change rien au soutien.'] },
   { v: '0.4.65', date: '1er janvier 2027', items: ['Un tag légendaire gagné pendant un test s\'affiche sur la case, empilé avec la crew, le nom et la fatigue de l\'agent. Il n\'est plus sous la planche.'] },
@@ -6240,26 +6241,32 @@ function isActStart(G, r) { return r === actOf(G, r) * G.cfg.actLen + 1; }
 /* La valeur d'un agent : tout ce qu'il a fait dans la partie, en points (Simon, 31 déc. et 1er janv.).
    - Les jets : chaque jet réussi vaut 1 point, 1,5 dans une grande mission, et 0,25 de plus sans le savoir-faire. Le total est multiplié par sa part de réussite : 20 jets à 75 % battent 5 jets à 100 %.
    - Un secours réussi : 0,5. Chaque point de soutien donné à un jet joué : 1 (Simon, 1er janv. ; l'Ange gardien et le Bras droit en donnent plus). Une mission réussie : 0,5 ; une grande : 2.
-   - La diversité : 0,5 par action différente réussie, après la première.
+   - Autres actions réussies : 0,5 par action différente (Combat, Analyse…), après la première.
    Affichée sur 100, en proportion du meilleur de la partie. Deux agents n'ont jamais le même chiffre, sauf 0 : n'avoir rien réussi. */
 var VALUE = { big: .5, off: .25, save: .5, sup: 1, mission: .5, bigWin: 2, act: .5 };
 function bigTest(t) { return !!t.big || (G.history || []).some(function (h) { return h.big && h.title === t.missionTitle && h.round === t.round; }); }
 function agentStats(G) {
   var by = {}, list = [];
-  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, main: 0, mainOk: 0, fb: 0, fbOk: 0, cost: 0, hurt: 0, sup: 0, supPts: 0, missions: {}, won: 0, bigWon: 0, w: 0, acts: {} }; list.push(by[a.id]); });
+  G.roster.forEach(function (a) { by[a.id] = { a: a, tests: [], good: 0, main: 0, mainOk: 0, fb: 0, fbOk: 0, cost: 0, hurt: 0, sup: 0, supPts: 0, missions: {}, won: 0, bigWon: 0, inBig: 0, noTag: 0, acts: {} }; list.push(by[a.id]); });
   G.log.forEach(function (t) {
     (t.sup || []).forEach(function (o) { if (by[o.id]) { by[o.id].sup++; by[o.id].supPts += o.v || 1; } });
     var x = by[t.agentId]; if (!x) return;
     var ok = t.outcome !== 'fail';
     x.tests.push(t); x.missions[t.mission] = true;
-    if (ok) { x.good++; x.acts[t.action] = true; x.w += 1 + (bigTest(t) ? VALUE.big : 0) + (t.hasTag ? 0 : VALUE.off); }
+    if (ok) { x.good++; x.acts[t.action] = true; if (bigTest(t)) x.inBig++; if (!t.hasTag) x.noTag++; }
     if (t.outcome === 'cost') x.cost++; if (tookHurt(t)) x.hurt++;
     if (t.fallback) { x.fb++; if (ok) x.fbOk++; } else { x.main++; if (ok) x.mainOk++; }
   });
   list.forEach(function (x) {
     (x.a.log || []).forEach(function (e) { if (e.t === 'mission' && e.ok) { x.won++; if (e.big) x.bigWon++; } });
     var n = x.tests.length;
-    x.pts = [['Jets réussis', n ? x.w * x.good / n : 0], ['Secours réussis', x.fbOk * VALUE.save], ['Soutiens', x.supPts * VALUE.sup], ['Missions', (x.won - x.bigWon) * VALUE.mission], ['Grandes missions', x.bigWon * VALUE.bigWin], ['Actions variées', Math.max(0, Object.keys(x.acts).length - 1) * VALUE.act]];
+    // Chaque ligne : quoi, combien de fois, ce que ça vaut. Le même détail sert à l'infobulle et à la fiche ouverte.
+    var by1 = function (k, name, v) { return [name, k * v, k + ' × ' + num2(v)]; }, more = Math.max(0, Object.keys(x.acts).length - 1);
+    x.pts = [by1(x.good, 'Jets réussis', 1), by1(x.inBig, 'Réussis en grande mission', VALUE.big), by1(x.noTag, 'Réussis sans le savoir-faire', VALUE.off)];
+    var w = x.pts.reduce(function (t, y) { return t + y[1]; }, 0), miss = n - x.good;
+    x.pts.push(['Jets ratés', miss ? w * x.good / n - w : 0, miss + ' sur ' + n + ', −' + Math.round(100 * miss / n) + ' %'],
+      by1(x.fbOk, 'Secours réussis', VALUE.save), by1(x.supPts, 'Points de soutien', VALUE.sup), by1(x.won - x.bigWon, 'Missions réussies', VALUE.mission), by1(x.bigWon, 'Grandes missions réussies', VALUE.bigWin), by1(more, 'Autres actions réussies', VALUE.act));
+    x.pts = x.pts.filter(function (y) { return y[1]; });
     x.val = x.pts.reduce(function (t, y) { return t + y[1]; }, 0);
   });
   // À égalité de points : le plus de grandes missions, puis de jets réussis, puis le moins de jets de justesse. Le même ordre chez tous les joueurs.
@@ -6271,9 +6278,10 @@ function agentStats(G) {
 /* L'agent de la partie d'un joueur : sa plus haute valeur. Il peut être troisième au total. */
 function bestAgent(list, pid) { return list.filter(function (x) { return x.a.owner === pid && x.tests.length; }).sort(function (x, y) { return x.rank - y.rank; })[0]; }
 function rankText(x, N) { return (x.rank === 1 ? '1er' : x.rank + 'e') + ' sur ' + N; }
-function num1(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
 /* Le chiffre de valeur : toujours la même boîte noire ; en jaune pour le meilleur de toute la partie. */
-function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines.apply(null, ['Valeur ' + x.pc + ' : ' + num1(x.val) + ' points'].concat(x.pts.filter(function (y) { return y[1]; }).map(function (y) { return y[0] + ' : ' + num1(y[1]); })))) + '>' + x.pc + '</b>'; }
+function num2(v) { return String(Math.round(Math.abs(v) * 100) / 100).replace('.', ','); }
+function ptSign(v) { return (v < 0 ? '−' : '') + num2(v); }
+function valBox(x) { return '<b class="agval' + (x.rank === 1 ? ' top' : '') + '"' + tip(tipLines.apply(null, ['Valeur ' + x.pc + ' : ' + num2(x.val) + ' points'].concat(x.pts.map(function (y) { return y[0] + ' : ' + ptSign(y[1]) + ' (' + y[2] + ')'; })))) + '>' + x.pc + '</b>'; }
 var OUT_SHORT = { success: 'Réussite', cost: 'De justesse', fail: 'Raté' };
 function pctOf(n, d) { return d ? Math.round(100 * n / d) + ' %' : ''; }
 /* Sa pose de victoire : une image faite pour ça, une par personnage (img/pose/NN-win.webp). */
@@ -6402,7 +6410,7 @@ function viewEnd() {
     return '<details class="agrow" data-k="ag' + x.a.id + '"><summary><b class="agrank' + (x.rank === 1 ? ' first' : '') + '">' + x.rank + '<small>' + (x.rank === 1 ? 'er' : 'e') + '</small></b>' + portrait(x.a, 'md') + '<span class="agwho"><span class="agname">' + esc(x.a.name) + '</span><span class="agline">' + miniStats(x.a) + crewCount(x.a) + '</span>' + tagsHtml(x.a, true) + slotsLeft(x.a) + '</span>' +
       '<span class="agnum">' + valBox(x) + '</span>' + of(x.mainOk, x.main, 'wide') + of(x.fbOk, x.fb, 'wide') + of(x.good, n, '', pctOf(x.good, n)) + '<span class="agnum wide">' + (x.sup ? '<b>' + x.sup + '</b><small>' + plural(x.supPts, 'point', 'points') + '</small>' : '–') + '</span>' +
       '<span class="agnum wide">' + Object.keys(x.missions).length + '</span><span class="agnum wide">' + x.cost + '</span><span class="agnum wide">' + x.hurt + '</span></summary>' +
-      '<p class="agpts"><b>' + num1(x.val) + ' points</b> ' + x.pts.filter(function (y) { return y[1]; }).map(function (y) { return y[0] + ' ' + num1(y[1]); }).join(' · ') + '</p>' +
+      '<div class="agpts">' + x.pts.map(function (y) { return '<span>' + y[0] + '</span><i>' + y[2] + '</i><b>' + ptSign(y[1]) + '</b>'; }).join('') + '<span class="tot">Total</span><i class="tot"></i><b class="tot">' + num2(x.val) + '</b></div>' +
       '<p class="agmore">' + ['Jets : ' + x.mainOk + ' sur ' + x.main, 'Secours : ' + x.fbOk + ' sur ' + x.fb, 'Soutiens : ' + x.sup + (x.sup ? ' (' + plural(x.supPts, 'point', 'points') + ')' : ''), 'Missions : ' + Object.keys(x.missions).length, 'De justesse : ' + x.cost, 'Blessures : ' + x.hurt].join(' · ') + '</p>' + (n ? '<div class="tablebox"><table><tr><th>Acte</th><th>Ronde</th><th>Mission</th><th>Action</th><th>Cible</th><th>Chance</th><th>Dé</th><th>Issue</th></tr>' + rows + '</table></div>' : '') + '</details>';
   }).join('');
   var actions = Object.keys(s.byAction).map(function (k) {
