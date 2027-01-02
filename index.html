@@ -1220,15 +1220,17 @@ button.tlan { background: none; border: 0; border-right: 1px solid var(--line); 
 .mx.bd .mxstar { color: #000; } .mx.bd .mxstar svg { width: 11px; height: 11px; } .popbody > .bx { box-shadow: none; }
 .norec { display: grid; gap: 10px; min-height: 84px; align-content: start; } .norec p { margin: 0; } .btn.danger { background: var(--bad); border-color: var(--bad); color: #000; }
 .boss { margin: 0 0 14px; background: #0d0f12; border: 4px solid #000; } .bossw { position: relative; display: flex; align-items: flex-end; height: 210px; overflow: hidden; background: #000; }
-.bossw img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; } .bossw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .82), rgba(0, 0, 0, .1) 62%); }
-.bosst { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; } .bossn { color: #fff; font: 900 50px/.92 var(--display); text-transform: uppercase; }
+.bossw img { position: absolute; top: 0; left: 30%; width: 70%; height: 100%; object-fit: cover; object-position: 50% 24%; } .bossw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, 0) 52%); }
+.bosst { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; } .bossn { text-shadow: 0 0 2px #000, 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 3px 10px #000; color: #fff; font: 900 50px/.92 var(--display); text-transform: uppercase; }
 .bossr, .inrule { background: var(--accent); color: #000; border: 3px solid #000; padding: 7px 14px 9px; font: 800 24px/1.05 var(--display); text-transform: uppercase; } .bossr b, .inrule b { font-size: 1.45em; } .bossr sup, .inrule sup { font-size: .5em; } .boss.down .bossr { background: #e9ecf1; } .boss.down .bossw img { filter: brightness(.5); }
 .infoe .intitle { bottom: calc(24 * var(--u)); } .inrule { margin-top: auto; font-size: max(18px, calc(32 * var(--u))); } .infoe .inslide { object-position: 50% 24%; }
 .bossf { padding: 12px 14px 14px; } .bossk { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--muted); font-size: 14.5px; } .bossk b { color: #fff; font: 800 24px/1 var(--display); text-transform: uppercase; } .fileic { width: 34px; flex: none; } .bossdone { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .g-boss, html.bdmode .g-boss { --gb: #0d0f12; --gt: #fff; --gs: var(--accent); } .g-boss .gsign .fileic { display: block; width: 32px; margin: auto; } .g-boss .gsign:has(.fileic), html.bdmode .g-boss .gsign:has(.fileic) { background: #2a2f38; }
 .fxline .k-boss, .litefx.k-boss { color: var(--accent); }
+.bstep { display: inline-block; padding: 2px 5px 3px; border: 2px solid #000; background: #fff; color: #000; font: 900 14px/1 var(--mono); font-style: normal; } .bstep.fat { background: var(--bad); } .bstep small { font: inherit; margin-left: 2px; }
+.bxpic { position: relative; } .bxpic .bstep { position: absolute; z-index: 2; right: 3px; top: 3px; } .stt { position: relative; } .stt .bstep { position: absolute; z-index: 2; right: -2px; top: -9px; padding: 1px 3px 2px; font-size: 11px; } .wst { position: relative; } .wst .bstep { position: absolute; z-index: 2; right: 4px; top: 30px; } .cst .bstep { padding: 1px 3px 2px; font-size: 11px; }
 .lkone.cut b { color: #8a929e; text-decoration: line-through; } .mxlk .mxcut, .mxlk .mxcut .lkic { color: #8a929e; } .mxlk .mxcut { text-decoration: line-through; text-decoration-thickness: 2px; } .mxc.on .mxcut, .mxc.on .mxcut .lkic { color: #6b5a14; }
-@media (max-width: 760px) { .bossw { height: 180px; } .bosst { padding: 12px; gap: 8px; } .bossn { font-size: 36px; } .bossr { font-size: 18px; } .inrule { margin-right: 52px; } .stview > .g-boss { margin: 8px 0; } .bossk { flex-wrap: wrap; gap: 6px 10px; } .bossk span { flex: 1 1 100%; } .bossf { padding: 10px; } }
+@media (max-width: 760px) { .bossw { height: 180px; } .bosst { padding: 12px; gap: 8px; } .bossn { font-size: 36px; } .bossr { font-size: 18px; } .inrule { margin-right: 52px; } .stview .cbig .cbt > b { max-width: calc(100% - 84px); } .stview > .g-boss { margin: 8px 0; } .bossk { flex-wrap: wrap; gap: 6px 10px; } .bossk span { flex: 1 1 100%; } .bossf { padding: 10px; } }
 .coupon { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 54px; border: 3px solid #000; background: var(--gb); color: var(--gt); text-align: left; }
 .gsign { display: grid; place-items: center; background: var(--sb); color: var(--sc); border-right: 3px solid #000; font: 900 33px/1 var(--display); letter-spacing: -.01em; } .gtxt { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 5px 8px 6px 9px; } .gtxt small { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; font-size: 12px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
 .gmain { font: 800 17px/1.02 var(--display); text-transform: uppercase; text-wrap: balance; } .gtxt small .s-corps, .gtxt small .s-esprit, .gtxt small .s-ame { padding: 1px 5px 2px; background: #0c1018; } .gtxt small .ai { width: 12px; height: 12px; margin-right: 3px; }
@@ -1819,7 +1821,7 @@ var DEFAULTS = {
   diffGrow: 1,       // cases de plus à chaque acte pour ce préparatif : 4, 5, 6
   prepGrow: 1,       // préparatifs de plus à chaque acte : 12, 13, 14. Ce sont des repérages, la grande mission ayant une étape de plus à dévoiler
   prepRound: 4,      // préparatifs offerts au moins à chaque ronde de préparatifs ; plus s'il en faut pour vider le paquet de l'acte
-  boss: 1,           // le dernier acte d'une partie à trois actes se joue contre un boss (0 : sans)
+  boss: 1,           // le dernier acte d'une partie à trois actes se joue contre un boss : 1 au hasard, 2 le Banquier, 3 la Commissaire, 4 le Général, 0 sans
   bossDiff: 3,       // difficulté d'un Dossier
   maxTable: 13,      // missions sur la table, grande mission comprise
   rosterSize: 5,     // agents draftés au départ (6 jusqu'à la v0.3.25 ; 5 pour durcir le jeu, décision de Simon)
@@ -2033,7 +2035,11 @@ var PLAN_ACTS = {
   'fausse-alerte': ['PD', 'SD', 'SN', 'CS', 'AD', 'PA', 'CN', 'NP', 'CA'],
   taupe: ['NS', 'DN', 'AD', 'PA', 'SC', 'CP', 'DA', 'PC', 'SN'],
   banquier: ['AD', 'NS', 'DS', 'CP', 'PA', 'PD', 'NC', 'NC', 'SA'],
-  monnaie: ['CS', 'DN', 'DP', 'PC', 'AD', 'AP', 'NS', 'CN', 'SA']
+  monnaie: ['CS', 'DN', 'DP', 'PC', 'AD', 'AP', 'NS', 'CN', 'SA'],
+  commissaire: ['DP', 'DN', 'SD', 'PA', 'NS', 'CP', 'CA', 'NA', 'SC'],
+  proces: ['DA', 'SD', 'PC', 'DP', 'AP', 'NA', 'CN', 'CS', 'SN'],
+  general: ['DN', 'PC', 'PD', 'SN', 'CD', 'CS', 'PA', 'AN', 'SA'],
+  aerodrome: ['DP', 'DC', 'PC', 'PD', 'AN', 'SN', 'CA', 'NS', 'SA']
 };
 var ACT_LETTER = { C: 'combat', D: 'discretion', P: 'piratage', A: 'analyse', S: 'discours', N: 'negociation' };
 function planIdx(plan, n) {
@@ -2048,15 +2054,33 @@ function planActs(plan, n) { return planIdx(plan, n).map(function (i) { return P
    Une seule règle, portée par un chiffre. Chaque Dossier réussi le baisse. À 0, la règle est tombée (Simon, 1er janv.).
    plans : les grandes missions contre lui, une par joueur ; la dernière étape se joue contre lui. files : ses Dossiers, deux par joueur, un de 3 cases puis un de 4. */
 var BOSSES = {
-  banquier: { nom: 'Le Banquier', pic: 'img/boss/banquier.webp', court: 'Bonus de crew annulés',
+  banquier: { nom: 'Le Banquier', pic: 'img/boss/banquier.webp', pos: 17, court: 'Bonus de crew annulés',
     regle: function (n) { return n > 1 ? 'Les <b>' + n + '</b> premiers bonus de crew ne comptent pas' : n ? 'Le <b>1<sup>er</sup></b> bonus de crew ne compte pas' : 'Sa règle est tombée : tous les bonus de crew comptent'; },
     plans: [
       { id: 'banquier', lieu: 'Banque centrale', opt: [2, 4], steps: ['Suivre l\'argent', 'Retourner le comptable', 'S\'inviter au gala', 'Ouvrir la salle des coffres', 'Bloquer les virements', 'Vider les comptes', 'Renvoyer ses gardes privés', 'Refuser son offre', 'Faire tomber le Banquier'] },
       { id: 'monnaie', lieu: 'Hôtel des monnaies', opt: [2, 4], steps: ['Arrêter le fourgon blindé', 'Prendre la place du convoyeur', 'Passer les grilles', 'Arrêter les presses', 'Fouiller son bureau', 'Trouver les faux billets', 'Retourner le contremaître', 'Barrer sa sortie', 'Faire tomber le Banquier'] }
     ],
-    files: [['Photographier le grand livre', 'DAP'], ['Faire parler la caissière', 'NSAD'], ['Forcer son coffre privé', 'CPD'], ['Piéger un gros client', 'SNCA'], ['Copier ses relevés', 'PAD'], ['Voler ses contrats', 'CDPA'], ['Suivre son chauffeur', 'DCA'], ['Retourner son notaire', 'NSCP']] }
+    files: [['Photographier le grand livre', 'DAP'], ['Faire parler la caissière', 'NSAD'], ['Forcer son coffre privé', 'CPD'], ['Piéger un gros client', 'SNCA'], ['Copier ses relevés', 'PAD'], ['Voler ses contrats', 'CDPA'], ['Suivre son chauffeur', 'DCA'], ['Retourner son notaire', 'NSCP']] },
+  commissaire: { nom: 'La Commissaire', pic: 'img/boss/commissaire.webp', pos: 17, court: 'Étapes à −2', malus: 2,
+    regle: function (n) { return n > 1 ? 'Les <b>' + n + '</b> premières étapes ont −2' : n ? 'La <b>1<sup>re</sup></b> étape a −2' : 'Sa règle est tombée : plus aucune étape à −2'; },
+    plans: [
+      { id: 'commissaire', lieu: 'Quartier général de la police', opt: [2, 4], steps: ['Voler la liste des suspects', 'Changer de visage', 'Entrer au commissariat', 'Effacer les fiches', 'Retourner un inspecteur', 'Libérer les témoins', 'Semer la patrouille', 'Tenir l\'interrogatoire', 'Faire tomber la Commissaire'] },
+      { id: 'proces', lieu: 'Palais de justice', opt: [2, 4], steps: ['Intercepter son courrier', 'Passer la fouille', 'Couper les téléphones', 'Descendre aux archives', 'Trouver son dossier secret', 'Faire chanter le procureur', 'Ouvrir les cellules', 'Bloquer le fourgon', 'Faire tomber la Commissaire'] }
+    ],
+    files: [['Copier son carnet', 'DPA'], ['Cuisiner un indic', 'NSAC'], ['Fouiller son appartement', 'DCA'], ['Doubler ses informateurs', 'NSPD'], ['Écouter sa ligne', 'PDA'], ['Acheter un greffier', 'NSAD'], ['Voler les scellés', 'CDP'], ['Retrouver un faux témoin', 'ASNC']] },
+  general: { nom: 'Le Général', pic: 'img/boss/general.webp', pos: 16, court: 'Étapes qui fatiguent', fatigue: 1,
+    regle: function (n) { return n > 1 ? 'Les <b>' + n + '</b> premières étapes donnent 1 fatigue' : n ? 'La <b>1<sup>re</sup></b> étape donne 1 fatigue' : 'Sa règle est tombée : ses étapes ne fatiguent plus'; },
+    plans: [
+      { id: 'general', lieu: 'Garnison sud', opt: [2, 4], steps: ['Passer les lignes', 'Saboter les blindés', 'Couper les radios', 'Retourner la garnison', 'Prendre l\'armurerie', 'Tenir la cour', 'Bloquer les renforts', 'Encercler l\'état-major', 'Faire tomber le Général'] },
+      { id: 'aerodrome', lieu: 'Aérodrome militaire', opt: [2, 4], steps: ['Voler un camion de l\'armée', 'Franchir les barbelés', 'Éteindre la tour de contrôle', 'Vider les réservoirs', 'Fouiller la salle des cartes', 'Rallier les mécanos', 'Bloquer la piste', 'Monter dans son avion', 'Faire tomber le Général'] }
+    ],
+    files: [['Voler ses plans de bataille', 'DPA'], ['Faire parler son aide de camp', 'NSAD'], ['Forcer son coffre de campagne', 'CPD'], ['Soudoyer ses officiers', 'NSCA'], ['Décoder ses messages', 'PAD'], ['Retrouver un déserteur', 'ANSC'], ['Photographier ses dépôts', 'DAC'], ['Retourner son chauffeur', 'NSDP']] }
 };
 function bossOf(G) { return G.boss ? BOSSES[G.boss.id] : null; }
+/* Une étape touchée par la Commissaire ou le Général : ses premières étapes, dans l'ordre. { malus, fatigue } ou null. */
+function bossStep(G, m, i) { var foe = bossOf(G); return foe && (foe.malus || foe.fatigue) && i < bossRule(G, m, G.boss.id) ? foe : null; }
+/* Sa marque sur l'étape, la même partout. */
+function bossTag(m, i) { var foe = bossStep(G, m, i); return foe ? '<b class="bstep' + (foe.fatigue ? ' fat' : '') + '"' + tip(tipLines(foe.nom, foe.malus ? 'Cette étape a −' + foe.malus : 'Jouer cette étape donne 1 fatigue')) + '>' + (foe.malus ? '−' + foe.malus : '+1<small>z</small>') + '</b>' : ''; }
 /* La règle du boss est-elle encore debout dans cette mission ? Elle ne touche que les grandes missions de son acte. */
 function bossRule(G, m, id) { return G.boss && G.boss.id === id && m.big && m.act === G.boss.act ? G.boss.n : 0; }
 function freePlan(G) {
@@ -2401,6 +2425,7 @@ function breakdown(G, a, action, m, isFallback, nd, at) { // at : le numéro de 
   if (isFallback && b.flags.debrouillard) parts.push({ label: 'Débrouillard', v: c.fallbackBonus });
   if (c.fatigueOn && a.fatigue && fatigueCost(c, b, fatiguePoints(a))) parts.push({ label: b.flags.endurant ? 'Fatigué, Endurant' : 'Fatigué', v: -fatigueCost(c, b, fatiguePoints(a)) });
   if (m.diff) parts.push({ label: 'difficulté', v: -m.diff });
+  var bs = at >= 0 ? bossStep(G, m, at) : null; if (bs && bs.malus) parts.push({ label: bs.nom, v: -bs.malus });
   if (ancienHelps(a, m)) parts.push({ label: 'Baptême du feu', v: 1 });
   if (loupHelps(a, m)) parts.push({ label: 'Loup solitaire', v: 1 });
   if (duoHelps(G, a, m)) parts.push({ label: 'Duo', v: 1 });
@@ -2791,7 +2816,7 @@ function applyPrep(G, m) {
 function setBoss(G, act) {
   delete G.boss; if (!G.cfg.boss || actCount(G) < 3 || act !== actCount(G) - 1) return;
   var ids = Object.keys(BOSSES), files = Math.min(8, playersOf(G).length * 2), n = Math.max(4, files);
-  G.boss = { id: ids.length > 1 ? pick(G, ids) : ids[0], act: act, n: n, max: n, cut: n / files, files: files };
+  G.boss = { id: ids[G.cfg.boss - 2] || pick(G, ids), act: act, n: n, max: n, cut: n / files, files: files };
 }
 /* Ses Dossiers : tous sur la table dès le début de l'acte, hors du paquet des préparatifs. Ils servent toute la cellule, pas une grande mission en particulier. */
 function makeFiles(G, act) {
@@ -3089,6 +3114,8 @@ function launch(G) {
           }
         } else succeeded(agent, fb);
       }
+      // Le Général : ses premières étapes fatiguent celui qui les joue, réussies ou non. Le point s'ajoute au dernier jet de l'étape.
+      var bf = bossStep(G, m, i); if (bf && bf.fatigue) tire(agent, steps[steps.length - 1].rec);
     }
     for (var j = 0; j < m.nodes.length; j++) { sent[G.assign[key(m.id, j)]] = true; supportersOf(G, key(m.id, j)).forEach(function (a) { sent[a.id] = true; }); } // soutenir, c'est travailler : pas de repos
     var res = { mission: m, steps: steps, success: ok, plan: planned, odds: before, backed: helpers };
@@ -3417,7 +3444,7 @@ function exportCsv(G) {
 
 var G = null, timer = null, cfg = JSON.parse(JSON.stringify(DEFAULTS)), exportText = '', copyMsg = '';
 /* Les deux réglages de départ que Simon module à chaque partie : la taille de l'équipe et l'aisance de base. Choisis au recrutement, gardés d'une partie à l'autre. */
-var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3], points: [0, 1, 2, 3, 4, 5, 6], natCap: [11, 10, 9, 8], support: [1, 0], crewOver: [1, 0] };
+var START_CHOICES = { rosterSize: [3, 4, 5, 6, 7, 8], baseBonus: [0, 1, 2, 3], points: [0, 1, 2, 3, 4, 5, 6], natCap: [11, 10, 9, 8], support: [1, 0], crewOver: [1, 0], boss: [1, 2, 3, 4, 0] };
 function trimPicks(g) {
   (g.players || [{ id: ME }]).forEach(function (pl) {
     (g.candidates || []).filter(function (a) { return a.owner === pl.id && g.picked[a.id]; }).slice(g.cfg.rosterSize).forEach(function (a) { delete g.picked[a.id]; });
@@ -3842,6 +3869,10 @@ var MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="tr
    Le numéro change à chaque mise en ligne, et la liste dit ce qui a changé. Une seule source : ce tableau, le plus récent en premier.
    Règle : toute mise en ligne ajoute une entrée ici et monte le numéro. */
 var PATCH_NOTES = [
+  { v: '0.4.84', date: '2 janvier 2027', items: [
+    'Deux nouveaux boss à l\'acte 3, tirés au hasard avec le Banquier. La Commissaire : les 4 premières étapes de chaque grande mission ont −2. Le Général : les 4 premières étapes donnent 1 fatigue à celui qui les joue.',
+    'Chacun a ses Dossiers et ses deux grandes missions. Les étapes touchées portent sa marque.',
+    'Réglages de départ : « Boss de l\'acte 3 », pour en choisir un ou jouer sans.' ] },
   { v: '0.4.83', date: '2 janvier 2027', items: [
     'L\'acte 3 se joue contre un boss : le Banquier. Les 4 premiers bonus de crew de chaque grande mission ne comptent pas. Un bonus annulé est gris et barré dans le tableau.',
     'Ses Dossiers : deux par joueur, tous visibles dès le début de l\'acte, en plus des préparatifs. 3 ou 4 cases, 2 à 3 agents, difficulté 3. Chaque Dossier réussi baisse le chiffre de 1 (de 2 quand on joue seul).',
@@ -4740,7 +4771,7 @@ function viewDraft() {
   var now = function (k) { return G.cfg[k] === undefined ? DEFAULTS[k] : G.cfg[k]; };
   var startSeg = function (k, sign) {
     return '<div class="seg nums">' + START_CHOICES[k].map(function (v) {
-      return '<button class="btn ghost small' + (now(k) === v ? ' on' : '') + '" data-act="start0" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (now(k) === v) + '"' + (host ? '' : ' disabled') + '><b>' + (k === 'natCap' ? pct(v) : k === 'support' || k === 'crewOver' ? (v ? 'Oui' : 'Non') : (sign && v ? '+' : '') + v) + '</b></button>';
+      return '<button class="btn ghost small' + (now(k) === v ? ' on' : '') + '" data-act="start0" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (now(k) === v) + '"' + (host ? '' : ' disabled') + '><b>' + (k === 'natCap' ? pct(v) : k === 'boss' ? ['Sans', 'Au hasard', 'Banquier', 'Commissaire', 'Général'][v] : k === 'support' || k === 'crewOver' ? (v ? 'Oui' : 'Non') : (sign && v ? '+' : '') + v) + '</b></button>';
     }).join('') + '</div>';
   };
   var field = function (lab, sub, k, sign) { return '<div class="dfield"><span class="dlab">' + lab + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + startSeg(k, sign) + '</div>'; };
@@ -4756,7 +4787,7 @@ function viewDraft() {
     (solo ? '' : netHtml()) +
     '<div class="card setup"><div class="sgroup">' + (solo ? '<label class="dfield"><span class="dlab">Ton nom</span><input class="netname" id="netname" maxlength="16" placeholder="Ton nom" value="' + esc(NET.name || '') + '"></label>' : '') +
     '<div class="dfield"><span class="dlab">Longueur</span><div class="seg">' + rounds + '</div></div>' +
-    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Stats des agents', 'Ajouté aux trois stats', 'baseBonus', true) + field('Plafond naturel', 'Le talent seul', 'natCap') + field('Crew au-dessus du plafond', 'Son bonus monte jusqu\'à 97 %', 'crewOver') + '</div><div class="sgroup">' +
+    field('Agents au départ', '', 'rosterSize') + '</div><div class="sgroup">' + field('Stats des agents', 'Ajouté aux trois stats', 'baseBonus', true) + field('Plafond naturel', 'Le talent seul', 'natCap') + field('Crew au-dessus du plafond', 'Son bonus monte jusqu\'à 97 %', 'crewOver') + field('Boss de l\'acte 3', 'Partie à trois actes', 'boss') + '</div><div class="sgroup">' +
     field('Points à poser', 'Par joueur, à chaque ronde', 'points') + field('Soutien', '+1, un seul par case', 'support') + '</div></div>' +
     pickerHtml(cands, { act: 'pick', picked: G.picked, team: myPicks(G), teamTitle: 'Ton équipe (' + n + '/' + need + ')' }) +
     '<div class="row acts">' + go + (solo ? '<button class="btn ghost" data-act="restart">Autres candidats</button>' : '') + '</div>' +
@@ -4997,7 +5028,7 @@ function assignStep(m, i, shown, sel) {
   };
   // Les deux voies gardent toujours la même place : seule la marque « Actif » se déplace.
   var ways = nd.alt ? [[nd, true], [nd.alt, false]].sort(function (a, b) { return String(a[0].uid).localeCompare(String(b[0].uid), 'fr', { numeric: true }); }).map(function (w) { return way(w[0], w[1]); }).join('') : '';
-  return '<div class="bxs' + (sel ? ' sel' : '') + '"><button class="bxpic" ' + (undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"') + ' data-id="' + i + '" aria-pressed="' + sel + '" aria-label="Case ' + (i + 1) + (nd.label && m.big ? ' : ' + esc(nd.label) : '') + '">' + (m.big ? '<img alt="" src="' + scenePic(nd) + '">' : '') + '<i>' + (i + 1) + '</i>' + (m.big ? '<span>' + esc(nd.label) + '</span>' : '') + '</button>' +
+  return '<div class="bxs' + (sel ? ' sel' : '') + '"><button class="bxpic" ' + (undec ? 'data-act="route" data-keep="1" data-mid="' + m.id + '"' : 'data-act="col"') + ' data-id="' + i + '" aria-pressed="' + sel + '" aria-label="Case ' + (i + 1) + (nd.label && m.big ? ' : ' + esc(nd.label) : '') + '">' + (m.big ? '<img alt="" src="' + scenePic(nd) + '">' : '') + '<i>' + (i + 1) + '</i>' + bossTag(m, i) + (m.big ? '<span>' + esc(nd.label) + '</span>' : '') + '</button>' +
     '<div class="bxways">' + (nd.alt ? ways : '<span class="bxway only">' + nodeName(nd) + '</span>') + '</div>' + slotHtml(m, i) + ptStep(m, i) + supBtn(m, i) + '</div>';
 }
 /* D'où viennent les chiffres d'une étape : une ligne par agent, du meilleur au moins bon, avec son calcul. Au survol sur ordinateur, ici pour un téléphone aussi. */
@@ -5022,7 +5053,7 @@ function missionChance(m, side) {
   function go(i) {
     if (i === m.nodes.length) return 1;
     var k = i + '|' + who.map(function (a) { return fatiguePoints(a); }).join(','); if (memo[k] !== undefined) return memo[k];
-    var a = who[i], nd = m.nodes[i], ac = pickAct(a, nd, false), t = breakdown(G, a, ac, m, false, nd).target, ps = chance(t - 2), pc = chance(t) - ps, next = function () { return go(i + 1); };
+    var a = who[i], nd = m.nodes[i], ac = pickAct(a, nd, false), t = breakdown(G, a, ac, m, false, nd).target, ps = chance(t - 2), pc = chance(t) - ps, bf = bossStep(G, m, i), next = function () { return bf && bf.fatigue ? add(a, 1, function () { return go(i + 1); }) : go(i + 1); };
     var v = ps * next() + pc * add(a, spare(a, ac.id) ? 0 : 1, next);
     if (1 - ps - pc > 0) v += (1 - ps - pc) * add(a, 1, function () {
       var fa = pickAct(a, nd, true), t2 = breakdown(G, a, fa, m, true, nd).target, fs = chance(t2 - 2), fc = chance(t2) - fs, base = hasMark(a, 'joker') ? 0 : 1;
@@ -5067,7 +5098,7 @@ function stepNow(m) {
 function stepStrip(m, cur) {
   return '<div class="ststrip" style="--n:' + m.nodes.length + '">' + m.nodes.map(function (nd, i) {
     var a = agentById(G, G.assign[key(m.id, i)]), und = nd.alt && !routePicked(G, m, i), ic = function (x) { return x.hidden ? '<b class="stq">?</b>' : '<i class="s-' + ACTION_BY_ID[x.action].stat + '">' + aIcon(x.action) + '</i>'; };
-    return '<button class="stt' + (i === cur ? ' on' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="Étape ' + (i + 1) + (a ? ' : ' + esc(a.name) : ' : vide') + '"><span class="stn">' + (i + 1) + (nd.bonus ? '<em>+' + nd.bonus.v + '</em>' : '') + '</span><span class="sti">' + ic(nd) + (und ? ic(nd.alt) : '') + '</span><span class="stp">' + (a ? portrait(a) : '') + '</span></button>';
+    return '<button class="stt' + (i === cur ? ' on' : '') + '" data-act="col" data-id="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="Étape ' + (i + 1) + (a ? ' : ' + esc(a.name) : ' : vide') + '"><span class="stn">' + (i + 1) + (nd.bonus ? '<em>+' + nd.bonus.v + '</em>' : '') + '</span>' + bossTag(m, i) + '<span class="sti">' + ic(nd) + (und ? ic(nd.alt) : '') + '</span><span class="stp">' + (a ? portrait(a) : '') + '</span></button>';
   }).join('') + '</div>';
 }
 function matrixHtml(m, comic, pop) { // pop : dans la fenêtre d'un préparatif, la chance est dans l'en-tête, qui ne défile pas, et les liens sont sous la grille
@@ -5295,7 +5326,7 @@ var FILE_ICON = '<svg class="fileic" viewBox="0 0 64 56" aria-hidden="true"><pat
 function bossHtml() {
   var foe = bossOf(G); if (!foe || actOf(G, G.round) !== G.boss.act) return '';
   var files = G.missions.filter(function (m) { return m.dossier; }), done = (G.history || []).filter(function (h) { return h.dossier && h.out === 'ok'; });
-  return '<section class="boss' + (G.boss.n ? '' : ' down') + (files.length || done.length ? '' : ' alone') + '"><div class="bossw"><img alt="" src="' + foe.pic + '"><div class="bosst"><b class="bossn">' + esc(foe.nom) + '</b><span class="bossr">' + foe.regle(G.boss.n) + '</span></div></div>' +
+  return '<section class="boss' + (G.boss.n ? '' : ' down') + (files.length || done.length ? '' : ' alone') + '"><div class="bossw"><img alt="" src="' + foe.pic + '"' + (foe.pos ? ' style="object-position:50% ' + foe.pos + '%"' : '') + '><div class="bosst"><b class="bossn">' + esc(foe.nom) + '</b><span class="bossr">' + foe.regle(G.boss.n) + '</span></div></div>' +
     (files.length || done.length ? '<div class="bossf"><div class="bossk">' + FILE_ICON + '<b>Dossiers</b><span>' + done.length + ' sur ' + G.boss.files + ' · Chacun baisse le chiffre de ' + G.boss.cut + '</span></div><div class="cgrid">' + files.map(function (p) { return wallOn ? comicPrep(p) : prepCard(p); }).join('') + '</div>' +
       (done.length ? '<div class="bossdone">' + done.map(function (h) { return doneCard(h); }).join('') + '</div>' : '') + '</div>' : '') + '</section>';
 }
@@ -6065,7 +6096,7 @@ function comicHtml() {
     var won = (G.history || []).filter(function (h) { return !h.big && h.out === 'ok' && h.act === m.act && h.forBig === m.id; });
     var steps = m.nodes.map(function (nd, i) {
       var anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i><span class="csq">' + stepSq(nd) + (nd.alt ? '<em>ou</em>' + stepSq(nd.alt) : '') + '</span></span>';
+      return '<span class="cst' + (anim ? ' ' + anim : '') + '"' + tip(tipLines('Étape ' + (i + 1), nd.label)) + '><i>' + (i + 1) + '</i>' + bossTag(m, i) + '<span class="csq">' + stepSq(nd) + (nd.alt ? '<em>ou</em>' + stepSq(nd.alt) : '') + '</span></span>';
     }).join('');
     return '<section class="cpage">' + bigHead(m) + '<div class="csteps"><span class="csl">Étapes</span>' + steps + '</div>' +
       '<div class="cgrid">' + prepOrder(m).flat.map(comicPrep).join('') + '</div>' + '</section>';
@@ -6077,7 +6108,7 @@ function wallHtml(m) {
   var ord = prepOrder(m), done = doneByStep(m, wallDone), fresh = planFresh(m), n = m.nodes.length;
   var steps = m.nodes.map(function (nd, i) {
     var who = G.assign[key(m.id, i)] ? agentById(G, G.assign[key(m.id, i)]) : null, anim = fresh[nd.uid] || (nd.alt && fresh[nd.alt.uid]) || '';
-    return '<div class="wst' + (anim ? ' ' + anim : '') + '"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':' + i + '" aria-label="Voir l\'étape ' + (i + 1) + ' : ' + esc(nd.label) + '"></button><span class="wsn">' + (i + 1) + '</span><img alt="" src="' + scenePic(nd) + '"><span class="wsl">' + esc(nd.label) + '</span>' +
+    return '<div class="wst' + (anim ? ' ' + anim : '') + '"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':' + i + '" aria-label="Voir l\'étape ' + (i + 1) + ' : ' + esc(nd.label) + '"></button><span class="wsn">' + (i + 1) + '</span>' + bossTag(m, i) + '<img alt="" src="' + scenePic(nd) + '"><span class="wsl">' + esc(nd.label) + '</span>' +
       '<div class="wsw">' + wayChips(m, nd, i) + (who ? picBtn(who) : '') + '</div>' + (done.at[nd.sid] || '') + '</div>';
   }).join('');
   return '<div class="wall"><div class="wallg"><div class="wallside"><div class="wcard"><button class="wzoom" data-act="introStepOpen" data-id="' + m.id + ':-1" aria-label="Voir le plan"></button>' + bigPaper(m) + '</div>' +
